@@ -74,8 +74,6 @@ const DETOUR_MIN_KM = 3;
 const STUB_KM = 0.3;
 /** Pieces of one named line this close are a near miss, not a missing stretch. */
 const LINE_GAP_KM = 3;
-/** Todo notes this close to a reported route are printed beside it. */
-const TODO_NOTE_M = 500;
 /** A tag at least this often on one usage type is out of place on another. */
 const TAG_TYPE_MIN_USES = 5;
 const TAG_TYPE_SHARE = 0.9;
@@ -885,27 +883,6 @@ async function routeTitles(client: PoolClient, ids: number[]): Promise<Map<numbe
   return new Map(rows.map((row) => [row.id, row.title]));
 }
 
-/** The admin's Todo notes near each route: a known OSM fix awaiting a re-pick. */
-async function todoNotes(client: PoolClient, ids: number[]): Promise<Map<number, string[]>> {
-  const { rows } = await client.query<{ id: number; m: number; text: string }>(
-    `
-    SELECT r.id, round(${metersSql("n.coordinate_3857", "r.g3", "r.lat")})::int AS m, n.text
-    FROM audit_routes r
-    JOIN admin_notes n ON n.note_type = 'Todo'
-      AND ${withinMetersSql("r.g3", "n.coordinate_3857", TODO_NOTE_M, "r.lat")}
-    WHERE r.id = ANY($1::int[])
-    ORDER BY r.id, m
-  `,
-    [ids],
-  );
-  const result = new Map<number, string[]>();
-  for (const row of rows) {
-    const line = `Todo note ${row.m} m away: ${row.text.replace(/\s+/g, " ").slice(0, 160)}`;
-    result.set(row.id, [...(result.get(row.id) ?? []), line]);
-  }
-  return result;
-}
-
 /** `starChanged`: mark the new and changed routes, which only a baseline tells. */
 async function printSections(
   client: PoolClient,
@@ -915,7 +892,6 @@ async function printSections(
   const ids = [...new Set(sections.flatMap((section) => section.findings.flatMap((f) => f.ids)))];
   // One after another: a client runs one query at a time
   const titles = await routeTitles(client, ids);
-  const notes = await todoNotes(client, ids);
   const changed = await changedIds(client);
   const label = (id: number) =>
     `[${id}]${starChanged && changed.has(id) ? "*" : ""} ${titles.get(id) ?? "?"}`;
@@ -928,9 +904,6 @@ async function printSections(
       const also = rest.length > 0 ? `  ↔  ${rest.map(label).join("  ↔  ")}` : "";
       console.log(`- ${label(first)}${also}: ${finding.text}`);
       for (const detail of finding.details ?? []) console.log(`    ${detail}`);
-      for (const id of finding.ids) {
-        for (const note of notes.get(id) ?? []) console.log(`    [${id}] ${note}`);
-      }
     }
   }
 }

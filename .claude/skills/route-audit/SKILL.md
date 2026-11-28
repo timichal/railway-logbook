@@ -32,7 +32,6 @@ The sections: labels that match no nearby station, ends sitting on another stati
 Drop a candidate when:
 
 - **`ROUTE_DATA_AUDIT.md` already accepts it**, the same route or the same kind of case. Report it again only if it has grown (a longer overlap, a new route in the same spot).
-- **A Todo note sits beside it.** The script prints these under the route (`Todo note … m away`). A note such as "osm fix nov 15" means the admin has fixed OSM there and will re-pick the route after a map deploy.
 - **It is a label convention, not an error**: Japanese operator spellings (hyphen or space, "-mae"/"-Mae"), same-named stations far apart, an operator's stop name beating OSM's on a small heritage line, an endpoint with no OSM station nearby (usually a station missing from OSM: note it, don't call it an error).
 - **The station side is the problem.** OSM station names in Japan are often a transcription of the Japanese ("Haneda kūkō dai-san tāminaru", "Beisaido sutēshon") that no English label will match.
 

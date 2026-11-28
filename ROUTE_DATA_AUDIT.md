@@ -2,8 +2,6 @@
 
 Findings from audits of the route data that were reviewed and **accepted as they are**. The audit itself is the `route-audit` skill (`.claude/skills/route-audit/SKILL.md`, over `npm run auditRoutes`). A later audit reports only what is new here, or what has grown. Label conventions are in `CLAUDE.md` ("Route labels").
 
-**Check the admin's `Todo` notes before reporting a finding** (`admin_notes`, `note_type = 'Todo'`, within a few hundred metres of the route). A note such as "osm fix nov 15" means the admin has already fixed the OSM data there, and will re-pick the route once a map deploy brings the fix in. A route that ends short of its station, leaves a gap or carries a stop-gap label beside such a note is known and pending, so leave it out.
-
 ## Accepted overlaps between valid routes (2026-11-14)
 
 - **Poznań Franowo [junction] → Kobylnica** and **Złotniki → Poznań Franowo [junction]** (3.3 km): intentional. Brief parallel running is fine for Special routes.
