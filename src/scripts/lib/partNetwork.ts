@@ -3,6 +3,7 @@ import { coordinateToKey } from "../../lib/coordinateUtils";
 import { withinMetersSql } from "../../lib/mercatorDistance";
 import type { PartCatalog } from "./partCatalog";
 import { coordinateDistance, pointToSegmentDistance } from "./partGeometry";
+import { isPiece, osmWayIdOfPart, pieceFirstVertex } from "./partPieces";
 
 /** One OSM railway way, as the recalculation pathfinder holds it. */
 export interface RailwayPart {
@@ -19,6 +20,13 @@ export interface RailwayPart {
    * number to the bit.
    */
   lengthMeters: number;
+  /**
+   * The OSM way it comes from (`osmWayIdOfPart`), and whether it is a piece of a
+   * way the import cut: worked out once here, since `isCutJunction` compares them
+   * on every step of the search.
+   */
+  wayId: number;
+  isPiece: boolean;
 }
 
 /**
@@ -74,6 +82,8 @@ export class PartNetwork {
    * changes.
    */
   private neighbours: Map<string, readonly string[]> = new Map();
+  /** `waysCutAt`'s answers, built on first ask and emptied with `neighbours`. */
+  private cutWays: Map<string, ReadonlySet<number>> = new Map();
 
   get(partId: string): RailwayPart | undefined {
     return this.parts.get(partId);
@@ -90,6 +100,7 @@ export class PartNetwork {
     this.parts.clear();
     this.coordToPartIds.clear();
     this.neighbours.clear();
+    this.cutWays.clear();
   }
 
   /**
@@ -209,6 +220,8 @@ export class PartNetwork {
             startKey: coordinateToKey(startPoint),
             endKey: coordinateToKey(endPoint),
             lengthMeters: coordinateDistance(coordinates),
+            wayId: osmWayIdOfPart(id),
+            isPiece: isPiece(id),
           };
         }),
     );
@@ -245,7 +258,10 @@ export class PartNetwork {
     }
 
     // A new part is a new neighbour of whatever it touches
-    if (added) this.neighbours.clear();
+    if (added) {
+      this.neighbours.clear();
+      this.cutWays.clear();
+    }
   }
 
   /**
@@ -277,6 +293,55 @@ export class PartNetwork {
     const sorted = Array.from(connected).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
     this.neighbours.set(partId, sorted);
     return sorted;
+  }
+
+  /**
+   * Whether stepping from one part onto the next at a node turns off a way at a
+   * junction the import made by cutting that way there
+   * (`splitStagedPartsAtJunctions`): the two come from different OSM ways, and
+   * one of those ways was cut at the node. Running on along a cut way, piece to
+   * piece, is not such a step, and neither is one between two ways that both end
+   * there, which joined before any cutting.
+   */
+  isCutJunction(from: RailwayPart, to: RailwayPart, nodeKey: string): boolean {
+    if (!from.isPiece && !to.isPiece) return false;
+    if (from.wayId === to.wayId) return false;
+    const cut = this.waysCutAt(nodeKey);
+    return cut.has(from.wayId) || cut.has(to.wayId);
+  }
+
+  /**
+   * The ways cut at a node: those with a loaded piece ending there and a later
+   * piece of the same way starting there. Two pieces merely meeting is not
+   * enough: a ring way cut elsewhere has its first piece start and its last
+   * end at the node it closes on, where it joined other ways before any
+   * cutting. A piece whose neighbour lies beyond the load is not seen as cut,
+   * which at the search's buffers is only ever far from the click points.
+   */
+  private waysCutAt(nodeKey: string): ReadonlySet<number> {
+    const cached = this.cutWays.get(nodeKey);
+    if (cached) return cached;
+    // Per way, the first vertex of the earliest piece ending here and of the
+    // latest piece starting here
+    const endingFrom = new Map<number, number>();
+    const startingFrom = new Map<number, number>();
+    for (const id of this.coordToPartIds.get(nodeKey) ?? []) {
+      const part = this.parts.get(id);
+      if (!part?.isPiece) continue;
+      const vertex = pieceFirstVertex(id);
+      if (part.endKey === nodeKey) {
+        endingFrom.set(part.wayId, Math.min(endingFrom.get(part.wayId) ?? Infinity, vertex));
+      }
+      if (part.startKey === nodeKey) {
+        startingFrom.set(part.wayId, Math.max(startingFrom.get(part.wayId) ?? -Infinity, vertex));
+      }
+    }
+    const cut = new Set<number>();
+    for (const [way, ending] of endingFrom) {
+      if ((startingFrom.get(way) ?? -Infinity) > ending) cut.add(way);
+    }
+    this.cutWays.set(nodeKey, cut);
+    return cut;
   }
 
   /**

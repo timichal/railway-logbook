@@ -92,6 +92,10 @@ function AdminPage({ user }: { user: AdminPageClientProps["user"] }) {
   // Likewise the geometry edit in progress, which the map needs (it hides the
   // routes) as much as the sidebar does.
   const [editingGeometry, setEditingGeometry] = useState<EditingGeometry | null>(null);
+  // The new route's "intended backtracking", the one field of its form held here:
+  // the preview searches with it (`AdminPathFor`), and the form's tab unmounts
+  // with the mobile drawer while the preview stays.
+  const [newRouteIntendedBacktracking, setNewRouteIntendedBacktracking] = useState(false);
   // A nonce, as for the note focus, so picking the same route again flies back to it
   const [focusBounds, setFocusBounds] = useState<{ bounds: RouteBounds; nonce: number } | null>(
     null,
@@ -124,12 +128,21 @@ function AdminPage({ user }: { user: AdminPageClientProps["user"] }) {
   // The path found between the picked points: drawn by the map, saved by the form,
   // and gone as soon as either point is. Searched as a scenic line's save searches
   // it while scenic lines are worked on; a route's keeps off the track of every
-  // route but the one being re-picked.
+  // route but the one being re-picked, and keeps a reversal the route is marked
+  // as making on purpose.
   const previewRoute = useRoutePreview(
     createFormCoordinates.startingCoordinate,
     createFormCoordinates.endingCoordinate,
     showError,
-    scenicMode ? { scenic: true } : { scenic: false, trackId: editingGeometry?.track_id ?? null },
+    scenicMode
+      ? { scenic: true }
+      : {
+          scenic: false,
+          trackId: editingGeometry?.track_id ?? null,
+          intendedBacktracking: editingGeometry
+            ? editingGeometry.intended_backtracking
+            : newRouteIntendedBacktracking,
+        },
   );
 
   // Switching regions drops everything picked out of the old one: the selected
@@ -343,6 +356,8 @@ function AdminPage({ user }: { user: AdminPageClientProps["user"] }) {
       onEditingGeometryChange={handleEditingGeometryChange}
       previewRoute={previewRoute}
       onSaveRoute={handleSaveRoute}
+      newRouteIntendedBacktracking={newRouteIntendedBacktracking}
+      onNewRouteIntendedBacktrackingChange={setNewRouteIntendedBacktracking}
       onFormReset={handleFormReset}
       onRoutesChanged={refreshRoutes}
       onRouteFocus={handleRouteFocus}

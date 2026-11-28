@@ -59,6 +59,14 @@ interface AdminCreateRouteTabProps {
    * the preview) on success; this tab then clears only its own fields.
    */
   onSaveRoute?: (routeData: SaveRouteData) => Promise<void>;
+  /**
+   * The new route's "intended backtracking", owned by the page rather than this
+   * form: the preview searches with it (a route marked as reversing keeps its
+   * reversal), so it is ticked before the points are picked, and the preview
+   * outlives this tab.
+   */
+  newRouteIntendedBacktracking: boolean;
+  onNewRouteIntendedBacktrackingChange: (value: boolean) => void;
   /** Set while an existing route's geometry is re-picked instead of a route created. */
   editingGeometry: EditingGeometry | null;
   /** Called with the route as stored once a new geometry is saved; the sidebar ends the edit and clears the form. */
@@ -73,6 +81,8 @@ export default function AdminCreateRouteTab({
   onCoordinatesChange,
   previewRoute,
   onSaveRoute,
+  newRouteIntendedBacktracking,
+  onNewRouteIntendedBacktrackingChange,
   editingGeometry,
   onGeometryEditComplete,
   onCancelGeometryEdit,
@@ -84,7 +94,17 @@ export default function AdminCreateRouteTab({
   const isPreviewMode = previewRoute !== null;
   const { busy: isSaving, run } = useSingleFlight();
 
-  const [createForm, setCreateForm] = useState(EMPTY_FORM);
+  const [fields, setFields] = useState(EMPTY_FORM);
+  const createForm: SaveRouteData = {
+    ...fields,
+    intended_backtracking: newRouteIntendedBacktracking,
+  };
+  const setCreateForm = (next: SaveRouteData) => {
+    setFields(next);
+    if (next.intended_backtracking !== newRouteIntendedBacktracking) {
+      onNewRouteIntendedBacktrackingChange(next.intended_backtracking);
+    }
+  };
 
   // Users' partial rides on the route being re-picked, read as the re-pick starts
   // (fresh: a duplicate's are cloned after its detail was returned). Kept with

@@ -32,9 +32,11 @@ export interface PathPreview {
  * Points are compared by identity: each click makes a new array.
  *
  * `pathFor` is what is being drawn (`AdminPathFor`): a scenic line searches as its
- * save does, a route keeps off other routes' track but not its own. A path found
- * for something else is discarded the same way. `scenic` and `trackId` are taken
- * apart so that a new object each render doesn't search again.
+ * save does, a route keeps off other routes' track but not its own, and keeps a
+ * reversal it is marked as making on purpose. A path found for something else
+ * (the flag ticked meanwhile, too) is discarded the same way. `scenic`, `trackId`
+ * and `intendedBacktracking` are taken apart so that a new object each render
+ * doesn't search again.
  *
  * Lives with the page, not the New Route / New Scenic tabs, which unmounts with the mobile drawer.
  */
@@ -46,8 +48,10 @@ export function useRoutePreview(
 ): PathPreview | null {
   const scenic = pathFor.scenic;
   const trackId = pathFor.scenic ? null : pathFor.trackId;
+  const intendedBacktracking = pathFor.scenic ? false : pathFor.intendedBacktracking;
   const [found, setFound] = useState<
-    (PathPreview & { scenic: boolean; trackId: number | null }) | null
+    | (PathPreview & { scenic: boolean; trackId: number | null; intendedBacktracking: boolean })
+    | null
   >(null);
   const reportError = useEffectEvent(onError);
 
@@ -60,7 +64,11 @@ export function useRoutePreview(
     }
     let cancelled = false;
 
-    findRailwayPathFromCoordinates(start, end, scenic ? { scenic } : { scenic, trackId })
+    findRailwayPathFromCoordinates(
+      start,
+      end,
+      scenic ? { scenic } : { scenic, trackId, intendedBacktracking },
+    )
       .then(unwrap)
       .then((result) => {
         if (cancelled) return;
@@ -79,6 +87,7 @@ export function useRoutePreview(
           lengthKm: result.lengthKm,
           scenic,
           trackId,
+          intendedBacktracking,
         });
       })
       .catch((error) => {
@@ -90,13 +99,14 @@ export function useRoutePreview(
     return () => {
       cancelled = true;
     };
-  }, [start, end, scenic, trackId]);
+  }, [start, end, scenic, trackId, intendedBacktracking]);
 
   return found &&
     found.startCoordinate === start &&
     found.endCoordinate === end &&
     found.scenic === scenic &&
-    found.trackId === trackId
+    found.trackId === trackId &&
+    found.intendedBacktracking === intendedBacktracking
     ? found
     : null;
 }

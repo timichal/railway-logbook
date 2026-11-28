@@ -25,6 +25,8 @@ function part(id: string, ...coordinates: Coord[]): RailwayPart {
     startKey: coordinateToKey(startPoint),
     endKey: coordinateToKey(endPoint),
     lengthMeters: coordinateDistance(coordinates),
+    wayId: Number(id),
+    isPiece: false,
   };
 }
 

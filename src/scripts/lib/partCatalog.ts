@@ -2,6 +2,7 @@ import type { Pool } from "pg";
 import { coordinateToKey } from "../../lib/coordinateUtils";
 import { coordinateDistance } from "./partGeometry";
 import type { RailwayPart } from "./partNetwork";
+import { isPiece, osmWayIdOfPart } from "./partPieces";
 
 /** Parts per query while loading. A page's GeoJSON is ~14MB of text. */
 const PAGE_SIZE = 50_000;
@@ -152,6 +153,8 @@ export class PartCatalog {
       startKey: this.startKeys[index],
       endKey: this.endKeys[index],
       lengthMeters: this.lengths[index],
+      wayId: osmWayIdOfPart(this.ids[index]),
+      isPiece: isPiece(this.ids[index]),
     };
   }
 }

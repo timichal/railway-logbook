@@ -25,6 +25,7 @@
  *        --concurrency  routes searched at once (default as for recalculation)
  */
 import type { Pool } from "pg";
+import { osmWayIdOfPart } from "./lib/partPieces";
 import { RailwayPathFinder } from "./lib/railwayPathFinder";
 import { runPool } from "./lib/runPool";
 import { createRecalcPool, parseConcurrencyArg } from "./verifyRouteData";
@@ -142,7 +143,7 @@ async function showBacktracking(): Promise<void> {
 
       if (outcome.status === "backtracks") {
         console.log(
-          `${label} ${outcome.url} (way ${outcome.partId}, ${outcome.angleDegrees.toFixed(0)}°)`,
+          `${label} ${outcome.url} (way ${osmWayIdOfPart(outcome.partId)}, ${outcome.angleDegrees.toFixed(0)}°)`,
         );
       } else if (outcome.status === "clean") {
         clean.push(route);

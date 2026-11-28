@@ -240,7 +240,10 @@ async function recalculateAndStoreRoute(
   const outcome = await recalculateGeometry(
     db,
     route,
-    { avoidOtherRoutes: { trackId: route.track_id, snapshot: partRoutes } },
+    {
+      avoidOtherRoutes: { trackId: route.track_id, snapshot: partRoutes },
+      intendedBacktracking: route.intended_backtracking,
+    },
     catalog,
     timings,
   );

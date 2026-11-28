@@ -5,6 +5,7 @@ import {
   describeFeatureStream,
   streamFeatures,
 } from "./geojsonFeatureStream";
+import { PIECE_ID_BASE, PIECES_PER_WAY } from "./partPieces";
 
 // GeoJSON types
 interface GeoJSONGeometry {
@@ -154,6 +155,167 @@ async function stageParts(client: ClientBase, rows: PartRow[]): Promise<void> {
 }
 
 /**
+ * The direction from a node to the next vertex, in degrees from north (-180 to
+ * 180), with longitude scaled by the latitude so that angles are as on the
+ * ground.
+ */
+function azimuthSql(from: string, to: string): string {
+  return `degrees(atan2((ST_X(${to}) - ST_X(${from})) * cos(radians(ST_Y(${from}))), ST_Y(${to}) - ST_Y(${from})))`;
+}
+
+/** The angle between two directions, 0 to 180 degrees. */
+function directionAngleSql(a: string, b: string): string {
+  return `(180 - abs(180 - abs((${a}) - (${b}))))`;
+}
+
+/** Two ends whose directions differ by at least this continue each other: one line through the node. */
+const STRAIGHT_THROUGH_DEGREES = 150;
+/**
+ * Two lines through a node at least this far apart cross there. A switch's
+ * diverging track leaves at far less (some 5–15°), so branches leaving on both
+ * sides of a line at one node are not taken for a crossing.
+ */
+const CROSSING_DEGREES = 25;
+
+/**
+ * Cut every staged part at each interior vertex that is another part's endpoint
+ * (or its own: a balloon loop drawn as one way).
+ *
+ * The pathfinder connects parts only where they share an endpoint
+ * (`PartNetwork`), and OSM doesn't require a way to end at a switch: a branch
+ * that starts on a node in the middle of the main line's way is joined to it in
+ * OSM, but was unreachable for us, and the only fix was to split the way in OSM
+ * itself.
+ *
+ * A diamond crossing, which no train turns at, is not cut. Where the two lines
+ * both run through the node it has no endpoint and is never a candidate. Where
+ * one of them is split there, or a siding also ends there, it is told by its
+ * geometry: a node is a crossing when two lines pass through it at
+ * `CROSSING_DEGREES` or more to each other, a line being a way running through,
+ * or two ways ending there that continue each other (`STRAIGHT_THROUGH_DEGREES`).
+ * A ring way's two ends are one way, so they make no line, and its loop is cut
+ * into. A crossing shallower than that is cut like a switch, and a double slip
+ * mapped as a crossing stays unconnected, as before any cutting.
+ *
+ * A vertex matches an endpoint when both coordinates are equal to the bit, which
+ * is how an OSM node shared by two ways arrives (one node, one location, at
+ * osmium's 7 decimals, which `PartNetwork`'s keys round to). A piece is the
+ * way's own vertices between two cuts, never re-interpolated, so the pieces join
+ * to the bit. Its id is numbered by the vertex it starts at (`partPieces.ts`), so
+ * a way's pieces keep their ids and geometry across imports while its nodes stay,
+ * whatever junctions come or go elsewhere on it. A zero-length piece (a way
+ * repeating a vertex at a cut) is dropped: its neighbours meet without it. A way
+ * of more vertices than ids can number (OSM caps a way at 2000 nodes) is left
+ * uncut, with a warning.
+ *
+ * `table` is the staging table; a test passes its own. The caller holds a
+ * transaction: the working tables are dropped at its commit.
+ */
+export async function splitStagedPartsAtJunctions(
+  client: ClientBase,
+  table: string = STAGED_PARTS,
+): Promise<number> {
+  // Every end, with the direction its way leaves the node in
+  await client.query(
+    `CREATE TEMP TABLE staged_part_end_arms ON COMMIT DROP AS
+     SELECT id, ST_X(p) AS x, ST_Y(p) AS y, ${azimuthSql("p", "q")} AS az
+     FROM (
+       SELECT id, ST_StartPoint(geometry) AS p, ST_PointN(geometry, 2) AS q FROM ${table}
+       UNION ALL
+       SELECT id, ST_EndPoint(geometry), ST_PointN(geometry, -2) FROM ${table}
+     ) ends`,
+  );
+  await client.query(
+    `CREATE TEMP TABLE staged_part_ends ON COMMIT DROP AS
+     SELECT DISTINCT x, y FROM staged_part_end_arms`,
+  );
+  await client.query("ANALYZE staged_part_end_arms");
+  await client.query("ANALYZE staged_part_ends");
+
+  // Every interior vertex that is an endpoint, with the direction its way runs
+  // through it
+  await client.query(
+    `CREATE TEMP TABLE staged_part_candidates ON COMMIT DROP AS
+     SELECT v.id, v.n, v.i, v.x, v.y,
+            ${azimuthSql("ST_PointN(s.geometry, v.i - 1)", "ST_PointN(s.geometry, v.i + 1)")} AS az
+     FROM (
+       SELECT s.id, ST_NPoints(s.geometry) AS n, d.path[1] AS i, ST_X(d.geom) AS x, ST_Y(d.geom) AS y
+       FROM ${table} s, ST_DumpPoints(s.geometry) d
+     ) v
+     JOIN staged_part_ends e ON e.x = v.x AND e.y = v.y
+     JOIN ${table} s ON s.id = v.id
+     WHERE v.i > 1 AND v.i < v.n`,
+  );
+  await client.query("ANALYZE staged_part_candidates");
+
+  // The lines through each candidate node: its through ways, and each pair of
+  // ends of two ways that continue each other. Keyed so that two lines differ.
+  await client.query(
+    `CREATE TEMP TABLE staged_part_crossings ON COMMIT DROP AS
+     WITH nodes AS (SELECT DISTINCT x, y FROM staged_part_candidates),
+     lines AS (
+       SELECT x, y, 'w' || id AS line, az FROM staged_part_candidates
+       UNION ALL
+       SELECT a.x, a.y, 'e' || a.id || '-' || b.id, a.az
+       FROM staged_part_end_arms a
+       JOIN nodes n ON n.x = a.x AND n.y = a.y
+       JOIN staged_part_end_arms b ON b.x = a.x AND b.y = a.y AND b.id > a.id
+       WHERE ${directionAngleSql("a.az", "b.az")} >= ${STRAIGHT_THROUGH_DEGREES}
+     )
+     SELECT DISTINCT l1.x, l1.y
+     FROM lines l1
+     JOIN lines l2 ON l2.x = l1.x AND l2.y = l1.y AND l2.line > l1.line
+     WHERE least(${directionAngleSql("l1.az", "l2.az")}, 180 - ${directionAngleSql("l1.az", "l2.az")})
+           >= ${CROSSING_DEGREES}`,
+  );
+
+  await client.query(
+    `CREATE TEMP TABLE staged_part_cuts ON COMMIT DROP AS
+     SELECT c.id, c.n, array_agg(DISTINCT c.i ORDER BY c.i) AS cuts
+     FROM staged_part_candidates c
+     WHERE NOT EXISTS (SELECT 1 FROM staged_part_crossings x WHERE x.x = c.x AND x.y = c.y)
+     GROUP BY c.id, c.n`,
+  );
+
+  const tooLong = await client.query<{ id: string }>(
+    `DELETE FROM staged_part_cuts WHERE n >= $1 RETURNING id::TEXT`,
+    [PIECES_PER_WAY],
+  );
+  if (tooLong.rows.length > 0) {
+    console.warn(
+      `Left ${tooLong.rows.length} way(s) uncut, too long to number their pieces: ${tooLong.rows
+        .slice(0, 10)
+        .map((row) => row.id)
+        .join(", ")}`,
+    );
+  }
+
+  // Bounds 1, cuts…, n: piece k runs from bounds[k] to bounds[k + 1], the cut
+  // vertex shared by the two pieces either side of it, and is numbered by
+  // bounds[k], the vertex it starts at.
+  await client.query(
+    `INSERT INTO ${table} (id, geometry, usage, highspeed)
+     SELECT $1::BIGINT + c.id * $2 + piece.first_vertex, piece.geom, s.usage, s.highspeed
+     FROM staged_part_cuts c
+     JOIN ${table} s ON s.id = c.id
+     CROSS JOIN LATERAL (
+       SELECT bb.bounds[b.k] AS first_vertex, ST_MakeLine(d.geom ORDER BY d.path[1]) AS geom
+       FROM (SELECT ARRAY[1] || c.cuts || c.n AS bounds) bb
+       CROSS JOIN LATERAL generate_series(1, cardinality(bb.bounds) - 1) AS b(k)
+       JOIN ST_DumpPoints(s.geometry) d
+         ON d.path[1] BETWEEN bb.bounds[b.k] AND bb.bounds[b.k + 1]
+       GROUP BY b.k, bb.bounds
+     ) piece
+     WHERE ST_Length(piece.geom) > 0`,
+    [PIECE_ID_BASE, PIECES_PER_WAY],
+  );
+  const cut = await client.query(
+    `DELETE FROM ${table} s USING staged_part_cuts c WHERE s.id = c.id`,
+  );
+  return cut.rowCount ?? 0;
+}
+
+/**
  * Bring `railway_parts` to the staged set, writing only the rows that differ.
  *
  * Few parts change between two deploys (Czechia over 5 days: 232 of 62.5k), and
@@ -258,6 +420,10 @@ export async function loadStationsAndParts(
       total.stationsCount += result.stationsCount;
       total.partsCount += result.partsCount;
     }
+
+    console.log("Cutting railway parts at junctions...");
+    const cut = await splitStagedPartsAtJunctions(client);
+    console.log(`Cut ${cut} ways at junctions`);
 
     console.log("Writing the railway parts that changed...");
     const changes = await applyStagedParts(client);

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { coordinateToKey } from "@/lib/coordinateUtils";
 import type { PartNetwork } from "@/scripts/lib/partNetwork";
+import { PIECE_ID_BASE, PIECES_PER_WAY } from "@/scripts/lib/partPieces";
 import { type PathFinderOptions, RailwayPathFinder } from "@/scripts/lib/railwayPathFinder";
 
 type Coord = [number, number];
@@ -191,5 +193,62 @@ describe("RailwayPathFinder.findPath keeping off other routes", () => {
       { avoidOtherRoutes: { trackId: 500, snapshot: straightTaken } },
     );
     assert.deepEqual(finder.findPath("1", "9")[0]?.partIds, ["1", "20", "21", "9"]);
+  });
+});
+
+describe("RailwayPathFinder.findPath with an intended reversal", () => {
+  test("keeps the reversal over a way round", () => {
+    const candidates = finderOver(
+      { ...reversal, ...wayRound },
+      { intendedBacktracking: true },
+    ).findPath("1", "9");
+    assert.equal(candidates.length, 1);
+    assert.deepEqual(candidates[0].partIds, ["1", "30", "9"]);
+    assert.equal(candidates[0].hasBacktracking, true);
+  });
+});
+
+describe("RailwayPathFinder.findPath at junctions the import made", () => {
+  // Way 7 was cut at M, where branch 8 ends: 1 → piece 7/1 → 8 → 9 turns there.
+  // Part 50 is an older way from A to T, 40m longer than that turn.
+  const piece = (way: number, firstVertex: number) =>
+    String(PIECE_ID_BASE + way * PIECES_PER_WAY + firstVertex);
+  const A: Coord = [0, 0];
+  const M: Coord = [0.01, 0];
+  const T: Coord = [0.01, 0.01];
+  const network = (cutWay: [string, string]) => ({
+    1: [[-0.01, 0], A] as Coord[],
+    [cutWay[0]]: [A, M],
+    [cutWay[1]]: [M, [0.02, 0]] as Coord[],
+    8: [M, T],
+    50: [A, [-0.003, 0.006], T] as Coord[],
+    9: [T, [0.01, 0.02]] as Coord[],
+  });
+
+  test("turns at a junction the ways already had", () => {
+    const finder = finderOver(network(["71", "72"]));
+    assert.deepEqual(finder.findPath("1", "9")[0]?.partIds, ["1", "71", "8", "9"]);
+  });
+
+  test("keeps to the older way when turning at a cut saves under 1km", () => {
+    const finder = finderOver(network([piece(7, 1), piece(7, 2)]));
+    assert.deepEqual(finder.findPath("1", "9")[0]?.partIds, ["1", "50", "9"]);
+  });
+
+  test("doesn't count a ring way's closing node as a cut", () => {
+    // Ring way 6 closes on S, where line 5 ends, and was cut at N only
+    const S: Coord = [0, 0];
+    const N: Coord = [0.01, 0.01];
+    const finder = finderOver({
+      5: [[-0.01, 0], S],
+      [piece(6, 1)]: [S, [0.01, 0], N],
+      [piece(6, 3)]: [N, [0, 0.01], S],
+      4: [N, [0.02, 0.02]],
+    });
+    const net = (finder as unknown as { network: PartNetwork }).network;
+    const part = (id: string) => net.get(id)!;
+    assert.equal(net.isCutJunction(part("5"), part(piece(6, 1)), coordinateToKey(S)), false);
+    assert.equal(net.isCutJunction(part("5"), part(piece(6, 3)), coordinateToKey(S)), false);
+    assert.equal(net.isCutJunction(part("4"), part(piece(6, 3)), coordinateToKey(N)), true);
   });
 });

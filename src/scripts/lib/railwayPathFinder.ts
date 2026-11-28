@@ -59,6 +59,16 @@ export interface PathFinderOptions {
    * stand (`loadPartRoutesAround`).
    */
   avoidOtherRoutes?: { trackId: number | null; snapshot?: PartRoutes };
+  /**
+   * The route reverses on purpose (`intended_backtracking`): keep the shortest
+   * path, reversal and all, instead of trading it for the shortest one that
+   * doesn't reverse, which wins however much longer it is (`findPath`). With ways
+   * cut at every junction on import, a junction near the reversal opens some way
+   * round, and Mělník–Mladá Boleslav went from 49km to 125km. A reversal at a
+   * junction the import made still costs `CUT_JUNCTION_METERS`, which keeps it at
+   * the station rather than at a switch short of it.
+   */
+  intendedBacktracking?: boolean;
   /** Where to add up the time `findPathFromCoordinates` spends, for a bulk run. */
   timings?: SearchTimings;
   /**
@@ -76,6 +86,18 @@ export interface PathFinderOptions {
  * a parallel line's track (Fukushima–Tsukinoki).
  */
 const TAKEN_PART_WEIGHT = 1.5;
+
+/**
+ * What turning off a way at a junction the import made costs, in metres, on top
+ * of the track (`PartNetwork.isCutJunction`). OSM doesn't need a way to end at a
+ * switch, so the import cuts ways at every switch to let the search turn there.
+ * But that also opens every crossover between parallel tracks and every siding,
+ * and the shortest path then hops between tracks for a few metres, cuts through
+ * yards, or reverses at a switch short of the station. Charging the new
+ * junctions keeps a route on the track it took before they existed, unless one
+ * saves more than this.
+ */
+const CUT_JUNCTION_METERS = 1000;
 
 /**
  * How much longer than a backtracking path a non-backtracking one of another
@@ -104,6 +126,7 @@ export class RailwayPathFinder {
   private readonly network: PartNetwork;
   private readonly quiet: boolean;
   private readonly avoidBacktracking: boolean;
+  private readonly intendedBacktracking: boolean;
   private readonly avoidOtherRoutes: PathFinderOptions["avoidOtherRoutes"];
   /** The routes of the parts loaded, for `avoidOtherRoutes`. */
   private partRoutes: PartRoutes | null = null;
@@ -114,6 +137,7 @@ export class RailwayPathFinder {
     this.quiet = options.quiet ?? false;
     this.timings = options.timings;
     this.avoidBacktracking = options.avoidBacktracking ?? false;
+    this.intendedBacktracking = options.intendedBacktracking ?? false;
     this.avoidOtherRoutes = options.avoidOtherRoutes;
     this.partRoutes = options.avoidOtherRoutes?.snapshot ?? null;
   }
@@ -195,6 +219,7 @@ export class RailwayPathFinder {
       hasBacktracking: true,
       backtrackingAt: firstBacktracking,
     };
+    if (this.intendedBacktracking) return [backtrackingPath];
 
     // Step 3: the shortest path that doesn't reverse, however much longer. A
     // reversal is nearly always a shortcut through a junction that no train takes
@@ -381,9 +406,11 @@ export class RailwayPathFinder {
         // search's keeping off other routes: the combination that starts on the
         // taken track would win on length. Without `avoidOtherRoutes` it is the length.
         const length = coordinateDistance(coordinates);
+        const pathParts = this.partsOf(pathResult.partIds);
         const distance =
           length +
-          this.takenSurcharge(this.partsOf(pathResult.partIds), startCoordinate, endCoordinate);
+          this.takenSurcharge(pathParts, startCoordinate, endCoordinate) +
+          this.cutJunctionSurcharge(pathParts);
         this.log(`    Distance: ${(length / 1000).toFixed(2)} km`);
 
         // Selection logic: prefer non-backtracking paths when distances are close
@@ -544,7 +571,10 @@ export class RailwayPathFinder {
 
           const nextKey = stateKey(nextId, nodeKey);
           const nextDistance =
-            currentDistance + leaving * weightOf(partId) + entering * weightOf(nextId);
+            currentDistance +
+            leaving * weightOf(partId) +
+            entering * weightOf(nextId) +
+            (this.network.isCutJunction(part, next, nodeKey) ? CUT_JUNCTION_METERS : 0);
           const known = distance.get(nextKey);
           if (known !== undefined && known <= nextDistance) continue;
 
@@ -595,6 +625,26 @@ export class RailwayPathFinder {
       }
     });
     return taken * (TAKEN_PART_WEIGHT - 1);
+  }
+
+  /**
+   * What the junctions the import made add to a path's cost
+   * (`CUT_JUNCTION_METERS`), as `findShortestPath` charges them. Two parts that
+   * share both ends are charged by the cheaper node.
+   */
+  private cutJunctionSurcharge(parts: RailwayPart[]): number {
+    let surcharge = 0;
+    for (let i = 1; i < parts.length; i++) {
+      const from = parts[i - 1];
+      const to = parts[i];
+      const shared = [from.startKey, from.endKey].filter(
+        (key) => key === to.startKey || key === to.endKey,
+      );
+      if (shared.length > 0 && shared.every((key) => this.network.isCutJunction(from, to, key))) {
+        surcharge += CUT_JUNCTION_METERS;
+      }
+    }
+    return surcharge;
   }
 
   /** `findBacktracking`, logging what it finds. */

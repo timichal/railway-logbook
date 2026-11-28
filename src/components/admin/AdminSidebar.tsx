@@ -59,6 +59,9 @@ interface AdminSidebarProps {
   onEditingGeometryChange: (editing: EditingGeometry | null) => void;
   previewRoute: PathPreview | null;
   onSaveRoute?: (routeData: SaveRouteData) => Promise<void>;
+  /** The new route's "intended backtracking", owned by the page (see `AdminCreateRouteTab`). */
+  newRouteIntendedBacktracking: boolean;
+  onNewRouteIntendedBacktrackingChange: (value: boolean) => void;
   /** Clears the create form's points and the preview drawn from them. */
   onFormReset: () => void;
   /** A route was created, changed or deleted: the map's route tiles are stale. */
@@ -92,6 +95,8 @@ export default function AdminSidebar({
   onEditingGeometryChange,
   previewRoute,
   onSaveRoute,
+  newRouteIntendedBacktracking,
+  onNewRouteIntendedBacktrackingChange,
   onFormReset,
   onRoutesChanged,
   onRouteFocus,
@@ -283,6 +288,8 @@ export default function AdminSidebar({
             onCoordinatesChange={onCreateFormCoordinatesChange}
             previewRoute={previewRoute}
             onSaveRoute={onSaveRoute}
+            newRouteIntendedBacktracking={newRouteIntendedBacktracking}
+            onNewRouteIntendedBacktrackingChange={onNewRouteIntendedBacktrackingChange}
             editingGeometry={editingGeometry}
             onGeometryEditComplete={(route) => {
               endGeometryEdit();
