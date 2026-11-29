@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import type { ClientBase } from "pg";
+import { formatStationProximity, refreshAllStationProximity } from "../../lib/stationProximity";
 import {
   createFeatureStreamStats,
   describeFeatureStream,
@@ -387,6 +388,12 @@ async function applyStagedParts(client: ClientBase): Promise<PartChanges> {
  * commits. DELETE rather than TRUNCATE for exactly that reason: TRUNCATE takes an
  * ACCESS EXCLUSIVE lock held until commit, which would block every tile query for
  * the length of the import. Nothing here takes more than ROW EXCLUSIVE.
+ *
+ * The refilled stations' `near_route` is set inside the same transaction, against
+ * the routes as they stand. A station goes in with the column's default, FALSE,
+ * and committed so, the user map and the station search would have none for as
+ * long as the route recalculation that follows runs (13 minutes on the server).
+ * importMapData refreshes it again once the routes have moved.
  */
 export async function loadStationsAndParts(
   client: ClientBase,
@@ -404,7 +411,6 @@ export async function loadStationsAndParts(
     // Cleared and staged once, before the first file: the regions share these
     // tables, so doing it per file would drop whichever region was loaded just
     // before. OSM ids are globally unique, so the regions cannot collide.
-    console.log("Clearing stations...");
     await client.query("DELETE FROM stations");
     await client.query(
       `CREATE TEMP TABLE ${STAGED_PARTS} (
@@ -421,30 +427,32 @@ export async function loadStationsAndParts(
       total.partsCount += result.partsCount;
     }
 
-    console.log("Cutting railway parts at junctions...");
-    const cut = await splitStagedPartsAtJunctions(client);
-    console.log(`Cut ${cut} ways at junctions`);
+    if (paths.length > 1) {
+      console.log(
+        `  All ${paths.length} files: ${total.stationsCount} stations, ${total.partsCount} railway ways`,
+      );
+    }
 
-    console.log("Writing the railway parts that changed...");
+    const cut = await splitStagedPartsAtJunctions(client);
+    console.log(`  Cut ${cut} ways into pieces at their junctions`);
+
     const changes = await applyStagedParts(client);
+    const parts = changes.added + changes.changed + changes.unchanged;
     console.log(
-      `Railway parts: ${changes.added} added, ${changes.changed} changed, ${changes.removed} removed, ${changes.unchanged} unchanged`,
+      `  ${parts} railway parts. Against the live map: ${changes.added} new, ${changes.changed} changed, ${changes.removed} gone, ${changes.unchanged} unchanged`,
     );
 
+    const proximity = await refreshAllStationProximity(client);
+    console.log(`  ${formatStationProximity(proximity)} (the routes as they are now)`);
+
     await client.query("COMMIT");
+    console.log("  Committed: the site now serves the new stations and railway parts");
   } catch (error) {
     // A lost connection rolls back on its own; don't let the failed ROLLBACK
     // replace the error that explains why
     await client.query("ROLLBACK").catch(() => {});
     console.error("Load failed — rolled back, the previous map data is still in place.");
     throw error;
-  }
-
-  if (paths.length > 1) {
-    console.log("");
-    console.log(`All ${paths.length} files loaded:`);
-    console.log(`- Stations loaded: ${total.stationsCount}`);
-    console.log(`- Railway parts read: ${total.partsCount}`);
   }
 
   return total;
@@ -459,8 +467,6 @@ export async function loadStationsAndParts(
  * limit.
  */
 async function loadOneFile(client: ClientBase, geojsonPath: string): Promise<LoadResult> {
-  console.log(`Loading data from ${geojsonPath}...`);
-
   let stationsCount = 0;
   let partsCount = 0;
   let stationRows: StationRow[] = [];
@@ -500,13 +506,13 @@ async function loadOneFile(client: ClientBase, geojsonPath: string): Promise<Loa
     }
 
     if (stats.total % 10000 === 0) {
-      process.stdout.write(
-        `\rProcessed ${stats.total} features (${stationsCount} stations, ${partsCount} parts)...`,
-      );
+      process.stdout.write(`\r  ${geojsonPath}: ${stats.total} features read...`);
     }
   }
 
-  console.log(`\n${describeFeatureStream(stats)}`);
+  console.log(
+    `\r  ${geojsonPath}: ${describeFeatureStream(stats)} (${stationsCount} stations, ${partsCount} railway ways)`,
+  );
 
   // A file that ends before its features array closes has lost data; the transaction is
   // rolled back rather than committing a partial map.
@@ -517,18 +523,8 @@ async function loadOneFile(client: ClientBase, geojsonPath: string): Promise<Loa
     throw new Error(`${geojsonPath} contains ${stats.malformed} feature(s) that failed to parse`);
   }
 
-  if (stationRows.length > 0) {
-    console.log(`Inserting final batch of ${stationRows.length} stations...`);
-    await insertStations(client, stationRows);
-  }
-  if (partRows.length > 0) {
-    console.log(`Staging final batch of ${partRows.length} railway parts...`);
-    await stageParts(client, partRows);
-  }
-
-  console.log(`Data loading completed successfully!`);
-  console.log(`- Stations loaded: ${stationsCount}`);
-  console.log(`- Railway parts read: ${partsCount}`);
+  if (stationRows.length > 0) await insertStations(client, stationRows);
+  if (partRows.length > 0) await stageParts(client, partRows);
 
   return { stationsCount, partsCount };
 }

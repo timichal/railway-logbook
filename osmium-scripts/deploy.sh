@@ -23,10 +23,10 @@
 #                      report on the last one
 # Example: npm run deployMapData -- --concurrency=6
 #
-# Before anything starts, the server lists each extract's date in the deployed
-# map beside the latest Geofabrik has ("europe/austria  2026-11-02 ->
-# 2026-11-03", or "-> unchanged") and says whether the code that prepares the
-# map changed. When nothing did, the deploy stops there; otherwise it asks
+# Before anything starts, the server lists each extract with new data, its date
+# in the deployed map beside the latest Geofabrik has ("europe/austria
+# 2026-11-02 -> 2026-11-03"; the unchanged ones are only counted), and says
+# whether the code that prepares the map changed. When nothing did, the deploy stops there; otherwise it asks
 # whether to go ahead. --yes skips the question, and a deploy with no terminal
 # to ask on (stdin closed) needs it.
 #
@@ -35,10 +35,9 @@
 # since the server stops the deploy when the session following it ends (see
 # remote-deploy.sh for why that is the reliable way to get Ctrl+C there). A
 # rerun resumes from what the stopped one finished. `--follow` shows a deploy
-# in progress, or the last one's log. On success the recalculation summary is
-# printed again at the end. Which data the server's map holds is recorded
-# there alone (data/deployed-extracts.txt); a run's first step lists each
-# extract's date.
+# in progress, or the last one's log. The import closes with its summary,
+# the routes and scenic lines it marked invalid. Which data the server's map
+# holds is recorded there alone (data/deployed-extracts.txt).
 #
 # The server runs its own checkout of the repository, which this pulls first.
 # So what it runs is what you have pushed: the deploy refuses to start while
@@ -148,7 +147,7 @@ if [ -z "${FOLLOW_ONLY}" ]; then
   # After the pull, so the server checks with the code it will run - which is
   # also the code the check compares with the deployed map's.
   echo ""
-  echo "=== Checking for new data (deployed -> latest) ==="
+  echo "=== What a deploy would bring ==="
   CHECK="$(remote "bash osmium-scripts/remote-deploy.sh --check${REMOTE_ARGS}")" || {
     echo "${CHECK}"
     echo "ERROR: the check failed - nothing was started"
@@ -228,9 +227,7 @@ case "${STATE}" in
     exit 1
     ;;
   0)
-    echo "=== Route recheck ==="
-    remote "sed -n '/=== Route Recalculation Summary ===/,/=== Step 3/p' data/deploy.log | sed '\$d'" || true
-    echo ""
+    # The summary to act on (invalid routes) closes the import's log above.
     echo "=== Deploy complete ==="
     ;;
   unchanged)

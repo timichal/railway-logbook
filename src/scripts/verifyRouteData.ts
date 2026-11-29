@@ -73,21 +73,22 @@ function emptyRecalcTimings(): RecalcTimings {
 }
 
 /**
- * The split of a run's time, as printed under its summary. The synchronous
- * parts (building parts, end parts, search) are time on the one JS thread every worker
- * shares, so their share of the wall-clock says how far that thread is the
- * bottleneck; the rest is waiting on Postgres.
+ * The split of a run's time, printed as a diagnostics line under each count
+ * (RECALC_PERFORMANCE.md reads it). The synchronous parts (building parts, end
+ * parts, search) are time on the one JS thread every worker shares, so their
+ * share of the wall-clock says how far that thread is the bottleneck; the rest
+ * is waiting on Postgres.
  */
-function formatTimings(timings: RecalcTimings): string[] {
+function formatTimings(timings: RecalcTimings): string {
   const seconds = (ms: number) => `${(ms / 1000).toFixed(0)}s`;
   const jsMs = timings.loadParseMs + timings.endPartsMs + timings.searchMs;
   const busy = timings.poolMs > 0 ? ((jsMs / timings.poolMs) * 100).toFixed(0) : "0";
-  return [
-    `Summed over the workers: part queries ${seconds(timings.loadQueryMs)} (${timings.loads} loads), ` +
-      `building parts ${seconds(timings.loadParseMs)}, end parts ${seconds(timings.endPartsMs)}, ` +
-      `search ${seconds(timings.searchMs)}, length query and write ${seconds(timings.writeMs)}`,
-    `JS thread busy building parts and searching: ${seconds(jsMs)} of ${seconds(timings.poolMs)} (${busy}%)`,
-  ];
+  return (
+    `  (Diagnostics. Summed over the workers: part queries ${seconds(timings.loadQueryMs)} (${timings.loads} loads), ` +
+    `building parts ${seconds(timings.loadParseMs)}, end parts ${seconds(timings.endPartsMs)}, ` +
+    `search ${seconds(timings.searchMs)}, length query and write ${seconds(timings.writeMs)}. ` +
+    `JS thread busy ${seconds(jsMs)} of ${seconds(timings.poolMs)}, ${busy}%)`
+  );
 }
 
 interface RecalculationOptions {
@@ -109,7 +110,7 @@ function lazyCatalog(db: Pool): CatalogSource {
       const started = Date.now();
       const catalog = await PartCatalog.load(db);
       console.log(
-        `Loaded ${catalog.size} railway parts in ${((Date.now() - started) / 1000).toFixed(0)}s`,
+        `  Loaded ${catalog.size} railway parts in ${((Date.now() - started) / 1000).toFixed(0)}s`,
       );
       return catalog;
     })();
@@ -303,10 +304,6 @@ async function recalculateAllRoutes(
 ): Promise<RecalculationResult> {
   const concurrency = options.concurrency ?? DEFAULT_RECALC_CONCURRENCY;
 
-  console.log(
-    "Recalculating valid railway routes (invalid and closed ones are left as they are)...",
-  );
-
   const result: RecalculationResult = {
     totalRoutes: 0,
     successfulRoutes: 0,
@@ -329,7 +326,9 @@ async function recalculateAllRoutes(
   `);
 
   result.totalRoutes = routes.rows.length;
-  console.log(`Found ${result.totalRoutes} routes to recalculate (${concurrency} at a time)`);
+  console.log(
+    `  ${result.totalRoutes} valid, open routes to recalculate, ${concurrency} at a time (invalid and closed ones are left as they are)`,
+  );
   if (result.totalRoutes === 0) return result;
 
   // Which routes run along which parts, once for the whole run: each route keeps
@@ -341,7 +340,7 @@ async function recalculateAllRoutes(
   const [partRoutes, catalog] = await Promise.all([
     loadAllPartRoutes(db).then((snapshot) => {
       console.log(
-        `Found the routes of ${snapshot.size} parts in ${((Date.now() - snapshotStart) / 1000).toFixed(0)}s`,
+        `  Found which routes run along which parts (${snapshot.size} parts) in ${((Date.now() - snapshotStart) / 1000).toFixed(0)}s`,
       );
       return snapshot;
     }),
@@ -359,12 +358,14 @@ async function recalculateAllRoutes(
     (route) => recalculateAndStoreRoute(db, route, partRoutes, catalog, result.timings),
     (processed) => {
       if (processed % 10 === 0 || processed === result.totalRoutes) {
-        process.stdout.write(`\r  ${processed}/${result.totalRoutes} routes recalculated...`);
+        process.stdout.write(`\r  ${processed}/${result.totalRoutes} routes done...`);
       }
     },
   );
 
   result.timings.poolMs = performance.now() - poolStart;
+  // Ends the progress line (its last write is the total, never skipped).
+  process.stdout.write("\n");
 
   for (const [index, route] of routes.rows.entries()) {
     const outcome = outcomes[index];
@@ -393,29 +394,41 @@ interface ScenicLineRow extends StoredGeometryRow {
   id: number;
 }
 
+/** A scenic line the run marked invalid, and why. */
+interface ScenicFailure {
+  id: number;
+  from_station: string;
+  to_station: string;
+  error: string;
+}
+
+interface ScenicRecalculationResult {
+  total: number;
+  invalid: ScenicFailure[];
+}
+
 /**
  * Recalculate every valid scenic line from its stored click points, exactly as
- * routes are (same pathfinder, same length check), and print a summary. A line
- * that no longer routes, or whose new path backtracks (which a save refuses
- * outright), is marked invalid and keeps its last geometry, which the user map
- * goes on drawing — it is only a highlight. Like an invalid route, an invalid
- * line is left to the admin's re-pick and never recalculated.
+ * routes are (same pathfinder, same length check). A line that no longer routes,
+ * or whose new path backtracks (which a save refuses outright), is marked invalid
+ * and keeps its last geometry, which the user map goes on drawing — it is only a
+ * highlight. Like an invalid route, an invalid line is left to the admin's
+ * re-pick and never recalculated.
  */
 async function recalculateScenicLines(
   db: Pool,
   options: RecalculationOptions,
   getCatalog: CatalogSource,
-): Promise<void> {
+): Promise<ScenicRecalculationResult> {
   const lines = await db.query<ScenicLineRow>(`
     SELECT id, ${STORED_GEOMETRY_COLUMNS}
     FROM scenic_lines
     WHERE is_valid
     ORDER BY id
   `);
-  if (lines.rows.length === 0) return;
+  if (lines.rows.length === 0) return { total: 0, invalid: [] };
 
-  console.log("");
-  console.log(`Recalculating ${lines.rows.length} scenic lines...`);
+  console.log(`  ${lines.rows.length} valid scenic lines to recalculate`);
   const catalog = await getCatalog();
   const timings = emptyRecalcTimings();
   const poolStart = performance.now();
@@ -458,73 +471,108 @@ async function recalculateScenicLines(
 
   const invalid = lines.rows.flatMap((line, index) => {
     const outcome = outcomes[index];
-    return outcome.status === "invalid" ? [{ line, error: outcome.error }] : [];
+    return outcome.status === "invalid"
+      ? [
+          {
+            id: line.id,
+            from_station: line.from_station,
+            to_station: line.to_station,
+            error: outcome.error,
+          },
+        ]
+      : [];
   });
 
-  console.log("");
-  console.log("=== Scenic Line Recalculation Summary ===");
-  console.log(`Total scenic lines: ${lines.rows.length}`);
-  console.log(`Invalid scenic lines: ${invalid.length}`);
-  for (const line of formatTimings(timings)) console.log(line);
-  for (const { line, error } of invalid) {
-    console.log(`  [${line.id}] ${line.from_station} → ${line.to_station}: ${error}`);
-  }
+  console.log(
+    `  Scenic lines: ${lines.rows.length - invalid.length} recalculated, ${invalid.length} newly invalid`,
+  );
+  console.log(formatTimings(timings));
+  return { total: lines.rows.length, invalid };
 }
 
-/** Recalculate the routes, then the scenic lines, printing a summary of each. */
+/** What a recalculation did, for `printRecalculationSummary`. */
+export interface VerifyResult {
+  routes: RecalculationResult;
+  scenicLines: ScenicRecalculationResult;
+}
+
+/**
+ * Recalculate the routes, then the scenic lines, printing their counts as it
+ * goes. The routes and lines it marked invalid are listed by
+ * `printRecalculationSummary`, which the caller prints last, so that they end
+ * the log rather than sit somewhere in its middle.
+ */
 export async function verifyAndRecalculateRoutes(
   db: Pool,
   options: RecalculationOptions = {},
-): Promise<void> {
-  console.log("");
+): Promise<VerifyResult> {
   const started = performance.now();
   const getCatalog = lazyCatalog(db);
-  const recalcResult = await recalculateAllRoutes(db, options, getCatalog);
+  const routes = await recalculateAllRoutes(db, options, getCatalog);
   const elapsedMinutes = (performance.now() - started) / 60000;
 
-  // An empty table is the initial import. No summary: deploy.sh replays it at the
-  // end, where a block of zeros would read as a recalculation that ran.
-  if (recalcResult.totalRoutes === 0) {
-    console.log("No routes found - skipping recalculation");
-    await recalculateScenicLines(db, options, getCatalog);
-    return;
-  }
-
-  console.log("\n");
-  console.log("=== Route Recalculation Summary ===");
-  console.log(`Total routes: ${recalcResult.totalRoutes}`);
-  console.log(`Successfully recalculated: ${recalcResult.successfulRoutes}`);
-  console.log(`Routes with unintended backtracking: ${recalcResult.backtrackingRoutes.length}`);
-  console.log(`Invalid routes: ${recalcResult.invalidRoutes}`);
-  if (recalcResult.changedMeanwhile > 0) {
+  // An empty table is the initial import: nothing to count.
+  if (routes.totalRoutes > 0) {
+    const meanwhile =
+      routes.changedMeanwhile > 0
+        ? `, ${routes.changedMeanwhile} left as the admin changed them during the run`
+        : "";
     console.log(
-      `Closed, marked invalid or deleted during the run, left as they were: ${recalcResult.changedMeanwhile}`,
+      `  Routes: ${routes.successfulRoutes} recalculated, ${routes.invalidRoutes} newly invalid, ` +
+        `${routes.backtrackingRoutes.length} with unintended backtracking${meanwhile}, in ${elapsedMinutes.toFixed(1)} min`,
     );
-  }
-  console.log(`Time: ${elapsedMinutes.toFixed(1)} min`);
-  for (const line of formatTimings(recalcResult.timings)) console.log(line);
-
-  if (recalcResult.backtrackingRoutes.length > 0) {
-    console.log("");
-    console.log("=== Routes with Unintended Backtracking ===");
-    console.log("(Routes with hasBacktracking=true but intended_backtracking=false)");
-    for (const route of recalcResult.backtrackingRoutes) {
-      console.log(`  [${route.track_id}] ${route.from_station} → ${route.to_station}`);
-    }
+    console.log(formatTimings(routes.timings));
   }
 
-  if (recalcResult.errors.length > 0) {
-    console.log("");
-    console.log("=== Invalid Routes ===");
-    for (const error of recalcResult.errors) {
+  const scenicLines = await recalculateScenicLines(db, options, getCatalog);
+  return { routes, scenicLines };
+}
+
+/**
+ * The outcome to act on: the counts, then every route and scenic line the run
+ * marked invalid (and every route that now backtracks unintentionally), by name.
+ * The deploy prints it as the last thing in its log.
+ */
+export function printRecalculationSummary({ routes, scenicLines }: VerifyResult): void {
+  const named = (id: number, from: string, to: string) => `[${id}] ${from} → ${to}`;
+
+  if (routes.totalRoutes === 0) {
+    console.log("Routes: none to recalculate");
+  } else {
+    console.log(
+      `Routes: ${routes.successfulRoutes} of ${routes.totalRoutes} recalculated, ${routes.invalidRoutes} newly invalid`,
+    );
+    if (routes.changedMeanwhile > 0) {
       console.log(
-        `  [${error.track_id}] ${error.from_station} → ${error.to_station}: ${error.error}`,
+        `  ${routes.changedMeanwhile} closed, marked invalid or deleted by the admin during the run, left as they were`,
+      );
+    }
+    for (const error of routes.errors) {
+      console.log(
+        `  invalid: ${named(error.track_id, error.from_station, error.to_station)}: ${error.error}`,
+      );
+    }
+    for (const route of routes.backtrackingRoutes) {
+      console.log(
+        `  backtracks (not marked intended): ${named(route.track_id, route.from_station, route.to_station)}`,
       );
     }
   }
 
-  // Inside the route summary's span of the log, which deploy.sh prints again at the end
-  await recalculateScenicLines(db, options, getCatalog);
+  if (scenicLines.total > 0) {
+    console.log(
+      `Scenic lines: ${scenicLines.total - scenicLines.invalid.length} of ${scenicLines.total} recalculated, ${scenicLines.invalid.length} newly invalid`,
+    );
+    for (const line of scenicLines.invalid) {
+      console.log(
+        `  invalid: ${named(line.id, line.from_station, line.to_station)}: ${line.error}`,
+      );
+    }
+  }
+
+  if (routes.invalidRoutes > 0 || scenicLines.invalid.length > 0) {
+    console.log("Invalid lines are the admin's to resolve: re-pick them with Edit Geometry.");
+  }
 }
 
 async function verifyRoutes(): Promise<void> {
@@ -533,16 +581,17 @@ async function verifyRoutes(): Promise<void> {
   const pool = createRecalcPool(concurrency);
 
   try {
-    console.log("Connected to database");
-
-    await verifyAndRecalculateRoutes(pool, { concurrency });
+    console.log("=== Recalculating the routes and scenic lines ===");
+    const result = await verifyAndRecalculateRoutes(pool, { concurrency });
 
     // Which stations the user map shows follows the route geometries this just moved
     console.log("");
-    console.log(formatStationProximity(await refreshAllStationProximity(pool)));
+    console.log("=== Flagging stations near the routes ===");
+    console.log(`  ${formatStationProximity(await refreshAllStationProximity(pool))}`);
 
     console.log("");
-    console.log("Route verification completed!");
+    console.log("=== Summary ===");
+    printRecalculationSummary(result);
   } catch (error) {
     console.error("Error verifying routes:", error);
     process.exit(1);

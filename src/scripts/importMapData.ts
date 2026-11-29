@@ -4,27 +4,36 @@ import { loadStationsAndParts } from "./lib/loadRailwayData";
 import {
   createRecalcPool,
   parseConcurrencyArg,
+  printRecalculationSummary,
+  type VerifyResult,
   verifyAndRecalculateRoutes,
 } from "./verifyRouteData";
 
 // Relative to the repository root, where npm runs the script.
 const DEPLOYED_INPUTS_FILE = "data/deployed-extracts.inputs";
 
-/**
- * "Step 2 took 4m 12s": each step's wall-clock, so a run's split can be read
- * off its log (RECALC_PERFORMANCE.md). deploy.sh replays the log from the
- * route summary to the Step 3 header, which this line sits inside.
- */
-function logStepTime(step: number, startedAt: number): void {
+/** "4m 12s", "38s": a wall-clock since `startedAt` (performance.now()). */
+function took(startedAt: number): string {
   const seconds = Math.round((performance.now() - startedAt) / 1000);
   const minutes = Math.floor(seconds / 60);
-  console.log(`Step ${step} took ${minutes > 0 ? `${minutes}m ` : ""}${seconds % 60}s`);
+  return `${minutes > 0 ? `${minutes}m ` : ""}${seconds % 60}s`;
+}
+
+/**
+ * "  took 4m 12s" under each step: its wall-clock, so a run's split can be read
+ * off its log (RECALC_PERFORMANCE.md).
+ */
+function logStepTime(startedAt: number): void {
+  console.log(`  took ${took(startedAt)}`);
 }
 
 async function loadGeoJSONData(): Promise<void> {
   // A pool rather than a single client: step 2 recalculates several routes at
   // once, and node-pg serialises concurrent queries on one connection.
   let pool: ReturnType<typeof createRecalcPool> | undefined;
+  // Kept outside the try: a failure after step 2 still lists what it marked
+  // invalid, which is committed by then.
+  let recalculation: VerifyResult | undefined;
 
   try {
     // Parse CLI args: every non-flag positional is a data file path. prepare.sh
@@ -54,8 +63,6 @@ async function loadGeoJSONData(): Promise<void> {
       process.exit(1);
     }
 
-    console.log(`Using data files: ${dataPaths.join(", ")}`);
-
     // The record of what the last map deploy built the map from
     // (remote-deploy.sh), which lets the next deploy skip when nothing is new.
     // Whatever this loads replaces that map, so the record goes first. Without
@@ -63,12 +70,18 @@ async function loadGeoJSONData(): Promise<void> {
     rmSync(DEPLOYED_INPUTS_FILE, { force: true });
 
     pool = createRecalcPool(concurrency);
-    console.log("Connected to database");
+    const started = performance.now();
+
+    // What the site sees while this runs, said up front: the load's log alone
+    // reads as though the map were emptied and refilled.
+    console.log(`=== Importing ${dataPaths.join(", ")} ===`);
+    console.log("The site keeps the current map until step 1 commits the new one in one go.");
+    console.log("In step 2 the routes then move onto it one by one.");
 
     // Step 1: Load stations and railway parts from pruned GeoJSON.
     // One dedicated session, because the load runs as a single transaction.
     console.log("");
-    console.log("=== Step 1: Loading map data ===");
+    console.log("[import 1/3] Loading the new stations and railway parts (one transaction)");
     const step1 = performance.now();
     const loader = await pool.connect();
     try {
@@ -76,28 +89,34 @@ async function loadGeoJSONData(): Promise<void> {
     } finally {
       loader.release();
     }
-    logStepTime(1, step1);
+    logStepTime(step1);
 
     // Step 2: Verify and recalculate routes if they exist
     console.log("");
-    console.log("=== Step 2: Verifying routes ===");
+    console.log("[import 2/3] Recalculating the routes and scenic lines on the new map");
     const step2 = performance.now();
-    await verifyAndRecalculateRoutes(pool, { concurrency });
-    console.log("");
-    logStepTime(2, step2);
+    recalculation = await verifyAndRecalculateRoutes(pool, { concurrency });
+    logStepTime(step2);
 
     // Step 3: Route geometries have just settled, so the station flags derived
     // from them are refreshed last
     console.log("");
-    console.log("=== Step 3: Flagging stations near routes ===");
+    console.log("[import 3/3] Flagging the stations near the recalculated routes");
     const step3 = performance.now();
-    console.log(formatStationProximity(await refreshAllStationProximity(pool)));
-    logStepTime(3, step3);
+    console.log(`  ${formatStationProximity(await refreshAllStationProximity(pool))}`);
+    logStepTime(step3);
 
+    // Last, so that what needs the admin's attention ends the deploy's log.
     console.log("");
-    console.log("Database update completed!");
+    console.log(`=== Import finished in ${took(started)} ===`);
+    printRecalculationSummary(recalculation);
   } catch (error) {
     console.error("Error loading data:", error);
+    if (recalculation) {
+      console.log("");
+      console.log("=== The recalculation before the failure ===");
+      printRecalculationSummary(recalculation);
+    }
     process.exit(1);
   } finally {
     await pool?.end();

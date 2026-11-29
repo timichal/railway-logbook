@@ -354,7 +354,7 @@ async function writeFeatures(writeStream: ReturnType<typeof createWriteStream>) 
     }
 
     if (stats.total % 10000 === 0) {
-      process.stdout.write(`\r  Processed ${stats.total} features, kept ${processedCount}...`);
+      process.stdout.write(`\r  Read ${stats.total} features, kept ${processedCount}...`);
     }
   }
 
@@ -384,7 +384,7 @@ async function writeFeatures(writeStream: ReturnType<typeof createWriteStream>) 
 
   await new Promise<void>((resolve, reject) => {
     writeStream.on("finish", () => {
-      console.log(`\n  Final: ${describeFeatureStream(stats)}, kept ${processedCount}`);
+      console.log(`  ${describeFeatureStream(stats)}, kept ${processedCount}`);
       if (stats.malformed > 0 || stats.truncated) {
         // Never finish quietly on damaged input: a truncated osmium export, or a
         // feature the scanner could not parse, means this pruned file is missing
@@ -408,8 +408,6 @@ async function writeFeatures(writeStream: ReturnType<typeof createWriteStream>) 
 async function main() {
   const partFilePath = `${outputFilePath}.part`;
 
-  console.log("Processing stdin...");
-
   // Written under .part and renamed only on success. A short file left at the
   // real name would be taken for finished work: remote-deploy.sh reuses a
   // pruned file left by a failed deploy rather than preparing it again - so a
@@ -420,9 +418,8 @@ async function main() {
     rmSync(partFilePath, { force: true });
     throw error;
   }
+  // No word of the file: prepare.sh moves it into place and names that.
   renameSync(partFilePath, outputFilePath);
-
-  console.log(`Pruned data written to ${outputFilePath}`);
 }
 
 main().catch((error) => {

@@ -232,7 +232,7 @@ count_extracts() {
 }
 
 if [ -z "${LATEST_DATES}${MAKE_ROOM}" ]; then
-    echo "=== OSM railway data: $(count_extracts "${COUNT}") ==="
+    echo "=== Preparing the map from $(count_extracts "${COUNT}") ==="
     echo ""
 fi
 
@@ -241,10 +241,12 @@ fi
 #
 # Every line about one extract starts with its name, padded to the longest, so
 # the lines of one extract downloading and another being filtered beside it
-# read as two columns rather than a jumble.
+# read as two columns rather than a jumble. Indented under the step's own
+# lines. Only what is worth reading is said: an extract with nothing new is
+# counted, not listed (QUIET_N).
 NAME_W="$(echo "${EXTRACTS}" | awk 'length > w { w = length } END { print w }')"
 say() {
-    printf "  %-${NAME_W}s  %s\n" "$1" "$2"
+    printf "    %-${NAME_W}s  %s\n" "$1" "$2"
 }
 
 # The date in a Geofabrik file name (france-261031.osm.pbf: 2026-10-31), or
@@ -520,7 +522,7 @@ wait_download() {
     W_START="$(date +%s)"
     while kill -0 "${DL_PID}" 2>/dev/null; do
         if [ -f "${DL_FILE}" ]; then
-            printf "\r  %-${NAME_W}s  %d%s MB downloaded " "${DL_EXTRACT}" \
+            printf "\r    %-${NAME_W}s  %d%s MB downloaded " "${DL_EXTRACT}" \
                 "$(($(wc -c < "${DL_FILE}") / 1048576))" "${DL_TOTAL_MB:+ of ${DL_TOTAL_MB}}"
             W_WAITED=1
         fi
@@ -728,8 +730,11 @@ update_changes() {
         echo "ERROR: ${U_URL} is at ${U_SEQ}, behind ${U_FROM} kept in the cache"
         exit 1
     fi
+    U_NO_DIFFS=""
     if [ "${U_SEQ}" -eq "${U_FROM}" ]; then
-        say "${U_EXTRACT}" "no new diffs (checked in $(took "${U_START}"))"
+        # Not said here: an extract with nothing new is only counted, unless
+        # it still needs filtering (the caller decides).
+        U_NO_DIFFS=1
         return 0
     fi
 
@@ -1148,7 +1153,7 @@ fi
 # when the list is a trial one of its own (EXTRACTS_FILE), which would
 # otherwise cost the next real run every extract it leaves out.
 RUN_START="$(date +%s)"
-echo "[1/3] Checking $(count_extracts "${COUNT}")"
+echo "[prepare 1/3] Bringing $(count_extracts "${COUNT}") up to date"
 if [ "${EXTRACTS_FILE}" = "${LISTED_EXTRACTS_FILE}" ]; then
     ALL_EXTRACTS="$(all_extracts)"
     find "${WORK_DIR}" -type f -name '*.rail.pbf' | while read -r KEPT; do
@@ -1248,7 +1253,6 @@ for EXTRACT in ${EXTRACTS}; do
     if [ -n "${RAW}" ]; then
         STALE="$(stale_raw_reason "${EXTRACT}" "${RAW}")"
         if [ -z "${STALE}" ]; then
-            say "${EXTRACT}" "cached, to update"
             UPDATES="${UPDATES} ${EXTRACT}|${RAW}"
             UPDATE_COUNT=$((UPDATE_COUNT + 1))
             continue
@@ -1266,7 +1270,6 @@ for EXTRACT in ${EXTRACTS}; do
     KEPT_RECORD="$(cat "${RAIL_FILE}.source" 2>/dev/null || true)"
     KEPT_NAME="$(echo "${KEPT_RECORD}" | head -n 1)"
     if [ -n "${KEPT_RECORD}" ] && [ "${KEPT_RECORD}" = "$(source_record "${LATEST_NAME}")" ]; then
-        say "${EXTRACT}" "up to date, data from $(extract_date "${RAIL_FILE}")"
         REUSED_COUNT=$((REUSED_COUNT + 1))
     elif [ -n "${KEPT_NAME}" ] && [ "${KEPT_NAME}" = "${LATEST_NAME}" ]; then
         say "${EXTRACT}" "to download: the kept one went through another filter"
@@ -1276,8 +1279,7 @@ for EXTRACT in ${EXTRACTS}; do
         set -- "$@" "${EXTRACT}"
     fi
 done
-echo "  => ${UPDATE_COUNT} to update, $# to download, ${REUSED_COUNT} up to date"
-echo ""
+echo "  ${UPDATE_COUNT} cached (updated from Geofabrik's diffs), $# to download, ${REUSED_COUNT} already current"
 
 # What the updates still to run (REMAINING_UPDATES) need on the disk holding
 # directory $1, in MB beyond the margin: the largest of their raw files there,
@@ -1300,6 +1302,9 @@ update_reserve_mb() {
 # they finish interleaved.
 DONE_N=0
 DONE_OF=$((UPDATE_COUNT + $#))
+# Cached extracts Geofabrik had no new diffs for, whose filtered copy is
+# reused as it is: counted, not listed one by one.
+QUIET_N=0
 
 # Update the cached extracts and filter those that brought new data. The
 # positional parameters are the downloads still to go, the head downloading
@@ -1307,9 +1312,9 @@ DONE_OF=$((UPDATE_COUNT + $#))
 # filtered (and shifted off), and the next one started where there is room.
 if [ "${UPDATE_COUNT}" -gt 0 ]; then
     if [ $# -gt 0 ]; then
-        echo "[1/3] Updating $(count_extracts "${UPDATE_COUNT}" cached), downloading $(count_extracts $#) alongside"
+        echo "  Updating $(count_extracts "${UPDATE_COUNT}" cached), downloading $(count_extracts $#) alongside"
     else
-        echo "[1/3] Updating $(count_extracts "${UPDATE_COUNT}" cached)"
+        echo "  Updating $(count_extracts "${UPDATE_COUNT}" cached)"
     fi
     REMAINING_UPDATES="${UPDATES}"
     NO_ROOM_SAID=""
@@ -1339,7 +1344,12 @@ if [ "${UPDATE_COUNT}" -gt 0 ]; then
         update_changes "${EXTRACT}" "${RAW}"
         if [ -f "${RAIL_FILE}" ] &&
             [ "$(cat "${RAIL_FILE}.source" 2> /dev/null || true)" = "$(source_record "replication ${U_SEQ}")" ]; then
-            finish "${EXTRACT}" "filtered copy still current, data from $(extract_date "${RAIL_FILE}")"
+            if [ -n "${U_NO_DIFFS}" ]; then
+                DONE_N=$((DONE_N + 1))
+                QUIET_N=$((QUIET_N + 1))
+            else
+                finish "${EXTRACT}" "filtered copy still current, data from $(extract_date "${RAIL_FILE}")"
+            fi
         elif refilterable "${EXTRACT}" "${RAW}"; then
             refilter_extract "${EXTRACT}" "${RAW}"
         else
@@ -1362,7 +1372,11 @@ if [ "${UPDATE_COUNT}" -gt 0 ]; then
         # The head, since UPDATES is taken in order.
         REMAINING_UPDATES="${REMAINING_UPDATES#* "${ITEM}"}"
     done
-    echo ""
+    if [ "${QUIET_N}" -eq "${UPDATE_COUNT}" ]; then
+        echo "  No new diffs for any of them: every filtered copy is reused"
+    elif [ "${QUIET_N}" -gt 0 ]; then
+        echo "  No new diffs for the other ${QUIET_N}: their filtered copies are reused"
+    fi
 fi
 
 # The head of the list is always the extract downloading: each pass waits for
@@ -1371,9 +1385,9 @@ fi
 # published a newer file while they ran.
 if [ $# -gt 0 ]; then
     if [ "${UPDATE_COUNT}" -gt 0 ]; then
-        echo "[1/3] Downloading and filtering the remaining $(count_extracts $#)"
+        echo "  Downloading and filtering the remaining $(count_extracts $#)"
     else
-        echo "[1/3] Downloading and filtering $(count_extracts $#)"
+        echo "  Downloading and filtering $(count_extracts $#)"
     fi
     if [ -z "${DL_PID}" ]; then
         resolve_download "$1" || exit 1
@@ -1388,7 +1402,6 @@ while [ $# -gt 0 ]; do
     shift
     if [ $# -eq 0 ]; then
         filter_extract "${READY_EXTRACT}" "${READY_FILE}" "${READY_KEEP_AS}"
-        echo ""
     elif ! resolve_download "$1"; then
         # The next extract's failure must not cost this one its download.
         filter_extract "${READY_EXTRACT}" "${READY_FILE}" "${READY_KEEP_AS}"
@@ -1403,7 +1416,7 @@ while [ $# -gt 0 ]; do
     fi
 done
 
-echo "[1/3] took $(took "${RUN_START}")"
+echo "  took $(took "${RUN_START}")"
 echo ""
 
 # What the map is built from, exactly: each extract's .source, the dated file
@@ -1457,9 +1470,9 @@ if [ -n "${FILTERED_NOW}" ] ||
     rm -f "${FILTERED_FILE}" "${MERGED_LIST_FILE}"
 fi
 if [ -f "${FILTERED_FILE}" ]; then
-    echo "[2/3] Merging: reusing ${FILTERED_FILE}, merged by an earlier run"
+    echo "[prepare 2/3] Merging: reusing ${FILTERED_FILE}, merged by an earlier run"
 else
-    echo "[2/3] Merging $(count_extracts "${COUNT}")"
+    echo "[prepare 2/3] Merging $(count_extracts "${COUNT}") into one file"
     STEP_START="$(date +%s)"
     RAIL_FILES=""
     for EXTRACT in ${EXTRACTS}; do
@@ -1477,7 +1490,7 @@ else
     }
     echo "${EXTRACTS}" > "${MERGED_LIST_FILE}"
     mv "${FILTERED_FILE}.part" "${FILTERED_FILE}"
-    echo "  merged in $(took "${STEP_START}")"
+    echo "  took $(took "${STEP_START}")"
 fi
 
 # Written now, while the filtered extracts are still here to read, and
@@ -1498,7 +1511,7 @@ echo ""
 # collection), and pruneData.ts would rename what it pruned from that into
 # place. So it writes to PRUNING_FILE, and only once both succeeded
 # (pipefail) does that replace the output.
-echo "[3/3] Converting to GeoJSON and pruning (resolving station names)"
+echo "[prepare 3/3] Converting to GeoJSON and keeping what the map uses (resolving station names)"
 STEP_START="$(date +%s)"
 (
     set -o pipefail
@@ -1512,7 +1525,7 @@ STEP_START="$(date +%s)"
 mv "${PRUNING_FILE}" "${OUTPUT_FILE}"
 mv "${SOURCES_FILE}.part" "${SOURCES_FILE}"
 mv "${INPUTS_FILE}.part" "${INPUTS_FILE}"
-echo "  done in $(took "${STEP_START}")"
+echo "  took $(took "${STEP_START}")"
 echo ""
 
 # 4. Cleanup: remove this run's intermediate files. Only reached once pruning
@@ -1525,7 +1538,36 @@ find "${WORK_DIR}" -depth -type d -empty -exec rmdir {} \;
 rm -f "${FILTERED_FILE}" "${MERGED_LIST_FILE}" "${MERGED_FILE}" "${GEOJSON_FILE}" \
     "${PRUNING_FILE}.part"
 
-echo "=== Done in $(took "${RUN_START}"): ${OUTPUT_FILE}, with the data of each extract from ==="
-while IFS= read -r LINE; do
-    say "${LINE%%: *}" "${LINE#*: }"
-done < "${SOURCES_FILE}"
+# The dates the data is from, grouped: the extracts are mostly cut on one day,
+# so that day gets a count and only the odd ones out are named.
+echo "=== Map prepared in $(took "${RUN_START}"): ${OUTPUT_FILE} ==="
+awk '
+    {
+        i = index($0, ": ")
+        name = substr($0, 1, i - 1)
+        day = substr($0, i + 2)
+        n++
+        if (!(day in count)) days[++d] = day
+        count[day]++
+        names[day] = (day in names) ? names[day] ", " name : name
+    }
+    END {
+        if (d == 1) {
+            if (n == 1) printf "  Data of %s from %s\n", name, day
+            else printf "  Data of all %d extracts from %s\n", n, day
+            exit
+        }
+        top = days[1]
+        for (k = 2; k <= d; k++) if (count[days[k]] > count[top]) top = days[k]
+        # Newest first (the dates are YYYY-MM-DD), "unknown" last.
+        for (k = 1; k <= d; k++)
+            for (j = k + 1; j <= d; j++)
+                if ((days[j] == "unknown" ? "" : days[j]) > (days[k] == "unknown" ? "" : days[k])) {
+                    t = days[k]; days[k] = days[j]; days[j] = t
+                }
+        print "  Data of the extracts from:"
+        for (k = 1; k <= d; k++)
+            if (days[k] == top && count[top] > 1) printf "    %s  %d extracts\n", days[k], count[days[k]]
+            else printf "    %s  %s\n", days[k], names[days[k]]
+    }
+' "${SOURCES_FILE}"

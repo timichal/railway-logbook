@@ -162,9 +162,9 @@ parse_flags() {
   done
 }
 
-# --check: what a deploy now would bring. Each extract's date in the deployed
-# map beside the date a run would build it from ("unchanged" when it is the
-# same data), whether the code that prepares and imports the map changed, and,
+# --check: what a deploy now would bring. Each extract with new data, its date
+# in the deployed map beside the date a run would build it from (the unchanged
+# ones only counted), whether the code that prepares and imports the map changed, and,
 # on the last line, the verdict deploy.sh acts on: "new", or "unchanged" when
 # a run would find nothing new. Nothing is downloaded or changed, so it takes
 # seconds.
@@ -188,9 +188,11 @@ check() {
   else
     echo "  No map has been deployed by this script yet."
   fi
+  C_PREPARED=""
   if [ -z "${FRESH}" ] && reusable_pruned; then
     # Imported whatever it holds, so its dates are compared, not records.
-    echo "  A map prepared $(date -u -r "${PRUNED}" '+%Y-%m-%d %H:%M UTC') and not deployed yet is imported as it is (--fresh prepares anew):"
+    echo "  A map prepared $(date -u -r "${PRUNED}" '+%Y-%m-%d %H:%M UTC') and not deployed yet is imported as it is (--fresh prepares anew)"
+    C_PREPARED=1
     C_NOW="$(cat "${SOURCES}")"
     C_NEW=1
   elif ! C_NOW="$(sh osmium-scripts/prepare.sh --latest-dates)"; then
@@ -204,7 +206,6 @@ check() {
     C_NOW=""
     C_NEW=1
   fi
-  echo ""
 
   # The extracts listed now, in list order, then any the deployed map has that
   # are no longer listed. C_NOW's lines are "extract: date record" (or
@@ -251,30 +252,42 @@ check() {
         if (!(was_order[i] in now_date))
           printf "  %-" w "s  %s -> no longer listed\n", was_order[i], was[was_order[i]]
     }')"
+  # Only the extracts with new data are listed; the rest are counted, with
+  # the date(s) their data is from.
   if [ -n "${C_TABLE}" ]; then
-    echo "${C_TABLE}"
     C_TOTAL="$(echo "${C_TABLE}" | grep -c . || true)"
     C_CHANGED="$(echo "${C_TABLE}" | grep -vc ' -> unchanged$' || true)"
     [ "${C_CHANGED}" -eq 0 ] || C_NEW=1
-    echo ""
-    echo "  => ${C_CHANGED} of ${C_TOTAL} extracts changed"
+    C_SAME_DATES="$(echo "${C_TABLE}" | grep ' -> unchanged$' | awk '{ print $2 }' | sort -u | paste -s -d , - | sed 's/,/, /g')"
+    if [ "${C_CHANGED}" -eq 0 ] && [ -n "${C_PREPARED}" ]; then
+      # Deployed anyway (C_NEW above): a failed import may have left the
+      # database's map anything, so "no new data" would read as nothing to do.
+      echo "  Extracts: the prepared map's ${C_TOTAL} carry the deployed map's dates (data from ${C_SAME_DATES})"
+    elif [ "${C_CHANGED}" -eq 0 ]; then
+      echo "  Extracts: no new data in any of the ${C_TOTAL} (data from ${C_SAME_DATES})"
+    else
+      echo "  Extracts: ${C_CHANGED} of ${C_TOTAL} changed (deployed -> latest):"
+      echo "${C_TABLE}" | grep -v ' -> unchanged$' | sed 's/^/  /'
+      [ "${C_CHANGED}" -eq "${C_TOTAL}" ] ||
+        echo "  The other $((C_TOTAL - C_CHANGED)) unchanged (data from ${C_SAME_DATES})"
+    fi
   fi
 
   C_CODE="$(sh osmium-scripts/prepare.sh --code-inputs)"
   if [ ! -f "${DEPLOYED_INPUTS_FILE}" ]; then
-    echo "  => no record of what the deployed map was built from (imported by hand?), so it is prepared anew"
+    echo "  Code: no record of what the deployed map was built from (imported by hand?), so it is prepared anew"
     C_NEW=1
   elif [ "$(grep '^code:' "${DEPLOYED_INPUTS_FILE}")" != "${C_CODE}" ] || [ "${C_CODE}" = "code: unknown" ]; then
-    echo "  => the code that prepares and imports the map (prepare.sh, export-config.json, src/scripts) changed since the deploy"
+    echo "  Code: changed since that deploy (prepare.sh, export-config.json or src/scripts)"
     C_NEW=1
   else
-    echo "  => the code that prepares and imports the map (prepare.sh, export-config.json, src/scripts) is unchanged"
+    echo "  Code: unchanged (prepare.sh, export-config.json, src/scripts)"
   fi
   if [ -n "${FORCE}" ]; then
-    echo "  => forced (--force or --fresh): deploys whatever changed"
+    echo "  Forced (--force or --fresh): deploys whatever changed"
     C_NEW=1
   elif [ -f "${FORCE_FILE}" ]; then
-    echo "  => forced: the last run was forced (--force or --fresh) and did not finish"
+    echo "  Forced: the last run was forced (--force or --fresh) and did not finish"
     C_NEW=1
   fi
   if [ -n "${C_NEW}" ]; then echo new; else echo unchanged; fi
@@ -350,6 +363,7 @@ elif [ -f "${FORCE_FILE}" ]; then
   FORCE=1
 fi
 
+DEPLOY_START="$(date +%s)"
 echo "=== Map data deploy started $(date -u '+%Y-%m-%d %H:%M UTC') ($(git rev-parse --short HEAD)) ==="
 
 if ! command -v osmium > /dev/null; then
@@ -400,9 +414,9 @@ else
   rm -f "${PRUNED}" "${SOURCES}" "${INPUTS}"
   echo ""
   if [ -n "${FORCE}" ]; then
-    DEPLOYED_INPUTS="" npm run prepareMapData
+    DEPLOYED_INPUTS="" npm run --loglevel=warn prepareMapData
   else
-    DEPLOYED_INPUTS="${DEPLOYED_INPUTS_FILE}" npm run prepareMapData
+    DEPLOYED_INPUTS="${DEPLOYED_INPUTS_FILE}" npm run --loglevel=warn prepareMapData
   fi
   if [ ! -f "${PRUNED}" ]; then
     echo ""
@@ -413,7 +427,7 @@ else
 fi
 
 echo ""
-npm run importMapData -- "${PRUNED}" ${IMPORT_FLAGS}
+npm run --loglevel=warn importMapData -- "${PRUNED}" ${IMPORT_FLAGS}
 
 # Recorded only now that the data is in the database. Kept on the server
 # alone; deploy.sh reads its date when a run finds nothing new.
@@ -436,4 +450,5 @@ rm -f "${FORCE_FILE}"
 rm -f "${PRUNED}"
 
 echo ""
-echo "=== Map data deploy finished $(date -u '+%Y-%m-%d %H:%M UTC') ==="
+DEPLOY_SECS=$(($(date +%s) - DEPLOY_START))
+echo "=== Map data deploy finished $(date -u '+%Y-%m-%d %H:%M UTC'), in $((DEPLOY_SECS / 60))m $((DEPLOY_SECS % 60))s ==="

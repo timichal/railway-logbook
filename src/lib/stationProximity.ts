@@ -8,8 +8,9 @@
  * needs.
  *
  * The flag is derived, so it has to be refreshed whenever route geometry moves:
- * fully after a bulk recalculation (import, verifyRouteData), and per-route on
- * admin writes.
+ * fully after a bulk recalculation (import, verifyRouteData) and inside the
+ * import's load, which re-inserts every station (loadStationsAndParts), and
+ * per-route on admin writes.
  */
 import type { ClientBase, Pool } from "pg";
 import { withinMetersSql } from "./mercatorDistance";
