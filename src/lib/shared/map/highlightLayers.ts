@@ -261,10 +261,9 @@ export function wholeRouteIds(ids: number[], partials: PartialRouteGeometry[]): 
  * over them, so what has been ridden of the line still shows.
  *
  * From a GeoJSON source of the line's merged geometry (`lineGeometryByName`), not
- * from the route tile: the tile carries one feature per route, unsimplified, and a
- * translucent band over that blots wherever two features meet and at every dense
- * vertex. The source simplifies per zoom (`LINE_SEARCH_HIGHLIGHT_TOLERANCE`), as the
- * scenic tile does in SQL. One feature per usage type, so the band can follow the
+ * from the route tile: the tile carries one feature per route, and a translucent band
+ * over that blots wherever two features meet. The source simplifies per zoom
+ * (`LINE_SEARCH_HIGHLIGHT_TOLERANCE`). One feature per usage type, so the band can follow the
  * heritage/special switches — a layer switched off must not half-reappear as a
  * highlight round nothing.
  */
@@ -273,8 +272,8 @@ export const LINE_SEARCH_HIGHLIGHT_LAYER_ID = "line_search_highlight";
 
 /**
  * The GeoJSON source's simplification, in pixels of a 512px tile: about a pixel per
- * zoom. (The scenic tile simplifies harder and smooths, see `scenic_lines_tile`; a
- * GeoJSON source can't smooth, and a searched line is shown once, not as a layer.)
+ * zoom, which keeps a GeoJSON source of a whole line light. (The scenic tile
+ * simplifies only by one tile unit, as the route tile, see `scenic_lines_tile`.)
  */
 export const LINE_SEARCH_HIGHLIGHT_TOLERANCE = 1;
 

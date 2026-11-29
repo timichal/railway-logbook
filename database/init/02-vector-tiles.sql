@@ -591,23 +591,14 @@ RETURNS bytea AS $$
             start_country,
             end_country,
             is_valid,
-            -- Simplified to 1.5 pixels at this zoom, then rounded off (Chaikin, 2
-            -- passes). The band is a translucent line, and MapLibre blends each join
-            -- of a line with the segments either side of it: at a jagged vertex
-            -- every pixel or two, which an OSM-derived line has when zoomed out, the
-            -- band turns into a string of bright blotches. Rounded, the joins along
-            -- a curve don't show, and the band stops copying every kink of the
-            -- track. Not simplified harder: the band is only a few pixels wider than
-            -- the route drawn over it from its own tile, and at 4 pixels the smoothed
-            -- curve drifted far enough off the track for the route to poke out.
-            -- `preserveCollapsed`, as the other line tiles, so a short line stays.
-            ST_AsMVTGeom(
-                ST_ChaikinSmoothing(ST_Simplify(geometry_3857, 1.5 * 40075016.68 / (512 * 2 ^ z), true), 2),
-                envelope,
-                4096,
-                64,
-                true
-            ) AS geom
+            -- Simplified by one tile unit, exactly as the route tile, so the band
+            -- follows the same line as the route drawn over it. It used to be
+            -- simplified to 1.5 pixels and rounded off with Chaikin, against the
+            -- blotches a translucent line shows at its joins; but Chaikin cuts every
+            -- corner by a quarter of the segments either side, and where OSM has a
+            -- long straight segment into a curve the band left the track by tens of
+            -- metres at street zoom. Don't smooth or simplify harder.
+            ST_AsMVTGeom(ST_Simplify(geometry_3857, tile_unit(z), true), envelope, 4096, 64, true) AS geom
         FROM scenic_lines,
             ST_TileEnvelope(z, x, y) AS envelope,
             -- Widened by the 64-unit MVT buffer: the band is up to 13px wide, so a
