@@ -86,19 +86,20 @@ export interface Region {
   /**
    * The usage types that are ordinary timetabled service here — what progress
    * counts, what the planner may ride, and what the map draws without being asked.
-   * Regular everywhere. In Europe a Special route is national track used
-   * irregularly — a diversion, a festival run — which nobody can plan a journey
+   * Regular everywhere. In Europe a Special route is ordinary track that
+   * passenger trains run over now and then — a diversion, a one-off excursion —
+   * which nobody can plan a journey
    * over or be expected to have ridden. In Japan Special is the non-JR operators'
    * lines, timetabled like any other, so it counts: the progress total takes both,
    * the statistics give each its own row, the planner offers them behind a switch
    * that starts on, and their map layer starts shown (`map/layerPrefs.ts`).
-   * Heritage is never ordinary — a line of its own, outside the timetable.
+   * Heritage is never ordinary: a heritage or tourist line, not transport.
    */
   ordinaryUsageTypes: readonly UsageType[];
   /**
-   * Usage types this region renames. The axis (whose track, whose timetable) is
-   * the same everywhere, but Japan's split falls exactly on the JR / non-JR
-   * operator line, which is what a Japanese reader recognises — so Regular reads
+   * Usage types this region renames. Japan splits Regular from Special on the
+   * JR / non-JR operator line rather than on Europe's rule (the usage-type
+   * comment at the top of constants.ts), since that is what a Japanese reader recognises — so Regular reads
    * "JR line" and Special "Non-JR line" there, in the badges and the admin forms
    * alike. Types left out keep the default label from `usageOptions`.
    */

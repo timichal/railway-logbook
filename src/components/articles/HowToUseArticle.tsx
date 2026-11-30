@@ -23,16 +23,15 @@ export default function HowToUseArticle() {
           region they were ridden in.
         </p>
         <p className="mb-4">
-          Only lines that are in regular use and available in official timetables are displayed.
-          Non-regular lines come in two flavours, each with its own toggle.{" "}
-          <i>Heritage &amp; tourist</i> lines (lines of their own, outside the national timetable
-          and published through the operator's own channels - museum and preserved railways, but
-          also tourist lines such as rack railways and funiculars, some of which run daily) are
-          revealed by the <b>Heritage &amp; tourist lines</b> switch under <b>Show on map</b> in the{" "}
-          <b>Map &amp; Stats</b> tab (<b>Map</b> on a phone), and drawn as dotted lines.{" "}
-          <i>Special</i> services (regular national tracks used only irregularly by passenger trains
-          - diversions during engineering works, festival or anniversary runs, occasional tourist
-          trains) are revealed by the <b>Special services</b> switch there, and drawn as dashed
+          Only lines in regular use as transport are displayed. Non-regular lines come in two
+          flavours, each with its own toggle. <i>Heritage &amp; tourist</i> lines (museum and
+          preserved railways, lines given over to tourist trains, and mountain railways that lead
+          only to a summit or a viewpoint rather than to a village or resort, some of which run
+          daily) are revealed by the <b>Heritage &amp; tourist lines</b> switch under{" "}
+          <b>Show on map</b> in the <b>Map &amp; Stats</b> tab (<b>Map</b> on a phone), and drawn as
+          dotted lines. <i>Special</i> services (ordinary tracks that passenger trains run over only
+          irregularly - diversions during engineering works, pilgrimages, one-off rides over obscure
+          lines) are revealed by the <b>Special services</b> switch there, and drawn as dashed
           lines. Some of these may be missing and some may be without any traffic at the moment.
         </p>
         <p className="mb-4">

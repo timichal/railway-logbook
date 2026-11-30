@@ -85,6 +85,11 @@ const TAG_TYPE_SHARE = 0.9;
  * ("Seasonal" is fine there).
  */
 const RETIRED_TAGS = ["Seasonal"];
+/**
+ * The usage tag of a route that runs on as a tram: only its part on railway
+ * track is drawn (the description says "rest of the route on tram tracks").
+ */
+const TRAM_TRAIN_TAG = "Tram-train";
 
 interface Options {
   region: RegionId | null;
@@ -271,6 +276,10 @@ async function createWorkingTables(client: PoolClient, options: Options): Promis
 const sameLineSql = (a: string, b: string) =>
   `((${a}.line_keys && ${b}.line_keys) OR (cardinality(${a}.line_keys) = 0 AND cardinality(${b}.line_keys) = 0))`;
 
+/** Whether a route carries a usage tag, case and diacritics aside (tags are free-form). */
+const hasTagSql = (route: string, tag: string) =>
+  `EXISTS (SELECT 1 FROM unnest(${route}.usage_tags) t WHERE lower(immutable_unaccent(t)) = lower(immutable_unaccent(${tag})))`;
+
 /** Marks the routes the baseline doesn't know in this form; returns how many. */
 async function markChanged(client: PoolClient, baseline: Baseline): Promise<number> {
   const { rows } = await client.query<{ id: number; fingerprint: string }>(
@@ -370,7 +379,12 @@ async function samePointDifferentNames(client: PoolClient): Promise<Section> {
  * under one name prove nothing, except for a bracketed name, which marks one
  * point. A Heritage & tourist route is compared only with others of its kind:
  * a narrow-gauge or forest railway has its own station beside the main one
- * (Balatonfenyves, Kismaros, Gryfice, Stare Bojanowo). Routes on different named
+ * (Balatonfenyves, Kismaros, Gryfice, Stare Bojanowo). So is a tram-train
+ * (`TRAM_TRAIN_TAG`): the tram track isn't loaded from OSM, so it ends where its
+ * own track meets the street, short of the station its label names (the Badner
+ * Bahn's "Baden" is 1 km from Baden station). That leaves a misclick at a
+ * tram-train's railway end unreported, since nothing records which end is the
+ * tram one; accepted, as there are only a handful. Routes on different named
  * lines are not compared: in Japan two operators' platforms often lie hundreds of
  * metres apart under one name.
  */
@@ -383,17 +397,21 @@ async function sameNameNotMeeting(client: PoolClient): Promise<Section> {
     bracketed: boolean;
     m: number;
     comparable: boolean;
-  }>(`
+  }>(
+    `
     SELECT DISTINCT ON (la.id, lb.id, la.label_key)
       la.id AS a, lb.id AS b, la.label_key AS key, la.label, la.bracketed,
       ${metersSql("la.p3", "lb.p3", "ra.lat")} AS m,
-      ${sameLineSql("ra", "rb")} AND (ra.usage_type = 1) = (rb.usage_type = 1) AS comparable
+      ${sameLineSql("ra", "rb")} AND (ra.usage_type = 1) = (rb.usage_type = 1)
+        AND ${hasTagSql("ra", "$1")} = ${hasTagSql("rb", "$1")} AS comparable
     FROM audit_labels la
     JOIN audit_labels lb ON la.label_key = lb.label_key AND la.id <> lb.id
     JOIN audit_routes ra ON ra.id = la.id
     JOIN audit_routes rb ON rb.id = lb.id
     WHERE la.label_key <> '' AND ${withinMetersSql("rb.ends3", "ra.ends3", SAME_NAME_RADIUS_M, "ra.lat")}
-  `);
+  `,
+    [TRAM_TRAIN_TAG],
+  );
   const changed = await changedIds(client);
 
   const pairDistance = new Map<string, number>();

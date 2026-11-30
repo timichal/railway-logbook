@@ -39,7 +39,7 @@ Check before reporting. Use SQL against the local database (`docker exec -i db s
 
 What the script can't judge, so read the new routes' rows yourself:
 
-- **Usage type**: 0 Regular (in the national timetable), 1 Heritage & tourist (its own line, outside the timetable), 2 Special (national track used irregularly). Root CLAUDE.md has the line between 1 and 2.
+- **Usage type** (Europe): 2 Special (ordinary track with occasional passenger runs: diversions, one-off enthusiast rides), 1 Heritage & tourist (track given over to a regular heritage or tourist operation, or leading only to a summit or viewpoint), 0 Regular (a way into a village, town or resort). The full test, in order, is in root CLAUDE.md.
 - **Usage tags** that contradict the type or each other (Diversions on a Regular route, Daily beside Weekends).
 - **Labels that read wrong**: a pasted label from the neighbouring route, a station name in the wrong language, or a junction named after a place that isn't next to it.
 

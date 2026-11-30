@@ -1,24 +1,33 @@
 /**
- * Railway usage types. The axis is "what system is it, and how is it published?":
- * 0 = Regular — in the official national timetable / route planner, published in
- *     advance. Any frequency counts (even a once-a-day summer-Saturday-only train);
- *     rarity is captured by usage tags, not by this field. Counts toward stats
- *     and the journey planner.
- * 1 = Heritage & tourist — its own line, outside the national timetable, published
- *     through the operator's own channels. Museum and preserved railways, but also
- *     commercially-run tourist lines (rack railways, funiculars, resort lines) that
- *     may run daily to a dependable published schedule — the discriminator is the
- *     separate system and the separate timetable, not the age of the stock or how
- *     reliable the service is. Service character (daily, seasonal, weekends-only,
- *     winter break) belongs in the usage tags. Drawn dotted; revealed by the
- *     "Show heritage & tourist lines" toggle.
- * 2 = Special — national infrastructure, but irregular ad-hoc passenger use:
- *     diversions during engineering works, festival/anniversary runs, marketed
- *     tourist specials. "You never know until they announce it." Drawn dashed;
+ * Railway usage types. The axis is "what is the track for, and who rides it?"
+ * (Europe; Japan splits on JR / non-JR instead, see `usageLabels` in regions.ts).
+ * Decided in this order:
+ * 2 = Special — ordinary track (a main line, a state branch line, freight, an
+ *     industrial railway) that passenger trains run over only now and then:
+ *     diversions during engineering works, pilgrimages, one-off enthusiast rides
+ *     on an obscure line. "You never know until they announce it." Drawn dashed;
  *     revealed by the "Show special services" toggle.
- * So types 1 and 2 split on whose track and whose timetable, not on what kind of
- * train: a tourist railway on its own line is 1, a tourist special routed over the
- * national network is 2. Both are "special" (non-regular): excluded from stats and
+ * 1 = Heritage & tourist — a line given over to tourist traffic, with a heritage
+ *     or tourist operation running on it regularly, whoever owns the track
+ *     (museum, forest and park railways among them). Also a line whose far end is
+ *     only a summit, viewpoint, lake pier, cave or a single hut or hotel (summit
+ *     rack railways, funiculars to a viewpoint), even one running daily to a
+ *     dependable schedule. Drawn dotted; revealed by the "Show heritage & tourist
+ *     lines" toggle.
+ * 0 = Regular — the rest: a line into a village, town or resort that people live
+ *     in or stay at, rack line or not. A mountain line doing both is split at the
+ *     last village. Any frequency counts (even a once-a-day summer-Saturday-only
+ *     train); rarity is captured by usage tags, not by this field. Counts toward
+ *     stats and the journey planner.
+ * Being in the national timetable doesn't decide it (Switzerland lists its summit
+ * railways). Running only in summer leans to 1, and running all year with trains
+ * for locals leans to 0, but neither decides alone (a regular train extended in
+ * summer is 0). Service character (daily, seasonal, weekends-only, winter break)
+ * belongs in the usage tags. So types 1 and 2 split on whether the track has been
+ * given over to tourist traffic, not on whose it is, whether freight runs, or the
+ * kind of train: a one-off enthusiast ride over an obscure state line is 2, a
+ * steam train running on a line through the season is 1. Both are "special"
+ * (non-regular): excluded from stats and
  * the planner — except where a region counts one as ordinary service
  * (`ordinaryUsageTypes` in regions.ts): Japan's Special is its non-JR lines, which
  * are counted and planned over. Each has its own independent toggle.
@@ -53,8 +62,8 @@ export const usageOptions = [
     id: 2,
     key: "SPECIAL",
     label: "Special",
-    // A special is a service over someone else's track, not a line of its own,
-    // so the set of them is named for the service rather than for the line.
+    // A special is an occasional service over ordinary track, not a line given
+    // over to it, so the set of them is named for the service rather than the line.
     pluralLabel: "Special services",
     // Teal
     color: "#0d9488",
