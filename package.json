@@ -46,7 +46,7 @@
     "@rapideditor/country-coder": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
-    "jose": "^6.2.18",
+    "jose": "^6.2.19",
     "maplibre-gl": "^6.20.0",
     "next": "^16.4.6",
     "pg": "^8.23.1",
@@ -64,7 +64,7 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "allowScripts": {
