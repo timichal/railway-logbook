@@ -46,7 +46,7 @@
     "@rapideditor/country-coder": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
-    "jose": "^6.3.0",
+    "jose": "^6.3.1",
     "maplibre-gl": "^6.21.0",
     "next": "^16.5.1",
     "pg": "^8.23.1",
@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "@maplibre/maplibre-gl-style-spec": "^27.1.0",
+    "@maplibre/maplibre-gl-style-spec": "^27.2.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
