@@ -571,7 +571,7 @@ export function printRecalculationSummary({ routes, scenicLines }: VerifyResult)
   }
 
   if (routes.invalidRoutes > 0 || scenicLines.invalid.length > 0) {
-    console.log("Invalid lines are the admin's to resolve: re-pick them with Edit Geometry.");
+    console.log("Re-pick the invalid lines with Edit Geometry.");
   }
 }
 
