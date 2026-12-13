@@ -32,8 +32,7 @@ function clickPoint(value: unknown, which: string): [number, number] {
  * (`PathFinderOptions.intendedBacktracking`).
  */
 export type AdminPathFor =
-  | { scenic: true }
-  | { scenic: false; trackId: number | null; intendedBacktracking: boolean };
+  { scenic: true } | { scenic: false; trackId: number | null; intendedBacktracking: boolean };
 
 /**
  * The path between two click points, or null if none joins them. A scenic line's

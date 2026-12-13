@@ -15,8 +15,7 @@ import { useSearchCombobox } from "@/lib/ui/useSearchCombobox";
 
 /** One entry of the box's list. */
 type MapSearchResult =
-  | { kind: "line"; line: LineSearchResult }
-  | { kind: "station"; station: Station };
+  { kind: "line"; line: LineSearchResult } | { kind: "station"; station: Station };
 
 interface MapStationSearchProps {
   map: React.RefObject<maplibregl.Map | null>;

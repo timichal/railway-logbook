@@ -26,11 +26,7 @@ import { compareByEndpoints, compareText } from "@/lib/ui/adminListSort";
 import { useSingleFlight } from "@/lib/ui/useSingleFlight";
 
 type RouteFilterKey =
-  | "invalid"
-  | "underRepair"
-  | "closed"
-  | "unintendedBacktracking"
-  | "withoutUsageTags";
+  "invalid" | "underRepair" | "closed" | "unintendedBacktracking" | "withoutUsageTags";
 
 interface RouteFilter {
   key: RouteFilterKey;

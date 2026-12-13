@@ -36,8 +36,7 @@ import { ZOOM_RANGES } from "./zoomRanges";
  *   MapLibre refetch tiles it already holds (the admin map, after a save).
  */
 export type RailwayRoutesSourceOptions =
-  | { version: string; cacheBuster?: undefined }
-  | { version?: undefined; cacheBuster?: number };
+  { version: string; cacheBuster?: undefined } | { version?: undefined; cacheBuster?: number };
 
 /**
  * Query parameters as a string, built without `URLSearchParams` — Hermes has it,

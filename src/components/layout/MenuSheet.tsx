@@ -71,13 +71,7 @@ export interface MenuSheetProps {
 }
 
 export type MenuView =
-  | "menu"
-  | "login"
-  | "register"
-  | "howto"
-  | "notes"
-  | "signOutOthers"
-  | "deleteAccount";
+  "menu" | "login" | "register" | "howto" | "notes" | "signOutOthers" | "deleteAccount";
 
 function Chevron() {
   return <Icon name="chevronRight" className="w-4 h-4 text-gray-300 flex-shrink-0" />;

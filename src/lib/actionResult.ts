@@ -14,8 +14,7 @@
 import { NotFoundError, RateLimitError, ValidationError } from "./errors";
 
 export type ActionResult<T> =
-  | { value: T; error?: undefined }
-  | { value?: undefined; error: string; notFound?: true };
+  { value: T; error?: undefined } | { value?: undefined; error: string; notFound?: true };
 
 export async function asActionResult<T>(attempt: () => Promise<T>): Promise<ActionResult<T>> {
   try {
