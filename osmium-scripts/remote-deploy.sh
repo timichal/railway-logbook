@@ -4,7 +4,7 @@
 # record which data went in (data/deployed-extracts.txt, the date each extract
 # was cut). deploy.sh drives it through five modes:
 #
-#   --check [flags]  what a deploy now would bring, for deploy.sh to show
+#   --check [flags]  what changed since the last deploy, for deploy.sh to show
 #                    before it asks to go ahead (see check below)
 #   --start [flags]  start a deploy, then follow it (as --follow)
 #   --follow         print the log of the deploy in progress as it grows, or
@@ -162,7 +162,7 @@ parse_flags() {
   done
 }
 
-# --check: what a deploy now would bring. Each extract with new data, its date
+# --check: what changed since the last deploy. Each extract with new data, its date
 # in the deployed map beside the date a run would build it from (the unchanged
 # ones only counted), whether the code that prepares and imports the map changed, and,
 # on the last line, the verdict deploy.sh acts on: "new", or "unchanged" when
@@ -266,10 +266,15 @@ check() {
     elif [ "${C_CHANGED}" -eq 0 ]; then
       echo "  Extracts: no new data in any of the ${C_TOTAL} (data from ${C_SAME_DATES})"
     else
-      echo "  Extracts: ${C_CHANGED} of ${C_TOTAL} changed (deployed -> latest):"
+      # The table first and the count after it, so the count sits beside the
+      # code line at the bottom rather than scrolled away above a long table.
+      echo "  Changed extracts (deployed -> latest):"
       echo "${C_TABLE}" | grep -v ' -> unchanged$' | sed 's/^/  /'
-      [ "${C_CHANGED}" -eq "${C_TOTAL}" ] ||
-        echo "  The other $((C_TOTAL - C_CHANGED)) unchanged (data from ${C_SAME_DATES})"
+      if [ "${C_CHANGED}" -eq "${C_TOTAL}" ]; then
+        echo "  Extracts: ${C_CHANGED} of ${C_TOTAL} changed"
+      else
+        echo "  Extracts: ${C_CHANGED} of ${C_TOTAL} changed, the other $((C_TOTAL - C_CHANGED)) unchanged (data from ${C_SAME_DATES})"
+      fi
     fi
   fi
 

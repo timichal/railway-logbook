@@ -147,7 +147,7 @@ if [ -z "${FOLLOW_ONLY}" ]; then
   # After the pull, so the server checks with the code it will run - which is
   # also the code the check compares with the deployed map's.
   echo ""
-  echo "=== What a deploy would bring ==="
+  echo "=== Changes since the last deploy ==="
   CHECK="$(remote "bash osmium-scripts/remote-deploy.sh --check${REMOTE_ARGS}")" || {
     echo "${CHECK}"
     echo "ERROR: the check failed - nothing was started"
