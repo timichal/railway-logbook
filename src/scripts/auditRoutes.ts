@@ -14,8 +14,9 @@
  *   a station neither label names (a click one station off); two routes meeting
  *   at one point under different names; a route that should meet the others of
  *   its name and doesn't (a misclick on the wrong track, a gap a journey can't
- *   chain across); spellings that differ only in diacritics, case or separators;
- *   a label missing diacritics the OSM station has; malformed labels.
+ *   chain across); one junction name at two points; spellings that differ only
+ *   in diacritics, case or separators; a label missing diacritics the OSM
+ *   station has; malformed labels.
  * - **Geometry**: duplicates, overlaps, detours and stubs, unintended
  *   backtracking, gaps inside a named line.
  * - **Fields**: missing usage tags or line names where the region needs them,
@@ -276,6 +277,13 @@ async function createWorkingTables(client: PoolClient, options: Options): Promis
 const sameLineSql = (a: string, b: string) =>
   `((${a}.line_keys && ${b}.line_keys) OR (cardinality(${a}.line_keys) = 0 AND cardinality(${b}.line_keys) = 0))`;
 
+/**
+ * The text with typographic apostrophes made straight. OSM writes "Cassano d’Adda",
+ * labels are often typed "d'Adda", and the search folds both alike, so the
+ * difference is not a missing diacritic.
+ */
+const straightApostrophesSql = (text: string) => `translate(${text}, '’ʼ', '''''')`;
+
 /** Whether a route carries a usage tag, case and diacritics aside (tags are free-form). */
 const hasTagSql = (route: string, tag: string) =>
   `EXISTS (SELECT 1 FROM unnest(${route}.usage_tags) t WHERE lower(immutable_unaccent(t)) = lower(immutable_unaccent(${tag})))`;
@@ -456,6 +464,123 @@ async function sameNameNotMeeting(client: PoolClient): Promise<Section> {
   };
 }
 
+/**
+ * A bracketed name ("Campiglia Marittima [west junction]") at two points, each
+ * where at least two routes meet under it. `sameNameNotMeeting` misses it,
+ * because every route there meets another of its name. A point where a single
+ * route ends is left to `sameNameNotMeeting`. Only labels placed at one end
+ * count: a route between two junctions, whose ends carry no station name, would
+ * put its label at both and join the two points. Where the exact names don't
+ * place it (`side`), as when the junction is named after the station within
+ * `ORIENTATION_STATION_M` of both ends, the label goes to the end further from the
+ * station its partner names ("Campiglia Marittima [west junction] → Campiglia
+ * Marittima"). Compared within
+ * `SAME_NAME_RADIUS_M`, as there: a common place name can head two junctions far
+ * apart. Comparable as there too (one line, Heritage & tourist apart, tram-train
+ * apart).
+ */
+async function bracketedNameTwoPoints(client: PoolClient): Promise<Section> {
+  const { rows } = await client.query<{
+    id: number;
+    key: string;
+    label: string;
+    kind: string;
+    line_keys: string[];
+    changed: boolean;
+    x: number;
+    y: number;
+  }>(
+    `
+    SELECT l.id, l.label_key AS key, l.label, r.line_keys, r.changed,
+      (r.usage_type = 1)::text || ${hasTagSql("r", "$1")}::text AS kind,
+      ST_X(p) AS x, ST_Y(p) AS y
+    FROM audit_labels l
+    JOIN audit_routes r ON r.id = l.id
+    LEFT JOIN audit_labels o ON o.id = l.id AND o.which <> l.which AND NOT o.bracketed AND o.base_key <> ''
+    CROSS JOIN LATERAL (
+      SELECT coalesce((
+          SELECT min(${metersSql("s.coordinates_3857", "r.s3", "r.lat")}) FROM stations s
+          WHERE s.name_key = o.base_key
+            AND ${withinMetersSql("s.coordinates_3857", "r.s3", ORIENTATION_STATION_M, "r.lat")}
+        ), 'Infinity'::float8) AS to_start,
+        coalesce((
+          SELECT min(${metersSql("s.coordinates_3857", "r.e3", "r.lat")}) FROM stations s
+          WHERE s.name_key = o.base_key
+            AND ${withinMetersSql("s.coordinates_3857", "r.e3", ORIENTATION_STATION_M, "r.lat")}
+        ), 'Infinity'::float8) AS to_end
+    ) d
+    CROSS JOIN LATERAL (
+      SELECT coalesce(l.side, CASE
+          WHEN o.id IS NULL OR d.to_start = d.to_end THEN NULL
+          WHEN d.to_start > d.to_end THEN 'start' ELSE 'end' END) AS side
+    ) placed
+    CROSS JOIN LATERAL (SELECT CASE placed.side WHEN 'start' THEN r.s ELSE r.e END AS p) e
+    WHERE l.bracketed AND placed.side IS NOT NULL AND l.label_key <> ''
+  `,
+    [TRAM_TRAIN_TAG],
+  );
+  const groups = new Map<string, typeof rows>();
+  for (const row of rows) {
+    const group = `${row.key}|${row.kind}`;
+    groups.set(group, [...(groups.get(group) ?? []), row]);
+  }
+
+  const changed = new Set(rows.filter((row) => row.changed).map((row) => row.id));
+
+  const findings: Finding[] = [];
+  for (const labels of groups.values()) {
+    // Two points with two routes each
+    if (labels.length < 4 || !labels.some((label) => changed.has(label.id))) continue;
+    const point = (i: number): [number, number] => [labels[i].x, labels[i].y];
+    // Union-find over the ends within joining distance: each set is one point
+    const parent = labels.map((_, i) => i);
+    const root = (i: number): number => {
+      while (parent[i] !== i) i = parent[i];
+      return i;
+    };
+    for (let i = 0; i < labels.length; i++) {
+      for (let j = i + 1; j < labels.length; j++) {
+        if (haversineDistance(point(i), point(j)) <= JOIN_DISTANCE_M) parent[root(i)] = root(j);
+      }
+    }
+    const points = new Map<number, number[]>();
+    labels.forEach((_, i) => {
+      points.set(root(i), [...(points.get(root(i)) ?? []), i]);
+    });
+    const meeting = [...points.values()].filter(
+      (members) => new Set(members.map((i) => labels[i].id)).size >= 2,
+    );
+    const sameLine = (a: (typeof rows)[number], b: (typeof rows)[number]) =>
+      (a.line_keys.length === 0 && b.line_keys.length === 0) ||
+      a.line_keys.some((key) => b.line_keys.includes(key));
+    for (let p = 0; p < meeting.length; p++) {
+      for (let q = p + 1; q < meeting.length; q++) {
+        const pairs = meeting[p].flatMap((i) => meeting[q].map((j) => [i, j]));
+        const comparable = pairs.filter(([i, j]) => sameLine(labels[i], labels[j]));
+        if (comparable.length === 0) continue;
+        const m = Math.min(...comparable.map(([i, j]) => haversineDistance(point(i), point(j))));
+        const ids = (members: number[]) => [...new Set(members.map((i) => labels[i].id))];
+        const here = ids(meeting[p]);
+        const there = ids(meeting[q]);
+        if (m > SAME_NAME_RADIUS_M || ![...here, ...there].some((id) => changed.has(id))) continue;
+        findings.push({
+          ids: [...here, ...there],
+          text: `"${labels[meeting[p][0]].label}" names two points ${Math.round(m)} m apart`,
+          details: [
+            `one point: ${here.map((id) => `[${id}]`).join(", ")} (${labels[meeting[p][0]].y.toFixed(5)}, ${labels[meeting[p][0]].x.toFixed(5)})`,
+            `the other: ${there.map((id) => `[${id}]`).join(", ")} (${labels[meeting[q][0]].y.toFixed(5)}, ${labels[meeting[q][0]].x.toFixed(5)})`,
+          ],
+        });
+      }
+    }
+  }
+  return {
+    title: "One bracketed name at two points",
+    note: "A junction name marks one point. Rename one of them ([north junction], [south junction]…), or fix a click.",
+    findings,
+  };
+}
+
 async function spellingVariants(client: PoolClient): Promise<Section> {
   const { rows } = await client.query<{
     a: number;
@@ -466,6 +591,7 @@ async function spellingVariants(client: PoolClient): Promise<Section> {
   }>(`
     SELECT DISTINCT ON (la.base, lb.base) la.id AS a, lb.id AS b, la.base AS x, lb.base AS y,
       CASE WHEN lower(immutable_unaccent(la.base)) = lower(immutable_unaccent(lb.base))
+          AND lower(${straightApostrophesSql("la.base")}) <> lower(${straightApostrophesSql("lb.base")})
         THEN 'diacritics' ELSE 'case or separators' END AS kind
     FROM audit_labels la
     JOIN audit_labels lb ON la.base_key = lb.base_key AND la.base < lb.base
@@ -475,12 +601,12 @@ async function spellingVariants(client: PoolClient): Promise<Section> {
       AND (
         -- Diacritics differ: a missing one, wherever the two are near
         (lower(immutable_unaccent(la.base)) = lower(immutable_unaccent(lb.base))
-          AND lower(la.base) <> lower(lb.base)
+          AND lower(${straightApostrophesSql("la.base")}) <> lower(${straightApostrophesSql("lb.base")})
           AND ${withinMetersSql("rb.ends3", "ra.ends3", SPELLING_RADIUS_M, "ra.lat")})
         -- Case or separators differ: only at one point on one line, since
         -- operators romanize differently (Japan) and that is kept
         OR (NOT (lower(immutable_unaccent(la.base)) = lower(immutable_unaccent(lb.base))
-                 AND lower(la.base) <> lower(lb.base))
+                 AND lower(${straightApostrophesSql("la.base")}) <> lower(${straightApostrophesSql("lb.base")}))
           AND ${sameLineSql("ra", "rb")}
           AND ${withinMetersSql("lb.p3", "la.p3", JOIN_DISTANCE_M, "ra.lat")})
       )
@@ -504,9 +630,10 @@ async function missingDiacritics(client: PoolClient): Promise<Section> {
     JOIN audit_routes r ON r.id = l.id AND r.changed
     JOIN audit_ends e ON e.id = l.id
     JOIN stations s ON ${withinMetersSql("s.coordinates_3857", "e.p3", STATION_SEARCH_M, "e.lat")}
-    WHERE lower(immutable_unaccent(l.base)) = lower(immutable_unaccent(s.name))
-      AND lower(l.base) <> lower(s.name)
-      AND length(regexp_replace(l.base, '[ -~]', '', 'g')) < length(regexp_replace(s.name, '[ -~]', '', 'g'))
+    CROSS JOIN LATERAL (SELECT ${straightApostrophesSql("l.base")} AS label, ${straightApostrophesSql("s.name")} AS station) n
+    WHERE lower(immutable_unaccent(n.label)) = lower(immutable_unaccent(n.station))
+      AND lower(n.label) <> lower(n.station)
+      AND length(regexp_replace(n.label, '[ -~]', '', 'g')) < length(regexp_replace(n.station, '[ -~]', '', 'g'))
     ORDER BY l.id, l.base
   `);
   return {
@@ -953,6 +1080,7 @@ async function main(): Promise<void> {
       endsAtOtherStation,
       samePointDifferentNames,
       sameNameNotMeeting,
+      bracketedNameTwoPoints,
       spellingVariants,
       missingDiacritics,
       malformedLabels,

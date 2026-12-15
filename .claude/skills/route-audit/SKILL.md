@@ -25,7 +25,7 @@ npm run auditRoutes > <scratchpad>/audit.txt
 - **Run `--all` once after a check is added or changed** in `auditRoutes.ts` (check `git log` on it since the baseline date). The baseline only knows which routes changed, so a new check would never look at the old ones.
 - About 10 seconds, read-only.
 
-The sections: labels that match no nearby station, ends sitting on another station, routes meeting at one point under different names, routes that don't meet the others of their name (a misclick on a parallel track or siding, a gap that journeys can't chain across), spelling variants, missing diacritics or macrons, malformed labels, duplicates, overlaps, detours and stubs, unintended backtracking, gaps inside a named line, missing region fields, retired usage tags (Seasonal), whitespace and bad links, and tag or line-name typos.
+The sections: labels that match no nearby station, ends sitting on another station, routes meeting at one point under different names, routes that don't meet the others of their name (a misclick on a parallel track or siding, a gap that journeys can't chain across), one junction name at two points, spelling variants, missing diacritics or macrons, malformed labels, duplicates, overlaps, detours and stubs, unintended backtracking, gaps inside a named line, missing region fields, retired usage tags (Seasonal), whitespace and bad links, and tag or line-name typos.
 
 ## 3. Judge each candidate
 
