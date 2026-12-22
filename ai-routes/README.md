@@ -15,9 +15,10 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
 | `data/routes/parked/`               | Countries set aside: neither loaded nor exported                                |
 | `data/egtre/`, `data/gtfs/`         | The EGTRE wiki export, and the timetables                                       |
+| `data/atlas/era.pdf`                | European Railway Atlas, M. G. Ball, October 2023                                |
 | `tools/`                            | See below                                                                       |
 
-`data/` is a repo of its own, the private [railway-logbook-data](https://github.com/timichal/railway-logbook-data), cloned here and ignored by this one: this repo is public, and EGTRE and the timetables are other people's text and data.
+`data/` is a repo of its own, the private [railway-logbook-data](https://github.com/timichal/railway-logbook-data), cloned here and ignored by this one: this repo is public, and EGTRE, the atlas and the timetables are other people's text and data.
 
 All work happens in the normal local database. Nothing goes to the server until the end. `railmap_prod` beside it is a full copy of the database as it was before, old routes and rides included, for comparing.
 
@@ -57,7 +58,7 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 ## Tools
 
 `tools/lab` without arguments lists its commands. `lab init <CC> ai-routes/data/gtfs/<name>` prepares a country (its timetable and track). `lab todo` lists what is still uncovered.
-`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `checkNotes.mjs` checks the notes' wording.
+`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording.
 
 | Timetable             | Where from                                                                                                          |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
