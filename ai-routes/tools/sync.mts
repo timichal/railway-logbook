@@ -24,6 +24,12 @@ import { AI_ENTRY, AI_ENTRY_BROKEN } from "../../src/lib/aiEntry";
 import { coordinatesToWKT } from "../../src/lib/coordinateUtils";
 import { countriesAt } from "../../src/lib/countryBoundaries";
 import { lineLengthKmSql } from "../../src/lib/lineLength";
+import {
+  BACKTRACKING_THRESHOLD_DEGREES,
+  calculateBearing,
+  haversineDistance,
+  normalizeBearingDifference,
+} from "../../src/lib/shared/geoUtils";
 import { refreshAllStationProximity } from "../../src/lib/stationProximity";
 import { RailwayPathFinder } from "../../src/scripts/lib/railwayPathFinder";
 
@@ -184,13 +190,15 @@ export async function exportRoutes(db: Pool, overwrite: boolean): Promise<void> 
   for (const [name, text] of files) console.log(`${name}: ${text.split("\n").length - 3}`);
 }
 
+type Leg = { line: [number, number][]; turnsBack: boolean };
+
 /** The path between two points. An error is a failed query, and stops the load. */
 async function search(
   db: Pool,
   from: [number, number],
   to: [number, number],
   backtracks: boolean,
-): Promise<{ line: [number, number][]; turnsBack: boolean } | null> {
+): Promise<Leg | null> {
   const path = await new RailwayPathFinder({
     quiet: true,
     intendedBacktracking: backtracks,
@@ -211,11 +219,31 @@ async function runsThrough(db: Pool, wkt: string, points: [number, number][]): P
   return rows[0].ok;
 }
 
+/** Whether the line turns back where one leg goes over into the next: neither leg shows it alone. */
+function turnsBackBetween(leg: Leg, next: Leg): boolean {
+  // Points on the same spot have no direction
+  const apart = (line: [number, number][]) =>
+    line.filter((p, i) => i === 0 || haversineDistance(line[i - 1], p) > 0.01);
+  const a = apart(leg.line).slice(-2);
+  const b = apart(next.line);
+  if (a.length < 2 || b.length < 2) return false;
+  const turn = normalizeBearingDifference(
+    calculateBearing(a[0], a[1]),
+    calculateBearing(b[0], b[1]),
+  );
+  return turn > BACKTRACKING_THRESHOLD_DEGREES;
+}
+
 /**
  * A route's line found again: the path between its ends, or where that takes the track
  * beside the one it ran on, the path from one of its points to the next. `moved` when
  * that isn't there any more either, and the first path had to do. `turnsBack` is the
  * route's `has_backtracking`.
+ *
+ * A point by a switch can be within the pathfinder's 1 m of two tracks, and a leg that ends
+ * on the wrong one has to turn back to go on (Kužiai - Šiauliai, on a crossover 300 m from
+ * its end). Such a point is passed over: one leg from the point before it, if that leg
+ * doesn't turn back and still runs through it.
  */
 export async function findLine(
   db: Pool,
@@ -229,15 +257,35 @@ export async function findLine(
     return { wkt, moved: false, turnsBack: direct.turnsBack };
 
   const stops = [route.start, ...through, route.end];
-  const line: [number, number][] = [];
-  let turnsBack = false;
+  /** Each with the stop it starts from. */
+  const legs: (Leg & { from: [number, number] })[] = [];
   for (let i = 1; i < stops.length; i++) {
-    const leg = await search(db, stops[i - 1], stops[i], route.backtracks === true);
+    const from = stops[i - 1];
+    const leg = await search(db, from, stops[i], route.backtracks === true);
     if (!leg) return { wkt, moved: true, turnsBack: direct.turnsBack };
-    line.push(...leg.line.slice(line.length ? 1 : 0));
-    turnsBack ||= leg.turnsBack;
+    const last = legs.at(-1);
+    if (last && !route.backtracks && (leg.turnsBack || turnsBackBetween(last, leg))) {
+      const past = await search(db, last.from, stops[i], false);
+      const before = legs.at(-2);
+      if (
+        past &&
+        !past.turnsBack &&
+        !(before && turnsBackBetween(before, past)) &&
+        (await runsThrough(db, coordinatesToWKT(past.line), [from]))
+      ) {
+        legs[legs.length - 1] = { ...past, from: last.from };
+        continue;
+      }
+    }
+    legs.push({ ...leg, from });
   }
-  return { wkt: coordinatesToWKT(line), moved: false, turnsBack };
+  return {
+    wkt: coordinatesToWKT(legs.flatMap((leg, i) => leg.line.slice(i ? 1 : 0))),
+    moved: false,
+    turnsBack: legs.some(
+      (leg, i) => leg.turnsBack || (i > 0 && turnsBackBetween(legs[i - 1], leg)),
+    ),
+  };
 }
 
 export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {

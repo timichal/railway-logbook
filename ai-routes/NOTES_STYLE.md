@@ -17,6 +17,8 @@ What a traveller wants to know. One to three short sentences, in this order. Lea
 
 Say "as of 2026" for anything likely to change. A route with nothing to add beyond its tags gets only the frequency.
 
+An excursion route doesn't say "No regular trains", which is plain from its being one. When they ended, or are to come back, is worth saying: "The last regular trains ran in summer 2018".
+
 ## AI note
 
 The app shows it to the admin alone, and nobody edits it there. Fixed fields, only those with something to say, a few words each:

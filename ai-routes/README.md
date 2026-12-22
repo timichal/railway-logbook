@@ -61,78 +61,10 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 The questions only the admin can answer. "Your call?" or "what's left for me?" in a session means this list: answer with it alone, after checking it against the database.
 
 - **On it:** a route or a gap where the AI had to choose and the admin may know better. What a source can settle is not a question for the admin: look it up first. One line each: the route by From - To, what was chosen, and the question.
-- **Not on it:** routes that merely wait for approval, routes under repair (approve them as such), and anything settled.
+- **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. An answer that applies elsewhere goes into `BRIEF.md`.
 
-**Open now:**
-
-- Szczecin Główny - Szczecin Regalica [north junction], and the longer way by Szczecin Wstowo: entered as separate routes, since the trains that skip Szczecin Port Centralny take the longer one, several km away. Or is it one route, like the two curves at Białystok?
-- Szczecin Podjuchy - Szczecin Zdroje, and Szczecin Dąbie [north junction] - Szczecin Dąbie [east junction]: curves used by 2 pairs of holiday trains at summer weekends. Entered as Regular with "Summer weekends", like Białystok - Waliły. Or Special?
-
-## To approve
-
-Handed over on 22 December 2026, to go on with on another computer: 40 routes, all from Zachodniopomorskie. The "To approve" filter on http://localhost:3000/admin shows the same ones once `tools/lab load` has run. The AI takes out the approved ones, and the section once it is empty.
-
-**With a question** (see "Your call"):
-
-- Szczecin Główny - Szczecin Regalica [north junction]
-- Szczecin Wstowo [junction] - Szczecin Główny
-- Szczecin Wstowo [junction] - Szczecin Regalica [east junction]
-- Szczecin Podjuchy - Szczecin Zdroje
-- Szczecin Dąbie [north junction] - Szczecin Dąbie [east junction]
-
-**Track missing in OSM**, to approve as under repair and hidden:
-
-- Szczecin Główny - Police (trains planned from March 2027, no longer certain)
-- Tantow - Szczecin Gumieńce (buses, probably until the end of 2028)
-
-**New after the feedback on Piła Główna, Kalisz Pomorski, Złocieniec and Gryfice:**
-
-- Ulikowo - Kalisz Pomorski
-- Kalisz Pomorski - Piła Główna (now ends on track 8)
-- Runowo Pomorskie - Złocieniec
-- Złocieniec - Szczecinek
-- Mosty [east junction] - Gryfice
-- Gryfice - Kołobrzeg
-
-**Szczecin and the border:**
-
-- Szczecin Regalica [north junction] - Szczecin Regalica [east junction]
-- Szczecin Regalica [east junction] - Szczecin Zdroje
-- Szczecin Regalica [north junction] - Szczecin Podjuchy
-- Szczecin Podjuchy - Kostrzyn
-- Szczecin Zdroje - Szczecin Dąbie
-- Szczecin Dąbie - Szczecin Dąbie [east junction]
-- Szczecin Dąbie [east junction] - Stargard
-- Szczecin Dąbie - Szczecin Dąbie [north junction]
-- Szczecin Dąbie [north junction] - Goleniów
-- Szczecin Gumieńce - Szczecin Główny
-- Grambow - Szczecin Gumieńce
-- Ahlbeck Grenze - Świnoujście Centrum
-
-**Goleniów, the airport and Świnoujście:**
-
-- Goleniów - Mosty [west junction]
-- Mosty [west junction] - Mosty [east junction]
-- Mosty [west junction] - Mosty [north junction]
-- Mosty [north junction] - Mosty [east junction]
-- Port Lotniczy Szczecin Goleniów - Mosty [north junction]
-- Wysoka Kamieńska - Goleniów
-- Świnoujście Port - Wysoka Kamieńska
-- Kamień Pomorski - Wysoka Kamieńska
-
-**From Stargard:**
-
-- Stargard - Ulikowo
-- Stargard - Krzyż
-- Ulikowo - Runowo Pomorskie
-- Runowo Pomorskie - Białogard
-
-**Special and Heritage:**
-
-- Trzebież Szczeciński - Police (excursions)
-- Kalisz Pomorski - Złocieniec (excursions; crosses the main line at Złocieniec to reach its own track)
-- Pogorzelica - Gryfice Wąskotorowe (narrow gauge)
+**Open now:** nothing.
 
 ## Tools
 
@@ -151,13 +83,13 @@ Handed over on 22 December 2026, to go on with on another computer: 40 routes, a
 
 ## Status
 
-| Country   | Routes                                    |                                                                                                                                                                       |
-| --------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Estonia   | 16 with Lugaži - Valga, 2 of them hidden  | Done, all approved                                                                                                                                                    |
-| Latvia    | 25 with the 2 from Lithuania, 1 hidden    | Done, all approved                                                                                                                                                    |
-| Lithuania | 32 with the 2 made with Latvia, 1 hidden  | Done, all approved. Trakiszki - Mockava is in `PL.json`                                                                                                               |
-| Poland    | 161 with the 4 over the borders, 2 hidden | Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`), Pomorskie (`PL-22`) approved. Zachodniopomorskie (`PL-32`): 51 routes, 3 of them in `DE.json`, approval under way |
-| Portugal  | 63 with Valença - Tui, parked             | Done but for the junctions below. None approved, the first approvals were a test                                                                                      |
+| Country   | Routes                                   |                                                                                                                                                                 |
+| --------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Estonia   | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                                                                                                              |
+| Latvia    | 25 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                                                                                                              |
+| Lithuania | 32 with the 2 made with Latvia, 1 hidden | Done, all approved. Trakiszki - Mockava is in `PL.json`                                                                                                         |
+| Poland    | 161, 3 of them in `DE.json`, 10 hidden   | Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`), Pomorskie (`PL-22`) and Zachodniopomorskie (`PL-32`) done, all approved, the 10 hidden ones as under repair |
+| Portugal  | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test                                                                                |
 
 A parked country comes back with `lab export`, moving its files from `data/routes/parked/` to `data/routes/`, then `lab load`. Check first that no file of the same name is there.
 
@@ -165,9 +97,9 @@ A parked country comes back with `lab export`, moving its files from `data/route
 
 ## Next steps
 
-1. **AI:** Poland, one voivodeship at a time. Podlaskie, Warmińsko-mazurskie, Pomorskie and Zachodniopomorskie are done. The next one is not agreed yet; **Kujawsko-pomorskie** (`PL-04`) is proposed, as it borders 2 finished ones.
+1. **AI:** Poland, one voivodeship at a time. Podlaskie, Warmińsko-mazurskie, Pomorskie and Zachodniopomorskie are done. The next one is **Kujawsko-pomorskie** (`PL-04`), agreed on 22 December 2026.
    - Fetch its border into `data/areas/` and renew the timetable, which covers 30 days, then `lab init PL ai-routes/data/gtfs/pl <area>`.
-   - Lines crossing a border were made whole, and the next lines start at their ends. From Podlaskie: Tłuszcz, Siedlce and Ostrołęka. From Warmińsko-mazurskie: Malbork (the Elbląg line on track 2, the Iława line on track 6), Jabłonowo Pomorskie, Nasielsk and Ostrołęka. From Pomorskie: Sławno, Szczecinek, Piła Główna, Nakło nad Notecią, Wierzchucin, Laskowice Pomorskie and Grudziądz. From Zachodniopomorskie: Krzyż (the Stargard line on track 1), Kostrzyn (the Szczecin line on track 1) and Piła Główna (the Szczecinek line on track 6, the Wałcz line on track 8, both on the one track of line 405 for the last 3 km). Laskowice Pomorskie - Wierzchucin (reopened on 13 December 2026) is left for Kujawsko-pomorskie.
+   - Lines crossing a border were made whole, and the next lines start at their ends. From Podlaskie: Tłuszcz, Siedlce and Ostrołęka. From Warmińsko-mazurskie: Malbork (the Elbląg line on track 2, the Iława line on track 6), Jabłonowo Pomorskie, Nasielsk and Ostrołęka. From Pomorskie: Sławno, Szczecinek, Piła Główna, Nakło nad Notecią, Wierzchucin, Laskowice Pomorskie and Grudziądz. From Zachodniopomorskie: Krzyż (the Stargard line on track 1), Kostrzyn (the Szczecin line on track 1) and Piła Główna (the Szczecinek line on track 1, the Wałcz line on track 8, each on its own curve into the station). Laskowice Pomorskie - Wierzchucin (reopened on 13 December 2026) is left for Kujawsko-pomorskie.
    - TurKol (turkol.pl) sells tickets for excursion trains over lines without other passenger trains. Look through its trips of the last years for every voivodeship. Seen on the way: Piła Główna - Mirosław Ujski on 28 April 2025, for Wielkopolskie.
    - EGTRE's three pages on Poland are in `data/egtre/pages/`.
 2. **AI:** then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Big countries go by region (decided on 22 December 2026).
