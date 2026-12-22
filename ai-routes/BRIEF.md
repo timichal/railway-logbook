@@ -33,6 +33,7 @@ Work on one route after another, never many at once. You produce the complete se
 ## Usage tags (at least one)
 
 Daily, Weekdays, Weekends, Daily except Sundays, Daily except Saturdays, Sundays, Twice a week, Limited service, Daily in summer, Regularly in summer, Summer weekends, Summer Sundays, Summer Saturdays, A few times a year, Once a year, Excursions, Diversions, Night trains only, Long-distance trains, Regional trains.
+"Limited service" is for a pattern too complicated for a tag, explained in the user note: Panevėžys - Anykščiai has a dozen single dates a year and daily trains for four weeks at Christmas.
 New tag only where every listed one would be slightly wrong, the service is of a kind likely on several routes across Europe, and a word in the note would not do. Report each new tag.
 Judge by all trains over the stretch across a whole year. Long-distance/Regional trains are for a pair of parallel lines used by different trains.
 Out of scope: metros, trams, funiculars, freight-only track. Mention light rail on former railway lines in the report; don't add it.

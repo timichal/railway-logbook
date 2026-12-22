@@ -63,29 +63,32 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Estonia, `elron`      | https://eu-gtfs.remix.com/elron.zip                                                                                 |
 | Latvia, `vivi`        | https://vivi.lv/uploads/GTFS.zip                                                                                    |
+| Lithuania, `ltglink`  | https://jbb.ghsq.de/gtfs/lt-ltglink.gtfs.zip (community feed of LTG Link, to 18 February 2027)                      |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                        |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                        |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only |
 
 ## Status
 
-| Country  | Routes                                   |                                                                                  |
-| -------- | ---------------------------------------- | -------------------------------------------------------------------------------- |
-| Estonia  | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                               |
-| Latvia   | 24 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                               |
-| Portugal | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test |
+| Country   | Routes                                   |                                                                                  |
+| --------- | ---------------------------------------- | -------------------------------------------------------------------------------- |
+| Estonia   | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                               |
+| Latvia    | 24 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                               |
+| Lithuania | 32 with the 2 made with Latvia, 1 hidden | Done, all approved. Trakiszki - Mockava is in `PL.json`                          |
+| Portugal  | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test |
 
 A parked country comes back with `lab export`, moving its files from `data/routes/parked/` to `data/routes/`, then `lab load`. Check first that no file of the same name is there.
-
-**Lithuania, known so far:** `Joniškis - Jelgava` and `Turmantas - Daugavpils` were made with Latvia and are in `data/routes/LT.json`. `Šiauliai - Joniškis` ends at the point where the first one starts.
 
 **Portugal, known so far:** its ends were set before the 90 degree rule of `BRIEF.md`, so check each station with several tracks (`move` warns). At four junctions the ends miss each other by 10 to 35 m. Points all the lines there reach without a reversal: Chelas -9.119787,38.739721 and Xabregas -9.112953,38.725633. For Sete Rios (12 to 31 m) and Poceirão (10 m) none was found within 400 m of the ends: look further out, or keep the ends side by side.
 
 ## Next steps
 
-1. **AI:** Lithuania.
-2. **AI:** the next countries, small ones first: Ireland, Luxembourg, Slovenia, Slovakia, Belgium, Netherlands, Denmark, Portugal. Then Italy, Spain, Great Britain. Then Switzerland, the Nordics, France, Germany. Then Czechia, Poland, Austria, Hungary and the Balkans. Big countries go by region.
-3. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines (they stay plain text in the AI note, starting with the date) and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne), February 2027 (electric trains in Estonia) and May 2027 (Baloži, whose site was down, and Ventspils).
+1. **AI:** Poland, one voivodeship at a time, starting with **Podlaskie**, which connects by rail to Lithuania.
+   - `Trakiszki - Mockava` is done, in `data/routes/PL.json`. The route from Suwałki ends at the point where it starts, 23.207975,54.239461.
+   - To do before the first routes: a timetable of Poland in `data/gtfs/` (none yet), and a way to limit the work to a voivodeship (`lab init` and `lab todo` take a whole country).
+   - EGTRE's three pages on Poland are in `data/egtre/pages/`.
+2. **AI:** then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Big countries go by region (decided on 22 December 2026).
+3. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines (they stay plain text in the AI note, starting with the date) and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne, Valčiūnai - Stasylos), February 2027 (electric trains in Estonia, Panevėžys - Anykščiai), May 2027 (Baloži, whose site was down, Ventspils, and Anykščiai - Rubikiai) and August 2027 (the September excursions in Lithuania).
 4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
