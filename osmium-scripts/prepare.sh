@@ -336,8 +336,8 @@ cache_dirs() {
 }
 
 # 1. Download and filter each extract. Each lives under its Geofabrik path
-# (data/extracts/europe/georgia.rail.pbf), since a bare name is not unique -
-# Geofabrik also has a north-america/us/georgia.
+# (data/extracts/europe/austria.rail.pbf), since a bare name is not unique on
+# Geofabrik: there is a europe/georgia and a north-america/us/georgia.
 #
 # The two stages overlap: while one extract is being filtered, the next one
 # downloads in the background, so osmium usually has something waiting and the
