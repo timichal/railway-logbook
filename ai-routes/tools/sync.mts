@@ -145,24 +145,34 @@ function digest(files: Files): string {
   return hash.digest("hex");
 }
 
-async function markSynced(db: Pool | PoolClient, hash: string): Promise<void> {
+/**
+ * What the database and the files each held at the last export or load. Two hashes: a load
+ * can change what it reads (a length on a newer map, a track that is gone), and the files
+ * are then not what the database would be written as.
+ */
+async function markSynced(db: Pool | PoolClient, database: string, files: string): Promise<void> {
   await db.query("DELETE FROM lab_sync");
-  await db.query("INSERT INTO lab_sync VALUES ($1)", [hash]);
+  await db.query("INSERT INTO lab_sync (hash, files) VALUES ($1, $2)", [database, files]);
 }
 
 const filesOnDisk = () => fs.readdirSync(DIR).filter((name) => name.endsWith(".json"));
 
-async function lastSync(db: Pool): Promise<string | undefined> {
-  return (await db.query<{ hash: string }>("SELECT hash FROM lab_sync")).rows[0]?.hash;
+const readFiles = (): Files =>
+  new Map(filesOnDisk().map((name) => [name, fs.readFileSync(new URL(name, DIR), "utf8")]));
+
+async function lastSync(db: Pool): Promise<{ database?: string; files?: string }> {
+  // A row from before the second hash was kept: the first one stood for both
+  const { rows } = await db.query<{ database: string; files: string }>(
+    "SELECT hash AS database, coalesce(files, hash) AS files FROM lab_sync",
+  );
+  return rows[0] ?? {};
 }
 
 export async function exportRoutes(db: Pool, overwrite: boolean): Promise<void> {
   const files = await render(db);
   if (files.size === 0) throw new Error("The database has no routes to export");
-  const onDisk: Files = new Map(
-    filesOnDisk().map((name) => [name, fs.readFileSync(new URL(name, DIR), "utf8")]),
-  );
-  if (onDisk.size > 0 && digest(onDisk) !== (await lastSync(db)) && !overwrite) {
+  const onDisk = readFiles();
+  if (onDisk.size > 0 && digest(onDisk) !== (await lastSync(db)).files && !overwrite) {
     throw new Error(
       "The files in ai-routes/routes changed since the last export or load (git pull, say), and this would undo that. " +
         "Load them first, or export --overwrite.",
@@ -170,7 +180,7 @@ export async function exportRoutes(db: Pool, overwrite: boolean): Promise<void> 
   }
   for (const name of filesOnDisk()) if (!files.has(name)) fs.unlinkSync(new URL(name, DIR));
   for (const [name, text] of files) fs.writeFileSync(new URL(name, DIR), text);
-  await markSynced(db, digest(files));
+  await markSynced(db, digest(files), digest(files));
   for (const [name, text] of files) console.log(`${name}: ${text.split("\n").length - 3}`);
 }
 
@@ -180,13 +190,16 @@ async function search(
   from: [number, number],
   to: [number, number],
   backtracks: boolean,
-): Promise<[number, number][] | null> {
+): Promise<{ line: [number, number][]; turnsBack: boolean } | null> {
   const path = await new RailwayPathFinder({
     quiet: true,
     intendedBacktracking: backtracks,
   }).findPathFromCoordinates(db, from, to);
   if (!path || path.coordinates.length < 2) return null;
-  return path.coordinates as [number, number][];
+  return {
+    line: path.coordinates as [number, number][],
+    turnsBack: path.hasBacktracking === true,
+  };
 }
 
 async function runsThrough(db: Pool, wkt: string, points: [number, number][]): Promise<boolean> {
@@ -201,30 +214,34 @@ async function runsThrough(db: Pool, wkt: string, points: [number, number][]): P
 /**
  * A route's line found again: the path between its ends, or where that takes the track
  * beside the one it ran on, the path from one of its points to the next. `moved` when
- * that isn't there any more either, and the first path had to do.
+ * that isn't there any more either, and the first path had to do. `turnsBack` is the
+ * route's `has_backtracking`.
  */
 export async function findLine(
   db: Pool,
   route: Pick<StoredRoute, "start" | "end" | "through" | "backtracks">,
-): Promise<{ wkt: string; moved: boolean } | null> {
+): Promise<{ wkt: string; moved: boolean; turnsBack: boolean } | null> {
   const direct = await search(db, route.start, route.end, route.backtracks === true);
   if (!direct) return null;
-  const wkt = coordinatesToWKT(direct);
+  const wkt = coordinatesToWKT(direct.line);
   const through = route.through ?? [];
-  if (await runsThrough(db, wkt, through)) return { wkt, moved: false };
+  if (await runsThrough(db, wkt, through))
+    return { wkt, moved: false, turnsBack: direct.turnsBack };
 
   const stops = [route.start, ...through, route.end];
   const line: [number, number][] = [];
+  let turnsBack = false;
   for (let i = 1; i < stops.length; i++) {
     const leg = await search(db, stops[i - 1], stops[i], route.backtracks === true);
-    if (!leg) return { wkt, moved: true };
-    line.push(...leg.slice(line.length ? 1 : 0));
+    if (!leg) return { wkt, moved: true, turnsBack: direct.turnsBack };
+    line.push(...leg.line.slice(line.length ? 1 : 0));
+    turnsBack ||= leg.turnsBack;
   }
-  return { wkt: coordinatesToWKT(line), moved: false };
+  return { wkt: coordinatesToWKT(line), moved: false, turnsBack };
 }
 
 export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
-  const synced = await lastSync(db);
+  const synced = (await lastSync(db)).database;
   const before = await render(db);
   if (before.size > 0 && digest(before) !== synced && !discard) {
     throw new Error(
@@ -236,15 +253,16 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
   );
   if (rides.rows[0].n > 0) throw new Error(`${rides.rows[0].n} rides are logged on these routes`);
 
-  const names = filesOnDisk();
-  const read = <T,>(name: string) => JSON.parse(fs.readFileSync(new URL(name, DIR), "utf8")) as T[];
+  const files = readFiles();
+  const names = [...files.keys()];
+  const read = <T,>(name: string) => JSON.parse(files.get(name) as string) as T[];
   const routes = names
     .filter((n) => /^[A-Z]{2}\.json$/.test(n))
     .flatMap((n) => read<StoredRoute>(n));
   if (routes.length === 0) throw new Error("ai-routes/routes has no routes");
 
   // Every path first, four at a time; the database is only changed once they are found
-  const found: { wkt: string; changed: string | null; moved?: boolean }[] = [];
+  const found: { wkt: string; changed: string | null; moved?: boolean; turnsBack?: boolean }[] = [];
   let next = 0;
   const findNext = async () => {
     while (next < routes.length) {
@@ -259,7 +277,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
         found[index] = { wkt: coordinatesToWKT([route.start, route.end]), changed: "no path" };
         continue;
       }
-      const { wkt, moved } = again;
+      const { wkt, moved, turnsBack } = again;
       const { rows } = await db.query<{ km: number }>(`SELECT ${lineLengthKmSql("$1")} AS km`, [
         wkt,
       ]);
@@ -268,6 +286,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
       found[index] = {
         wkt,
         moved,
+        turnsBack,
         changed: other ? `${route.km} km before, ${rows[0].km.toFixed(2)} km now` : null,
       };
     }
@@ -284,7 +303,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
       routes.flatMap((route) => [route.start, route.end]),
     );
     for (const [i, route] of routes.entries()) {
-      const { wkt, changed } = found[i];
+      const { wkt, changed, turnsBack } = found[i];
       const entry = route.state === "entry";
       const valid = route.state === "approved" && !changed;
       const reason = entry
@@ -298,10 +317,10 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
         `INSERT INTO railway_routes (from_station, to_station, usage_type, usage_tags, description,
            ai_note, link, link_name, line_class, hidden, closed, closed_on, intended_backtracking,
            geometry, length_km, starting_coordinate, ending_coordinate, start_country, end_country,
-           is_valid, error_message, under_repair)
+           is_valid, error_message, under_repair, has_backtracking)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
            ST_GeomFromText($14, 4326), coalesce($22, ${lineLengthKmSql("$14")}), ST_GeomFromText($15, 4326),
-           ST_GeomFromText($16, 4326), $17, $18, $19, $20, $21)`,
+           ST_GeomFromText($16, 4326), $17, $18, $19, $20, $21, $23)`,
         [
           route.from,
           route.to,
@@ -326,6 +345,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
           route.state === "under repair" || route.broken === true,
           // The length it was entered with, so that its approval sees the change too
           entry && changed ? route.km : null,
+          turnsBack === true,
         ],
       );
     }
@@ -345,7 +365,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
   } finally {
     client.release();
   }
-  await markSynced(db, digest(await render(db)));
+  await markSynced(db, digest(await render(db)), digest(files));
   console.log(`${routes.length} routes loaded`);
   for (const [i, { changed, moved }] of found.entries()) {
     const name = `${routes[i].from} - ${routes[i].to}`;

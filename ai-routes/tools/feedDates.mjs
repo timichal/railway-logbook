@@ -51,8 +51,15 @@ for (const x of X) {
     : days.get(x.service_id).delete(x.date);
 }
 for (const p of pairs) {
-  const [a, b] = p.split(">"),
-    o = {};
+  // The stops' names are in capitals here, whichever way the feed writes them
+  const [a, b] = p.split(">").map((x) => x.trim().toUpperCase()),
+    o = {},
+    unknown = [a, b].filter((x) => !x || ![...nm.values()].some((n) => n.startsWith(x)));
+  if (unknown.length) {
+    console.log(p, "no such stop:", unknown.join(", ") || "(none given)");
+    process.exitCode = 1;
+    continue;
+  }
   for (const t of tr.values()) {
     const n = t.st.map((x) => x[1]);
     if (!n.some((x) => x?.startsWith(a)) || !n.some((x) => x?.startsWith(b))) continue;

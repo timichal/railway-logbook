@@ -176,7 +176,7 @@ async function createWorkingTables(client: PoolClient, options: Options): Promis
       search_key(from_station) AS fk, search_key(to_station) AS tk,
       ARRAY(SELECT search_key(line) FROM unnest(array_remove(array_prepend(name, other_names), NULL)) line) AS line_keys,
       usage_type, usage_tags, link, link_name, description, closed, length_km::float8 AS length_km,
-      has_backtracking AND NOT intended_backtracking AS backtracks,
+      has_backtracking AND NOT intended_backtracking AND NOT hidden AS backtracks,
       start_country, end_country,
       starting_coordinate AS s, ending_coordinate AS e,
       ST_Transform(starting_coordinate, 3857) AS s3, ST_Transform(ending_coordinate, 3857) AS e3,

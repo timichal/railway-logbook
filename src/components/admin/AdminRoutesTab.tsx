@@ -71,7 +71,8 @@ const ROUTE_FILTERS: RouteFilter[] = [
     predicate: (route) => route.hidden,
   },
   // Invalid and closed routes are left out: their has_backtracking flag is left
-  // over from whenever they last recalculated. Same set as `showBacktracking`.
+  // over from whenever they last recalculated. So are hidden ones, which nobody
+  // rides on the public map. Same set as `showBacktracking`.
   {
     key: "unintendedBacktracking",
     label: "Unintended backtracking",
@@ -79,7 +80,8 @@ const ROUTE_FILTERS: RouteFilter[] = [
       route.has_backtracking === true &&
       route.intended_backtracking !== true &&
       route.is_valid !== false &&
-      route.closed !== true,
+      route.closed !== true &&
+      !route.hidden,
   },
   // The worklist of routes stored before a tag was required (`routeUsageTags`):
   // none of them can have an edit saved until one is added. Only where the region

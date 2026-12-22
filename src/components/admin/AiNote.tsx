@@ -1,11 +1,16 @@
 import { noteParts } from "@/lib/aiEntry";
 
-/** The AI's note on a route it entered: read-only, its sources as links. */
+/**
+ * The AI's note on a route it entered: read-only, its sources as links. Folded
+ * until clicked: it is long, and pushes the fields under it out of view.
+ */
 export default function AiNote({ note }: { note: string }) {
   return (
-    <div>
-      <h5 className="text-sm font-medium text-gray-700 mb-1">AI note</h5>
-      <p className="whitespace-pre-line break-words text-sm text-gray-600">
+    <details>
+      <summary className="cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900">
+        AI note
+      </summary>
+      <p className="mt-1 whitespace-pre-line break-words text-sm text-gray-600">
         {noteParts(note).map(({ at, text, url }) =>
           url ? (
             <a
@@ -23,6 +28,6 @@ export default function AiNote({ note }: { note: string }) {
           ),
         )}
       </p>
-    </div>
+    </details>
   );
 }

@@ -219,7 +219,8 @@ export default function RouteMetadataFields(props: RouteMetadataFieldsProps) {
       />
     </div>
   );
-  const aiNoteText = aiNote && <AiNote note={aiNote} />;
+  // Keyed, so that the next route selected starts with its note folded
+  const aiNoteText = aiNote && <AiNote key={aiNote} note={aiNote} />;
   const linkFields = (
     <>
       <TextField

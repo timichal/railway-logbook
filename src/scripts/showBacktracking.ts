@@ -3,8 +3,8 @@
  * List the routes that backtrack unintentionally, each with an OpenRailwayMap
  * link to where they double back. Same set as the admin routes list's
  * "Unintended backtracking" filter: `has_backtracking` set,
- * `intended_backtracking` not, and the route neither invalid nor closed: their
- * flag is left over from whenever they last recalculated.
+ * `intended_backtracking` not, and the route neither invalid nor closed (their
+ * flag is left over from whenever they last recalculated) nor hidden.
  *
  * The flag says a route turns back on itself somewhere along its length, but not
  * where — that is all the recalculation stores. So this re-runs the same
@@ -109,13 +109,13 @@ async function showBacktracking(): Promise<void> {
         ST_X(ending_coordinate) as end_lng,
         ST_Y(ending_coordinate) as end_lat
       FROM railway_routes
-      WHERE has_backtracking AND NOT intended_backtracking AND NOT closed
+      WHERE has_backtracking AND NOT intended_backtracking AND NOT closed AND NOT hidden
         AND is_valid IS NOT FALSE
       ORDER BY from_station, to_station, track_id
     `);
 
     if (routes.rows.length === 0) {
-      console.log("No valid, open routes are flagged as backtracking unintentionally.");
+      console.log("No valid, open, public routes are flagged as backtracking unintentionally.");
       return;
     }
 

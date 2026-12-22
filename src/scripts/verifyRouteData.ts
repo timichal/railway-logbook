@@ -144,6 +144,7 @@ const STORED_GEOMETRY_COLUMNS = `
 interface RouteRow extends StoredGeometryRow {
   track_id: number;
   intended_backtracking: boolean;
+  hidden: boolean;
 }
 
 /** What became of one route. Aggregated into RecalculationResult in track_id order. */
@@ -319,7 +320,7 @@ async function recalculateAllRoutes(
   // would only mark it invalid, or find some other path between its points.
   // Nor an invalid one (see above).
   const routes = await db.query<RouteRow>(`
-    SELECT track_id, intended_backtracking, ${STORED_GEOMETRY_COLUMNS}
+    SELECT track_id, intended_backtracking, hidden, ${STORED_GEOMETRY_COLUMNS}
     FROM railway_routes
     WHERE is_valid AND NOT closed
     ORDER BY track_id
@@ -369,13 +370,14 @@ async function recalculateAllRoutes(
 
   for (const [index, route] of routes.rows.entries()) {
     const outcome = outcomes[index];
-    const { track_id, from_station, to_station, intended_backtracking } = route;
+    const { track_id, from_station, to_station, intended_backtracking, hidden } = route;
 
     if (outcome.status === "recalculated") {
       result.successfulRoutes++;
 
-      // Track routes with unintended backtracking (hasBacktracking=true AND intended_backtracking=false)
-      if (outcome.hasBacktracking && !intended_backtracking) {
+      // Track routes with unintended backtracking (hasBacktracking=true AND intended_backtracking=false),
+      // as the admin's filter has them: not a hidden one
+      if (outcome.hasBacktracking && !intended_backtracking && !hidden) {
         result.backtrackingRoutes.push({ track_id, from_station, to_station });
       }
     } else if (outcome.status === "changedMeanwhile") {

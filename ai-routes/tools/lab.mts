@@ -28,7 +28,7 @@ if (
   );
 // Not before the check: lab_sync is what tells pullAllData this database is the AI's
 await pool.query(`create table if not exists explained(id serial,country text,g geometry,buffer_m int,note text,source text);
-  create table if not exists scope(id bigint primary key); create table if not exists lab_sync(hash text)`);
+  create table if not exists scope(id bigint primary key); create table if not exists lab_sync(hash text); alter table lab_sync add column if not exists files text`);
 const pt = (s: string) => {
   const v = s.split(",").map(Number) as P;
   if (v.length !== 2 || v.some(Number.isNaN)) throw new Error("expected lon,lat, got " + s);
@@ -71,12 +71,14 @@ function csv(f: string) {
     .filter((x) => x.length > 1)
     .map((x) => Object.fromEntries(H.map((h, i) => [h, x[i]])));
 }
-/** The nearest points on up to n different tracks. */
+/** The nearest points on up to n different tracks. Measured in Mercator, which keeps angles: in
+ * degrees the nearest point is not straight across from the one given. A point on the track stays. */
 async function snaps(p: P, n: number, max: number) {
   return (
     await q(
-      `select st_x(c) x, st_y(c) y, d from (select st_closestpoint(geometry,pt) c, st_distance(geometry::geography,pt::geography) d from railway_parts,
-    (select st_setsrid(st_makepoint($1,$2),4326) pt) z where geometry && st_expand(pt,0.06) order by geometry <-> pt limit $3) t order by d`,
+      `select st_x(c) x, st_y(c) y, st_distance(c::geography,pt::geography) d from (select pt,case when st_distance(geometry,pt)<1e-7 then st_closestpoint(geometry,pt)
+        else st_transform(st_closestpoint(geometry_3857,m),4326) end c from railway_parts,
+    (select pt,st_transform(pt,3857) m from (select st_setsrid(st_makepoint($1,$2),4326) pt) y) z where geometry && st_expand(pt,0.06) order by geometry_3857 <-> m limit $3) t order by d`,
       [...p, n],
     )
   )
@@ -154,8 +156,9 @@ const service = (w: string) =>
   select to_char(d,'ID Dy') dow,count(distinct d) days,round(sum(n)::numeric/count(distinct d),1) trains_a_day,min(d)::text a,max(d)::text z,string_agg(distinct line,',') lines from tt_day join c on c.id=shape group by 1 order by 1`,
     [w],
   );
-/** Says where the ends break BRIEF.md: a route runs to the station itself, its west end first. */
-async function checkEnds(ends: [string, P][]) {
+/** Says where the ends break BRIEF.md: a route runs to the station itself, its west end first,
+ * starts on another track than the routes leaving in the same direction, on one line with their ends that crosses the tracks at 90 degrees. */
+async function checkEnds(id: number, ends: [string, P][]) {
   if (ends[0][1][0] > ends[1][1][0])
     console.log(
       "WARNING: the west end goes first, unless this is a short branch line: lab swap <id>",
@@ -169,6 +172,32 @@ async function checkEnds(ends: [string, P][]) {
     if (s && s.m > 100 && s.m < 1500)
       console.log(`WARNING: the end at ${name} is ${s.m} m from the station ${s.name}`);
   }
+  // Each route's ends with the direction it leaves in, taken 300 m along
+  const shared = await q(
+    `with e as (select track_id,from_station f,to_station t,p,st_azimuth(p,st_lineinterpolatepoint(g,least(1,300/st_length(g::geography)))) az from railway_routes,
+      lateral (values(starting_coordinate::geometry,geometry),(ending_coordinate::geometry,st_reverse(geometry))) v(p,g)
+      where geometry && (select st_expand(geometry,0.001) from railway_routes where track_id=$1))
+    select o.track_id id,o.f,o.t,round(st_x(m.p)::numeric,6)||','||round(st_y(m.p)::numeric,6) pos from e m join e o on o.track_id<>m.track_id and st_distance(o.p::geography,m.p::geography)<1
+    where m.track_id=$1 and cos(o.az-m.az)>0`,
+    [id],
+  );
+  for (const s of shared)
+    console.log(
+      `WARNING: starts at the same point as ${s.f} - ${s.t} (${s.id}) and in the same direction, at ${s.pos}: move one to another track, if the station has one`,
+    );
+  const beside = await q(
+    `with e as (select track_id,from_station f,to_station t,n,p,st_transform(p,3857) w,st_azimuth(st_transform(p,3857),st_transform(st_lineinterpolatepoint(g,least(1,30/st_length(g::geography))),3857)) az from railway_routes,
+      lateral (values(from_station,starting_coordinate::geometry,geometry),(to_station,ending_coordinate::geometry,st_reverse(geometry))) v(n,p,g)
+      where geometry && (select st_expand(geometry,0.001) from railway_routes where track_id=$1))
+    select distinct o.track_id id,o.f,o.t,m.n name,round(abs(d*cos(turn))::numeric) m from e m join e o on o.track_id<>m.track_id,
+      lateral (select st_distance(o.p::geography,m.p::geography) d,st_azimuth(m.w,o.w)-m.az turn) z
+    where m.track_id=$1 and m.n not like '%[%' and d between 1 and 40 and abs(d*cos(turn))>2`,
+    [id],
+  );
+  for (const s of beside)
+    console.log(
+      `WARNING: the end at ${s.name} is not straight across from ${s.f} - ${s.t} (${s.id}), but ${s.m} m along the track: move one`,
+    );
 }
 async function show(w: string, s: any, e: any, back: boolean) {
   const [z] = await q(
@@ -392,6 +421,9 @@ else if (cmd === "fork") {
       throw new Error("each source needs ref and says");
     if (!j.usage_tags.length) throw new Error("no usage tag");
     if (j.hidden && !j.hidden_reason) throw new Error("missing hidden_reason");
+    if (j.link && !j.link_name) throw new Error("missing link_name");
+    if (j.usage_type === 1 && !j.link)
+      console.log("WARNING: a museum railway links to its operator's site: add link and link_name");
     const w = checkNotes(j.note, j.ai_note);
     if (w.length) throw new Error("notes: " + w.join(" | "));
   }
@@ -426,7 +458,7 @@ else if (cmd === "fork") {
         j.usage_type,
         j.usage_tags,
         j.link ?? null,
-        j.link ? (j.link_name ?? null) : null,
+        j.link ? j.link_name : null,
         x.w,
         km,
         ...x.s.at,
@@ -448,7 +480,7 @@ else if (cmd === "fork") {
       [track_id],
     );
     console.log("SAVED route", track_id);
-    await checkEnds([
+    await checkEnds(track_id, [
       [j.from, x.s.at],
       [j.to, x.e.at],
     ]);
@@ -481,7 +513,7 @@ else if (cmd === "fork") {
     [id, w, ...x.s.at, ...x.e.at, back, ...(await countriesAt(pool, [x.s.at, x.e.at]))],
   );
   console.log("MOVED route", id, x.s.at.join(), x.e.at.join());
-  await checkEnds([
+  await checkEnds(id, [
     [r.f, x.s.at],
     [r.t, x.e.at],
   ]);

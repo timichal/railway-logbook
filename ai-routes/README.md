@@ -65,27 +65,40 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 
 | Country  | Routes                                   |                                                                                  |
 | -------- | ---------------------------------------- | -------------------------------------------------------------------------------- |
-| Estonia  | 16 with Lugaži - Valga, 2 of them hidden | In the admin's review (`lab list EE` says which are approved)                    |
-| Latvia   | 22, parked                               | A trial from before some of the rules. To be redone against `BRIEF.md`           |
+| Estonia  | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                               |
+| Latvia   | 22 with the 2 from Lithuania, 1 hidden   | In the admin's review (`lab list LV` says which are approved)                    |
 | Portugal | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test |
 
 A parked country comes back with `lab export`, moving its files from `routes/parked/` to `routes/`, then `lab load`. Check first that no file of the same name is there.
 
-**Latvia, known so far:** `Lugaži - Valga` was made with Estonia and is in `routes/LV.json`, as a route is filed under the country it starts in: merge the parked file into that one. `Zemitāni - Valga` ends at Lugaži, at the point where it starts. `Jelgava - Šiauliai` is split at Joniškis. `Rīga - Torņakalns` is merged into the routes to Jelgava and Tukums II. `Gulbene - Alūksne` becomes Regular. `Zemitāni - Jāņavārti` is hidden, not closed.
+**Latvia, to go through with the admin at the start of the next session:**
 
-**Portugal, known so far:** at four junctions the ends miss each other by 10 to 35 m. Points all the lines there reach without a reversal: Chelas -9.119787,38.739721 and Xabregas -9.112953,38.725633. For Sete Rios (12 to 31 m) and Poceirão (10 m) none was found within 400 m of the ends: look further out, or keep the ends side by side.
+- Decide: does the separate track south of the depot at Vagonu parks get its own route? Most trains from Rīga use it, about 165 m from the main line. For now it is only a track note.
+- Decide: is Krāslava - Indra closed or hidden? Its last train ran on 11 December 2026 and a bus replaced it. It is entered as closed, but `BRIEF.md` says hidden for lines whose trains were replaced by buses for good. The answer goes there.
+- Less certain: Gulbene - Alūksne, no timetable found that is valid after 12 December 2026.
+- Less certain: Baloži - Baložu kūdras purvs, the running dates come only from search results.
+- Less certain: Jelgava - Rīga and Liepāja - Jelgava, the timetable data ends on 13 January 2027. Recheck in January.
+
+**Lithuania, known so far:** `Joniškis - Jelgava` and `Turmantas - Daugavpils` were made with Latvia and are in `routes/LT.json`. `Šiauliai - Joniškis` ends at the point where the first one starts.
+
+**Portugal, known so far:** its ends were set before the 90 degree rule of `BRIEF.md`, so check each station with several tracks (`move` warns). At four junctions the ends miss each other by 10 to 35 m. Points all the lines there reach without a reversal: Chelas -9.119787,38.739721 and Xabregas -9.112953,38.725633. For Sete Rios (12 to 31 m) and Poceirão (10 m) none was found within 400 m of the ends: look further out, or keep the ends side by side.
 
 ## Next steps
 
-1. **Admin:** review the rest of Estonia.
-2. **AI:** Latvia, then Lithuania.
+1. **Admin:** review Latvia, starting with the open points above.
+2. **AI:** Lithuania.
 3. **AI:** the next countries, small ones first: Ireland, Luxembourg, Slovenia, Slovakia, Belgium, Netherlands, Denmark, Portugal. Then Italy, Spain, Great Britain. Then Switzerland, the Nordics, France, Germany. Then Czechia, Poland, Austria, Hungary and the Balkans. Big countries go by region.
-4. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines and the timetable changes in June and December. The first is due in February 2027 (electric trains in Estonia).
+4. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne) and February 2027 (electric trains in Estonia).
 5. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
    3. Put the local routes and rides on the server (import to be written; it replaces what is there).
    4. Drop the tools' tables (`explained`, `scope`, `lab_sync`, `tt_*`), which lets the pull commands run again.
+
+## Maybe later
+
+- **Private data in a private repo:** keep `data/egtre/` and `data/gtfs/` in one, so that they need not be copied from computer to computer.
+- **Unapproved AI entries through the API:** a signed-in user who logs the id of one can read its names, description and tags in the journey (not the AI note). Refusing AI entries when a ride is logged would close it.
 
 ## Before this branch is deployed
 
