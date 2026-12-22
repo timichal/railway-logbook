@@ -11,7 +11,7 @@ Guidance for Claude Code working in this repo. This file holds the commands and 
 - `src/scripts/CLAUDE.md`: pathfinding, import, server data, migrations
 - `database/CLAUDE.md`: schema and tile SQL (`02-vector-tiles.sql` is re-applied on every deploy)
 - `osmium-scripts/CLAUDE.md`: OSM pipeline and map data deploy
-- `ai-routes/README.md`: the AI's rebuild of Europe's routes (process, tools, status, next steps). On the `ai-routes` branch the local database holds the AI's routes in place of Europe's old ones, so `pullRouteData`, `pullAllData` and `restoreRouteData` refuse to run there; `pullMapData` brings new map data
+- `ai-routes/README.md`: the AI's rebuild of Europe's routes (process, tools, status, next steps). Its data (routes, EGTRE, timetables) is a private repo of its own, `railway-logbook-data`, cloned into `ai-routes/data/` (gitignored). On the `ai-routes` branch the local database holds the AI's routes in place of Europe's old ones, so `pullRouteData`, `pullAllData` and `restoreRouteData` refuse to run there; `pullMapData` brings new map data
 - `mobile/CLAUDE.md`: the native app
 
 ## Overview

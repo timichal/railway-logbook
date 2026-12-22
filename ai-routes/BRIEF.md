@@ -45,7 +45,7 @@ Track broken in OSM: see DECIDING_USAGE.md. With "under_repair": true, `add` dra
 
 ## Procedure: every step is mandatory, in this order
 
-1. **EGTRE first.** Read the country's pages in full in data/egtre/pages/: "<Country>.wiki" (obscure and sparse services), "<Country> - General Information.wiki" (dated changes, tourist lines, private railways) and "... Older General Information.wiki" (past closures). Every line they name must end as a route, a tag, a description or a note. Never fetch egtre.info. Don't copy its text: state the fact and link the page (the URL is in each file's first line).
+1. **EGTRE first.** Read the country's pages in full in ai-routes/data/egtre/pages/: "<Country>.wiki" (obscure and sparse services), "<Country> - General Information.wiki" (dated changes, tourist lines, private railways) and "... Older General Information.wiki" (past closures). Every line they name must end as a route, a tag, a description or a note. Never fetch egtre.info. Don't copy its text: state the fact and link the page (the URL is in each file's first line).
 2. **Timetabled network.** `timetable`, `fork`, `path`, then `add` one route at a time. `path` prints the trains by weekday: look for where the pattern changes along a line. Then every operator the feed lacks.
    A line missing from the feed is not found yet, never "no trains". For those, and for lines with buses, few trains or an operator without a feed, look up real days in a timetable search engine: follow ai-routes/DECIDING_USAGE.md and record the dates looked up.
 3. **Seasonal services.** Each operator's spring/summer timetable of the latest year.

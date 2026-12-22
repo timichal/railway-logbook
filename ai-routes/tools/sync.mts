@@ -1,9 +1,9 @@
 /**
- * The local database's routes as files in the repo, and back: how the work, approvals
+ * The local database's routes as files in the data repo, and back: how the work, approvals
  * included, gets from one computer to another.
  *
- *   ai-routes/tools/lab export [--overwrite]  local database → ai-routes/routes/<CC>.json
- *   ai-routes/tools/lab load [--discard]      ai-routes/routes/*.json → local database
+ *   ai-routes/tools/lab export [--overwrite]  local database → ai-routes/data/routes/<CC>.json
+ *   ai-routes/tools/lab load [--discard]      ai-routes/data/routes/*.json → local database
  *
  * A file holds everything but the geometry, which `load` finds again between the end
  * points, on whatever map the database has. The points it runs `through`, one every 2 km
@@ -11,7 +11,7 @@
  * closed route, or one approved or entered on broken track, carries its line: a closed
  * one's is frozen, and no path would give the other's.
  *
- * Countries in routes/parked/ are left alone: they are neither loaded nor exported.
+ * Countries in data/routes/parked/ are left alone: they are neither loaded nor exported.
  *
  * `load` replaces every route outside Japan. It refuses to when the database has changes
  * that were never exported, or rides logged on those routes. `export` refuses to when the
@@ -27,7 +27,7 @@ import { lineLengthKmSql } from "../../src/lib/lineLength";
 import { refreshAllStationProximity } from "../../src/lib/stationProximity";
 import { RailwayPathFinder } from "../../src/scripts/lib/railwayPathFinder";
 
-const DIR = new URL("../routes/", import.meta.url);
+const DIR = new URL("../data/routes/", import.meta.url);
 /** Japan's routes stay as they are: the AI's work is Europe. */
 export const NOT_JAPAN = "start_country IS DISTINCT FROM 'JP'";
 /** A path this far off the length it was entered with is another path. */
@@ -174,7 +174,7 @@ export async function exportRoutes(db: Pool, overwrite: boolean): Promise<void> 
   const onDisk = readFiles();
   if (onDisk.size > 0 && digest(onDisk) !== (await lastSync(db)).files && !overwrite) {
     throw new Error(
-      "The files in ai-routes/routes changed since the last export or load (git pull, say), and this would undo that. " +
+      "The files in ai-routes/data/routes changed since the last export or load (git pull, say), and this would undo that. " +
         "Load them first, or export --overwrite.",
     );
   }
@@ -259,7 +259,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
   const routes = names
     .filter((n) => /^[A-Z]{2}\.json$/.test(n))
     .flatMap((n) => read<StoredRoute>(n));
-  if (routes.length === 0) throw new Error("ai-routes/routes has no routes");
+  if (routes.length === 0) throw new Error("ai-routes/data/routes has no routes");
 
   // Every path first, four at a time; the database is only changed once they are found
   const found: { wkt: string; changed: string | null; moved?: boolean; turnsBack?: boolean }[] = [];

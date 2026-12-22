@@ -1,5 +1,0 @@
-[
-{"note":"Koidula freight yard and the line to the Russian border (Pechory). No passenger trains.","source":"EGTRE Border Crossings: Estonia - Russia (search extract); feeds EE and LV (no trains); searches of 2026-12-22 in English and the local language found no passenger or special trains","buffer_m":6000,"line":"POINT(27.667 57.829)"},
-{"note":"Rēzekne - Kārsava - Russian border: the Rīga - St Petersburg train ended in 2020; no passenger trains since.","source":"EGTRE Latvia pages (search extract); LDz network statement 2026; feeds EE and LV (no trains); searches of 2026-12-22 in English and the local language found no passenger or special trains","buffer_m":13000,"line":"POINT(27.75 56.9)"},
-{"note":"Zilupe - Russian border: the Rīga - Moscow train ended on 15 March 2020.","source":"EGTRE Latvia pages (search extract); feeds EE and LV (no trains); searches of 2026-12-22 in English and the local language found no passenger or special trains","buffer_m":4000,"line":"POINT(28.2 56.36)"}
-]

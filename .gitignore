@@ -1,6 +1,9 @@
 # OSM Data Files
 data/*
 
+# The AI routes' data: a clone of the private railway-logbook-data (ai-routes/README.md)
+/ai-routes/data/
+
 # Dependencies
 node_modules/
 .pnp

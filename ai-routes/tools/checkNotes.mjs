@@ -1,8 +1,8 @@
-// node ai-routes/tools/checkNotes.mjs [CC …]: the notes in routes/<CC>.json against NOTES_STYLE.md, as far as a script can.
+// node ai-routes/tools/checkNotes.mjs [CC …]: the notes in data/routes/<CC>.json against NOTES_STYLE.md, as far as a script can.
 import fs from "node:fs";
 import { checkNotes } from "./notes.mjs";
 
-const dir = new URL("../routes/", import.meta.url);
+const dir = new URL("../data/routes/", import.meta.url);
 const asked = process.argv.slice(2);
 const files = asked.length
   ? asked.map((code) => `${code}.json`)

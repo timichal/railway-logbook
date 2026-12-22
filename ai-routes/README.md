@@ -6,15 +6,18 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 
 ## What is here
 
-|                                |                                                                                 |
-| ------------------------------ | ------------------------------------------------------------------------------- |
-| `BRIEF.md`                     | How a country is done, and the rules learned from the admin's feedback          |
-| `NOTES_STYLE.md`               | How the user note and the AI note are written, the usage tags, what is hidden   |
-| `DECIDING_USAGE.md`            | How to find out what really runs, and which timetable searches may be used      |
-| `routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
-| `routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
-| `routes/parked/`               | Countries set aside: neither loaded nor exported                                |
-| `tools/`                       | See below                                                                       |
+|                                     |                                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------- |
+| `BRIEF.md`                          | How a country is done, and the rules learned from the admin's feedback          |
+| `NOTES_STYLE.md`                    | How the user note and the AI note are written, the usage tags, what is hidden   |
+| `DECIDING_USAGE.md`                 | How to find out what really runs, and which timetable searches may be used      |
+| `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
+| `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
+| `data/routes/parked/`               | Countries set aside: neither loaded nor exported                                |
+| `data/egtre/`, `data/gtfs/`         | The EGTRE wiki export, and the timetables                                       |
+| `tools/`                            | See below                                                                       |
+
+`data/` is a repo of its own, the private [railway-logbook-data](https://github.com/timichal/railway-logbook-data), cloned here and ignored by this one: this repo is public, and EGTRE and the timetables are other people's text and data.
 
 All work happens in the normal local database. Nothing goes to the server until the end. `railmap_prod` beside it is a full copy of the database as it was before, old routes and rides included, for comparing.
 
@@ -24,17 +27,20 @@ All work happens in the normal local database. Nothing goes to the server until 
 
 ## Setting up a computer
 
-1. The app itself as in the root `CLAUDE.md`, with `.env`, `docker-compose up -d`, and the server's data (`npm run pullAllData`, which works until step 2 is done).
-2. `ai-routes/tools/setup.sh`, once: keeps a copy as `railmap_prod`, then removes Europe's old routes with their rides and every account but the admin's, and loads `routes/`. Japan stays.
-3. Not in git, because this repo is public and they are other people's text and data. Copy `data/egtre/` and `data/gtfs/` from the other computer, or get them again:
-   - **EGTRE** (`data/egtre/`): the admin exports the pages with the wiki's own Special:Export and puts the XML there, then `node ai-routes/tools/splitEgtre.mjs` writes `data/egtre/pages/`. Never fetch the site.
-   - **Timetables** (`data/gtfs/<name>/`, unzipped), see the list below.
+1. The app itself as in the root `CLAUDE.md`, with `.env`, `docker-compose up -d`, and the server's data (`npm run pullAllData`, which works until step 3 is done).
+2. `git clone git@github.com:timichal/railway-logbook-data.git ai-routes/data`
+3. `ai-routes/tools/setup.sh`, once: keeps a copy as `railmap_prod`, then removes Europe's old routes with their rides and every account but the admin's, and loads `data/routes/`. Japan stays.
+
+To renew EGTRE or the timetables, and then commit in `ai-routes/data`:
+
+- **EGTRE** (`data/egtre/`): the admin exports the pages with the wiki's own Special:Export and puts the XML there, then `node ai-routes/tools/splitEgtre.mjs` writes `data/egtre/pages/`. Never fetch the site.
+- **Timetables** (`data/gtfs/<name>/`, unzipped), see the list below.
 
 ## Day to day
 
-1. `git pull`, then `ai-routes/tools/lab load`. It refuses if the database holds changes that were never exported.
+1. `git pull` and `git -C ai-routes/data pull`, then `ai-routes/tools/lab load`. It refuses if the database holds changes that were never exported.
 2. `npm run dev`. The AI adds routes, the admin approves them on http://localhost:3000/admin.
-3. `ai-routes/tools/lab export`, then commit. **What isn't exported stays on that computer.** It refuses if the files changed since the last export or load.
+3. `ai-routes/tools/lab export`, then commit and push in `ai-routes/data` (and here, where the tools or these documents changed). **What isn't exported and pushed stays on that computer.** It refuses if the files changed since the last export or load.
 
 Work on one computer at a time: a load replaces what is in the database. It also refuses once rides are logged on Europe's routes, as it would delete them, so the log comes last.
 
@@ -50,7 +56,7 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 
 ## Tools
 
-`tools/lab` without arguments lists its commands. `lab init <CC> data/gtfs/<name>` prepares a country (its timetable and track). `lab todo` lists what is still uncovered.
+`tools/lab` without arguments lists its commands. `lab init <CC> ai-routes/data/gtfs/<name>` prepares a country (its timetable and track). `lab todo` lists what is still uncovered.
 `hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `checkNotes.mjs` checks the notes' wording.
 
 | Timetable             | Where from                                                                                                          |
@@ -69,7 +75,7 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 | Latvia   | 22 with the 2 from Lithuania, 1 hidden   | In the admin's review (`lab list LV` says which are approved)                    |
 | Portugal | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test |
 
-A parked country comes back with `lab export`, moving its files from `routes/parked/` to `routes/`, then `lab load`. Check first that no file of the same name is there.
+A parked country comes back with `lab export`, moving its files from `data/routes/parked/` to `data/routes/`, then `lab load`. Check first that no file of the same name is there.
 
 **Latvia, to go through with the admin at the start of the next session:**
 
@@ -79,7 +85,7 @@ A parked country comes back with `lab export`, moving its files from `routes/par
 - Less certain: Baloži - Baložu kūdras purvs, the running dates come only from search results.
 - Less certain: Jelgava - Rīga and Liepāja - Jelgava, the timetable data ends on 13 January 2027. Recheck in January.
 
-**Lithuania, known so far:** `Joniškis - Jelgava` and `Turmantas - Daugavpils` were made with Latvia and are in `routes/LT.json`. `Šiauliai - Joniškis` ends at the point where the first one starts.
+**Lithuania, known so far:** `Joniškis - Jelgava` and `Turmantas - Daugavpils` were made with Latvia and are in `data/routes/LT.json`. `Šiauliai - Joniškis` ends at the point where the first one starts.
 
 **Portugal, known so far:** its ends were set before the 90 degree rule of `BRIEF.md`, so check each station with several tracks (`move` warns). At four junctions the ends miss each other by 10 to 35 m. Points all the lines there reach without a reversal: Chelas -9.119787,38.739721 and Xabregas -9.112953,38.725633. For Sete Rios (12 to 31 m) and Poceirão (10 m) none was found within 400 m of the ends: look further out, or keep the ends side by side.
 
@@ -97,7 +103,6 @@ A parked country comes back with `lab export`, moving its files from `routes/par
 
 ## Maybe later
 
-- **Private data in a private repo:** keep `data/egtre/` and `data/gtfs/` in one, so that they need not be copied from computer to computer.
 - **Unapproved AI entries through the API:** a signed-in user who logs the id of one can read its names, description and tags in the journey (not the AI note). Refusing AI entries when a ride is logged would close it.
 
 ## Before this branch is deployed

@@ -1,9 +1,10 @@
 #!/bin/bash
 # Turns a local database fresh from the server (npm run pullAllData) into the one the AI's
 # routes are made in: keeps a copy of it as railmap_prod, then drops Europe's old routes with
-# the rides on them, and every account but the admin's, and loads ai-routes/routes.
+# the rides on them, and every account but the admin's, and loads ai-routes/data/routes.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+[[ -d ai-routes/data/routes ]] || { echo "Clone the data first: git clone git@github.com:timichal/railway-logbook-data.git ai-routes/data" >&2; exit 1; }
 main="$(sed -n 's/^POSTGRES_DB=//p' .env | head -1 | tr -d "\"'")"
 copy=railmap_prod
 [[ -n $main && $main != "$copy" ]] || { echo "POSTGRES_DB in .env must name the main database" >&2; exit 1; }
