@@ -3,6 +3,8 @@ import fs from "node:fs";
 
 const [G, ...pairs] = process.argv.slice(2);
 const rd = (f) => {
+  // calendar.txt is left out where every date is listed in calendar_dates.txt (Poland)
+  if (!fs.existsSync(G + "/" + f)) return [];
   const t = fs
     .readFileSync(G + "/" + f, "utf8")
     .trim()

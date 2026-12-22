@@ -7,6 +7,8 @@ const [dir, ...rest] = process.argv.slice(2),
   FROM = 7,
   TO = 19;
 function csv(f) {
+  // calendar.txt is left out where every date is listed in calendar_dates.txt (Poland)
+  if (!fs.existsSync(`${dir}/${f}`)) return [];
   const t = fs.readFileSync(`${dir}/${f}`, "utf8").replace(/^\uFEFF/, ""),
     rows = [];
   let r = [],

@@ -226,11 +226,19 @@ async function show(w: string, s: any, e: any, back: boolean) {
 if (cmd === "export") await exportRoutes(pool, a.includes("--overwrite"));
 else if (cmd === "load") await loadRoutes(pool, a.includes("--discard"));
 else if (cmd === "init") {
-  // country, GTFS folder: the country's timetable and track to work through
+  // country, GTFS folder, area: the country's timetable and track to work through, or an area's
+  // (ai-routes/data/areas/<area>.geojson): the track inside it, and the trains that call there
   const CC = a.shift() ?? "";
-  if (!/^[A-Z]{2}$/.test(CC) || !a[0]) throw new Error("init <CC> <gtfs folder>");
+  if (!/^[A-Z]{2}$/.test(CC) || !a[0]) throw new Error("init <CC> <gtfs folder> [area]");
+  const area = a[1]
+    ? JSON.stringify(
+        JSON.parse(
+          fs.readFileSync(new URL(`../data/areas/${a[1]}.geojson`, import.meta.url), "utf8"),
+        ).geometry,
+      )
+    : null;
   await q(
-    `drop table if exists tt_shape,tt_day,tt_link,tt_bad; create table tt_shape(id text primary key,g geometry); create table tt_day(shape text,line text,stops text,d date,n int); create table tt_link(a text,b text,km numeric,g geometry); create table tt_bad(a text,b text,why text)`,
+    `drop table if exists tt_shape,tt_day,tt_link,tt_bad; create table tt_shape(id text primary key,g geometry); create table tt_day(shape text,line text,stops text,d date,n int); create table tt_link(a text,b text,km numeric,g geometry,inside boolean); create table tt_bad(a text,b text,why text)`,
   );
   const { countryAt } = await import(R + "lib/countryUtils.ts").catch(() => ({
     countryAt: null as any,
@@ -243,12 +251,13 @@ else if (cmd === "init") {
       ? (feature(p, { level: "territory" })?.properties.iso1A2 ?? feature(p)?.properties.iso1A2)
       : countryAt?.(p);
   const mid = await q(
-    "select id::text,st_x(c) x,st_y(c) y from (select id,st_lineinterpolatepoint(geometry,0.5) c from railway_parts) z",
+    "select id::text,st_x(c) x,st_y(c) y from (select id,st_lineinterpolatepoint(geometry,0.5) c from railway_parts) z where $1::text is null or st_covers(st_setsrid(st_geomfromgeojson($1),4326),c)",
+    [area],
   );
   const ids = mid.filter((r) => cc([r.x, r.y]) === CC).map((r) => r.id);
   await q("truncate scope");
   await q("insert into scope select unnest($1::bigint[])", [ids]);
-  console.log(ids.length, "of", mid.length, "track parts are in", CC);
+  console.log(ids.length, "of", mid.length, "track parts are in", a[1] ?? CC);
   const D = a[0],
     rt = new Map(
       csv(D + "/routes.txt")
@@ -265,6 +274,21 @@ else if (cmd === "init") {
         +s.stop_sequence,
         s.stop_id,
       ]);
+  // A platform stands for its station: a pair of stations is then searched once
+  const station = (i: string) => stop.get(i)!.parent_station || i;
+  const inArea = new Set(
+    (
+      await q(
+        "select id from unnest($1::text[],$2::float8[],$3::float8[]) s(id,x,y) where $4::text is null or st_covers(st_setsrid(st_geomfromgeojson($4),4326),st_setsrid(st_makepoint(x,y),4326))",
+        [
+          [...stop.keys()],
+          [...stop.values()].map((s) => +s.stop_lon),
+          [...stop.values()].map((s) => +s.stop_lat),
+          area,
+        ],
+      )
+    ).map((r) => r.id),
+  );
   const days = new Map<string, Set<string>>(),
     get = (k: string) => days.get(k) ?? days.set(k, new Set()).get(k)!,
     iso = (s: string) => `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`;
@@ -282,8 +306,8 @@ else if (cmd === "init") {
     n = new Map<string, number>(),
     pairs = new Map<string, [string, string]>();
   for (const t of trips) {
-    const s = (st.get(t.trip_id) ?? []).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
-    if (s.length < 2) continue;
+    const s = (st.get(t.trip_id) ?? []).sort((x, y) => x[0] - y[0]).map((x) => station(x[1]));
+    if (s.length < 2 || !s.some((x) => inArea.has(x))) continue;
     const id = createHash("md5").update(s.join()).digest("hex").slice(0, 12);
     pat.set(id, s);
     for (let i = 1; i < s.length; i++) {
@@ -327,12 +351,13 @@ else if (cmd === "init") {
     }),
   );
   await q(
-    `insert into tt_link select a,b,k,st_transform(st_geomfromtext(w,4326),${M}) from unnest($1::text[],$2::text[],$3::numeric[],$4::text[]) u(a,b,k,w)`,
+    `insert into tt_link select a,b,k,st_transform(st_geomfromtext(w,4326),${M}),i from unnest($1::text[],$2::text[],$3::numeric[],$4::text[],$5::boolean[]) u(a,b,k,w,i)`,
     [
       [...link.keys()].map((k) => nm(k.split(",")[0])),
       [...link.keys()].map((k) => nm(k.split(",")[1])),
       [...link.keys()].map((k) => km.get(k)),
       [...link.values()],
+      [...link.keys()].map((k) => k.split(",").some((s) => inArea.has(s))),
     ],
   );
   await q(
@@ -589,7 +614,7 @@ else if (cmd === "leads") {
   // compared with what is near it, and not with every route on the map
   await q(`drop table if exists tt_cover; create table tt_cover(note boolean, g geometry);
     insert into tt_cover select false,st_subdivide(st_buffer(st_transform(r.geometry,${M}),110),64) from railway_routes r
-      where r.geometry && (select st_expand(st_extent(st_transform(g,4326))::geometry,0.1) from (select g from tt_link union all select st_transform(geometry,${M}) from railway_parts join scope using(id)) x);
+      where r.geometry && (select st_expand(st_extent(st_transform(g,4326))::geometry,0.1) from (select g from tt_link where inside union all select st_transform(geometry,${M}) from railway_parts join scope using(id)) x);
     insert into tt_cover select true,st_subdivide(st_buffer(st_transform(g,${M}),buffer_m),64) from explained;
     create index on tt_cover using gist(g); analyze tt_cover`);
   const covered = (line: string, notes: boolean) =>
@@ -597,7 +622,7 @@ else if (cmd === "leads") {
   console.log("timetabled links no route covers (over 400 m missing):");
   table(
     await q(
-      `select a,b,round(km,1) km,round(missing)::int missing_m from (select a,b,km,st_length(g)-${covered("l.g", false)} missing from tt_link l) z where missing>400 order by missing desc limit 70`,
+      `select a,b,round(km,1) km,round(missing)::int missing_m from (select a,b,km,st_length(g)-${covered("l.g", false)} missing from tt_link l where inside) z where missing>400 order by missing desc limit 70`,
     ),
   );
   console.log(
@@ -612,6 +637,6 @@ else if (cmd === "leads") {
   );
 } else
   console.log(
-    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | init CC gtfs-folder | export [--overwrite] | load [--discard]`,
+    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
   );
 await pool.end();

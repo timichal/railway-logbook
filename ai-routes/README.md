@@ -15,12 +15,13 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
 | `data/routes/parked/`               | Countries set aside: neither loaded nor exported                                |
 | `data/egtre/`, `data/gtfs/`         | The EGTRE wiki export, and the timetables                                       |
+| `data/areas/<area>.geojson`         | Borders of regions, for a country done in parts (OSM, from Nominatim)           |
 | `data/atlas/era.pdf`                | European Railway Atlas, M. G. Ball, October 2023                                |
 | `tools/`                            | See below                                                                       |
 
 `data/` is a repo of its own, the private [railway-logbook-data](https://github.com/timichal/railway-logbook-data), cloned here and ignored by this one: this repo is public, and EGTRE, the atlas and the timetables are other people's text and data.
 
-All work happens in the normal local database. Nothing goes to the server until the end. `railmap_prod` beside it is a full copy of the database as it was before, old routes and rides included, for comparing.
+All work happens in the normal local database. Nothing goes to the server until the end. `railmap_prod` beside it is a full copy of the database as it was before, old routes and rides included. **Never look at it while making routes**: regions without old routes have nothing to lean on. It is for checks during the approval, and only once the admin says so.
 
 **`pullRouteData`, `pullAllData` and `restoreRouteData` refuse to run on this database**, as they would replace the AI's work. It is told by the table `lab_sync`, which only `tools/lab` makes. The guard is on this branch alone: on `main` they still replace everything, so export before switching.
 
@@ -57,17 +58,18 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 
 ## Tools
 
-`tools/lab` without arguments lists its commands. `lab init <CC> ai-routes/data/gtfs/<name>` prepares a country (its timetable and track). `lab todo` lists what is still uncovered.
+`tools/lab` without arguments lists its commands. `lab init <CC> ai-routes/data/gtfs/<name>` prepares a country (its timetable and track). For one region of it, add the name of its border in `data/areas/`: `lab init PL ai-routes/data/gtfs/pl PL-20` (Podlaskie). `lab todo` lists what is still uncovered.
 `hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording.
 
-| Timetable             | Where from                                                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Estonia, `elron`      | https://eu-gtfs.remix.com/elron.zip                                                                                 |
-| Latvia, `vivi`        | https://vivi.lv/uploads/GTFS.zip                                                                                    |
-| Lithuania, `ltglink`  | https://jbb.ghsq.de/gtfs/lt-ltglink.gtfs.zip (community feed of LTG Link, to 18 February 2027)                      |
-| Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                        |
-| Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                        |
-| Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only |
+| Timetable             | Where from                                                                                                                                                                                                  |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Estonia, `elron`      | https://eu-gtfs.remix.com/elron.zip                                                                                                                                                                         |
+| Latvia, `vivi`        | https://vivi.lv/uploads/GTFS.zip                                                                                                                                                                            |
+| Lithuania, `ltglink`  | https://jbb.ghsq.de/gtfs/lt-ltglink.gtfs.zip (community feed of LTG Link, to 18 February 2027)                                                                                                              |
+| Poland, `pl`          | https://mkuran.pl/gtfs/polish_trains.zip (PKP PLK, every operator, the next 30 days only, so nothing seasonal). Leave out `shapes.txt` and the vehicle files. Routes ending in `_BUS` are replacement buses |
+| Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                |
+| Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                |
+| Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                         |
 
 ## Status
 
@@ -76,6 +78,7 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 | Estonia   | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                               |
 | Latvia    | 24 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                               |
 | Lithuania | 32 with the 2 made with Latvia, 1 hidden | Done, all approved. Trakiszki - Mockava is in `PL.json`                          |
+| Poland    | 24 with Trakiszki - Mockava              | Podlaskie (`PL-20`) is done, all approved. Next is Warmińsko-mazurskie           |
 | Portugal  | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test |
 
 A parked country comes back with `lab export`, moving its files from `data/routes/parked/` to `data/routes/`, then `lab load`. Check first that no file of the same name is there.
@@ -84,12 +87,12 @@ A parked country comes back with `lab export`, moving its files from `data/route
 
 ## Next steps
 
-1. **AI:** Poland, one voivodeship at a time, starting with **Podlaskie**, which connects by rail to Lithuania.
-   - `Trakiszki - Mockava` is done, in `data/routes/PL.json`. The route from Suwałki ends at the point where it starts, 23.207975,54.239461.
-   - To do before the first routes: a timetable of Poland in `data/gtfs/` (none yet), and a way to limit the work to a voivodeship (`lab init` and `lab todo` take a whole country).
+1. **AI:** Poland, one voivodeship at a time. Podlaskie is done, **Warmińsko-mazurskie** is next (agreed on 22 December 2026).
+   - Fetch its border into `data/areas/` and renew the timetable, which covers 30 days, then `lab init PL ai-routes/data/gtfs/pl <area>`.
+   - Lines crossing the border of Podlaskie were made whole, up to Tłuszcz, Siedlce, Ostrołęka and Ełk. The next lines start at those ends. `Olecko - Suwałki` is done, `Ełk - Olecko` is not: trains reverse at Olecko, and it ends where the other starts, 22.4947775,54.0340968. At Ełk the line from Białystok ends at 22.3631392,53.8243693.
    - EGTRE's three pages on Poland are in `data/egtre/pages/`.
 2. **AI:** then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Big countries go by region (decided on 22 December 2026).
-3. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines (they stay plain text in the AI note, starting with the date) and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne, Valčiūnai - Stasylos), February 2027 (electric trains in Estonia, Panevėžys - Anykščiai), May 2027 (Baloži, whose site was down, Ventspils, and Anykščiai - Rubikiai) and August 2027 (the September excursions in Lithuania).
+3. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines (they stay plain text in the AI note, starting with the date) and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne, Valčiūnai - Stasylos), February 2027 (electric trains in Estonia, Panevėžys - Anykščiai), May 2027 (Baloži, whose site was down, Ventspils, Anykščiai - Rubikiai, and in Podlaskie Waliły, Siemianówka, Topiło and Krusznik), June 2027 (Łomża) and August 2027 (the September excursions in Lithuania).
 4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
