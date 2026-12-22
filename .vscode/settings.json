@@ -1,4 +1,5 @@
 {
+  "git.scanRepositories": ["ai-routes/data"],
   "editor.defaultFormatter": "biomejs.biome",
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
