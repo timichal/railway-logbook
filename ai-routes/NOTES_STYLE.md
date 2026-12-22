@@ -17,7 +17,9 @@ What a traveller wants to know. One to three short sentences, in this order. Lea
 
 Say "as of 2026" for anything likely to change. A route with nothing to add beyond its tags gets only the frequency.
 
-An excursion route doesn't say "No regular trains", which is plain from its being one. When they ended, or are to come back, is worth saying: "The last regular trains ran in summer 2018".
+An excursion route doesn't say "No regular trains", which is plain from its being one. When they ended, or are to come back, is worth saying: "The last regular trains ran in summer 2018". Say when the excursions ran: "TurKol excursion trains ran in 2023 and 2026", never "seen in" or "found in", which is about the search and not the trains.
+
+A note that names an operator ("TurKol excursion trains") goes with a link to its website, in `link` and `link_name`.
 
 ## AI note
 
