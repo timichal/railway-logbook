@@ -114,8 +114,9 @@ function formatRouteMetadataBadges(
   properties: RouteFeatureProperties,
   /** Usage types are labelled per region — Japan calls them JR / non-JR lines. */
   regionId: RegionId,
+  withUnderRepair: boolean,
 ): string {
-  const badges = routeBadges(properties, regionId).map(
+  const badges = routeBadges(properties, regionId, { withUnderRepair }).map(
     ({ label, color, bgColor, dark }) =>
       `<span style="${BADGE_STYLE} background-color: ${bgColor}; background-color: light-dark(${bgColor}, ${dark.bgColor}); color: ${color}; color: light-dark(${color}, ${dark.color});">${escapeHtml(label)}</span>`,
   );
@@ -161,19 +162,29 @@ const LOADING_TITLE = `<h3 style="font-weight: 700; font-size: 1.05rem; margin: 
  * `linkRow` is off in the touch sheet, which carries a button in its place;
  * `linkHint` says how a mouse opens it where the map supports that. The "most
  * recent" row is the map owner's `ride`, where it names a journey: never on the
- * admin map, nor on an anonymous visitor's. `aiNote` comes from the admin map alone.
+ * admin map, nor on an anonymous visitor's. `aiNote` and
+ * `withUnderRepair` (the badge) come from the admin map alone.
  */
 export function formatRouteBody(
   tileProperties: FeatureProperties,
   details: RouteDetails | undefined,
   ride: RouteRide | undefined,
   regionId: RegionId,
-  { linkRow, linkHint, aiNote }: { linkRow: boolean; linkHint?: string; aiNote?: string },
+  {
+    linkRow,
+    linkHint,
+    aiNote,
+    withUnderRepair = false,
+  }: { linkRow: boolean; linkHint?: string; aiNote?: string; withUnderRepair?: boolean },
 ): string {
   // The details last: the text is theirs, whatever a tile still carries
   const properties: FeatureProperties = { ...tileProperties, ...details };
   let body = details ? formatRouteTitle(properties, regionId) : LOADING_TITLE;
-  body += formatRouteMetadataBadges(properties as unknown as RouteFeatureProperties, regionId);
+  body += formatRouteMetadataBadges(
+    properties as unknown as RouteFeatureProperties,
+    regionId,
+    withUnderRepair,
+  );
 
   if (properties.description) {
     body += `<div style="${POPUP_ROW_STYLE}"><b>Note:</b> ${escapeHtml(properties.description)}</div>`;

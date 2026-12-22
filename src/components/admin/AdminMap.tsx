@@ -87,8 +87,8 @@ function adminClosedFilter(
 
 /**
  * Apply the admin route paint (selected-route highlight + invalid-route grey,
- * violet for the ones flagged under repair, closed and hidden ones faded) to all three route
- * line layers at once. `line-dasharray` is left untouched, so the dotted/dashed styles baked
+ * violet for the ones flagged under repair, closed and hidden ones faded, but for those
+ * under repair) to all three route line layers at once. `line-dasharray` is left untouched, so the dotted/dashed styles baked
  * into the heritage/special factories survive.
  */
 function applyAdminRouteLinePaint(m: maplibregl.Map, selectedRouteId: number | null) {
@@ -118,9 +118,12 @@ function applyAdminRouteLinePaint(m: maplibregl.Map, selectedRouteId: number | n
   // Heritage dots' diameter equals the line width, so they use their own width.
   const heritageWidthExpression = getAdminRouteHeritageWidthExpression(trackIdNum);
 
-  // A hidden route is faded as a closed one is
+  // A hidden route is faded as a closed one is. Not one under repair, which usually is
+  // hidden too: its violet, faded, is lost on the blue of the parts under it.
   const statusOpacity: maplibregl.ExpressionSpecification = [
     "case",
+    ["==", ["get", "under_repair"], true],
+    OPACITIES.defaultRoute,
     ["==", ["get", "hidden"], true],
     OPACITIES.closedRoute,
     closedRouteOpacityExpression(OPACITIES.defaultRoute),

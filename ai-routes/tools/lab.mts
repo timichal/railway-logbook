@@ -11,6 +11,7 @@ const { coordinatesToWKT } = await import(R + "lib/coordinateUtils.ts");
 const { countriesAt } = await import(R + "lib/countryBoundaries.ts");
 const { lineLengthKmSql } = await import(R + "lib/lineLength.ts");
 const { AI_ENTRY } = await import(R + "lib/aiEntry.ts");
+const NO_TRACK = "track missing in OSM";
 const { exportRoutes, loadRoutes } = await import("./sync.mts");
 const { aiNote, checkNotes } = await import("./notes.mjs");
 type P = [number, number];
@@ -126,7 +127,11 @@ async function route(j: any) {
     s: any,
     e: any;
   for (let i = 1; i < p.length; i++) {
-    const x = await path(i === 1 ? p[0] : e.at, p[i], { back: j.intended_backtracking });
+    // A leg listed in "gaps" has no track on the map, though a detour would give it a path
+    const x =
+      j.under_repair && j.gaps?.includes(i)
+        ? null
+        : await path(i === 1 ? p[0] : e.at, p[i], { back: j.intended_backtracking });
     // Track broken in OSM: straight across the gap
     if (!x && j.under_repair) {
       const a = i === 1 ? { at: p[0], off: 0 } : e;
@@ -445,6 +450,24 @@ else if (cmd === "fork") {
     if (!j.sources.length || j.sources.some((x: any) => !x.ref || !x.says))
       throw new Error("each source needs ref and says");
     if (!j.usage_tags.length) throw new Error("no usage tag");
+    if (j.gaps) {
+      const legs = (j.via?.length ?? 0) + 1;
+      if (!j.under_repair) throw new Error("gaps are for a route with under_repair");
+      if (
+        !Array.isArray(j.gaps) ||
+        j.gaps.some((g: any) => !Number.isInteger(g) || g < 1 || g > legs)
+      )
+        throw new Error(`gaps are the numbers of legs, 1 to ${legs}`);
+    }
+    // Part of its line is made up: under repair for the recheck, hidden from the users
+    if (j.under_repair) {
+      j.hidden = true;
+      j.hidden_reason ??= NO_TRACK;
+      if (j.closed)
+        console.log(
+          "WARNING: a closed route can't be under repair: entered as hidden alone, as part of its line is made up",
+        );
+    }
     if (j.hidden && !j.hidden_reason) throw new Error("missing hidden_reason");
     if (j.link && !j.link_name) throw new Error("missing link_name");
     if (j.usage_type === 1 && !j.link)

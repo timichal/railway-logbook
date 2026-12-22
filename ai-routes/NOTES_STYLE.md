@@ -49,6 +49,7 @@ These get a route with a **Hidden** flag and a one-line reason, so the admin see
 - lines that run only on request, booking or charter
 - park, beach and museum railways under 1 km
 - uses that have ended, such as a finished diversion
+- lines under repair, whose track is missing in OSM, until it is there
 - lines closed for good before the timetable change of December 2026 (later ones are entered as closed, and shown)
 
 A railway of 1 km or more with published running days is shown, however few the days. An ordinary line used by one-off charters is no route at all, unless a public excursion runs there every year.

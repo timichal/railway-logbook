@@ -52,6 +52,8 @@ export interface RouteFeatureProperties extends RouteTitleProperties {
   closed_on?: string | null;
   /** Left off the public map (railway_routes.hidden): only in the admin map's tiles. */
   hidden?: boolean;
+  /** Its track is broken in OSM (railway_routes.under_repair). In every tile, but a badge on the admin map alone. */
+  under_repair?: boolean;
 }
 
 /**
@@ -112,6 +114,11 @@ const CLOSED_BADGE: BadgeColors = {
   dark: COLORS.badgesDark.closed,
 };
 
+const UNDER_REPAIR_BADGE: BadgeColors = {
+  ...COLORS.badges.underRepair,
+  dark: COLORS.badgesDark.underRepair,
+};
+
 /**
  * A closed route's badge text: "Closed", with the month where known ("Closed
  * 12/2024"). The day is stored, but a month is what a reader wants of it.
@@ -154,14 +161,23 @@ export function chainClosedBadge<
 
 /**
  * Every badge a route earns, in the order they are shown: hidden (the admin map's
- * alone), closed (before the rest, as it says the rest no longer holds), line class (unless branch, the unremarkable
+ * alone), under repair (the same, asked for with `withUnderRepair`, as the public
+ * tiles carry the flag too), closed (before the rest, as it says the rest no longer holds), line class (unless branch, the unremarkable
  * default), usage type, then one per usage tag. Usage types are labelled per
  * region — Japan calls them JR / non-JR lines.
  */
-export function routeBadges(properties: RouteFeatureProperties, regionId: RegionId): RouteBadge[] {
+export function routeBadges(
+  properties: RouteFeatureProperties,
+  regionId: RegionId,
+  { withUnderRepair = false }: { withUnderRepair?: boolean } = {},
+): RouteBadge[] {
   const badges: RouteBadge[] = [];
 
   if (properties.hidden === true) badges.push({ label: "Hidden", ...CLOSED_BADGE });
+
+  if (withUnderRepair && properties.under_repair === true) {
+    badges.push({ label: "Under repair", ...UNDER_REPAIR_BADGE });
+  }
 
   if (properties.closed === true) {
     badges.push({ label: closedLabel(properties.closed_on), ...CLOSED_BADGE });

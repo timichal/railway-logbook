@@ -26,8 +26,6 @@ export type AdminRouteSummary = {
   to_station: string;
   description: string | null;
   usage_type: UsageType;
-  /** In the list for its "Without usage tags" filter. */
-  usage_tags: string[];
   line_class: LineClass;
   is_valid: boolean;
   error_message: string | null;
@@ -46,6 +44,7 @@ export type AdminRouteSummary = {
 export type AdminRouteDetail = AdminRouteSummary & {
   /** The AI's note on the route it entered, never shown to users. Not editable. */
   ai_note: string | null;
+  usage_tags: string[];
   link: string | null;
   link_name: string | null;
   /** When a closed route's service ended (YYYY-MM-DD), where known. */
@@ -71,7 +70,7 @@ export type AdminRouteDetail = AdminRouteSummary & {
  */
 export async function adminRoutes(region: RegionId): Promise<AdminRouteSummary[]> {
   const result = await pool.query<AdminRouteSummary>(`
-    SELECT track_id, name, other_names, from_station, to_station, description, usage_type, usage_tags, line_class,
+    SELECT track_id, name, other_names, from_station, to_station, description, usage_type, line_class,
            is_valid, error_message, under_repair, closed, hidden, intended_backtracking, has_backtracking
     FROM railway_routes
     WHERE ${regionContainsSql(region, "starting_coordinate")}

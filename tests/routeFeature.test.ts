@@ -5,6 +5,8 @@ import {
   closedLabel,
   closedRowBadge,
   parseTextArray,
+  type RouteFeatureProperties,
+  routeBadges,
   routeLinkLabel,
   routeTitle,
 } from "@/lib/shared/map/routeFeature";
@@ -128,5 +130,31 @@ describe("chainClosedBadge", () => {
     assert.equal(chainClosedBadge([1, 3], routes)?.label, "Closed 12/2025");
     assert.equal(chainClosedBadge([1, 2], routes)?.label, "Partly closed");
     assert.equal(chainClosedBadge([2], routes), null);
+  });
+});
+
+describe("routeBadges", () => {
+  const labels = (
+    route: Partial<RouteFeatureProperties>,
+    options?: { withUnderRepair?: boolean },
+  ) =>
+    routeBadges(
+      { from_station: "A", to_station: "B", usage_type: 0, ...route },
+      "europe",
+      options,
+    ).map((badge) => badge.label);
+
+  test("tells an under-repair route only where asked, after Hidden", () => {
+    const route = { hidden: true, under_repair: true };
+    assert.deepEqual(labels(route, { withUnderRepair: true }).slice(0, 2), [
+      "Hidden",
+      "Under repair",
+    ]);
+    // The public tiles carry the flag, and the user maps say nothing of it
+    assert.equal(labels({ under_repair: true }).includes("Under repair"), false);
+    assert.equal(
+      labels({ under_repair: false }, { withUnderRepair: true }).includes("Under repair"),
+      false,
+    );
   });
 });

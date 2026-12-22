@@ -35,9 +35,9 @@ Use a search only where the site allows automated lookups (robots.txt and its te
 
 ## Track broken in OSM
 
-Some routes are right but can't be routed, because OSM is mid-works or missing a piece (Pivka - Ljubljana). Never take a detour to get a path, and never leave the route out.
+Some routes are right but can't be routed, because OSM is mid-works or missing a piece (Pivka - Ljubljana). Never take a detour to get a path, and never leave the route out: enter it hidden.
 
 - **The route already exists and is under repair:** leave its geometry and its flag. Propose only new notes, type or tags.
-- **New route:** enter it with `under_repair`, its line drawn from the pieces that can be routed and straight across the gap. The AI note says where the gap is: "Unsure: track missing in OSM between A and B".
+- **New route:** enter it with `under_repair`, its line drawn from the pieces that can be routed and straight across the gap. It is under repair, so that the admin finds it for the recheck, and hidden, so that no user sees a line that is partly made up. The AI note says where the gap is: "Unsure: track missing in OSM between A and B".
 - **Signs of it:** no path between two stations trains run between, or a path much longer than the railway's own length. Check the length against another source before believing a long one.
-- **Recheck:** after every map import, try the path again. Once it works, tell the admin to re-pick it.
+- **Recheck:** after every map import, try the path again. Once it works, tell the admin to re-pick it, and to untick Hidden.

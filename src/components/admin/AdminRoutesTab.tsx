@@ -21,7 +21,6 @@ import {
 import { isAiEntry } from "@/lib/aiEntry";
 import { useRegion } from "@/lib/regionContext";
 import { routeTitle } from "@/lib/shared/map/routeFeature";
-import type { Region } from "@/lib/shared/regions";
 import { foldForSearch } from "@/lib/shared/searchText";
 import type { RouteBounds } from "@/lib/shared/types";
 import { ConfirmDialog, useToast } from "@/lib/toast";
@@ -29,7 +28,7 @@ import { compareByEndpoints, compareText } from "@/lib/ui/adminListSort";
 import { useSingleFlight } from "@/lib/ui/useSingleFlight";
 
 type RouteFilterKey =
-  "invalid" | "underRepair" | "closed" | "hidden" | "unintendedBacktracking" | "withoutUsageTags";
+  "toApprove" | "invalid" | "underRepair" | "closed" | "hidden" | "unintendedBacktracking";
 
 interface RouteFilter {
   key: RouteFilterKey;
@@ -37,26 +36,35 @@ interface RouteFilter {
   predicate: (route: AdminRouteSummary) => boolean;
   /** Ticked filters sharing a group are OR'd; groups are AND'd. Defaults to the key. */
   group?: string;
-  /** Offered only in the regions this returns true for. */
-  onlyWhen?: (region: Region) => boolean;
 }
 
 const ROUTE_FILTERS: RouteFilter[] = [
-  // The two invalid filters split the failing routes between them: "invalid" is
-  // the plain worklist, "under repair" the ones parked pending OSM works. Ticking
-  // both is how you see every invalid route that still runs. A closed route is in
-  // neither: it is no longer recalculated, so there is nothing to fix.
+  // The three invalid filters split the failing routes between them: "to approve" is
+  // the AI's entries, whatever else they are marked as, "invalid" the plain worklist,
+  // "under repair" the ones parked pending OSM works. Ticking all three is how you see
+  // every invalid route that still runs. A closed route is in neither of the last two:
+  // it is no longer recalculated, so there is nothing to fix.
+  {
+    key: "toApprove",
+    label: "To approve",
+    predicate: isAiEntry,
+    group: "invalid",
+  },
   {
     key: "invalid",
     label: "Invalid",
     predicate: (route) =>
-      route.is_valid === false && route.under_repair !== true && route.closed !== true,
+      route.is_valid === false &&
+      route.under_repair !== true &&
+      route.closed !== true &&
+      !isAiEntry(route),
     group: "invalid",
   },
   {
     key: "underRepair",
     label: "Under repair",
-    predicate: (route) => route.is_valid === false && route.under_repair === true,
+    predicate: (route) =>
+      route.is_valid === false && route.under_repair === true && !isAiEntry(route),
     group: "invalid",
   },
   {
@@ -64,7 +72,7 @@ const ROUTE_FILTERS: RouteFilter[] = [
     label: "Closed",
     predicate: (route) => route.closed === true,
   },
-  // The AI entries proposed as hidden are here too, and in "Invalid" until approved
+  // The AI entries proposed as hidden are here too, and in "To approve" until approved
   {
     key: "hidden",
     label: "Hidden",
@@ -82,15 +90,6 @@ const ROUTE_FILTERS: RouteFilter[] = [
       route.is_valid !== false &&
       route.closed !== true &&
       !route.hidden,
-  },
-  // The worklist of routes stored before a tag was required (`routeUsageTags`):
-  // none of them can have an edit saved until one is added. Only where the region
-  // requires one.
-  {
-    key: "withoutUsageTags",
-    label: "Without usage tags",
-    predicate: (route) => route.usage_tags.length === 0,
-    onlyWhen: (region) => region.requiresUsageTags,
   },
 ];
 
@@ -164,19 +163,6 @@ export default function AdminRoutesTab({
   const [listLoading, setListLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [checkedFilters, setCheckedFilters] = useState<ReadonlySet<RouteFilterKey>>(new Set());
-  const regionFilters = useMemo(
-    () => ROUTE_FILTERS.filter((filter) => filter.onlyWhen?.(region) ?? true),
-    [region],
-  );
-  // A region switch unticks the filters the new region doesn't offer, so none is
-  // left applying unseen or comes back on return.
-  const [filtersRegionId, setFiltersRegionId] = useState(regionId);
-  if (filtersRegionId !== regionId) {
-    setFiltersRegionId(regionId);
-    setCheckedFilters(
-      (prev) => new Set(regionFilters.filter((f) => prev.has(f.key)).map((f) => f.key)),
-    );
-  }
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [markInvalidConfirmOpen, setMarkInvalidConfirmOpen] = useState(false);
   const [editForm, setEditForm] = useState<EditRouteData | null>(null);
@@ -251,7 +237,7 @@ export default function AdminRoutesTab({
 
   const filteredRoutes = useMemo(() => {
     const groups = new Map<string, RouteFilter["predicate"][]>();
-    for (const filter of regionFilters) {
+    for (const filter of ROUTE_FILTERS) {
       if (!checkedFilters.has(filter.key)) continue;
       const group = filter.group ?? filter.key;
       groups.set(group, [...(groups.get(group) ?? []), filter.predicate]);
@@ -269,7 +255,7 @@ export default function AdminRoutesTab({
     }
 
     return filtered;
-  }, [orderedRoutes, searchKeys, searchQuery, checkedFilters, regionFilters]);
+  }, [orderedRoutes, searchKeys, searchQuery, checkedFilters]);
 
   // Back to page 1 on a new search, filter or region
   const paged = usePagedList(
@@ -280,10 +266,10 @@ export default function AdminRoutesTab({
   );
 
   const filterCounts = useMemo(
-    () => regionFilters.map((filter) => routes.filter(filter.predicate).length),
-    [regionFilters, routes],
+    () => ROUTE_FILTERS.map((filter) => routes.filter(filter.predicate).length),
+    [routes],
   );
-  const filterOptions = regionFilters.map((filter, i) => ({
+  const filterOptions = ROUTE_FILTERS.map((filter, i) => ({
     key: filter.key,
     label: filter.label,
     count: filterCounts[i],

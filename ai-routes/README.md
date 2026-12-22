@@ -48,13 +48,23 @@ Work on one computer at a time: a load replaces what is in the database. It also
 
 ## Reviewing
 
-An AI route is invalid with the reason "AI entry" and grey on the admin map. Clicking it opens the review panel. **Approve** saves the edits and makes it valid.
+An AI route is invalid with the reason "AI entry" and grey on the admin map. The "To approve" filter of the routes list shows them all. Clicking it opens the review panel. **Approve** saves the edits and makes it valid.
 
 - The **AI note** says why the route is entered as it is, with its sources. It is for reading only: what the admin wants to note goes on the map, as an admin note.
 - A route the AI proposes to hide has "Hidden from the public map" ticked, and the button says "Approve as hidden".
-- A route whose track is broken in OSM is approved as under repair, and re-picked once OSM is fixed.
+- A route whose track is missing in OSM is entered as under repair and hidden, on a line drawn across the gap: under repair to be found for the recheck, hidden so that users don't see it. Once OSM has the track, re-pick it and untick Hidden.
 
 Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from the admin's feedback".
+
+## Your call
+
+The questions only the admin can answer. "Your call?" or "what's left for me?" in a session means this list: answer with it alone, after checking it against the database.
+
+- **On it:** a route or a gap where the AI had to choose and the admin may know better. What a source can settle is not a question for the admin: look it up first. One line each: the route by From - To, what was chosen, and the question.
+- **Not on it:** routes that merely wait for approval, routes under repair (approve them as such), and anything settled.
+- The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. An answer that applies elsewhere goes into `BRIEF.md`.
+
+**Open now:** nothing.
 
 ## Tools
 
@@ -73,13 +83,13 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 
 ## Status
 
-| Country   | Routes                                   |                                                                                  |
-| --------- | ---------------------------------------- | -------------------------------------------------------------------------------- |
-| Estonia   | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                               |
-| Latvia    | 24 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                               |
-| Lithuania | 32 with the 2 made with Latvia, 1 hidden | Done, all approved. Trakiszki - Mockava is in `PL.json`                          |
-| Poland    | 47 with Trakiszki - Mockava              | Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`) approved. Next is Pomorskie   |
-| Portugal  | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test |
+| Country   | Routes                                   |                                                                                                              |
+| --------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Estonia   | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                                                           |
+| Latvia    | 24 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                                                           |
+| Lithuania | 32 with the 2 made with Latvia, 1 hidden | Done, all approved. Trakiszki - Mockava is in `PL.json`                                                      |
+| Poland    | 110 with Trakiszki - Mockava             | Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`), Pomorskie (`PL-22`) approved. Next is Zachodniopomorskie |
+| Portugal  | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test                             |
 
 A parked country comes back with `lab export`, moving its files from `data/routes/parked/` to `data/routes/`, then `lab load`. Check first that no file of the same name is there.
 
@@ -87,14 +97,13 @@ A parked country comes back with `lab export`, moving its files from `data/route
 
 ## Next steps
 
-1. **AI:** Poland, one voivodeship at a time. Podlaskie and Warmińsko-mazurskie are done, **Pomorskie** is next (agreed on 22 December 2026).
+1. **AI:** Poland, one voivodeship at a time. Podlaskie, Warmińsko-mazurskie and Pomorskie are done, **Zachodniopomorskie** (`PL-32`) is next (agreed on 22 December 2026).
    - Fetch its border into `data/areas/` and renew the timetable, which covers 30 days, then `lab init PL ai-routes/data/gtfs/pl <area>`.
-   - Lines crossing a border were made whole, and the next lines start at their ends. From Podlaskie: Tłuszcz, Siedlce and Ostrołęka. From Warmińsko-mazurskie: Malbork (the Elbląg line on track 2, the Iława line on track 6), Jabłonowo Pomorskie, Nasielsk and Ostrołęka.
-   - Warmińsko-mazurskie had no search of OSM for heritage and miniature railways, as Overpass was overloaded on 22 December 2026. Run it and `lab leads` with the next voivodeship.
+   - Lines crossing a border were made whole, and the next lines start at their ends. From Podlaskie: Tłuszcz, Siedlce and Ostrołęka. From Warmińsko-mazurskie: Malbork (the Elbląg line on track 2, the Iława line on track 6), Jabłonowo Pomorskie, Nasielsk and Ostrołęka. From Pomorskie: Sławno, Szczecinek, Piła Główna, Nakło nad Notecią, Wierzchucin, Laskowice Pomorskie and Grudziądz. Laskowice Pomorskie - Wierzchucin (reopened on 13 December 2026) is left for Kujawsko-pomorskie.
    - TurKol (turkol.pl) sells tickets for excursion trains over lines without other passenger trains. Look through its trips of the last years for every voivodeship.
    - EGTRE's three pages on Poland are in `data/egtre/pages/`.
 2. **AI:** then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Big countries go by region (decided on 22 December 2026).
-3. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines (they stay plain text in the AI note, starting with the date) and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne, Valčiūnai - Stasylos), February 2027 (electric trains in Estonia, Panevėžys - Anykščiai), May 2027 (Baloži, whose site was down, Ventspils, Anykščiai - Rubikiai, and in Podlaskie Waliły, Siemianówka, Topiło and Krusznik), April 2027 (Szymany Lotnisko), May 2027 (Sypitki and the TurKol trips to Braniewo and Skandawa), June 2027 (Łomża, and regular trains to Mrągowo) and August 2027 (the September excursions in Lithuania).
+3. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines (they stay plain text in the AI note, starting with the date) and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne, Valčiūnai - Stasylos), February 2027 (electric trains in Estonia, Panevėžys - Anykščiai), May 2027 (Baloži, whose site was down, Ventspils, Anykščiai - Rubikiai, and in Podlaskie Waliły, Siemianówka, Topiło and Krusznik, and in Pomorskie the narrow-gauge railways and every TurKol trip), April 2027 (Szymany Lotnisko), May 2027 (Sypitki and the TurKol trips to Braniewo and Skandawa), June 2027 (Łomża, regular trains to Mrągowo, and in Pomorskie the works at Łeba and between Somonino and Rębiechowo, and the direct line at Kartuzy) August 2027 (the September excursions in Lithuania), October 2027 (the cemetery trains in Nowy Dwór Gdański) and December 2027 (Kościerzyna - Somonino and Chojnice - Kościerzyna). April 2027 also has the trains to the stadium in Gdańsk.
 4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.

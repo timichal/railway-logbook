@@ -23,10 +23,14 @@ Work on one route after another, never many at once. You produce the complete se
 - **Excursions seen in a few past years** and not announced for the next: Special with the tag Excursions alone, and the user note says how often they ran (Hajnówka - Siemianówka).
 - **Short routes between city junctions** are fine (Lisbon).
 - **Closed or hidden:** "closed" is for lines closed for good from the timetable change of December 2026 on, so that people can log them (Krāslava - Indra). A line closed earlier is hidden, one whose trains were replaced by taxis or buses for good included (Oliveira de Azeméis - Sernada do Vouga).
+- **Lines that run side by side after their tracks divide split where the ways part**, at the station next to that point, not where the tracks divide: the freight line past Tczew leaves at Miłobądz, though its own tracks begin at Pszczółki.
+- **Lines that meet at a junction end at one point.** After moving an end, check that the other routes there still meet it (Tczew Suchostrzygi: the freight line stopped 20 m short of the Starogard line).
+- **Tracks beside a line that has a route get none of their own**, even where some trains use them alone and have their own platforms or terminus there (the SKM tracks Gdańsk Główny - Gdańsk Śródmieście): an `explain` note.
+- **Excursions into a port or a yard** by ways that are not published: one route to the junction where the tracks spread, and the user note says "to various points in the port area" (Gdańsk Port Północny [junction]).
 - **At a junction every line splits**, not just the one that branches off (Ventspils: the museum circle and the line to Kalns).
 - **Several tracks on essentially the same way are one route**, such as one north and one south of a depot (Vagonu parks). Say so in the AI note.
 - **Missing dates for next year:** a line that ran this year is assumed to run next year unless something says otherwise, also where its site is down or its timetable ends early, as the Baltic ones do. Say so under "Unsure" and set a "Recheck".
-- **Unclear cases:** decide, say what is unclear under "Unsure", and list them in the report. The admin answers, and the answer goes here if it applies elsewhere.
+- **Unclear cases:** decide, say what is unclear under "Unsure", and put those the admin could settle under "Your call" in `README.md`. The admin answers, and the answer goes here if it applies elsewhere.
 
 ## Usage type, decided in this order
 
@@ -36,7 +40,8 @@ Work on one route after another, never many at once. You produce the complete se
 
 ## Usage tags (at least one)
 
-Daily, Weekdays, Weekends, Daily except Sundays, Daily except Saturdays, Sundays, Twice a week, Limited service, Daily in summer, Regularly in summer, Summer weekends, Summer Sundays, Summer Saturdays, A few times a year, Once a year, Excursions, Diversions, Night trains only, Long-distance trains, Regional trains.
+Daily, Weekdays, Weekends, Daily except Sundays, Daily except Saturdays, Sundays, Twice a week, Limited service, Daily in summer, Regularly in summer, Summer weekends, Summer Sundays, Summer Saturdays, A few times a year, Once a year, Event, Excursions, Diversions, Night trains only, Long-distance trains, Regional trains.
+"Event" is for trains that run only for matches, concerts and the like (Gdańsk Główny - Gdańsk Stadion Expo).
 "Limited service" is for a pattern too complicated for a tag, explained in the user note: Panevėžys - Anykščiai has a dozen single dates a year and daily trains for four weeks at Christmas.
 New tag only where every listed one would be slightly wrong, the service is of a kind likely on several routes across Europe, and a word in the note would not do. Report each new tag.
 Judge by all trains over the stretch across a whole year. Long-distance/Regional trains are for a pair of parallel lines used by different trains.
@@ -44,12 +49,12 @@ Out of scope: metros, trams, funiculars, freight-only track. Mention light rail 
 
 ## Hidden routes
 
-Add these with "hidden": true and "hidden_reason": "<short reason>" in the JSON: lines that run only on request, booking or charter; park, beach and museum railways under 1 km in total; uses that have ended. A railway of 1 km or more with published running days is shown. An ordinary line used by one-off charters is no route, unless a public excursion runs there every year.
+Add these with "hidden": true and "hidden_reason": "<short reason>" in the JSON: lines that run only on request, booking or charter; park, beach and museum railways under 1 km in total; uses that have ended; lines under repair, whose track is missing in OSM. A railway of 1 km or more with published running days is shown. An ordinary line used by one-off charters is no route, unless a public excursion runs there every year.
 
 ## Lines interrupted by works or damage
 
-Add the route with its normal type and tags, say "Replaced by buses until <date>" in the user note, and give that date under "Recheck". With no return date, confidence is "low" and the report lists it for the admin. A line closed for good since the timetable change of December 2026: add it with "closed": true and "closed_on". One closed before that is hidden where it gets a route; long after the last train a note (`explain`) is enough.
-Track broken in OSM: see DECIDING_USAGE.md. With "under_repair": true, `add` draws a straight line where there is no path between two of the points.
+Add the route with its normal type and tags, say "Replaced by buses until <date>" in the user note, and give that date under "Recheck". With no return date, confidence is "low". A line closed for good since the timetable change of December 2026: add it with "closed": true and "closed_on". One closed before that is hidden where it gets a route; long after the last train a note (`explain`) is enough.
+Track missing in OSM: see DECIDING_USAGE.md. With "under_repair": true, `add` draws a straight line where there is no path between two of the points, and enters the route hidden as well. Where a detour would give a path, list the legs without track in "gaps": [1, 2] (leg 1 runs from the start to the first via point).
 
 ## Procedure: every step is mandatory, in this order
 
@@ -63,6 +68,7 @@ Track broken in OSM: see DECIDING_USAGE.md. With "under_repair": true, `add` dra
 6. **Leftover track.** Run `todo`. Every timetabled link and track cluster listed ends as a route or an `explain` note. Notes follow the line of the track; say what it is, when passenger trains ended, and whether you searched for it by name or merely found nothing. Yards, ports and sidings can share one honest wording.
 7. **Contradictions.** The operator beats EGTRE, newer beats older; say so in the AI note. Trains in a timetable may be replacement buses. A single source for something unusual means confidence "low".
    Try two differently worded searches, one in the local language, before concluding a service does not exist. If a site refuses automated reading, don't work round it: use search results or another source, and say so.
+8. **Report.** Start with "Your call" from `README.md`, brought up to date: the questions for the admin, one line each. Then what was added, in brief.
 
 ## Tool: ai-routes/tools/lab
 

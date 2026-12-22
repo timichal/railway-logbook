@@ -205,6 +205,8 @@ export const COLORS = {
     usageTag: { color: "#166534", bgColor: "#dcfce7" },
     // A closed route: grey, as the line no longer runs
     closed: { color: "#374151", bgColor: "#e5e7eb" },
+    // The violet the admin map draws these routes in
+    underRepair: { color: "#5b21b6", bgColor: "#ede9fe" },
   },
   /**
    * The same badges on a dark popup: a deep fill with light text, the dark-mode
@@ -217,6 +219,7 @@ export const COLORS = {
     main: { color: "#dbeafe", bgColor: "#1e40af" },
     usageTag: { color: "#bbf7d0", bgColor: "#14532d" },
     closed: { color: "#e5e7eb", bgColor: "#374151" },
+    underRepair: { color: "#ddd6fe", bgColor: "#4c1d95" },
   },
 } as const;
 

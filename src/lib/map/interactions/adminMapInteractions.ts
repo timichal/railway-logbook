@@ -167,6 +167,7 @@ export function setupAdminMapInteractions(
     formatRouteBody(properties, routeDetails(Number(feature.id), region), undefined, region, {
       linkRow: true,
       aiNote: aiNotesRef.current.get(Number(feature.id)),
+      withUnderRepair: true,
     });
   hover.layer(ROUTE_CLICK_LAYER_ID, { buildBody: buildRouteBody });
 

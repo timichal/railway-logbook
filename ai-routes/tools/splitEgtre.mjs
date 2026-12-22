@@ -1,8 +1,9 @@
 // node ai-routes/tools/splitEgtre.mjs: splits every MediaWiki export (*.xml) in ai-routes/data/egtre into pages/<title>.wiki and
 // writes index.tsv. A page in several exports is taken from its newest revision.
 import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 
-const dir = new URL("../data/egtre/", import.meta.url).pathname;
+const dir = fileURLToPath(new URL("../data/egtre/", import.meta.url));
 const un = (s) =>
   s
     .replace(/&lt;/g, "<")
