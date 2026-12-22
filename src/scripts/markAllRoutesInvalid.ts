@@ -8,8 +8,10 @@
  * This script sets is_valid=false and error_message='Route recheck'
  * for all routes in the database, except the closed ones: recalculation passes
  * those by (their geometry is frozen), so nothing would ever mark them valid again.
+ * The AI's entries still waiting for approval keep their own mark (`AI_ENTRY`).
  */
 
+import { AI_ENTRY } from "../lib/aiEntry";
 import pool from "../lib/db";
 
 async function markAllRoutesInvalid() {
@@ -19,14 +21,18 @@ async function markAllRoutesInvalid() {
     console.log("Marking all routes as invalid for rechecking...");
     console.log("=====================================\n");
 
-    const result = await client.query(`
+    const result = await client.query(
+      `
       UPDATE railway_routes
       SET is_valid = FALSE,
           error_message = 'Route recheck'
       WHERE NOT closed
         AND (is_valid = TRUE OR error_message IS NULL OR error_message != 'Route recheck')
+        AND (is_valid OR error_message IS DISTINCT FROM $1)
       RETURNING track_id, from_station, to_station;
-    `);
+    `,
+      [AI_ENTRY],
+    );
 
     console.log(`✓ Marked ${result.rowCount} routes as invalid\n`);
 

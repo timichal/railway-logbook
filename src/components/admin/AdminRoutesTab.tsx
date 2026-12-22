@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import AdminList, { usePagedList } from "@/components/admin/AdminList";
+import AiEntryForm from "@/components/admin/AiEntryForm";
 import RouteEditForm, { type RouteEditAction } from "@/components/admin/RouteEditForm";
 import { type EditRouteData, NO_ROUTE_SUGGESTIONS } from "@/components/admin/RouteMetadataFields";
 import { actionErrorMessage, unwrap } from "@/lib/actionResult";
@@ -9,6 +10,7 @@ import { fetchAdminRoutes } from "@/lib/adminReads";
 import {
   type AdminRouteDetail,
   type AdminRouteSummary,
+  approveAiEntry,
   deleteRailwayRoute,
   duplicateRailwayRoute,
   markRouteInvalid,
@@ -16,6 +18,7 @@ import {
   setRouteUnderRepair,
   updateRailwayRoute,
 } from "@/lib/adminRouteActions";
+import { isAiEntry } from "@/lib/aiEntry";
 import { useRegion } from "@/lib/regionContext";
 import { routeTitle } from "@/lib/shared/map/routeFeature";
 import type { Region } from "@/lib/shared/regions";
@@ -26,7 +29,7 @@ import { compareByEndpoints, compareText } from "@/lib/ui/adminListSort";
 import { useSingleFlight } from "@/lib/ui/useSingleFlight";
 
 type RouteFilterKey =
-  "invalid" | "underRepair" | "closed" | "unintendedBacktracking" | "withoutUsageTags";
+  "invalid" | "underRepair" | "closed" | "hidden" | "unintendedBacktracking" | "withoutUsageTags";
 
 interface RouteFilter {
   key: RouteFilterKey;
@@ -60,6 +63,12 @@ const ROUTE_FILTERS: RouteFilter[] = [
     key: "closed",
     label: "Closed",
     predicate: (route) => route.closed === true,
+  },
+  // The AI entries proposed as hidden are here too, and in "Invalid" until approved
+  {
+    key: "hidden",
+    label: "Hidden",
+    predicate: (route) => route.hidden,
   },
   // Invalid and closed routes are left out: their has_backtracking flag is left
   // over from whenever they last recalculated. Same set as `showBacktracking`.
@@ -100,6 +109,7 @@ function editFormFromRoute(route: AdminRouteDetail): EditRouteData {
     intended_backtracking: route.intended_backtracking,
     closed: route.closed,
     closed_on: route.closed_on ?? "",
+    hidden: route.hidden,
   };
 }
 
@@ -308,6 +318,79 @@ export default function AdminRoutesTab({
     return onRouteStored(route);
   };
 
+  const saveForm = async (trackId: number, form: EditRouteData) =>
+    unwrap(
+      await updateRailwayRoute(
+        trackId,
+        form.name.trim() || null,
+        form.other_names,
+        form.from_station.trim(),
+        form.to_station.trim(),
+        form.description || null,
+        form.usage_type,
+        form.usage_tags,
+        form.link || null,
+        form.link_name || null,
+        form.line_class,
+        form.intended_backtracking,
+        form.closed,
+        form.closed_on || null,
+        form.hidden,
+      ),
+    );
+
+  // Saves what is in the form, then approves. A refused approval (the track has
+  // changed) leaves the entry selected with its edits saved. An approved one is
+  // unselected, which brings the list back and leaves the map to the next click.
+  const handleApprove = (underRepair: boolean) => {
+    if (!selectedRoute || !editForm) return;
+    const trackId = selectedRoute.track_id;
+    const form = editForm;
+
+    run(
+      "approve route",
+      async () => {
+        storeRoute(await saveForm(trackId, form));
+        onSuggestionsChanged?.();
+        let route: AdminRouteDetail;
+        try {
+          route = unwrap(await approveAiEntry(trackId, underRepair));
+        } finally {
+          // Refused or not, the map has the saved edits to show
+          onRoutesChanged();
+        }
+        storeRoute(route);
+        if (currentRef.current.selectedRouteId === trackId) onRouteSelect?.(null);
+        showSuccess(
+          underRepair
+            ? `${routeLabel(route)} approved as under repair.`
+            : `${routeLabel(route)} approved${route.hidden ? " as hidden" : ""}.`,
+        );
+      },
+      { action: underRepair ? "approveUnderRepair" : "approve", trackId },
+    );
+  };
+
+  // A re-pick makes the entry valid, and so public: what is in the form (Hidden, above
+  // all) is saved first, since the form is gone once the New Route tab opens.
+  const handleEditEntryGeometry = () => {
+    if (!selectedRoute || !editForm) return;
+    const trackId = selectedRoute.track_id;
+    const form = editForm;
+
+    run(
+      "save route",
+      async () => {
+        const route = await saveForm(trackId, form);
+        storeRoute(route);
+        onSuggestionsChanged?.();
+        onRoutesChanged();
+        if (currentRef.current.selectedRouteId === trackId) onEditGeometry(route);
+      },
+      { action: "save", trackId },
+    );
+  };
+
   const handleSaveRoute = () => {
     if (!selectedRoute || !editForm) return;
     const trackId = selectedRoute.track_id;
@@ -316,24 +399,7 @@ export default function AdminRoutesTab({
     run(
       "update route",
       async () => {
-        const route = unwrap(
-          await updateRailwayRoute(
-            trackId,
-            form.name.trim() || null,
-            form.other_names,
-            form.from_station.trim(),
-            form.to_station.trim(),
-            form.description || null,
-            form.usage_type,
-            form.usage_tags,
-            form.link || null,
-            form.link_name || null,
-            form.line_class,
-            form.intended_backtracking,
-            form.closed,
-            form.closed_on || null,
-          ),
-        );
+        const route = await saveForm(trackId, form);
         // The form shows what the server stored (trimmed, names deduplicated),
         // unless another route was selected meanwhile, with a form of its own,
         // or the admin typed on while it saved: the fields stay editable, and
@@ -443,6 +509,10 @@ export default function AdminRoutesTab({
     onRouteSelect?.(null);
   };
 
+  const aiEntry = selectedRoute && isAiEntry(selectedRoute) ? selectedRoute : null;
+  const formDisabled = busy || listLoading;
+  const busyAction = running && running.trackId === selectedRoute?.track_id ? running.action : null;
+
   return (
     <>
       <ConfirmDialog
@@ -477,7 +547,28 @@ It is no longer recalculated, and becomes valid again only by re-picking its geo
         onCancel={() => setMarkInvalidConfirmOpen(false)}
       />
 
-      <div className="h-full flex">
+      {aiEntry && editForm && (
+        <div className="h-full flex">
+          <AiEntryForm
+            key={aiEntry.track_id}
+            route={aiEntry}
+            form={editForm}
+            disabled={formDisabled}
+            busyAction={busyAction}
+            suggestions={suggestions}
+            onFormChange={setEditForm}
+            onApprove={handleApprove}
+            onSave={handleSaveRoute}
+            onDuplicate={handleDuplicateRoute}
+            onDelete={handleDeleteRoute}
+            onEditGeometry={handleEditEntryGeometry}
+            onUnselect={handleUnselect}
+          />
+        </div>
+      )}
+
+      {/* Hidden rather than unmounted under an AI entry, so the list keeps its place */}
+      <div className={aiEntry ? "hidden" : "h-full flex"}>
         <AdminList
           toolbar={toolbar}
           filters={filterOptions}
@@ -513,10 +604,8 @@ It is no longer recalculated, and becomes valid again only by re-picking its geo
           // With no route loaded the form has no buttons, and only that load matters.
           // The list loading keeps them disabled too: a write patched into the list
           // would be overwritten by the older rows it brings.
-          isLoading={selectedRoute ? busy || listLoading : selectedRouteLoading}
-          busyAction={
-            running && running.trackId === selectedRoute?.track_id ? running.action : null
-          }
+          isLoading={selectedRoute ? formDisabled : selectedRouteLoading}
+          busyAction={busyAction}
           suggestions={suggestions}
           onEditFormChange={setEditForm}
           onSave={handleSaveRoute}

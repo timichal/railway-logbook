@@ -94,6 +94,7 @@ async function progressFor(
     FROM railway_routes rr
     LEFT JOIN (${FULLY_RIDDEN_TRACK_IDS}) done ON done.track_id = rr.track_id
     WHERE rr.length_km IS NOT NULL
+      AND rr.is_public
       AND NOT rr.closed
       AND ${ordinaryUsageSql(region, "rr.usage_type", shownUsageTypes)}
       AND ${regionContainsSql(region, "rr.starting_coordinate")}
@@ -164,6 +165,7 @@ async function progressByCountryFor(
        FROM railway_routes rr
        LEFT JOIN (${FULLY_RIDDEN_TRACK_IDS}) done ON done.track_id = rr.track_id
        WHERE ${ordinaryUsageSql(region, "rr.usage_type")}
+         AND rr.is_public
          AND NOT rr.closed
          AND rr.length_km IS NOT NULL
          AND ${regionContainsSql(region, "rr.starting_coordinate")}
@@ -302,14 +304,18 @@ export function parseCoveredStretches(rows: CoveredStretchRow[]): CoveredStretch
   return stretches;
 }
 
-/** Resolve covered fraction ranges into drawable geometry (see coveredStretchesSql). */
+/**
+ * Resolve covered fraction ranges into drawable geometry (see coveredStretchesSql),
+ * for the maps' overlays. Only on public routes: the tile draws no line under the others.
+ */
 export async function buildCoveredStretches(ranges: CoveredRange[]): Promise<CoveredStretch[]> {
   if (ranges.length === 0) return [];
 
   const result = await pool.query<CoveredStretchRow>(
-    coveredStretchesSql(
+    `${coveredStretchesSql(
       "unnest($1::int[], $2::float8[], $3::float8[]) AS t(track_id, covered_start, covered_end)",
-    ),
+    )}
+    WHERE rr.is_public`,
     [
       ranges.map((r) => r.track_id),
       ranges.map((r) => r.covered_start),

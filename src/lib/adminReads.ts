@@ -7,11 +7,21 @@
  * A refusal is thrown as an `ActionError` (`fetchJson.ts`).
  */
 
-import type { AdminRouteDetail, AdminRouteSummary, RouteSuggestions } from "./adminRouteQueries";
+import type {
+  AdminRouteDetail,
+  AdminRouteSummary,
+  RouteAiNote,
+  RouteSuggestions,
+} from "./adminRouteQueries";
 import type { AdminScenicLine } from "./adminScenicLineQueries";
 import { getNoStore } from "./fetchJson";
 import type { RegionId } from "./shared/regions";
-import type { AdminNote, GeoJSONFeatureCollection, MapSearchResults } from "./shared/types";
+import type {
+  AdminNote,
+  GeoJSONFeatureCollection,
+  MapSearchResults,
+  RouteDetails,
+} from "./shared/types";
 
 function getAdmin<T>(path: string, params: Record<string, string | undefined> = {}): Promise<T> {
   return getNoStore(`/api/admin/${path}`, params);
@@ -28,6 +38,16 @@ export function fetchAdminRoute(trackId: number): Promise<AdminRouteDetail> {
 /** Partial rides logged on the route, by every user (`partialRideCount`). */
 export function fetchPartialRideCount(trackId: number): Promise<number> {
   return getAdmin(`routes/${trackId}/partial-rides`);
+}
+
+/** The routes' AI notes, for the map's popups (`routeAiNotes`). */
+export function fetchRouteAiNotes(region: RegionId): Promise<RouteAiNote[]> {
+  return getAdmin("routes/ai-notes", { region });
+}
+
+/** The details of the routes that aren't public (`nonPublicRouteDetails`). */
+export function fetchHiddenRouteDetails(region: RegionId): Promise<RouteDetails[]> {
+  return getAdmin("routes/hidden-details", { region });
 }
 
 export function fetchRouteEndpoints(region: RegionId): Promise<GeoJSONFeatureCollection> {

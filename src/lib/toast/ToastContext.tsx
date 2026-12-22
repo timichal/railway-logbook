@@ -16,6 +16,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     setToasts((prev) => prev.filter((toast) => toast.id !== id));
   }, []);
 
+  const dismissSuccess = useCallback(() => {
+    setToasts((prev) =>
+      prev.some((toast) => toast.type === "success")
+        ? prev.filter((toast) => toast.type !== "success")
+        : prev,
+    );
+  }, []);
+
   const showToast = useCallback(
     (message: string, type: ToastType = "info", duration: number = 5000) => {
       const id = `toast-${nextIdRef.current++}`;
@@ -93,6 +101,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     showWarning,
     showInfo,
     removeToast,
+    dismissSuccess,
     showConfirm,
   };
 

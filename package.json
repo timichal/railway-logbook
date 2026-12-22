@@ -21,6 +21,7 @@
     "backupRouteData": "tsx src/scripts/serverData.ts backup",
     "pullRouteData": "tsx src/scripts/serverData.ts pull-routes",
     "pullAllData": "tsx src/scripts/serverData.ts pull-all",
+    "pullMapData": "tsx src/scripts/serverData.ts pull-map && npm run verifyRouteData",
     "restoreRouteData": "tsx src/scripts/serverData.ts restore",
     "applyVectorTiles": "tsx src/scripts/applyVectorTiles.ts",
     "markAllRoutesInvalid": "tsx src/scripts/markAllRoutesInvalid.ts",

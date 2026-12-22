@@ -29,5 +29,7 @@ export interface ToastContextValue {
   showWarning: (message: string, duration?: number) => void;
   showInfo: (message: string, duration?: number) => void;
   removeToast: (id: string) => void;
+  /** Closes the success toasts still up; an error stays until read. */
+  dismissSuccess: () => void;
   showConfirm: (options: ConfirmDialogOptions) => void;
 }

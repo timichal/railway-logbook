@@ -161,14 +161,14 @@ const LOADING_TITLE = `<h3 style="font-weight: 700; font-size: 1.05rem; margin: 
  * `linkRow` is off in the touch sheet, which carries a button in its place;
  * `linkHint` says how a mouse opens it where the map supports that. The "most
  * recent" row is the map owner's `ride`, where it names a journey: never on the
- * admin map, nor on an anonymous visitor's.
+ * admin map, nor on an anonymous visitor's. `aiNote` comes from the admin map alone.
  */
 export function formatRouteBody(
   tileProperties: FeatureProperties,
   details: RouteDetails | undefined,
   ride: RouteRide | undefined,
   regionId: RegionId,
-  { linkRow, linkHint }: { linkRow: boolean; linkHint?: string },
+  { linkRow, linkHint, aiNote }: { linkRow: boolean; linkHint?: string; aiNote?: string },
 ): string {
   // The details last: the text is theirs, whatever a tile still carries
   const properties: FeatureProperties = { ...tileProperties, ...details };
@@ -177,6 +177,9 @@ export function formatRouteBody(
 
   if (properties.description) {
     body += `<div style="${POPUP_ROW_STYLE}"><b>Note:</b> ${escapeHtml(properties.description)}</div>`;
+  }
+  if (aiNote) {
+    body += `<div style="${POPUP_ROW_STYLE} color: var(--color-gray-700); white-space: pre-line;"><b>AI note:</b>\n${escapeHtml(aiNote)}</div>`;
   }
   const link = linkRow
     ? popupLink(properties.link, routeLinkLabel(properties.link_name), linkHint)

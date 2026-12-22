@@ -1,0 +1,94 @@
+# Routes made by AI
+
+The AI rebuilds Europe's routes from scratch, country by country. The admin approves every route, one by one, on the admin map. Japan stays as it is.
+
+**Start here in a new session:** read this file, then `BRIEF.md`, and carry on with "Next steps" below.
+
+## What is here
+
+|                                |                                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| `BRIEF.md`                     | How a country is done, and the rules learned from the admin's feedback          |
+| `NOTES_STYLE.md`               | How the user note and the AI note are written, the usage tags, what is hidden   |
+| `DECIDING_USAGE.md`            | How to find out what really runs, and which timetable searches may be used      |
+| `routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
+| `routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
+| `routes/parked/`               | Countries set aside: neither loaded nor exported                                |
+| `tools/`                       | See below                                                                       |
+
+All work happens in the normal local database. Nothing goes to the server until the end. `railmap_prod` beside it is a full copy of the database as it was before, old routes and rides included, for comparing.
+
+**`pullRouteData`, `pullAllData` and `restoreRouteData` refuse to run on this database**, as they would replace the AI's work. It is told by the table `lab_sync`, which only `tools/lab` makes. The guard is on this branch alone: on `main` they still replace everything, so export before switching.
+
+**New map data:** `npm run pullMapData` brings the server's processed track and stations, keeps the local routes and recalculates the approved ones. Then run `lab init` again for the country being worked on, as its track list is made from the map, and try the routes under repair again.
+
+## Setting up a computer
+
+1. The app itself as in the root `CLAUDE.md`, with `.env`, `docker-compose up -d`, and the server's data (`npm run pullAllData`, which works until step 2 is done).
+2. `ai-routes/tools/setup.sh`, once: keeps a copy as `railmap_prod`, then removes Europe's old routes with their rides and every account but the admin's, and loads `routes/`. Japan stays.
+3. Not in git, because this repo is public and they are other people's text and data. Copy `data/egtre/` and `data/gtfs/` from the other computer, or get them again:
+   - **EGTRE** (`data/egtre/`): the admin exports the pages with the wiki's own Special:Export and puts the XML there, then `node ai-routes/tools/splitEgtre.mjs` writes `data/egtre/pages/`. Never fetch the site.
+   - **Timetables** (`data/gtfs/<name>/`, unzipped), see the list below.
+
+## Day to day
+
+1. `git pull`, then `ai-routes/tools/lab load`. It refuses if the database holds changes that were never exported.
+2. `npm run dev`. The AI adds routes, the admin approves them on http://localhost:3000/admin.
+3. `ai-routes/tools/lab export`, then commit. **What isn't exported stays on that computer.** It refuses if the files changed since the last export or load.
+
+Work on one computer at a time: a load replaces what is in the database. It also refuses once rides are logged on Europe's routes, as it would delete them, so the log comes last.
+
+## Reviewing
+
+An AI route is invalid with the reason "AI entry" and grey on the admin map. Clicking it opens the review panel. **Approve** saves the edits and makes it valid.
+
+- The **AI note** says why the route is entered as it is, with its sources. It is for reading only: what the admin wants to note goes on the map, as an admin note.
+- A route the AI proposes to hide has "Hidden from the public map" ticked, and the button says "Approve as hidden".
+- A route whose track is broken in OSM is approved as under repair, and re-picked once OSM is fixed.
+
+Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from the admin's feedback".
+
+## Tools
+
+`tools/lab` without arguments lists its commands. `lab init <CC> data/gtfs/<name>` prepares a country (its timetable and track). `lab todo` lists what is still uncovered.
+`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `checkNotes.mjs` checks the notes' wording.
+
+| Timetable             | Where from                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Estonia, `elron`      | https://eu-gtfs.remix.com/elron.zip                                                                                 |
+| Latvia, `vivi`        | https://vivi.lv/uploads/GTFS.zip                                                                                    |
+| Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                        |
+| Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                        |
+| Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only |
+
+## Status
+
+| Country  | Routes                                   |                                                                                  |
+| -------- | ---------------------------------------- | -------------------------------------------------------------------------------- |
+| Estonia  | 16 with Lugaži - Valga, 2 of them hidden | In the admin's review (`lab list EE` says which are approved)                    |
+| Latvia   | 22, parked                               | A trial from before some of the rules. To be redone against `BRIEF.md`           |
+| Portugal | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test |
+
+A parked country comes back with `lab export`, moving its files from `routes/parked/` to `routes/`, then `lab load`. Check first that no file of the same name is there.
+
+**Latvia, known so far:** `Lugaži - Valga` was made with Estonia and is in `routes/LV.json`, as a route is filed under the country it starts in: merge the parked file into that one. `Zemitāni - Valga` ends at Lugaži, at the point where it starts. `Jelgava - Šiauliai` is split at Joniškis. `Rīga - Torņakalns` is merged into the routes to Jelgava and Tukums II. `Gulbene - Alūksne` becomes Regular. `Zemitāni - Jāņavārti` is hidden, not closed.
+
+**Portugal, known so far:** at four junctions the ends miss each other by 10 to 35 m. Points all the lines there reach without a reversal: Chelas -9.119787,38.739721 and Xabregas -9.112953,38.725633. For Sete Rios (12 to 31 m) and Poceirão (10 m) none was found within 400 m of the ends: look further out, or keep the ends side by side.
+
+## Next steps
+
+1. **Admin:** review the rest of Estonia.
+2. **AI:** Latvia, then Lithuania.
+3. **AI:** the next countries, small ones first: Ireland, Luxembourg, Slovenia, Slovakia, Belgium, Netherlands, Denmark, Portugal. Then Italy, Spain, Great Britain. Then Switzerland, the Nordics, France, Germany. Then Czechia, Poland, Austria, Hungary and the Balkans. Big countries go by region.
+4. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines and the timetable changes in June and December. The first is due in February 2027 (electric trains in Estonia).
+5. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
+   1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
+   2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
+   3. Put the local routes and rides on the server (import to be written; it replaces what is there).
+   4. Drop the tools' tables (`explained`, `scope`, `lab_sync`, `tt_*`), which lets the pull commands run again.
+
+## Before this branch is deployed
+
+- `npx tsx src/scripts/addRouteAdminColumns.ts` on the server **before** the deploy, which fails without it. Locally too, followed by `npm run applyVectorTiles`, or the normal local app won't work on this branch.
+- `npx tsx src/scripts/addNewCountries.ts` on the server after it (ticks Ireland and Portugal for people who had every country ticked).
+- Then delete both scripts.

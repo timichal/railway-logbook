@@ -50,6 +50,8 @@ export interface RouteFeatureProperties extends RouteTitleProperties {
   /** A closed route (railway_routes.closed), and when, where known (YYYY-MM-DD). */
   closed?: boolean;
   closed_on?: string | null;
+  /** Left off the public map (railway_routes.hidden): only in the admin map's tiles. */
+  hidden?: boolean;
 }
 
 /**
@@ -151,13 +153,15 @@ export function chainClosedBadge<
 }
 
 /**
- * Every badge a route earns, in the order they are shown: closed (first, as it
- * says the rest no longer holds), line class (unless branch, the unremarkable
+ * Every badge a route earns, in the order they are shown: hidden (the admin map's
+ * alone), closed (before the rest, as it says the rest no longer holds), line class (unless branch, the unremarkable
  * default), usage type, then one per usage tag. Usage types are labelled per
  * region — Japan calls them JR / non-JR lines.
  */
 export function routeBadges(properties: RouteFeatureProperties, regionId: RegionId): RouteBadge[] {
   const badges: RouteBadge[] = [];
+
+  if (properties.hidden === true) badges.push({ label: "Hidden", ...CLOSED_BADGE });
 
   if (properties.closed === true) {
     badges.push({ label: closedLabel(properties.closed_on), ...CLOSED_BADGE });

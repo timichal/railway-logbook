@@ -8,6 +8,7 @@
  * is here and the `api/public` handlers are among its callers.
  */
 
+import { AI_ENTRY } from "./aiEntry";
 import { boundsSql } from "./coordinateUtils";
 import pool, { escapeLikePattern } from "./db";
 import { onLineSql, routeLinesSql } from "./lineMembership";
@@ -20,6 +21,7 @@ import type {
   MapSearchResults,
   RailwayRoute,
   RouteBounds,
+  RouteDetails,
   RouteSummary,
   Station,
 } from "./shared/types";
@@ -152,6 +154,7 @@ async function searchLinesByName(
         FROM railway_routes rr
         CROSS JOIN LATERAL ${routeLinesSql("rr")} AS line(name)
         WHERE line.name IS NOT NULL
+          AND rr.is_public
           AND ${regionContainsSql(region, "rr.starting_coordinate")}
       ) names
     ),
@@ -171,7 +174,8 @@ async function searchLinesByName(
              ST_Extent(rr.geometry) AS box
       FROM matched m
       JOIN railway_routes rr ON ${onLineSql("rr", "m.name")}
-      WHERE ${regionContainsSql(region, "rr.starting_coordinate")}
+      WHERE rr.is_public
+        AND ${regionContainsSql(region, "rr.starting_coordinate")}
       GROUP BY m.name, m.rank
     ) lines
     WHERE box IS NOT NULL
@@ -221,6 +225,7 @@ export async function lineGeometryByName(name: string, region: RegionId): Promis
       SELECT track_id, usage_type, geometry_3857 AS geom
       FROM railway_routes rr
       WHERE ${onLineSql("rr", "$1")}
+        AND rr.is_public
         AND geometry_3857 IS NOT NULL
         AND ${regionContainsSql(region, "starting_coordinate")}
     ),
@@ -287,7 +292,8 @@ export async function searchMapByName(
 }
 
 /**
- * The track ids of every route in a region.
+ * The track ids of every route in a region, hidden ones included: a ride logged
+ * before its route was hidden still belongs to the region.
  *
  * A few thousand integers, cheap to ship whole, and the only thing the
  * localStorage journey list can use to tell which of its journeys belong to the
@@ -299,22 +305,20 @@ export async function trackIdsInRegion(region: RegionId): Promise<number[]> {
     SELECT track_id
     FROM railway_routes
     WHERE ${regionContainsSql(region, "starting_coordinate")}
+      AND ${NOT_AI_ENTRY}
   `);
 
   return result.rows.map((row) => row.track_id);
 }
 
 /**
- * Every route in a region's `RouteDetails`, as the JSON array the client is sent.
- *
- * Built in SQL, so the ~850KB for Europe never becomes rows and objects in Node.
- * Nulls and empty values are left out (`json_strip_nulls`). It costs ~300ms, most
- * of it reading `usage_tags` (out of line, see TODO.md), so the route handler
- * keeps the answer per `routesFingerprint` rather than asking again.
+ * Not an AI entry waiting for approval, whose text nobody but the admin may read. For
+ * the lookups by id, which a journey's hidden routes must still get through.
  */
-export async function routeDetailsJson(region: RegionId): Promise<string> {
-  const result = await pool.query<{ details: string }>(`
-    SELECT coalesce(json_agg(json_strip_nulls(json_build_object(
+const NOT_AI_ENTRY = `(is_valid OR error_message IS DISTINCT FROM '${AI_ENTRY}')`;
+
+/** A route's `RouteDetails` as JSON. Nulls and empty values are left out. */
+const ROUTE_DETAILS_JSON = `json_strip_nulls(json_build_object(
              'track_id', track_id,
              'name', nullif(name, ''),
              'other_names', nullif(other_names, '{}'),
@@ -326,16 +330,41 @@ export async function routeDetailsJson(region: RegionId): Promise<string> {
              'link_name', nullif(link_name, ''),
              'length_km', length_km,
              'closed_on', closed_on
-           )) ORDER BY track_id), '[]')::text AS details
+           ))`;
+
+/**
+ * The `RouteDetails` of every public route in a region, as the JSON array the client
+ * is sent. The others' are the admin's alone (`nonPublicRouteDetails`).
+ *
+ * Built in SQL, so the ~850KB for Europe never becomes rows and objects in Node.
+ * It costs ~300ms, most of it reading `usage_tags` (out of line, see TODO.md), so the route handler
+ * keeps the answer per `routesFingerprint` rather than asking again.
+ */
+export async function routeDetailsJson(region: RegionId): Promise<string> {
+  const result = await pool.query<{ details: string }>(`
+    SELECT coalesce(json_agg(${ROUTE_DETAILS_JSON} ORDER BY track_id), '[]')::text AS details
     FROM railway_routes
-    WHERE ${regionContainsSql(region, "starting_coordinate")}
+    WHERE is_public
+      AND ${regionContainsSql(region, "starting_coordinate")}
   `);
 
   return result.rows[0].details;
 }
 
+/** The details `routeDetailsJson` leaves out, which only the admin may read. */
+export async function nonPublicRouteDetails(region: RegionId): Promise<RouteDetails[]> {
+  const result = await pool.query<{ details: RouteDetails }>(`
+    SELECT ${ROUTE_DETAILS_JSON} AS details
+    FROM railway_routes
+    WHERE NOT is_public
+      AND ${regionContainsSql(region, "starting_coordinate")}
+  `);
+
+  return result.rows.map((row) => row.details);
+}
+
 /**
- * Every route in a region, reduced to what progress needs (`RouteSummary`). The
+ * Every public route in a region, reduced to what progress needs (`RouteSummary`). The
  * logged-out map works out its progress and colouring from this client-side, and
  * waits for it to do so: with geometry the list is ~50MB for Europe, which held
  * the local rides off the map for seconds on every load.
@@ -344,7 +373,8 @@ export async function routeSummariesInRegion(region: RegionId): Promise<RouteSum
   const result = await pool.query<RouteSummary>(`
     SELECT track_id, usage_type, length_km, start_country, end_country, closed
     FROM railway_routes
-    WHERE ${regionContainsSql(region, "starting_coordinate")}
+    WHERE is_public
+      AND ${regionContainsSql(region, "starting_coordinate")}
     ORDER BY track_id
   `);
 
@@ -419,7 +449,7 @@ export function routeEndsSql(alias: string): string {
 /**
  * Metadata (no geometry beyond its two ends) for a specific set of routes by
  * track_id. Used to label logged parts held in localStorage, which retain only
- * the track id.
+ * the track id. A hidden route is among them, for a ride logged before it was hidden.
  */
 export async function routeMetadataByIds(trackIds: number[]): Promise<RailwayRoute[]> {
   if (trackIds.length === 0) return [];
@@ -447,6 +477,7 @@ export async function routeMetadataByIds(trackIds: number[]): Promise<RailwayRou
       ${routeEndsSql("railway_routes")} AS ends
     FROM railway_routes
     WHERE track_id = ANY($1::int[])
+      AND ${NOT_AI_ENTRY}
   `,
     [trackIds],
   );

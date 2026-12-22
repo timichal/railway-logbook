@@ -24,3 +24,10 @@ test("without a version the route tile stays on the uncached source", () => {
     `${BASE}/railway_routes_tile/{z}/{x}/{y}?v=42`,
   );
 });
+
+test("only the admin map asks for the routes that aren't public", () => {
+  assert.equal(
+    railwayRoutesTileUrl(BASE, { cacheBuster: 42, withHidden: true }),
+    `${BASE}/railway_routes_tile/{z}/{x}/{y}?with_hidden=1&v=42`,
+  );
+});

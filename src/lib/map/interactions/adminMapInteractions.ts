@@ -39,13 +39,21 @@ interface AdminMapCallbacks {
    * takes no click, which falls through to the parts under it.
    */
   onScenicLineSelectRef: RefObject<((id: number | null) => void) | undefined>;
+  /** The routes' AI notes by track id, which their popups show. */
+  aiNotesRef: RefObject<ReadonlyMap<number, string>>;
   /** Region the map is showing — decides how a route's popup is labelled. */
   region: RegionId;
 }
 
 export function setupAdminMapInteractions(
   mapInstance: maplibreglType.Map,
-  { onCoordinateClickRef, onRouteSelectRef, onScenicLineSelectRef, region }: AdminMapCallbacks,
+  {
+    onCoordinateClickRef,
+    onRouteSelectRef,
+    onScenicLineSelectRef,
+    aiNotesRef,
+    region,
+  }: AdminMapCallbacks,
 ) {
   const hits = (point: maplibreglType.PointLike, layers: string[]) =>
     featuresAt(mapInstance, point, layers).length > 0;
@@ -158,6 +166,7 @@ export function setupAdminMapInteractions(
   ) =>
     formatRouteBody(properties, routeDetails(Number(feature.id), region), undefined, region, {
       linkRow: true,
+      aiNote: aiNotesRef.current.get(Number(feature.id)),
     });
   hover.layer(ROUTE_CLICK_LAYER_ID, { buildBody: buildRouteBody });
 

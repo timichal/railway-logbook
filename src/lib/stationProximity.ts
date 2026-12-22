@@ -10,7 +10,8 @@
  * The flag is derived, so it has to be refreshed whenever route geometry moves:
  * fully after a bulk recalculation (import, verifyRouteData) and inside the
  * import's load, which re-inserts every station (loadStationsAndParts), and
- * per-route on admin writes.
+ * per-route on admin writes, which hiding a route or approving an AI entry is too:
+ * only a public route counts (`railway_routes.is_public`).
  */
 import type { ClientBase, Pool } from "pg";
 import { withinMetersSql } from "./mercatorDistance";
@@ -43,12 +44,13 @@ function nearRouteBoxSql(route: string, station: string): string {
   return `${station}.coordinates_3857 && ST_Expand(${route}.geometry_3857, ${PROXIMITY_BOX_3857})`;
 }
 
-/** TRUE when any route runs within range of station `s`. */
+/** TRUE when any public route runs within range of station `s`. */
 const NEAR_ROUTE_EXISTS = `
   EXISTS (
     SELECT 1
     FROM railway_routes r
     WHERE r.geometry_3857 IS NOT NULL
+      AND r.is_public
       AND ${withinMetersSql("r.geometry_3857", "s.coordinates_3857", STATION_ROUTE_PROXIMITY_METERS, "ST_Y(s.coordinates)")}
   )`;
 

@@ -10,9 +10,10 @@ node_modules
 .next
 *.tsbuildinfo
 
-# Not part of the web app: multi-GB OSM extracts, and the native app (its own
+# Not part of the web app: multi-GB OSM extracts, the AI's route work, and the native app (its own
 # node_modules included), which the web tsconfig excludes anyway.
 data
+ai-routes
 mobile
 
 .git

@@ -27,6 +27,16 @@ ADD COLUMN IF NOT EXISTS ends GEOMETRY(LINESTRING, 4326) GENERATED ALWAYS AS (
   ]) END
 ) STORED;
 
+-- railway_routes.is_public: whether anyone but the admin gets to see the route. Not
+-- a hidden one, nor one the AI entered and the admin hasn't approved ('AI entry' is
+-- AI_ENTRY in src/lib/aiEntry.ts). Every public read of the network goes by it: the
+-- tile, near_route, the searches, progress and the planner. Virtual, so adding it
+-- rewrites nothing. Needs the hidden column (01-schema.sql, or its migration).
+ALTER TABLE railway_routes
+ADD COLUMN IF NOT EXISTS is_public BOOLEAN GENERATED ALWAYS AS (
+  NOT hidden AND (is_valid OR error_message IS DISTINCT FROM 'AI entry')
+) VIRTUAL;
+
 -- Query statistics (SELECT … FROM pg_stat_statements ORDER BY total_exec_time
 -- DESC). The view reads only once the library is preloaded, which the db service's
 -- command in docker-compose.yml does; creating the extension doesn't need it.
@@ -371,6 +381,8 @@ RETURNS bytea AS $$
             -- Closed lines are in every tile: the client hides those its map's
             -- owner hasn't ridden (closedRoutesFilter)
             rr.closed,
+            -- Only where true, and so only in the admin map's tiles
+            NULLIF(rr.hidden, FALSE) AS hidden,
             ST_AsMVTGeom(ST_Simplify(rr.geometry_3857, tile_unit(z), true), envelope, 4096, 64, true) AS geom
         FROM railway_routes rr
         CROSS JOIN ST_TileEnvelope(z, x, y) AS envelope
@@ -382,6 +394,9 @@ RETURNS bytea AS $$
             END AS countries
         ) filter
         WHERE rr.geometry_3857 && envelope
+            -- The admin map asks for the routes that aren't public too (with_hidden).
+            -- Anyone could: it gives away a line and its flags, never why
+            AND (rr.is_public OR query_params->>'with_hidden' IS NOT NULL)
             -- Every zoom level. Country filter: if countries are specified, both
             -- the start AND end country must be among them
             AND (

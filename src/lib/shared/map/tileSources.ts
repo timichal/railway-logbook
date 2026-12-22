@@ -34,9 +34,13 @@ import { ZOOM_RANGES } from "./zoomRanges";
  *   tile may go there: anything else would be held stale for a year.
  * - Without it, from `railway_routes_tile`, cached nowhere. `cacheBuster` makes
  *   MapLibre refetch tiles it already holds (the admin map, after a save).
+ *   `withHidden` adds the routes that aren't public, for the admin map alone.
  */
 export type RailwayRoutesSourceOptions =
-  { version: string; cacheBuster?: undefined } | { version?: undefined; cacheBuster?: number };
+  | { version: string; cacheBuster?: undefined; withHidden?: undefined }
+  | { version?: undefined; cacheBuster?: number; withHidden?: boolean };
+
+const HIDDEN_PARAM: [string, string] = ["with_hidden", "1"];
 
 /**
  * Query parameters as a string, built without `URLSearchParams` — Hermes has it,
@@ -68,11 +72,13 @@ function vectorSource(url: string, zooms: { min: number; max: number }): VectorS
  */
 export function railwayRoutesTileUrl(
   tileBaseUrl: string,
-  { version, cacheBuster }: RailwayRoutesSourceOptions = {},
+  { version, cacheBuster, withHidden }: RailwayRoutesSourceOptions = {},
 ): string {
   // Martin's cache key is the raw query string: `v` alone, nothing beside it
   const params: [string, string][] =
-    version === undefined ? cacheBusterParam(cacheBuster) : [["v", version]];
+    version === undefined
+      ? [...(withHidden ? [HIDDEN_PARAM] : []), ...cacheBusterParam(cacheBuster)]
+      : [["v", version]];
   const source = version === undefined ? "railway_routes_tile" : "railway_routes_tile_versioned";
   return tileUrl(tileBaseUrl, source, params);
 }

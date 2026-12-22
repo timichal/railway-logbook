@@ -16,12 +16,13 @@ import {
 /**
  * The SQL condition for the routes a search with these options may ride (see
  * `PlannerOptions`): Regular, plus whatever else the route's own region counts as
- * ordinary, and closed routes only when asked. Shared with the station matching,
+ * ordinary, closed routes only when asked, and only what is public. Shared with the station matching,
  * which must not find a route the graph does not hold.
  */
 export function plannerRouteSql(alias: "r", options: PlannerOptions): string {
   const usage = options.includeSpecial ? ordinaryRouteSql(alias) : `${alias}.usage_type = 0`;
-  return options.includeClosed ? usage : `(${usage} AND NOT ${alias}.closed)`;
+  const open = options.includeClosed ? "" : ` AND NOT ${alias}.closed`;
+  return `(${usage} AND ${alias}.is_public${open})`;
 }
 
 /** A loaded route, with what decides which networks hold it. */
@@ -110,6 +111,7 @@ async function loadRouteNetworks(signature: string): Promise<CachedRouteNetworks
       -- per row, a few ms stored). NULL when the line has under two points.
       FROM railway_routes r
       WHERE ${ordinaryRouteSql("r")}
+        AND r.is_public
         AND r.ends IS NOT NULL
       -- The graph breaks cost ties in load order, so it is fixed here: a bare
       -- scan returns the heap in whatever order it starts and writes leave it

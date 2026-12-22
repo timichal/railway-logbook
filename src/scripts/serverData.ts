@@ -9,9 +9,14 @@
  *   pull-routes     backup, then replace the local route data with it
  *   pull-all        backup, then replace the local map and route data with the
  *                   server's, so the local database mirrors it
+ *   pull-map        replace the local map data alone, keeping the local routes
  *   restore <file>  replace the local data with a dump on disk: route data from a
- *                   backup, or map and route data from the dump a failed pull-all
- *                   leaves behind (data/server_data.dump)
+ *                   backup, or what a failed pull-all or pull-map leaves behind
+ *                   (data/server_data.dump, data/server_map.dump)
+ *
+ * While the AI rebuilds Europe's routes in the local database (ai-routes/README.md),
+ * whatever would replace those routes is refused, and pull-map is what brings the map
+ * up to date.
  *
  * A pull's restore can fail after its download (the container went away, say).
  * The local database is then as it was, and the error names the restore command
@@ -19,10 +24,11 @@
  *
  * "Route data" is everything that is not rebuilt from OSM: the routes, the scenic
  * lines, the admin notes, and every user's account, preferences, trips, journeys and logged parts.
- * "Map data" is `stations` and `railway_parts`. The map is never pulled on its own
- * because the server's routes were recalculated against that very map data by the
- * deploy that put it there. Pulling both makes recalculating the local routes
- * (minutes) unnecessary, and the stations' `near_route` flags arrive already
+ * "Map data" is `stations` and `railway_parts`. Pulled on its own, it leaves the
+ * local routes to be recalculated against it, which `npm run pullMapData` goes on to
+ * do. pull-all takes both, because the server's routes were recalculated against that
+ * very map data by the deploy that put it there: recalculating the local routes
+ * (minutes) is then unnecessary, and the stations' `near_route` flags arrive already
  * matching the routes that come with them. For that to hold, both come out of one
  * pg_dump, i.e. one snapshot: two dumps would straddle anything committed between
  * them. The backup pull-all also leaves behind is a dump of its own.
@@ -124,7 +130,7 @@ function checkNoDeploy(refuse: boolean): void {
   const running = deployIsRunning();
   if (running && refuse) {
     throw new Error(
-      "A map data deploy is running on the server, so its routes are mid-recalculation. " +
+      "A map data deploy is running on the server, so its map and routes are changing. " +
         "Pull once it has finished (npm run deployMapData -- --follow).",
     );
   }
@@ -137,6 +143,24 @@ function checkNoDeploy(refuse: boolean): void {
 
 function megabytes(file: string): string {
   return `${(fs.statSync(file).size / 1024 / 1024).toFixed(1)}MB`;
+}
+
+/**
+ * Refuse to replace the routes of a database the AI's are made in: they are nowhere
+ * else until exported, and the server's old ones would take their place. Told by the
+ * table `ai-routes/tools/lab` keeps there, so a new computer can still pull everything
+ * once, before `ai-routes/tools/setup.sh`.
+ */
+async function assertNoAiRoutes(): Promise<void> {
+  const { rows } = await pool.query<{ found: boolean }>(
+    "SELECT to_regclass('public.lab_sync') IS NOT NULL AS found",
+  );
+  if (rows[0].found) {
+    throw new Error(
+      "The local database holds the routes the AI is rebuilding (ai-routes/README.md), and this would replace them. " +
+        "For the server's map data alone, run npm run pullMapData.",
+    );
+  }
 }
 
 /**
@@ -202,16 +226,16 @@ function verifyDump(file: string, tables: string[], name: string): void {
 }
 
 /**
- * The tables a dump on disk replaces: a route data backup or a pull-all dump,
- * told apart by what it holds (and read to the end, as verifyDump does).
+ * The tables a dump on disk replaces: a route data backup, a pull-all or a pull-map
+ * dump, told apart by what it holds (and read to the end, as verifyDump does).
  */
 function dumpTables(file: string): string[] {
   const name = path.basename(file);
   const inDump = readDumpContents(file, name).tables;
-  const tables = [ROUTE_TABLES, ALL_TABLES].find((set) => holdsExactly(inDump, set));
+  const tables = [ROUTE_TABLES, ALL_TABLES, MAP_TABLES].find((set) => holdsExactly(inDump, set));
   if (!tables) {
     throw new Error(
-      `${name} is neither a route data backup nor a pullAllData dump (it holds: ${inDump.join(", ") || "nothing"})`,
+      `${name} is not a route data backup, nor a pullAllData or pullMapData dump (it holds: ${inDump.join(", ") || "nothing"})`,
     );
   }
   return tables;
@@ -383,6 +407,7 @@ const USAGE = `Usage:
   npm run backupRouteData
   npm run pullRouteData
   npm run pullAllData
+  npm run pullMapData
   npm run restoreRouteData <file.dump>`;
 
 async function main(): Promise<void> {
@@ -398,6 +423,7 @@ async function main(): Promise<void> {
 
     case "pull-routes": {
       assertContainerRunning();
+      await assertNoAiRoutes();
       checkNoDeploy(true);
       const file = downloadRouteBackup();
       console.log("\nReplacing the local route data...");
@@ -414,6 +440,7 @@ async function main(): Promise<void> {
 
     case "pull-all": {
       assertContainerRunning();
+      await assertNoAiRoutes();
       checkNoDeploy(true);
       downloadRouteBackup();
       console.log("\nDownloading map and route data from the server...");
@@ -429,23 +456,45 @@ async function main(): Promise<void> {
       break;
     }
 
+    case "pull-map": {
+      assertContainerRunning();
+      checkNoDeploy(true);
+      console.log("Downloading map data from the server...");
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+      const file = path.join(DATA_DIR, "server_map.dump");
+      download(MAP_TABLES, file);
+      console.log(`✓ Downloaded (${megabytes(file)})`);
+      console.log("\nReplacing the local map data...");
+      restoreDownload(file, MAP_TABLES);
+      fs.rmSync(file, { force: true });
+      await printLocalCounts(MAP_TABLES);
+      // The stations came flagged by the server's routes
+      await refreshProximity();
+      break;
+    }
+
     case "restore": {
       if (!fileArg || !fs.existsSync(fileArg)) {
         throw new Error(fileArg ? `File not found: ${fileArg}` : USAGE);
       }
       assertCustomFormat(fileArg);
       const tables = dumpTables(fileArg);
-      const withMap = tables === ALL_TABLES;
+      const what =
+        tables === ALL_TABLES ? "map and route" : tables === MAP_TABLES ? "map" : "route";
       assertContainerRunning();
+      if (tables !== MAP_TABLES) await assertNoAiRoutes();
       console.log(
-        `Replacing the local ${withMap ? "map and route" : "route"} data with ${fileArg} ` +
+        `Replacing the local ${what} data with ${fileArg} ` +
           `(made ${fs.statSync(fileArg).mtime.toLocaleString()})...`,
       );
       inContainer(fileArg, (containerFile) => restore(containerFile, tables));
-      await repairOwnership();
+      if (tables !== MAP_TABLES) await repairOwnership();
       await printLocalCounts(tables);
       // A full dump brings `near_route` as computed beside its own routes.
-      if (!withMap) await refreshProximity();
+      if (tables !== ALL_TABLES) await refreshProximity();
+      if (tables === MAP_TABLES) {
+        console.log("Now recalculate the routes against this map: npm run verifyRouteData");
+      }
       break;
     }
 

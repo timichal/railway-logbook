@@ -10,7 +10,8 @@ import { useRegion } from "@/lib/regionContext";
 import { btn } from "@/lib/ui/buttonStyles";
 
 /** What the form is busy with: each button names its own action while it runs. */
-export type RouteEditAction = "save" | "delete" | "duplicate" | "markInvalid";
+export type RouteEditAction =
+  "save" | "delete" | "duplicate" | "markInvalid" | "approve" | "approveUnderRepair";
 
 interface RouteEditFormProps {
   selectedRoute: AdminRouteDetail | null;
@@ -137,6 +138,7 @@ export default function RouteEditForm({
             layout="narrow"
             withLineClass
             withSwap
+            aiNote={selectedRoute.ai_note}
             suggestions={suggestions}
           />
 

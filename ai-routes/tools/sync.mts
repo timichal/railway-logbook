@@ -1,0 +1,355 @@
+/**
+ * The local database's routes as files in the repo, and back: how the work, approvals
+ * included, gets from one computer to another.
+ *
+ *   ai-routes/tools/lab export [--overwrite]  local database → ai-routes/routes/<CC>.json
+ *   ai-routes/tools/lab load [--discard]      ai-routes/routes/*.json → local database
+ *
+ * A file holds everything but the geometry, which `load` finds again between the end
+ * points, on whatever map the database has. The points it runs `through`, one every 2 km
+ * or so, tell whether that is the track it ran on, and not the one beside it. Only a
+ * closed route, or one approved or entered on broken track, carries its line: a closed
+ * one's is frozen, and no path would give the other's.
+ *
+ * Countries in routes/parked/ are left alone: they are neither loaded nor exported.
+ *
+ * `load` replaces every route outside Japan. It refuses to when the database has changes
+ * that were never exported, or rides logged on those routes. `export` refuses to when the
+ * files changed since the last export or load: they came from another computer.
+ */
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import type { Pool, PoolClient } from "pg";
+import { AI_ENTRY, AI_ENTRY_BROKEN } from "../../src/lib/aiEntry";
+import { coordinatesToWKT } from "../../src/lib/coordinateUtils";
+import { countriesAt } from "../../src/lib/countryBoundaries";
+import { lineLengthKmSql } from "../../src/lib/lineLength";
+import { refreshAllStationProximity } from "../../src/lib/stationProximity";
+import { RailwayPathFinder } from "../../src/scripts/lib/railwayPathFinder";
+
+const DIR = new URL("../routes/", import.meta.url);
+/** Japan's routes stay as they are: the AI's work is Europe. */
+export const NOT_JAPAN = "start_country IS DISTINCT FROM 'JP'";
+/** A path this far off the length it was entered with is another path. */
+const MAX_LENGTH_CHANGE_KM = 0.1;
+const MAX_LENGTH_CHANGE_FRACTION = 0.01;
+
+type State = "entry" | "approved" | "under repair" | "invalid";
+
+interface StoredRoute {
+  from: string;
+  to: string;
+  state: State;
+  /** Why, where the state is "invalid". */
+  reason?: string;
+  type: number;
+  tags: string[];
+  note?: string;
+  ai_note?: string;
+  link?: string;
+  link_name?: string;
+  line_class: string;
+  hidden?: true;
+  /** An entry on broken track, to be approved as under repair. */
+  broken?: true;
+  closed?: true;
+  closed_on?: string;
+  backtracks?: true;
+  km: number;
+  start: [number, number];
+  end: [number, number];
+  through?: [number, number][];
+  line?: string;
+}
+
+interface TrackNote {
+  note: string;
+  source: string;
+  buffer_m: number;
+  /** The track the note is about, simplified. */
+  line: string;
+}
+
+/** The routes that carry their line. */
+const WITH_LINE = `(closed OR under_repair OR NOT is_valid AND error_message IS DISTINCT FROM '${AI_ENTRY}')`;
+
+/** Points along a route: every 2 km or so, and near both ends, where tracks run side by side. */
+const THROUGH = `(
+  SELECT json_agg(json_build_array(round(ST_X(p)::numeric, 6), round(ST_Y(p)::numeric, 6)) ORDER BY f)
+  FROM (
+    SELECT f, ST_LineInterpolatePoint(geometry, f) AS p
+    FROM (
+      SELECT i / greatest(2, ceil(length_km::float8 / 2)) AS f
+      FROM generate_series(1, greatest(2, ceil(length_km / 2))::int - 1) i
+      UNION SELECT 0.3 / length_km::float8 WHERE length_km > 1
+      UNION SELECT 1 - 0.3 / length_km::float8 WHERE length_km > 1
+    ) fractions
+  ) points)`;
+/** ~1.5 m, as partRoutes.ts has it: less than the way to the next track. */
+const ON_TRACK_DEGREES = 1.5e-5;
+
+/** Per file, its text: one route a line, so a change to one is a one-line diff. */
+type Files = Map<string, string>;
+
+const lines = (rows: unknown[]) => `[\n${rows.map((row) => JSON.stringify(row)).join(",\n")}\n]\n`;
+
+async function render(db: Pool): Promise<Files> {
+  const { rows } = await db.query<{ country: string; route: StoredRoute }>(`
+    SELECT coalesce(start_country, 'XX') AS country, json_strip_nulls(json_build_object(
+      'from', from_station, 'to', to_station,
+      'state', CASE WHEN is_valid THEN 'approved' WHEN error_message = '${AI_ENTRY}' THEN 'entry'
+                    WHEN under_repair THEN 'under repair' ELSE 'invalid' END,
+      'reason', CASE WHEN NOT is_valid AND NOT under_repair AND error_message <> '${AI_ENTRY}'
+                     THEN error_message END,
+      'type', usage_type, 'tags', usage_tags, 'note', description, 'ai_note', ai_note,
+      'link', link, 'link_name', link_name, 'line_class', line_class,
+      'hidden', nullif(hidden, false),
+      'broken', nullif(under_repair AND error_message = '${AI_ENTRY}', false),
+      'closed', nullif(closed, false), 'closed_on', closed_on,
+      'backtracks', nullif(intended_backtracking, false),
+      'km', round(length_km::numeric, 2),
+      'start', json_build_array(ST_X(starting_coordinate), ST_Y(starting_coordinate)),
+      'end', json_build_array(ST_X(ending_coordinate), ST_Y(ending_coordinate)),
+      'through', CASE WHEN NOT ${WITH_LINE} THEN ${THROUGH} END,
+      'line', CASE WHEN ${WITH_LINE} THEN ST_AsText(geometry, 6) END
+    )) AS route
+    FROM railway_routes
+    WHERE ${NOT_JAPAN}
+    ORDER BY country, from_station COLLATE "C", to_station COLLATE "C",
+             ST_X(starting_coordinate), ST_Y(starting_coordinate), length_km`);
+  const notes = await db.query<{ country: string; note: TrackNote }>(`
+    SELECT country, json_build_object('note', note, 'source', source, 'buffer_m', buffer_m,
+             'line', ST_AsText(ST_Transform(ST_Simplify(g, 20), 4326), 5)) AS note
+    FROM explained
+    ORDER BY country, note COLLATE "C", ST_AsText(g) COLLATE "C"`);
+
+  const files: Files = new Map();
+  const group = <T,>(
+    all: ({ country: string } & T)[],
+    suffix: string,
+    pick: (row: T) => unknown,
+  ) => {
+    for (const code of new Set(all.map((row) => row.country))) {
+      files.set(`${code}${suffix}`, lines(all.filter((row) => row.country === code).map(pick)));
+    }
+  };
+  group(rows, ".json", (row) => row.route);
+  group(notes.rows, ".track-notes.json", (row) => row.note);
+  return files;
+}
+
+function digest(files: Files): string {
+  const hash = createHash("sha1");
+  for (const [name, text] of [...files].sort(([a], [b]) => (a < b ? -1 : 1)))
+    hash.update(name + text);
+  return hash.digest("hex");
+}
+
+async function markSynced(db: Pool | PoolClient, hash: string): Promise<void> {
+  await db.query("DELETE FROM lab_sync");
+  await db.query("INSERT INTO lab_sync VALUES ($1)", [hash]);
+}
+
+const filesOnDisk = () => fs.readdirSync(DIR).filter((name) => name.endsWith(".json"));
+
+async function lastSync(db: Pool): Promise<string | undefined> {
+  return (await db.query<{ hash: string }>("SELECT hash FROM lab_sync")).rows[0]?.hash;
+}
+
+export async function exportRoutes(db: Pool, overwrite: boolean): Promise<void> {
+  const files = await render(db);
+  if (files.size === 0) throw new Error("The database has no routes to export");
+  const onDisk: Files = new Map(
+    filesOnDisk().map((name) => [name, fs.readFileSync(new URL(name, DIR), "utf8")]),
+  );
+  if (onDisk.size > 0 && digest(onDisk) !== (await lastSync(db)) && !overwrite) {
+    throw new Error(
+      "The files in ai-routes/routes changed since the last export or load (git pull, say), and this would undo that. " +
+        "Load them first, or export --overwrite.",
+    );
+  }
+  for (const name of filesOnDisk()) if (!files.has(name)) fs.unlinkSync(new URL(name, DIR));
+  for (const [name, text] of files) fs.writeFileSync(new URL(name, DIR), text);
+  await markSynced(db, digest(files));
+  for (const [name, text] of files) console.log(`${name}: ${text.split("\n").length - 3}`);
+}
+
+/** The path between two points. An error is a failed query, and stops the load. */
+async function search(
+  db: Pool,
+  from: [number, number],
+  to: [number, number],
+  backtracks: boolean,
+): Promise<[number, number][] | null> {
+  const path = await new RailwayPathFinder({
+    quiet: true,
+    intendedBacktracking: backtracks,
+  }).findPathFromCoordinates(db, from, to);
+  if (!path || path.coordinates.length < 2) return null;
+  return path.coordinates as [number, number][];
+}
+
+async function runsThrough(db: Pool, wkt: string, points: [number, number][]): Promise<boolean> {
+  const { rows } = await db.query<{ ok: boolean }>(
+    `SELECT coalesce(bool_and(ST_DWithin(ST_GeomFromText($1, 4326), ST_SetSRID(ST_MakePoint(x, y), 4326), $4)), true) AS ok
+     FROM unnest($2::float8[], $3::float8[]) AS p(x, y)`,
+    [wkt, points.map(([x]) => x), points.map(([, y]) => y), ON_TRACK_DEGREES],
+  );
+  return rows[0].ok;
+}
+
+/**
+ * A route's line found again: the path between its ends, or where that takes the track
+ * beside the one it ran on, the path from one of its points to the next. `moved` when
+ * that isn't there any more either, and the first path had to do.
+ */
+export async function findLine(
+  db: Pool,
+  route: Pick<StoredRoute, "start" | "end" | "through" | "backtracks">,
+): Promise<{ wkt: string; moved: boolean } | null> {
+  const direct = await search(db, route.start, route.end, route.backtracks === true);
+  if (!direct) return null;
+  const wkt = coordinatesToWKT(direct);
+  const through = route.through ?? [];
+  if (await runsThrough(db, wkt, through)) return { wkt, moved: false };
+
+  const stops = [route.start, ...through, route.end];
+  const line: [number, number][] = [];
+  for (let i = 1; i < stops.length; i++) {
+    const leg = await search(db, stops[i - 1], stops[i], route.backtracks === true);
+    if (!leg) return { wkt, moved: true };
+    line.push(...leg.slice(line.length ? 1 : 0));
+  }
+  return { wkt: coordinatesToWKT(line), moved: false };
+}
+
+export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
+  const synced = await lastSync(db);
+  const before = await render(db);
+  if (before.size > 0 && digest(before) !== synced && !discard) {
+    throw new Error(
+      "The database has changes that were never exported. Export them, or load --discard.",
+    );
+  }
+  const rides = await db.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM user_logged_parts JOIN railway_routes USING (track_id) WHERE ${NOT_JAPAN}`,
+  );
+  if (rides.rows[0].n > 0) throw new Error(`${rides.rows[0].n} rides are logged on these routes`);
+
+  const names = filesOnDisk();
+  const read = <T,>(name: string) => JSON.parse(fs.readFileSync(new URL(name, DIR), "utf8")) as T[];
+  const routes = names
+    .filter((n) => /^[A-Z]{2}\.json$/.test(n))
+    .flatMap((n) => read<StoredRoute>(n));
+  if (routes.length === 0) throw new Error("ai-routes/routes has no routes");
+
+  // Every path first, four at a time; the database is only changed once they are found
+  const found: { wkt: string; changed: string | null; moved?: boolean }[] = [];
+  let next = 0;
+  const findNext = async () => {
+    while (next < routes.length) {
+      const index = next++;
+      const route = routes[index];
+      if (route.line) {
+        found[index] = { wkt: route.line, changed: null };
+        continue;
+      }
+      const again = await findLine(db, route);
+      if (!again) {
+        found[index] = { wkt: coordinatesToWKT([route.start, route.end]), changed: "no path" };
+        continue;
+      }
+      const { wkt, moved } = again;
+      const { rows } = await db.query<{ km: number }>(`SELECT ${lineLengthKmSql("$1")} AS km`, [
+        wkt,
+      ]);
+      const change = Math.abs(rows[0].km - route.km);
+      const other = change > MAX_LENGTH_CHANGE_KM && change > route.km * MAX_LENGTH_CHANGE_FRACTION;
+      found[index] = {
+        wkt,
+        moved,
+        changed: other ? `${route.km} km before, ${rows[0].km.toFixed(2)} km now` : null,
+      };
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, findNext));
+
+  const client = await db.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query(`DELETE FROM railway_routes WHERE ${NOT_JAPAN}`);
+    await client.query("DELETE FROM explained");
+    const countries = await countriesAt(
+      client,
+      routes.flatMap((route) => [route.start, route.end]),
+    );
+    for (const [i, route] of routes.entries()) {
+      const { wkt, changed } = found[i];
+      const entry = route.state === "entry";
+      const valid = route.state === "approved" && !changed;
+      const reason = entry
+        ? AI_ENTRY
+        : route.state === "under repair"
+          ? AI_ENTRY_BROKEN
+          : changed
+            ? `The track has changed: ${changed}`
+            : (route.reason ?? null);
+      await client.query(
+        `INSERT INTO railway_routes (from_station, to_station, usage_type, usage_tags, description,
+           ai_note, link, link_name, line_class, hidden, closed, closed_on, intended_backtracking,
+           geometry, length_km, starting_coordinate, ending_coordinate, start_country, end_country,
+           is_valid, error_message, under_repair)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
+           ST_GeomFromText($14, 4326), coalesce($22, ${lineLengthKmSql("$14")}), ST_GeomFromText($15, 4326),
+           ST_GeomFromText($16, 4326), $17, $18, $19, $20, $21)`,
+        [
+          route.from,
+          route.to,
+          route.type,
+          route.tags,
+          route.note ?? null,
+          route.ai_note ?? null,
+          route.link ?? null,
+          route.link_name ?? null,
+          route.line_class,
+          route.hidden === true,
+          route.closed === true,
+          route.closed_on ?? null,
+          route.backtracks === true,
+          wkt,
+          `POINT(${route.start.join(" ")})`,
+          `POINT(${route.end.join(" ")})`,
+          countries[2 * i],
+          countries[2 * i + 1],
+          valid,
+          valid ? null : reason,
+          route.state === "under repair" || route.broken === true,
+          // The length it was entered with, so that its approval sees the change too
+          entry && changed ? route.km : null,
+        ],
+      );
+    }
+    for (const name of names.filter((n) => n.endsWith(".track-notes.json"))) {
+      for (const note of read<TrackNote>(name)) {
+        await client.query(
+          "INSERT INTO explained (country, g, buffer_m, note, source) VALUES ($1, ST_Transform(ST_GeomFromText($2, 4326), 3035), $3, $4, $5)",
+          [name.slice(0, 2), note.line, note.buffer_m, note.note, note.source],
+        );
+      }
+    }
+    await refreshAllStationProximity(client);
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+  await markSynced(db, digest(await render(db)));
+  console.log(`${routes.length} routes loaded`);
+  for (const [i, { changed, moved }] of found.entries()) {
+    const name = `${routes[i].from} - ${routes[i].to}`;
+    if (changed) console.log(`  track changed: ${name} (${changed})`);
+    else if (moved) console.log(`  on another track than before, look at it: ${name}`);
+  }
+}

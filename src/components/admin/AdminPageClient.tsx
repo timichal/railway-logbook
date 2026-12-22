@@ -53,7 +53,7 @@ export default function AdminPageClient({ user, initialRegion }: AdminPageClient
 }
 
 function AdminPage({ user }: { user: AdminPageClientProps["user"] }) {
-  const { showError, showSuccess, showConfirm } = useToast();
+  const { showError, showSuccess, showConfirm, dismissSuccess } = useToast();
   const router = useRouter();
   const isMobile = useIsMobile();
   usePrefetchMap();
@@ -223,24 +223,31 @@ function AdminPage({ user }: { user: AdminPageClientProps["user"] }) {
   const { sidebarWidth, isResizing, handleMouseDown, sidebarOpen, toggleSidebar } =
     useResizableSidebar({ storageKey: "railway-admin-sidebar-width", isMobile });
 
-  const handleRouteSelect = useCallback((routeId: number | null, { focus = false } = {}) => {
-    // Any other selection drops a fly-to still waiting for its route
-    focusOnLoadRef.current = focus ? routeId : null;
-    // null unselects the route
-    if (routeId === null) {
-      setSelectedRouteId(null);
-      return;
-    }
-
-    setSelectedRouteId((prevId) => {
-      // A new route drops the picked points (and so the preview); clicking the
-      // selected route again keeps them.
-      if (prevId !== routeId) {
-        setCreateFormCoordinates(NO_COORDINATES);
+  const handleRouteSelect = useCallback(
+    (routeId: number | null, { focus = false } = {}) => {
+      // Any other selection drops a fly-to still waiting for its route
+      focusOnLoadRef.current = focus ? routeId : null;
+      // null unselects the route
+      if (routeId === null) {
+        setSelectedRouteId(null);
+        return;
       }
-      return routeId;
-    });
-  }, []);
+
+      // The last route's "approved" or "saved" would cover this one's buttons. Here, not
+      // on the selection changing: a duplicate selects its copy and then reports it.
+      dismissSuccess();
+
+      setSelectedRouteId((prevId) => {
+        // A new route drops the picked points (and so the preview); clicking the
+        // selected route again keeps them.
+        if (prevId !== routeId) {
+          setCreateFormCoordinates(NO_COORDINATES);
+        }
+        return routeId;
+      });
+    },
+    [dismissSuccess],
+  );
 
   const handleCoordinateClick = (coordinate: [number, number]) => {
     // Fill the first empty point; with both picked, a click changes nothing until

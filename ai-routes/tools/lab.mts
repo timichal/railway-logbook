@@ -1,0 +1,585 @@
+// The tool routes are made with (ai-routes/BRIEF.md). Run it through ai-routes/tools/lab.
+// Works on the local database, which setup.sh has prepared.
+const M = 3035; // metres, all of Europe
+const R = new URL("../../src/", import.meta.url).href;
+const fs = await import("node:fs"),
+  { createHash } = await import("node:crypto");
+const { default: pool } = await import(R + "lib/db.ts");
+const { RailwayPathFinder } = await import(R + "scripts/lib/railwayPathFinder.ts");
+const { PartCatalog } = await import(R + "scripts/lib/partCatalog.ts");
+const { coordinatesToWKT } = await import(R + "lib/coordinateUtils.ts");
+const { countriesAt } = await import(R + "lib/countryBoundaries.ts");
+const { lineLengthKmSql } = await import(R + "lib/lineLength.ts");
+const { AI_ENTRY } = await import(R + "lib/aiEntry.ts");
+const { exportRoutes, loadRoutes } = await import("./sync.mts");
+const { aiNote, checkNotes } = await import("./notes.mjs");
+type P = [number, number];
+const [cmd, ...a] = process.argv.slice(2);
+const q = async (s: string, p: unknown[] = []) => (await pool.query(s, p)).rows as any[];
+if (
+  (
+    await q(
+      "select count(*)::int n from railway_routes where start_country is distinct from 'JP' and ai_note is null",
+    )
+  )[0].n > 1000
+)
+  throw new Error(
+    "This database still has Europe's old routes. Run ai-routes/tools/setup.sh first",
+  );
+// Not before the check: lab_sync is what tells pullAllData this database is the AI's
+await pool.query(`create table if not exists explained(id serial,country text,g geometry,buffer_m int,note text,source text);
+  create table if not exists scope(id bigint primary key); create table if not exists lab_sync(hash text)`);
+const pt = (s: string) => {
+  const v = s.split(",").map(Number) as P;
+  if (v.length !== 2 || v.some(Number.isNaN)) throw new Error("expected lon,lat, got " + s);
+  return v;
+};
+const table = (r: any[]) => (r.length ? console.table(r) : console.log("(none)"));
+function csv(f: string) {
+  if (!fs.existsSync(f)) return [] as Record<string, string>[];
+  const t = fs.readFileSync(f, "utf8").replace(/^\uFEFF/, ""),
+    rows: string[][] = [];
+  let r: string[] = [],
+    c = "",
+    k = false;
+  for (let i = 0; i < t.length; i++) {
+    const h = t[i];
+    if (k) {
+      if (h === '"') {
+        if (t[i + 1] === '"') {
+          c += '"';
+          i++;
+        } else k = false;
+      } else c += h;
+    } else if (h === '"') k = true;
+    else if (h === ",") {
+      r.push(c);
+      c = "";
+    } else if (h === "\n") {
+      r.push(c.replace(/\r$/, ""));
+      rows.push(r);
+      r = [];
+      c = "";
+    } else c += h;
+  }
+  if (c || r.length) {
+    r.push(c);
+    rows.push(r);
+  }
+  const H = rows.shift()!;
+  return rows
+    .filter((x) => x.length > 1)
+    .map((x) => Object.fromEntries(H.map((h, i) => [h, x[i]])));
+}
+/** The nearest points on up to n different tracks. */
+async function snaps(p: P, n: number, max: number) {
+  return (
+    await q(
+      `select st_x(c) x, st_y(c) y, d from (select st_closestpoint(geometry,pt) c, st_distance(geometry::geography,pt::geography) d from railway_parts,
+    (select st_setsrid(st_makepoint($1,$2),4326) pt) z where geometry && st_expand(pt,0.06) order by geometry <-> pt limit $3) t order by d`,
+      [...p, n],
+    )
+  )
+    .filter((s, i) => i === 0 || s.d <= max)
+    .map((s) => ({ at: [s.x, s.y] as P, off: Math.round(s.d) }));
+}
+type Search = { back?: boolean; free?: boolean; catalog?: any; trackId?: number };
+async function one(from: P, to: P, o: Search) {
+  return new RailwayPathFinder({
+    quiet: true,
+    catalog: o.catalog,
+    intendedBacktracking: o.back,
+    ...(o.free ? {} : { avoidOtherRoutes: { trackId: o.trackId ?? null } }),
+  })
+    .findPathFromCoordinates(pool, from, to)
+    .catch(() => null);
+}
+/** A path; where the nearest tracks give a reversal, neighbouring tracks at each end are tried. */
+async function path(from: P, to: P, o: Search = {}) {
+  const [S, E] = await Promise.all([snaps(from, 4, 40), snaps(to, 4, 40)]);
+  if (!S.length || !E.length) return null;
+  let r = await one(S[0].at, E[0].at, o),
+    s = S[0],
+    e = E[0];
+  if (!o.back && (!r || r.hasBacktracking))
+    for (const x of S) {
+      for (const y of E) {
+        const t = await one(x.at, y.at, o);
+        if (t && (!r || !t.hasBacktracking)) {
+          r = t;
+          s = x;
+          e = y;
+          if (!t.hasBacktracking) break;
+        }
+      }
+      if (r && !r.hasBacktracking) break;
+    }
+  return r && { r, s, e };
+}
+/** The path through optional via points, as one line. */
+async function route(j: any) {
+  const p: P[] = [j.start, ...(j.via ?? []), j.end],
+    c: P[] = [];
+  let back = false,
+    s: any,
+    e: any;
+  for (let i = 1; i < p.length; i++) {
+    const x = await path(i === 1 ? p[0] : e.at, p[i], { back: j.intended_backtracking });
+    // Track broken in OSM: straight across the gap
+    if (!x && j.under_repair) {
+      const a = i === 1 ? { at: p[0], off: 0 } : e;
+      s ??= a;
+      e = { at: p[i], off: 0 };
+      c.push(...(c.length ? [p[i]] : [a.at, p[i]]));
+      console.log("gap drawn straight:", a.at.join(), "to", p[i].join());
+      continue;
+    }
+    if (!x) return null;
+    s ??= x.s;
+    e = x.e;
+    back ||= x.r.hasBacktracking === true;
+    c.push(...(x.r.coordinates as P[]).slice(c.length ? 1 : 0));
+  }
+  return { w: coordinatesToWKT(c), s, e, back };
+}
+const along = (w: string) =>
+  q(
+    `with g as (select st_geomfromtext($1,4326) g) select name, round((st_linelocatepoint(g,coordinates)*st_length(g::geography)/1000)::numeric,1) km
+  from stations,g where coordinates && st_expand(g,0.01) and st_distance(coordinates::geography,g::geography)<250 order by 2`,
+    [w],
+  );
+const service = (w: string) =>
+  q(
+    `with g as (select st_transform(st_geomfromtext($1,4326),${M}) g), c as (select t.id from tt_shape t,g where st_intersects(t.g,g.g) and st_length(st_intersection(g.g,st_buffer(t.g,70)))>0.85*st_length(g.g))
+  select to_char(d,'ID Dy') dow,count(distinct d) days,round(sum(n)::numeric/count(distinct d),1) trains_a_day,min(d)::text a,max(d)::text z,string_agg(distinct line,',') lines from tt_day join c on c.id=shape group by 1 order by 1`,
+    [w],
+  );
+/** Says where the ends break BRIEF.md: a route runs to the station itself, its west end first. */
+async function checkEnds(ends: [string, P][]) {
+  if (ends[0][1][0] > ends[1][1][0])
+    console.log(
+      "WARNING: the west end goes first, unless this is a short branch line: lab swap <id>",
+    );
+  for (const [name, at] of ends) {
+    if (name.includes("[")) continue;
+    const [s] = await q(
+      "select name,round(st_distance(coordinates::geography,p::geography))::int m from stations,(select st_setsrid(st_makepoint($1,$2),4326) p) z where coordinates && st_expand(p,0.05) order by coordinates::geography <-> p::geography limit 1",
+      at,
+    );
+    if (s && s.m > 100 && s.m < 1500)
+      console.log(`WARNING: the end at ${name} is ${s.m} m from the station ${s.name}`);
+  }
+}
+async function show(w: string, s: any, e: any, back: boolean) {
+  const [z] = await q(
+    "select round((st_length(g::geography)/1000)::numeric,2) km, round((st_distance(st_startpoint(g)::geography,st_endpoint(g)::geography)/1000)::numeric,2) straight from (select st_geomfromtext($1,4326) g) x",
+    [w],
+  );
+  console.log({ ...z, moved_to_track_m: [s.off, e.off], backtracking: back });
+  console.log("stations:", (await along(w)).map((x) => `${x.name}@${x.km}`).join(", "));
+  const v = await service(w);
+  console.log(
+    v.length
+      ? "timetabled trains over the whole stretch:"
+      : "NO timetabled trains over the whole stretch",
+  );
+  if (v.length) table(v);
+  const o = await q(
+    `select track_id id,from_station f,to_station t,round((st_length(st_intersection(st_transform(geometry,${M}),b))/1000)::numeric,1) km from railway_routes,(select st_buffer(st_transform(st_geomfromtext($1,4326),${M}),5) b) x where st_intersects(st_transform(geometry,${M}),b) and st_length(st_intersection(st_transform(geometry,${M}),b))>1000`,
+    [w],
+  );
+  if (o.length) {
+    console.log("shares over 1 km of the same track with:");
+    table(o);
+  }
+  return z.km;
+}
+if (cmd === "export") await exportRoutes(pool, a.includes("--overwrite"));
+else if (cmd === "load") await loadRoutes(pool, a.includes("--discard"));
+else if (cmd === "init") {
+  // country, GTFS folder: the country's timetable and track to work through
+  const CC = a.shift() ?? "";
+  if (!/^[A-Z]{2}$/.test(CC) || !a[0]) throw new Error("init <CC> <gtfs folder>");
+  await q(
+    `drop table if exists tt_shape,tt_day,tt_link,tt_bad; create table tt_shape(id text primary key,g geometry); create table tt_day(shape text,line text,stops text,d date,n int); create table tt_link(a text,b text,km numeric,g geometry); create table tt_bad(a text,b text,why text)`,
+  );
+  const { countryAt } = await import(R + "lib/countryUtils.ts").catch(() => ({
+    countryAt: null as any,
+  }));
+  const { feature } = await import(
+    R.replace("src/", "node_modules/@rapideditor/country-coder/dist/country-coder.mjs")
+  ).catch(() => ({ feature: null as any }));
+  const cc = (p: P) =>
+    feature
+      ? (feature(p, { level: "territory" })?.properties.iso1A2 ?? feature(p)?.properties.iso1A2)
+      : countryAt?.(p);
+  const mid = await q(
+    "select id::text,st_x(c) x,st_y(c) y from (select id,st_lineinterpolatepoint(geometry,0.5) c from railway_parts) z",
+  );
+  const ids = mid.filter((r) => cc([r.x, r.y]) === CC).map((r) => r.id);
+  await q("truncate scope");
+  await q("insert into scope select unnest($1::bigint[])", [ids]);
+  console.log(ids.length, "of", mid.length, "track parts are in", CC);
+  const D = a[0],
+    rt = new Map(
+      csv(D + "/routes.txt")
+        .filter((r) => r.route_type === "2" || /^1\d\d$/.test(r.route_type))
+        .map((r) => [r.route_id, r]),
+    );
+  const trips = csv(D + "/trips.txt").filter((t) => rt.has(t.route_id)),
+    stop = new Map(csv(D + "/stops.txt").map((s) => [s.stop_id, s]));
+  const st = new Map<string, [number, string][]>(),
+    want = new Set(trips.map((t) => t.trip_id));
+  for (const s of csv(D + "/stop_times.txt"))
+    if (want.has(s.trip_id))
+      (st.get(s.trip_id) ?? st.set(s.trip_id, []).get(s.trip_id)!).push([
+        +s.stop_sequence,
+        s.stop_id,
+      ]);
+  const days = new Map<string, Set<string>>(),
+    get = (k: string) => days.get(k) ?? days.set(k, new Set()).get(k)!,
+    iso = (s: string) => `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`;
+  const W = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  for (const c of csv(D + "/calendar.txt"))
+    for (let d = Date.parse(iso(c.start_date)); d <= Date.parse(iso(c.end_date)); d += 864e5)
+      if (c[W[new Date(d).getUTCDay()]] === "1")
+        get(c.service_id).add(new Date(d).toISOString().slice(0, 10));
+  for (const c of csv(D + "/calendar_dates.txt"))
+    c.exception_type === "1"
+      ? get(c.service_id).add(iso(c.date))
+      : get(c.service_id).delete(iso(c.date));
+  const nm = (i: string) => stop.get(i)!.stop_name,
+    pat = new Map<string, string[]>(),
+    n = new Map<string, number>(),
+    pairs = new Map<string, [string, string]>();
+  for (const t of trips) {
+    const s = (st.get(t.trip_id) ?? []).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+    if (s.length < 2) continue;
+    const id = createHash("md5").update(s.join()).digest("hex").slice(0, 12);
+    pat.set(id, s);
+    for (let i = 1; i < s.length; i++) {
+      const k = [s[i - 1], s[i]].sort() as [string, string];
+      pairs.set(k.join(), k);
+    }
+    const line = rt.get(t.route_id)!.route_short_name || rt.get(t.route_id)!.route_long_name;
+    for (const d of get(t.service_id)) {
+      const k = JSON.stringify([id, line, s.map(nm).join(" > "), d]);
+      n.set(k, (n.get(k) ?? 0) + 1);
+    }
+  }
+  const t0 = Date.now(),
+    catalog = await PartCatalog.load(pool),
+    work = [...pairs.values()],
+    link = new Map<string, string>(),
+    bad: string[][] = [],
+    km = new Map<string, number>();
+  const xy = (i: string): P => [+stop.get(i)!.stop_lon, +stop.get(i)!.stop_lat],
+    hav = (x: P, y: P) =>
+      Math.hypot((x[0] - y[0]) * Math.cos((x[1] * Math.PI) / 180), x[1] - y[1]) * 111.2;
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: 6 }, async () => {
+      while (next < work.length) {
+        const [x, y] = work[next++],
+          r = await path(xy(x), xy(y), { free: true, catalog }).catch(() => null);
+        if (!r) {
+          bad.push([nm(x), nm(y), "no path"]);
+          continue;
+        }
+        const c = r.r.coordinates as P[];
+        let L = 0;
+        for (let i = 1; i < c.length; i++) L += hav(c[i - 1], c[i]);
+        if (r.r.hasBacktracking) bad.push([nm(x), nm(y), `reversal, ${L.toFixed(1)} km`]);
+        else if (L > 2 * hav(xy(x), xy(y)) + 2)
+          bad.push([nm(x), nm(y), `long way round, ${L.toFixed(1)} km`]);
+        link.set([x, y].join(), coordinatesToWKT(c));
+        km.set([x, y].join(), L);
+      }
+    }),
+  );
+  await q(
+    `insert into tt_link select a,b,k,st_transform(st_geomfromtext(w,4326),${M}) from unnest($1::text[],$2::text[],$3::numeric[],$4::text[]) u(a,b,k,w)`,
+    [
+      [...link.keys()].map((k) => nm(k.split(",")[0])),
+      [...link.keys()].map((k) => nm(k.split(",")[1])),
+      [...link.keys()].map((k) => km.get(k)),
+      [...link.values()],
+    ],
+  );
+  await q(
+    "insert into tt_bad select * from unnest($1::text[],$2::text[],$3::text[])",
+    [0, 1, 2].map((i) => bad.map((b) => b[i])),
+  );
+  for (const [id, s] of pat) {
+    const w = s
+      .slice(1)
+      .map((x, i) => link.get([s[i], x].sort().join()))
+      .filter(Boolean);
+    if (w.length)
+      await q(
+        `insert into tt_shape select $1,st_linemerge(st_collect(st_transform(st_geomfromtext(w,4326),${M}))) from unnest($2::text[]) w`,
+        [id, w],
+      );
+  }
+  const K = [...n].map(([k, v]) => [...JSON.parse(k), v]);
+  for (let i = 0; i < K.length; i += 50000)
+    await q(
+      "insert into tt_day select * from unnest($1::text[],$2::text[],$3::text[],$4::date[],$5::int[])",
+      [0, 1, 2, 3, 4].map((x) => K.slice(i, i + 50000).map((r) => r[x])),
+    );
+  await q("create index on tt_day(shape); create index on tt_shape using gist(g); analyze");
+  console.log({
+    trips: trips.length,
+    patterns: pat.size,
+    links: link.size,
+    suspicious: bad.length,
+    pattern_days: K.length,
+    seconds: Math.round((Date.now() - t0) / 1000),
+  });
+  table(bad.map((b) => ({ a: b[0], b: b[1], why: b[2] })));
+} else if (cmd === "timetable") {
+  table(
+    (
+      await q(
+        `select line,min(d)::text a,max(d)::text z,count(distinct d) days,string_agg(distinct to_char(d,'Dy'),',') dow,sum(n) trips,stops from tt_day where unaccent(stops) ilike '%'||unaccent($1)||'%' and unaccent(stops) ilike '%'||unaccent($2)||'%' group by line,stops order by trips desc limit 45`,
+        [a[0] ?? "", a[1] ?? ""],
+      )
+    ).map((r) => ({
+      ...r,
+      stops: r.stops.length > 170 ? r.stops.slice(0, 85) + " … " + r.stops.slice(-80) : r.stops,
+    })),
+  );
+} else if (cmd === "station")
+  table(
+    await q(
+      `select name,round(st_x(coordinates)::numeric,5) lon,round(st_y(coordinates)::numeric,5) lat from stations where unaccent(name) ilike '%'||unaccent($1)||'%' limit 25`,
+      [a[0]],
+    ),
+  );
+else if (cmd === "fork") {
+  // common B C: where the lines from a common station towards B and C part
+  const [c, b, d] = a.slice(0, 3).map(pt),
+    x = await path(c, b, { free: true }),
+    y = await path(c, d, { free: true });
+  if (!x || !y) {
+    console.log("no path");
+    process.exit(1);
+  }
+  const [f] = await q(
+    `with x as (select st_transform(st_geomfromtext($1,4326),${M}) x), y as (select st_transform(st_geomfromtext($2,4326),${M}) y), p as (select (st_dumppoints(st_segmentize(x,25))).geom p from x), k as (select p,st_linelocatepoint(x,p) l from p,x,y where st_dwithin(p,y,35)), far as (select min(st_linelocatepoint(x,p)) m from p,x,y where not st_dwithin(p,y,35) and st_linelocatepoint(x,p)>0.002),
+    z as (select p from k,far where m is null or l<m order by l desc limit 1) select round(st_x(st_transform(p,4326))::numeric,6) lon,round(st_y(st_transform(p,4326))::numeric,6) lat,round(st_distance(p,st_startpoint(x)))::int m_from_common,(select s.name||', '||round(st_distance(st_transform(s.coordinates,${M}),p))||' m' from stations s order by st_transform(s.coordinates,${M}) <-> p limit 1) nearest_station from z,x`,
+    [coordinatesToWKT(x.r.coordinates), coordinatesToWKT(y.r.coordinates)],
+  );
+  console.log(f ?? "the lines part right at the common point");
+} else if (cmd === "path" || cmd === "add") {
+  const j =
+    cmd === "add"
+      ? JSON.parse(fs.readFileSync(a[0], "utf8"))
+      : { start: pt(a[0]), end: pt(a.at(-1)!), via: a.slice(1, -1).map(pt) };
+  if (cmd === "add") {
+    for (const k of [
+      "from",
+      "to",
+      "usage_type",
+      "usage_tags",
+      "note",
+      "ai_note",
+      "sources",
+      "confidence",
+    ])
+      if (j[k] === undefined) throw new Error("missing " + k);
+    if (!j.sources.length || j.sources.some((x: any) => !x.ref || !x.says))
+      throw new Error("each source needs ref and says");
+    if (!j.usage_tags.length) throw new Error("no usage tag");
+    if (j.hidden && !j.hidden_reason) throw new Error("missing hidden_reason");
+    const w = checkNotes(j.note, j.ai_note);
+    if (w.length) throw new Error("notes: " + w.join(" | "));
+  }
+  const x = await route(j);
+  if (x && cmd === "add" && Math.max(x.s.off, x.e.off) > 200) {
+    throw new Error(`an end is not on track: moved ${x.s.off} m and ${x.e.off} m`);
+  }
+  if (!x) {
+    console.log("NO PATH");
+    process.exit(1);
+  }
+  const km = await show(x.w, x.s, x.e, x.back);
+  if (j.via?.length && !j.under_repair) {
+    // The app keeps the ends alone, and finds the path between them again
+    const y = await route({ ...j, start: x.s.at, end: x.e.at, via: [] });
+    const [z] = y
+      ? await q("select (st_length(st_geomfromtext($1,4326)::geography)/1000)::float8 km", [y.w])
+      : [{ km: 0 }];
+    if (Math.abs(z.km - km) > 0.1)
+      console.log(
+        `WARNING: without the via points the path is ${z.km.toFixed(2)} km. Approval, which has only the ends, would refuse this route: split it, or move an end.`,
+      );
+  }
+  if (cmd === "add") {
+    const [{ track_id }] = await q(
+      `insert into railway_routes(from_station,to_station,description,usage_type,usage_tags,link,link_name,geometry,length_km,starting_coordinate,ending_coordinate,has_backtracking,intended_backtracking,closed,closed_on,hidden,under_repair,ai_note,start_country,end_country,is_valid,error_message)
+      values($1,$2,$3,$4,$5,$6,$7,st_geomfromtext($8,4326),$9,st_setsrid(st_makepoint($10,$11),4326),st_setsrid(st_makepoint($12,$13),4326),$14,$15,$16,$17,$18,$19,$20,$21,$22,false,$23) returning track_id`,
+      [
+        j.from,
+        j.to,
+        j.note,
+        j.usage_type,
+        j.usage_tags,
+        j.link ?? null,
+        j.link ? (j.link_name ?? null) : null,
+        x.w,
+        km,
+        ...x.s.at,
+        ...x.e.at,
+        x.back,
+        j.intended_backtracking === true,
+        j.closed === true,
+        j.closed ? (j.closed_on ?? null) : null,
+        j.hidden === true,
+        j.under_repair === true && !j.closed,
+        aiNote(j),
+        ...(await countriesAt(pool, [x.s.at, x.e.at])),
+        AI_ENTRY,
+      ],
+    );
+    await q(
+      `update railway_routes r set line_class=coalesce((select case when sum(l) filter (where highspeed)>0.5*sum(l) then 'highspeed' when sum(l) filter (where usage='main')>0.5*sum(l) then 'main' end
+      from (select highspeed,usage,st_length(st_intersection(r.geometry,p.geometry)::geography) l from railway_parts p where st_intersects(r.geometry,p.geometry)) z),'branch') where track_id=$1`,
+      [track_id],
+    );
+    console.log("SAVED route", track_id);
+    await checkEnds([
+      [j.from, x.s.at],
+      [j.to, x.e.at],
+    ]);
+  }
+} else if (cmd === "move") {
+  // id start|end lon,lat: another end point for an entry, its texts and its id kept
+  const [id, end, to] = [+a[0], a[1], pt(a[2] ?? "")];
+  if (end !== "start" && end !== "end") throw new Error("move <id> start|end lon,lat");
+  const [r] = await q(
+    `select from_station f,to_station t,intended_backtracking back,array[st_x(starting_coordinate),st_y(starting_coordinate)] s,array[st_x(ending_coordinate),st_y(ending_coordinate)] e
+    from railway_routes where track_id=$1 and not is_valid and error_message=$2 and not under_repair`,
+    [id, AI_ENTRY],
+  );
+  if (!r) throw new Error("not an entry waiting for approval, or one on broken track");
+  const x = await path(end === "start" ? to : r.s, end === "end" ? to : r.e, {
+    back: r.back,
+    trackId: id,
+  });
+  if (!x) {
+    console.log("NO PATH");
+    process.exit(1);
+  }
+  const kept = end === "start" ? x.e : x.s;
+  if (kept.off > 0) throw new Error(`the other end would move ${kept.off} m`);
+  const w = coordinatesToWKT(x.r.coordinates),
+    back = x.r.hasBacktracking === true;
+  await show(w, x.s, x.e, back);
+  await q(
+    `update railway_routes set geometry=st_geomfromtext($2,4326),length_km=${lineLengthKmSql("$2")},starting_coordinate=st_setsrid(st_makepoint($3,$4),4326),ending_coordinate=st_setsrid(st_makepoint($5,$6),4326),has_backtracking=$7,start_country=$8,end_country=$9 where track_id=$1`,
+    [id, w, ...x.s.at, ...x.e.at, back, ...(await countriesAt(pool, [x.s.at, x.e.at]))],
+  );
+  console.log("MOVED route", id, x.s.at.join(), x.e.at.join());
+  await checkEnds([
+    [r.f, x.s.at],
+    [r.t, x.e.at],
+  ]);
+} else if (cmd === "explain") {
+  // lon,lat [lon,lat …] "note" "source": along the line through the points, or 800 m round one point
+  const p = a.slice(0, -2).map(pt),
+    [note, source] = a.slice(-2);
+  if (!p.length || !note || !source) throw new Error("points, note, source");
+  let w: string;
+  if (p.length === 1) w = `POINT(${p[0].join(" ")})`;
+  else {
+    const x = await route({
+      start: p[0],
+      via: p.slice(1, -1),
+      end: p.at(-1),
+      intended_backtracking: true,
+    });
+    if (!x) {
+      console.log("NO PATH");
+      process.exit(1);
+    }
+    w = x.w;
+    console.log("stations:", (await along(w)).map((s) => `${s.name}@${s.km}`).join(", "));
+  }
+  await q(
+    `insert into explained(g,buffer_m,note,source,country) values(st_transform(st_geomfromtext($1,4326),${M}),$2,$3,$4,$5)`,
+    [w, p.length === 1 ? 800 : 250, note, source, (await countriesAt(pool, [p[0]]))[0] ?? "XX"],
+  );
+  console.log("noted");
+} else if (cmd === "delete") {
+  const [r] = await q(
+    "delete from railway_routes where track_id=$1 and not is_valid and error_message=$2 returning from_station f,to_station t",
+    [+a[0], AI_ENTRY],
+  );
+  if (!r) throw new Error("not an entry waiting for approval: any other is the admin's to delete");
+  console.log("deleted", r.f, "-", r.t);
+} else if (cmd === "swap") {
+  // id: turn an entry round, its names and its line
+  const [r] = await q(
+    `update railway_routes set from_station=to_station,to_station=from_station,geometry=st_reverse(geometry),
+      starting_coordinate=ending_coordinate,ending_coordinate=starting_coordinate,start_country=end_country,end_country=start_country
+    where track_id=$1 and not is_valid and error_message=$2 returning from_station f,to_station t`,
+    [+a[0], AI_ENTRY],
+  );
+  if (!r) throw new Error("not an entry waiting for approval");
+  console.log("now", r.f, "-", r.t);
+} else if (cmd === "list")
+  table(
+    await q(
+      "select track_id id,from_station f,to_station t,usage_type u,usage_tags::text tags,round(length_km,1) km,start_country c,hidden,is_valid approved from railway_routes where start_country is distinct from 'JP' and ($1='' or $1 in (start_country,end_country)) order by 1",
+      [a[0] ?? ""],
+    ),
+  );
+else if (cmd === "leads") {
+  const e = JSON.parse(fs.readFileSync(a[0], "utf8")).elements,
+    m: any = {};
+  for (const w of e) {
+    const t = w.tags,
+      k = [
+        t.railway,
+        t.name ?? t.old_name ?? "",
+        t.gauge ?? "",
+        t.operator ?? "",
+        t.usage ?? "",
+        t["railway:preserved"] ?? "",
+      ].join(" | ");
+    m[k] ??= { ways: 0, at: `${w.center.lon.toFixed(4)},${w.center.lat.toFixed(4)}` };
+    m[k].ways++;
+  }
+  table(Object.entries(m).map(([k, v]: any) => ({ what: k, ...v })));
+} else if (cmd === "todo") {
+  // What routes and notes cover, as small indexed polygons: a track piece is then
+  // compared with what is near it, and not with every route on the map
+  await q(`drop table if exists tt_cover; create table tt_cover(note boolean, g geometry);
+    insert into tt_cover select false,st_subdivide(st_buffer(st_transform(r.geometry,${M}),110),64) from railway_routes r
+      where r.geometry && (select st_expand(st_extent(st_transform(g,4326))::geometry,0.1) from (select g from tt_link union all select st_transform(geometry,${M}) from railway_parts join scope using(id)) x);
+    insert into tt_cover select true,st_subdivide(st_buffer(st_transform(g,${M}),buffer_m),64) from explained;
+    create index on tt_cover using gist(g); analyze tt_cover`);
+  const covered = (line: string, notes: boolean) =>
+    `coalesce((select st_length(st_intersection(${line},st_union(c.g))) from tt_cover c where st_intersects(c.g,${line})${notes ? "" : " and not c.note"}),0)`;
+  console.log("timetabled links no route covers (over 400 m missing):");
+  table(
+    await q(
+      `select a,b,round(km,1) km,round(missing)::int missing_m from (select a,b,km,st_length(g)-${covered("l.g", false)} missing from tt_link l) z where missing>400 order by missing desc limit 70`,
+    ),
+  );
+  console.log(
+    "Track of the country with neither a route nor a note (clusters over 1 km; big ones are shown by their longest pieces):",
+  );
+  table(
+    await q(`with p as materialized (select usage,st_transform(geometry,${M}) g from railway_parts join scope using(id)),
+    c as (select usage,g,st_clusterdbscan(g,30,1) over() k from p where ${covered("p.g", true)}<=0.6*st_length(p.g)),
+    s as (select k,sum(st_length(g)) l,string_agg(distinct coalesce(usage,'-'),',') us,st_collect(g) g from c group by k having sum(st_length(g))>1000 order by 2 desc limit 60)
+    select round((l/1000)::numeric,1) track_km,us usage,round((greatest(st_xmax(g)-st_xmin(g),st_ymax(g)-st_ymin(g))/1000)::numeric,1) span_km,(select round(st_x(z)::numeric,4)||','||round(st_y(z)::numeric,4) from (select st_transform(st_pointonsurface(g),4326) z) y) at,
+    (select string_agg(name,', ') from (select name from stations where coordinates && st_expand(st_transform(st_envelope(s.g),4326),0.01) and st_dwithin(st_transform(coordinates,${M}),s.g,250) limit 6) n) stations from s order by l desc`),
+  );
+} else
+  console.log(
+    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | init CC gtfs-folder | export [--overwrite] | load [--discard]`,
+  );
+await pool.end();

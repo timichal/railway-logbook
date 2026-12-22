@@ -6,6 +6,7 @@
  * The handlers check the admin first (`adminRead`); nothing here does.
  */
 
+import { noteWithoutSources } from "./aiEntry";
 import { boundsSql, lngLatSql } from "./coordinateUtils";
 import pool from "./db";
 import { NotFoundError } from "./errors";
@@ -32,6 +33,8 @@ export type AdminRouteSummary = {
   error_message: string | null;
   under_repair: boolean;
   closed: boolean;
+  /** Left off the public map by the admin; as an AI entry, proposed to be. */
+  hidden: boolean;
   intended_backtracking: boolean;
   has_backtracking: boolean;
 };
@@ -41,6 +44,8 @@ export type AdminRouteSummary = {
  * form, the map focus and the geometry re-pick need.
  */
 export type AdminRouteDetail = AdminRouteSummary & {
+  /** The AI's note on the route it entered, never shown to users. Not editable. */
+  ai_note: string | null;
   link: string | null;
   link_name: string | null;
   /** When a closed route's service ended (YYYY-MM-DD), where known. */
@@ -67,7 +72,7 @@ export type AdminRouteDetail = AdminRouteSummary & {
 export async function adminRoutes(region: RegionId): Promise<AdminRouteSummary[]> {
   const result = await pool.query<AdminRouteSummary>(`
     SELECT track_id, name, other_names, from_station, to_station, description, usage_type, usage_tags, line_class,
-           is_valid, error_message, under_repair, closed, intended_backtracking, has_backtracking
+           is_valid, error_message, under_repair, closed, hidden, intended_backtracking, has_backtracking
     FROM railway_routes
     WHERE ${regionContainsSql(region, "starting_coordinate")}
   `);
@@ -77,7 +82,7 @@ export async function adminRoutes(region: RegionId): Promise<AdminRouteSummary[]
 
 /**
  * The total length (km) of the region's valid routes that still run (closed
- * ones left out, as progress leaves them out). Powers the admin map km counter,
+ * and hidden ones left out, as progress leaves them out). Powers the admin map km counter,
  * which sits beside a map showing that region alone.
  */
 export async function validRoutesTotalKm(region: RegionId): Promise<number> {
@@ -86,6 +91,7 @@ export async function validRoutesTotalKm(region: RegionId): Promise<number> {
     FROM railway_routes
     WHERE is_valid = true
       AND NOT closed
+      AND NOT hidden
       AND ${regionContainsSql(region, "starting_coordinate")}
   `);
 
@@ -131,11 +137,11 @@ export async function routeSuggestions(): Promise<RouteSuggestions> {
  * them (`RETURNING`), so the editor shows what was stored without reading it back.
  */
 export const ROUTE_DETAIL_COLUMNS = `
-  track_id, name, other_names, from_station, to_station, description, usage_type, usage_tags, link, link_name, line_class,
+  track_id, name, other_names, from_station, to_station, description, ai_note, usage_type, usage_tags, link, link_name, line_class,
   ${boundsSql("geometry")} as bounds, length_km,
   ${lngLatSql("starting_coordinate")} as starting_coordinate,
   ${lngLatSql("ending_coordinate")} as ending_coordinate,
-  is_valid, error_message, under_repair, closed, closed_on,
+  is_valid, error_message, under_repair, closed, closed_on, hidden,
   intended_backtracking, has_backtracking
 `;
 
@@ -150,6 +156,22 @@ export async function partialRideCount(trackId: number): Promise<number> {
     [trackId],
   );
   return result.rows[0].count;
+}
+
+/** A route's AI note as the map's popup shows it. */
+export type RouteAiNote = { track_id: number; note: string };
+
+/** The AI notes on the region's routes, their sources left out: a popup has no room for them. */
+export async function routeAiNotes(region: RegionId): Promise<RouteAiNote[]> {
+  const result = await pool.query<RouteAiNote>(`
+    SELECT track_id, ai_note AS note
+    FROM railway_routes
+    WHERE ai_note IS NOT NULL
+      AND ${regionContainsSql(region, "starting_coordinate")}
+  `);
+  return result.rows
+    .map((row) => ({ track_id: row.track_id, note: noteWithoutSources(row.note) }))
+    .filter((row) => row.note !== "");
 }
 
 /** A single railway route by track_id, as the admin edits it. */

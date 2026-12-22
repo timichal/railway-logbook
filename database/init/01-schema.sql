@@ -67,6 +67,9 @@ CREATE TABLE railway_routes (
     from_station TEXT NOT NULL, -- Starting station/location
     to_station TEXT NOT NULL, -- Ending station/location
     description TEXT, -- Route description
+    -- The AI's note on a route it entered: why it is entered as it is, what is unsure,
+    -- the sources. Admin-only, like error_message: never served by a public query or tile
+    ai_note TEXT,
     usage_type INTEGER NOT NULL CHECK (usage_type IN (0, 1, 2)), -- Usage type (0=Regular, 1=Heritage, 2=Special; 1 & 2 are non-regular)
     usage_tags TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[], -- Usage tags (Daily, Seasonal, S-Bahn, Regional, Tram-train, Diversion…)
     link TEXT, -- External URL/link for the route
@@ -96,14 +99,18 @@ CREATE TABLE railway_routes (
     CONSTRAINT railway_routes_closed_on_needs_closed CHECK (closed_on IS NULL OR closed),
     -- Under repair says the line comes back; closed says it doesn't
     CONSTRAINT railway_routes_closed_not_under_repair CHECK (NOT (closed AND under_repair)),
+    -- Admin-set: known, but deliberately left off the map (runs only on request, a
+    -- park railway of a few hundred metres). The admin map alone shows it
+    hidden BOOLEAN NOT NULL DEFAULT FALSE,
     intended_backtracking BOOLEAN NOT NULL DEFAULT FALSE, -- Flag to indicate backtracking is intentional
     has_backtracking BOOLEAN NOT NULL DEFAULT FALSE, -- Flag set by verification script indicating route uses backtracking path
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     -- Kept by the railway_routes_update_timestamp trigger below, so no write path
     -- has to remember it
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    -- Added by 02-vector-tiles.sql: geometry_3857, and ends (the four points the
-    -- Journey Planner's network is built from, stored)
+    -- Added by 02-vector-tiles.sql: geometry_3857, ends (the four points the
+    -- Journey Planner's network is built from, stored), and is_public (neither
+    -- hidden nor an AI entry still waiting for approval)
 );
 
 -- The text stays in the row. The geometries have PostGIS's `main` storage, and
@@ -118,6 +125,7 @@ ALTER TABLE railway_routes
     ALTER COLUMN from_station SET STORAGE MAIN,
     ALTER COLUMN to_station SET STORAGE MAIN,
     ALTER COLUMN description SET STORAGE MAIN,
+    ALTER COLUMN ai_note SET STORAGE MAIN,
     ALTER COLUMN usage_tags SET STORAGE MAIN,
     ALTER COLUMN link SET STORAGE MAIN,
     ALTER COLUMN link_name SET STORAGE MAIN,
@@ -216,8 +224,9 @@ CREATE TABLE user_preferences (
     -- (same order); getUserPreferences() always supplies the list explicitly, so
     -- this default only applies to rows inserted directly via SQL.
     selected_countries TEXT[] NOT NULL DEFAULT ARRAY[
-        'AT', 'BE', 'CZ', 'DK', 'EE', 'ES', 'FI', 'FR', 'DE', 'IT',
-        'LV', 'LT', 'LU', 'NL', 'NO', 'PL', 'SE', 'SK', 'SI', 'CH', 'GB'
+        'AL', 'AT', 'BE', 'BA', 'BG', 'CZ', 'DK', 'EE', 'ES', 'FI', 'FR', 'DE',
+        'GR', 'HR', 'HU', 'IE', 'IT', 'XK', 'LV', 'LT', 'LU', 'ME', 'NL', 'MK',
+        'NO', 'PL', 'PT', 'RO', 'RS', 'SE', 'SK', 'SI', 'CH', 'GB'
     ]
     -- Every element a two-letter upper-case code, which is what
     -- normalizeCountryCodes lets through. A NULL element is written as '?' so it

@@ -2,6 +2,7 @@
 
 import type { PoolClient } from "pg";
 import type { ActionResult } from "./actionResult";
+import { findAdminPath } from "./adminPathSearch";
 import { type AdminRouteDetail, ROUTE_DETAIL_COLUMNS } from "./adminRouteQueries";
 import {
   requiredStations,
@@ -11,6 +12,7 @@ import {
   routeUsageTags,
   usageTagsRequiredAt,
 } from "./adminValidation";
+import { AI_ENTRY, AI_ENTRY_BROKEN } from "./aiEntry";
 import { asAdmin } from "./authHelpers";
 import { coordinatesToWKT, lngLatSql, pointToWKT } from "./coordinateUtils";
 import { countriesAt } from "./countryBoundaries";
@@ -383,6 +385,9 @@ export async function saveRailwayRoute(
  * table's CHECK holds the two apart). It leaves the geometry and the validity as
  * they are: from then on recalculation passes the route by, so both stay frozen
  * at what they were when it closed.
+ *
+ * Hiding a route takes it off the public map with everything counted from it, and
+ * the stations only it reached.
  */
 export async function updateRailwayRoute(
   trackId: number,
@@ -399,6 +404,7 @@ export async function updateRailwayRoute(
   intendedBacktracking: boolean,
   closed: boolean,
   closedOn: string | null,
+  hidden: boolean,
 ): Promise<ActionResult<AdminRouteDetail>> {
   return asAdmin(async () => {
     const { from, to } = requiredStations(fromStation, toStation, "A route");
@@ -409,8 +415,8 @@ export async function updateRailwayRoute(
       // Whether a tag is required follows the route's region, read from where it
       // starts rather than from the client. Locked, so a geometry re-pick can't
       // move the start between this check and the write.
-      const start = await client.query<{ start: [number, number] }>(
-        `SELECT ${lngLatSql("starting_coordinate")} AS start FROM railway_routes
+      const start = await client.query<{ start: [number, number]; hidden: boolean }>(
+        `SELECT ${lngLatSql("starting_coordinate")} AS start, hidden FROM railway_routes
          WHERE track_id = $1 FOR UPDATE`,
         [trackId],
       );
@@ -426,7 +432,8 @@ export async function updateRailwayRoute(
       UPDATE railway_routes
       SET name = $2, from_station = $3, to_station = $4, description = $5, usage_type = $6, usage_tags = $7,
           link = $8, link_name = $12, line_class = $9, intended_backtracking = $10, other_names = $11,
-          closed = $13, closed_on = $14, under_repair = under_repair AND NOT $13
+          closed = $13, closed_on = $14, hidden = $15,
+          under_repair = under_repair AND NOT $13
       WHERE track_id = $1
       RETURNING ${ROUTE_DETAIL_COLUMNS}
     `,
@@ -445,8 +452,10 @@ export async function updateRailwayRoute(
           routeLinkValues.linkName,
           closure.closed,
           closure.closedOn,
+          hidden,
         ],
       );
+      if (hidden !== start.rows[0].hidden) await refreshStationProximityFor(client, { trackId });
       return result.rows[0];
     });
   });
@@ -495,9 +504,9 @@ export async function setRouteUnderRepair(
  * Mark a valid route invalid by hand, so it joins the "Invalid" worklist (e.g.
  * its path still routes but no longer follows the real line).
  *
- * One way only: there is no "mark valid". A route becomes valid again the way
- * any invalid one does, by a geometry re-pick; recalculation never looks at it
- * again. A closed route is refused: it is in no "Invalid" worklist, so the mark
+ * One way only: there is no "mark valid" (`approveAiEntry` takes only what the AI
+ * entered). A route becomes valid again the way any invalid one does, by a geometry
+ * re-pick; recalculation never looks at it again. A closed route is refused: it is in no "Invalid" worklist, so the mark
  * would do nothing.
  */
 export async function markRouteInvalid(trackId: number): Promise<ActionResult<AdminRouteDetail>> {
@@ -519,6 +528,120 @@ export async function markRouteInvalid(trackId: number): Promise<ActionResult<Ad
       );
     }
     return row;
+  });
+}
+
+/** A recalculated length this far off the stored one is another path (as in verifyRouteData). */
+const MAX_LENGTH_CHANGE_KM = 0.1;
+const MAX_LENGTH_CHANGE_FRACTION = 0.01;
+
+/**
+ * Approve a route the AI entered (`AI_ENTRY`), making it valid.
+ *
+ * The one way besides a geometry re-pick that an invalid route becomes valid, and
+ * it amounts to one: the path is found again from the stored points, since the map
+ * may have been imported anew after the route was entered and recalculation passes
+ * invalid routes by. Refused where no path is left or its length has changed; the
+ * admin then re-picks the geometry. Any other invalid route is refused too.
+ *
+ * A closed entry is approved on the line it was entered with: a closed route's geometry
+ * is frozen, and its track may be gone.
+ *
+ * With `underRepair` the route is right but its track is broken in OSM, so there is
+ * no path to find: it leaves the entries as an invalid route under repair, on the
+ * line it was entered with, to be re-picked once OSM is fixed.
+ */
+export async function approveAiEntry(
+  trackId: number,
+  underRepair: boolean,
+): Promise<ActionResult<AdminRouteDetail>> {
+  return asAdmin(async () => {
+    if (underRepair) {
+      return withTransaction(async (client) => {
+        const result = await client.query<AdminRouteDetail>(
+          `UPDATE railway_routes
+           SET under_repair = TRUE, error_message = $2
+           WHERE track_id = $1 AND NOT is_valid AND NOT closed AND error_message = $3
+           RETURNING ${ROUTE_DETAIL_COLUMNS}`,
+          [trackId, AI_ENTRY_BROKEN, AI_ENTRY],
+        );
+        if (!result.rows[0]) {
+          throw new ValidationError("Route not found, closed, or not waiting for approval");
+        }
+        // Public from now on, like an approved one
+        await refreshStationProximityFor(client, { trackId });
+        return result.rows[0];
+      });
+    }
+
+    const entry = await pool.query<{
+      start: [number, number];
+      end: [number, number];
+      length_km: number;
+      intended_backtracking: boolean;
+      closed: boolean;
+    }>(
+      `SELECT ${lngLatSql("starting_coordinate")} AS start, ${lngLatSql("ending_coordinate")} AS end,
+              length_km, intended_backtracking, closed
+       FROM railway_routes
+       WHERE track_id = $1 AND NOT is_valid AND error_message = $2`,
+      [trackId, AI_ENTRY],
+    );
+    const route = entry.rows[0];
+    if (!route) throw new ValidationError("Route not found, or it is not waiting for approval");
+
+    if (route.closed) {
+      return withTransaction(async (client) => {
+        const result = await client.query<AdminRouteDetail>(
+          `UPDATE railway_routes
+           SET is_valid = TRUE, error_message = NULL
+           WHERE track_id = $1 AND closed AND NOT is_valid AND error_message = $2
+           RETURNING ${ROUTE_DETAIL_COLUMNS}`,
+          [trackId, AI_ENTRY],
+        );
+        if (!result.rows[0]) throw new ValidationError("The route was changed meanwhile");
+        await refreshStationProximityFor(client, { trackId });
+        return result.rows[0];
+      });
+    }
+
+    const path = await findAdminPath(route.start, route.end, {
+      scenic: false,
+      trackId,
+      intendedBacktracking: route.intended_backtracking,
+    });
+    if (!path || path.coordinates.length < 2) {
+      throw new ValidationError(
+        "The track has changed and no path is left. Edit the geometry, or approve it as under repair.",
+      );
+    }
+    const geometryWKT = coordinatesToWKT(path.coordinates);
+
+    return withTransaction(async (client) => {
+      const measured = await client.query<{ length_km: number }>(
+        `SELECT ${lineLengthKmSql("$1")} AS length_km`,
+        [geometryWKT],
+      );
+      const lengthKm = measured.rows[0].length_km;
+      const change = Math.abs(lengthKm - route.length_km);
+      if (change > MAX_LENGTH_CHANGE_KM && change > route.length_km * MAX_LENGTH_CHANGE_FRACTION) {
+        throw new ValidationError(
+          `The track has changed: ${route.length_km.toFixed(2)} km when entered, ${lengthKm.toFixed(2)} km now. Edit the geometry.`,
+        );
+      }
+
+      const result = await client.query<AdminRouteDetail>(
+        `UPDATE railway_routes
+         SET geometry = ST_GeomFromText($2, 4326), length_km = $3, has_backtracking = $4,
+             is_valid = TRUE, error_message = NULL, under_repair = FALSE
+         WHERE track_id = $1 AND NOT is_valid AND NOT closed AND error_message = $5
+         RETURNING ${ROUTE_DETAIL_COLUMNS}`,
+        [trackId, geometryWKT, lengthKm, path.hasBacktracking === true, AI_ENTRY],
+      );
+      if (!result.rows[0]) throw new ValidationError("The route was changed meanwhile");
+      await refreshStationProximityFor(client, { trackId });
+      return result.rows[0];
+    });
   });
 }
 
@@ -551,18 +674,18 @@ export async function duplicateRailwayRoute(
       const insertRoute = await client.query<AdminRouteDetail>(
         `
       INSERT INTO railway_routes (
-        name, other_names, from_station, to_station, description, usage_type, usage_tags, link,
+        name, other_names, from_station, to_station, description, ai_note, usage_type, usage_tags, link,
         link_name, line_class, geometry, length_km, start_country, end_country,
         starting_coordinate, ending_coordinate,
         is_valid, error_message, under_repair, intended_backtracking, has_backtracking,
-        closed, closed_on
+        closed, closed_on, hidden
       )
       SELECT
-        name, other_names, from_station || ' [duplicate]', to_station || ' [duplicate]', description,
+        name, other_names, from_station || ' [duplicate]', to_station || ' [duplicate]', description, ai_note,
         usage_type, usage_tags, link, link_name, line_class, geometry, length_km,
         start_country, end_country, starting_coordinate, ending_coordinate,
         is_valid, error_message, under_repair, intended_backtracking, has_backtracking,
-        closed, closed_on
+        closed, closed_on, hidden
       FROM railway_routes
       WHERE track_id = $1
       RETURNING ${ROUTE_DETAIL_COLUMNS}

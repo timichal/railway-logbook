@@ -1,5 +1,6 @@
 "use client";
 
+import AiNote from "@/components/admin/AiNote";
 import TextField, { INPUT, LABEL } from "@/components/admin/TextField";
 import IconButton from "@/components/ui/IconButton";
 import TagInput from "@/components/ui/TagInput";
@@ -13,9 +14,14 @@ import { btn } from "@/lib/ui/buttonStyles";
 
 /**
  * What the edit form edits: the create form's fields plus the line class, which a
- * new route is given by auto-classification on save rather than by the admin.
+ * new route is given by auto-classification on save rather than by the admin, and
+ * whether the route is hidden.
  */
-export type EditRouteData = SaveRouteData & { line_class: LineClass };
+export type EditRouteData = SaveRouteData & {
+  line_class: LineClass;
+  /** Left off the public map. */
+  hidden: boolean;
+};
 
 /** The suggestions before they have loaded (see `routeSuggestions`). */
 export const NO_ROUTE_SUGGESTIONS: RouteSuggestions = { tags: [], lineNames: [] };
@@ -50,12 +56,15 @@ interface CommonProps {
   idPrefix: string;
   /**
    * "wide" lays the radios and checkboxes out in rows (the New Route tab); "narrow"
-   * stacks them for the edit form's 250px column.
+   * stacks them for the edit form's 250px column. "review" is "wide" with what the
+   * admin checks on an AI entry first: the stations, the description, the usage.
    */
-  layout: "wide" | "narrow";
+  layout: "wide" | "narrow" | "review";
   suggestions: RouteSuggestions;
   /** Adds a button that exchanges From and To (names only: the geometry stays). */
   withSwap?: boolean;
+  /** The AI's note on the route, shown to read beside the fields it explains. */
+  aiNote?: string | null;
   /** Adds a button beside Usage Tags that adds the Daily tag, which most routes carry. */
   withDailyTag?: boolean;
 }
@@ -63,9 +72,9 @@ interface CommonProps {
 const DAILY_TAG = "Daily";
 
 /**
- * `withLineClass` adds the Line class select, and can only be asked for with a
- * value that carries one: a new route is classified on save, so the create form
- * has none to offer.
+ * `withLineClass` adds the Line class select and the Hidden box, and can only be
+ * asked for with a value that carries them: a new route is classified on save, so
+ * the create form has none to offer.
  */
 type RouteMetadataFieldsProps = CommonProps &
   (
@@ -75,7 +84,7 @@ type RouteMetadataFieldsProps = CommonProps &
 
 /** The route metadata fields shared by the create and edit forms. */
 export default function RouteMetadataFields(props: RouteMetadataFieldsProps) {
-  const { value, idPrefix, layout, suggestions, withSwap, withDailyTag } = props;
+  const { value, idPrefix, layout, suggestions, withSwap, aiNote, withDailyTag } = props;
   const region = useRegion();
   // Japan calls its usage types JR / non-JR lines; Europe keeps the defaults.
   const usageOptions = regionUsageOptions(region.id);
@@ -131,6 +140,19 @@ export default function RouteMetadataFields(props: RouteMetadataFieldsProps) {
     </div>
   );
 
+  const hidden = props.withLineClass ? props.value.hidden : undefined;
+  const hiddenField = hidden !== undefined && (
+    <label className="flex items-center gap-2">
+      <input
+        type="checkbox"
+        checked={hidden}
+        onChange={(e) => set({ hidden: e.target.checked })}
+        className={CHECKBOX}
+      />
+      <span className="text-sm font-medium text-gray-700">Hidden from the public map</span>
+    </label>
+  );
+
   const lineClassSelect = lineClass !== undefined && (
     <div>
       <label htmlFor={`${idPrefix}-line-class`} className={LABEL}>
@@ -151,76 +173,55 @@ export default function RouteMetadataFields(props: RouteMetadataFieldsProps) {
     </div>
   );
 
-  return (
-    <>
-      {/* Line Name — only where the region names its lines (Japan). Also part of:
-          the other lines sharing this stretch, whose line search then includes it. */}
-      {region.hasRouteNames && (
-        <>
-          <TextField
-            id={`${idPrefix}-name`}
-            label="Name *"
-            value={value.name}
-            onChange={(name) => set({ name })}
-            placeholder="Line name"
+  const fromField = (
+    <TextField
+      id={`${idPrefix}-from`}
+      label="From *"
+      value={value.from_station}
+      onChange={(from_station) => set({ from_station })}
+      shortcut={JUNCTION_SHORTCUT}
+      placeholder="Starting station"
+    />
+  );
+  const toField = (
+    <TextField
+      id={`${idPrefix}-to`}
+      label="To *"
+      value={value.to_station}
+      onChange={(to_station) => set({ to_station })}
+      shortcut={JUNCTION_SHORTCUT}
+      placeholder="Ending station"
+      labelAction={
+        withSwap && (
+          <IconButton
+            icon="swapVertical"
+            label="Swap From and To"
+            title="Swap From and To"
+            size="responsive"
+            onClick={() => set({ from_station: value.to_station, to_station: value.from_station })}
           />
-          <div>
-            <span className={GROUP_LABEL}>Also part of</span>
-            <TagInput
-              value={value.other_names}
-              availableTags={suggestions.lineNames}
-              exclude={[value.name]}
-              fold={foldForSearch}
-              onChange={(other_names) => set({ other_names })}
-              placeholder="Add a line…"
-            />
-          </div>
-        </>
-      )}
-      <TextField
-        id={`${idPrefix}-from`}
-        label="From *"
-        value={value.from_station}
-        onChange={(from_station) => set({ from_station })}
-        shortcut={JUNCTION_SHORTCUT}
-        placeholder="Starting station"
+        )
+      }
+    />
+  );
+  const descriptionField = (
+    <div>
+      <label htmlFor={`${idPrefix}-description`} className={LABEL}>
+        Description
+      </label>
+      <textarea
+        id={`${idPrefix}-description`}
+        value={value.description}
+        onChange={(e) => set({ description: e.target.value })}
+        rows={3}
+        className={INPUT}
+        placeholder="Enter route description"
       />
-      <TextField
-        id={`${idPrefix}-to`}
-        label="To *"
-        value={value.to_station}
-        onChange={(to_station) => set({ to_station })}
-        shortcut={JUNCTION_SHORTCUT}
-        placeholder="Ending station"
-        labelAction={
-          withSwap && (
-            <IconButton
-              icon="swapVertical"
-              label="Swap From and To"
-              title="Swap From and To"
-              size="responsive"
-              onClick={() =>
-                set({ from_station: value.to_station, to_station: value.from_station })
-              }
-            />
-          )
-        }
-      />
-
-      <div>
-        <label htmlFor={`${idPrefix}-description`} className={LABEL}>
-          Description
-        </label>
-        <textarea
-          id={`${idPrefix}-description`}
-          value={value.description}
-          onChange={(e) => set({ description: e.target.value })}
-          rows={3}
-          className={INPUT}
-          placeholder="Enter route description"
-        />
-      </div>
-
+    </div>
+  );
+  const aiNoteText = aiNote && <AiNote note={aiNote} />;
+  const linkFields = (
+    <>
       <TextField
         id={`${idPrefix}-link`}
         label="Link (URL)"
@@ -242,7 +243,10 @@ export default function RouteMetadataFields(props: RouteMetadataFieldsProps) {
         placeholder="Operator or railway name"
         disabled={!value.link.trim()}
       />
-
+    </>
+  );
+  const usageFields = (
+    <>
       <div>
         <span className={GROUP_LABEL}>Usage Type *</span>
         <div className={narrow ? "space-y-2" : "flex gap-4"}>
@@ -289,6 +293,57 @@ export default function RouteMetadataFields(props: RouteMetadataFieldsProps) {
           <p className="text-xs text-orange-700 mt-1">Add a usage tag to save.</p>
         )}
       </div>
+    </>
+  );
+
+  return (
+    <>
+      {/* Line Name — only where the region names its lines (Japan). Also part of:
+          the other lines sharing this stretch, whose line search then includes it. */}
+      {region.hasRouteNames && (
+        <>
+          <TextField
+            id={`${idPrefix}-name`}
+            label="Name *"
+            value={value.name}
+            onChange={(name) => set({ name })}
+            placeholder="Line name"
+          />
+          <div>
+            <span className={GROUP_LABEL}>Also part of</span>
+            <TagInput
+              value={value.other_names}
+              availableTags={suggestions.lineNames}
+              exclude={[value.name]}
+              fold={foldForSearch}
+              onChange={(other_names) => set({ other_names })}
+              placeholder="Add a line…"
+            />
+          </div>
+        </>
+      )}
+      {layout === "review" ? (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {fromField}
+            {toField}
+          </div>
+          {descriptionField}
+          {usageFields}
+          {hiddenField}
+          {aiNoteText}
+          {linkFields}
+        </>
+      ) : (
+        <>
+          {fromField}
+          {toField}
+          {descriptionField}
+          {aiNoteText}
+          {linkFields}
+          {usageFields}
+        </>
+      )}
 
       {narrow ? (
         <>
@@ -302,6 +357,7 @@ export default function RouteMetadataFields(props: RouteMetadataFieldsProps) {
         </>
       )}
       {closedFields}
+      {layout !== "review" && hiddenField}
     </>
   );
 }

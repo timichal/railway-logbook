@@ -94,6 +94,12 @@ export async function routeDetailsAsync(
   return details.get(trackId);
 }
 
+/** Details from elsewhere: those of the routes only the admin map draws. */
+export function addRouteDetails(rows: readonly RouteDetails[]): void {
+  for (const row of rows) details.set(row.track_id, row);
+  for (const listener of listeners) listener();
+}
+
 /** Called whenever new details arrive; returns the unsubscribe. */
 export function onRouteDetails(listener: () => void): () => void {
   listeners.add(listener);

@@ -7,6 +7,8 @@ import { MapPaneStatus } from "@/components/layout/MapLoading";
 import MapStationSearch from "@/components/map/MapStationSearch";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import {
+  fetchHiddenRouteDetails,
+  fetchRouteAiNotes,
   fetchRouteEndpoints,
   fetchScenicLineEndpoints,
   fetchValidRoutesTotalKm,
@@ -43,7 +45,7 @@ import { useMapLibre } from "@/lib/map/hooks/useMapLibre";
 import type { CreateFormCoordinates, PathPreview } from "@/lib/map/hooks/useRoutePreview";
 import { useSourceTileRefresh } from "@/lib/map/hooks/useSourceTileRefresh";
 import { setupAdminMapInteractions } from "@/lib/map/interactions/adminMapInteractions";
-import { loadRouteDetails } from "@/lib/map/routeDetails";
+import { addRouteDetails, loadRouteDetails } from "@/lib/map/routeDetails";
 import { useRegionId } from "@/lib/regionContext";
 import { type UsageType, usageOptions } from "@/lib/shared/constants";
 import {
@@ -85,7 +87,7 @@ function adminClosedFilter(
 
 /**
  * Apply the admin route paint (selected-route highlight + invalid-route grey,
- * violet for the ones flagged under repair, closed ones faded) to all three route
+ * violet for the ones flagged under repair, closed and hidden ones faded) to all three route
  * line layers at once. `line-dasharray` is left untouched, so the dotted/dashed styles baked
  * into the heritage/special factories survive.
  */
@@ -116,15 +118,17 @@ function applyAdminRouteLinePaint(m: maplibregl.Map, selectedRouteId: number | n
   // Heritage dots' diameter equals the line width, so they use their own width.
   const heritageWidthExpression = getAdminRouteHeritageWidthExpression(trackIdNum);
 
+  // A hidden route is faded as a closed one is
+  const statusOpacity: maplibregl.ExpressionSpecification = [
+    "case",
+    ["==", ["get", "hidden"], true],
+    OPACITIES.closedRoute,
+    closedRouteOpacityExpression(OPACITIES.defaultRoute),
+  ];
   const opacityExpression: maplibregl.ExpressionSpecification =
     trackIdNum !== null
-      ? [
-          "case",
-          ["==", ["id"], trackIdNum],
-          OPACITIES.selectedRoute,
-          closedRouteOpacityExpression(OPACITIES.defaultRoute),
-        ]
-      : closedRouteOpacityExpression(OPACITIES.defaultRoute);
+      ? ["case", ["==", ["id"], trackIdNum], OPACITIES.selectedRoute, statusOpacity]
+      : statusOpacity;
 
   for (const layerId of ROUTE_LINE_LAYERS) {
     if (!m.getLayer(layerId)) continue;
@@ -212,6 +216,7 @@ export default function AdminMap({
   onCoordinateClickRef.current = onCoordinateClick;
   onRouteSelectRef.current = onRouteSelect;
   onScenicLineSelectRef.current = onScenicLineSelect;
+  const aiNotesRef = useRef<ReadonlyMap<number, string>>(new Map());
 
   // Initialize map
   // The station dots and their labels are picked against the basemap under them, so
@@ -224,7 +229,10 @@ export default function AdminMap({
       region: regionId,
       sources: () => ({
         railway_parts: createRailwayPartsSource(),
-        railway_routes: createRailwayRoutesSource({ cacheBuster: routesCacheBusterRef.current }),
+        railway_routes: createRailwayRoutesSource({
+          cacheBuster: routesCacheBusterRef.current,
+          withHidden: true,
+        }),
         stations: createStationsSource(),
         admin_notes: createAdminNotesSource(notesCacheBusterRef.current),
         scenic_lines: createScenicLinesSource(scenicCacheBusterRef.current),
@@ -255,6 +263,7 @@ export default function AdminMap({
           onCoordinateClickRef,
           onRouteSelectRef,
           onScenicLineSelectRef,
+          aiNotesRef,
           region: regionId,
         });
       },
@@ -318,6 +327,28 @@ export default function AdminMap({
       current = false;
     };
   }, [mapLoaded, scenicMode, scenicRefreshTrigger, regionId]);
+
+  // The routes' AI notes, for their popups. Public route details never carry them
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refreshTrigger is an intentional trigger to refetch the notes after a save.
+  useEffect(() => {
+    let current = true;
+    fetchRouteAiNotes(regionId)
+      .then((notes) => {
+        if (current) aiNotesRef.current = new Map(notes.map((n) => [n.track_id, n.note]));
+      })
+      .catch((error) => console.error("Error fetching the routes' AI notes:", error));
+    return () => {
+      current = false;
+    };
+  }, [refreshTrigger, regionId]);
+
+  // The text of the routes the public details leave out, for their popups
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refreshTrigger is an intentional trigger to refetch the details after a save.
+  useEffect(() => {
+    fetchHiddenRouteDetails(regionId)
+      .then(addRouteDetails)
+      .catch((error) => console.error("Error fetching the hidden routes' details:", error));
+  }, [refreshTrigger, regionId]);
 
   // Fetch total km of valid routes (refreshes when routes are saved/deleted)
   // biome-ignore lint/correctness/useExhaustiveDependencies: refreshTrigger is an intentional trigger to refetch the total on demand.
@@ -402,7 +433,7 @@ export default function AdminMap({
     sourceId: "railway_routes",
     signal: refreshTrigger ?? 0,
     cacheBusterRef: routesCacheBusterRef,
-    tileUrl: (cacheBuster) => railwayRoutesTileUrl({ cacheBuster }),
+    tileUrl: (cacheBuster) => railwayRoutesTileUrl({ cacheBuster, withHidden: true }),
   });
   useSourceTileRefresh({
     map,
