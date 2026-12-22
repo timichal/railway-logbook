@@ -72,18 +72,10 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 | Country  | Routes                                   |                                                                                  |
 | -------- | ---------------------------------------- | -------------------------------------------------------------------------------- |
 | Estonia  | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                               |
-| Latvia   | 22 with the 2 from Lithuania, 1 hidden   | In the admin's review (`lab list LV` says which are approved)                    |
+| Latvia   | 24 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                               |
 | Portugal | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test |
 
 A parked country comes back with `lab export`, moving its files from `data/routes/parked/` to `data/routes/`, then `lab load`. Check first that no file of the same name is there.
-
-**Latvia, to go through with the admin at the start of the next session:**
-
-- Decide: does the separate track south of the depot at Vagonu parks get its own route? Most trains from Rīga use it, about 165 m from the main line. For now it is only a track note.
-- Decide: is Krāslava - Indra closed or hidden? Its last train ran on 11 December 2026 and a bus replaced it. It is entered as closed, but `BRIEF.md` says hidden for lines whose trains were replaced by buses for good. The answer goes there.
-- Less certain: Gulbene - Alūksne, no timetable found that is valid after 12 December 2026.
-- Less certain: Baloži - Baložu kūdras purvs, the running dates come only from search results.
-- Less certain: Jelgava - Rīga and Liepāja - Jelgava, the timetable data ends on 13 January 2027. Recheck in January.
 
 **Lithuania, known so far:** `Joniškis - Jelgava` and `Turmantas - Daugavpils` were made with Latvia and are in `data/routes/LT.json`. `Šiauliai - Joniškis` ends at the point where the first one starts.
 
@@ -91,11 +83,10 @@ A parked country comes back with `lab export`, moving its files from `data/route
 
 ## Next steps
 
-1. **Admin:** review Latvia, starting with the open points above.
-2. **AI:** Lithuania.
-3. **AI:** the next countries, small ones first: Ireland, Luxembourg, Slovenia, Slovakia, Belgium, Netherlands, Denmark, Portugal. Then Italy, Spain, Great Britain. Then Switzerland, the Nordics, France, Germany. Then Czechia, Poland, Austria, Hungary and the Balkans. Big countries go by region.
-4. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne) and February 2027 (electric trains in Estonia).
-5. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
+1. **AI:** Lithuania.
+2. **AI:** the next countries, small ones first: Ireland, Luxembourg, Slovenia, Slovakia, Belgium, Netherlands, Denmark, Portugal. Then Italy, Spain, Great Britain. Then Switzerland, the Nordics, France, Germany. Then Czechia, Poland, Austria, Hungary and the Balkans. Big countries go by region.
+3. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines (they stay plain text in the AI note, starting with the date) and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne), February 2027 (electric trains in Estonia) and May 2027 (Baloži, whose site was down, and Ventspils).
+4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
    3. Put the local routes and rides on the server (import to be written; it replaces what is there).

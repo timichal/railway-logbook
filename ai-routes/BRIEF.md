@@ -18,7 +18,10 @@ Work on one route after another, never many at once. You produce the complete se
 - **Triangles:** each side is its own route, and the sides meet at the corners. Put every corner beyond the switches, at one point shared by both sides and the line that leaves there. Where two sides run on as parallel tracks, their ends go side by side, a few metres apart (Fretin, Bifurcação de Lares).
 - **Lines parting at a station outside the main one:** split at that station, even where they run side by side from the main station (Contumil: Porto Campanhã - Contumil, Contumil - Ermesinde, Leça do Balio - Contumil).
 - **Short routes between city junctions** are fine (Lisbon).
-- **A line whose trains were replaced by taxis or buses for good** is hidden, not closed (Oliveira de Azeméis - Sernada do Vouga).
+- **Closed or hidden:** "closed" is for lines closed for good from the timetable change of December 2026 on, so that people can log them (Krāslava - Indra). A line closed earlier is hidden, one whose trains were replaced by taxis or buses for good included (Oliveira de Azeméis - Sernada do Vouga).
+- **At a junction every line splits**, not just the one that branches off (Ventspils: the museum circle and the line to Kalns).
+- **Several tracks on essentially the same way are one route**, such as one north and one south of a depot (Vagonu parks). Say so in the AI note.
+- **Missing dates for next year:** a line that ran this year is assumed to run next year unless something says otherwise, also where its site is down or its timetable ends early, as the Baltic ones do. Say so under "Unsure" and set a "Recheck".
 - **Unclear cases:** decide, say what is unclear under "Unsure", and list them in the report. The admin answers, and the answer goes here if it applies elsewhere.
 
 ## Usage type, decided in this order
@@ -40,7 +43,7 @@ Add these with "hidden": true and "hidden_reason": "<short reason>" in the JSON:
 
 ## Lines interrupted by works or damage
 
-Add the route with its normal type and tags, say "Replaced by buses until <date>" in the user note, and give that date under "Recheck". With no return date, confidence is "low" and the report lists it for the admin. A line closed for good within about the last three years: add it with "closed": true and "closed_on"; older closures only get a note (`explain`).
+Add the route with its normal type and tags, say "Replaced by buses until <date>" in the user note, and give that date under "Recheck". With no return date, confidence is "low" and the report lists it for the admin. A line closed for good since the timetable change of December 2026: add it with "closed": true and "closed_on". One closed before that is hidden where it gets a route; long after the last train a note (`explain`) is enough.
 Track broken in OSM: see DECIDING_USAGE.md. With "under_repair": true, `add` draws a straight line where there is no path between two of the points.
 
 ## Procedure: every step is mandatory, in this order
@@ -56,7 +59,7 @@ Track broken in OSM: see DECIDING_USAGE.md. With "under_repair": true, `add` dra
 
 ## Tool: ai-routes/tools/lab
 
-Run it without arguments for its commands. `init <CC> <gtfs folder>` first. `fork common b c` gives the point where the lines from a common station towards b and c part: an end for a [junction], never for a station. `move` gives an entry another end and keeps its texts, which is how feedback on an end is carried out. `path`/`add` take via points for loops or to force a line; they move clicks to neighbouring tracks to avoid false reversals, and warn when over 1 km is shared with another route. A feed without track shapes gets them inferred along the shortest track, so check stations and length, above all on the links `init` lists as suspicious. Count trains with `hourly.mjs`, by stops.
+Run it without arguments for its commands. `init <CC> <gtfs folder>` first. `fork common b c` gives the point where the lines from a common station towards b and c part: an end for a [junction], never for a station. `move` gives an entry another end and keeps its texts, which is how feedback on an end is carried out. `path`/`add` take via points for loops or to force a line; they move clicks to neighbouring tracks to avoid false reversals, and warn when over 1 km is shared with another route. Approval keeps only the ends and finds the path again, so two routes can't share both ends (split the longer one at a station on the way), and an end just beyond a switch can cost the search 1 km to turn off there and send it the long way round. Where `add` gives a longer line than it should, put the end exactly on the switch (Ventspils). A feed without track shapes gets them inferred along the shortest track, so check stations and length, above all on the links `init` lists as suspicious. Count trains with `hourly.mjs`, by stops.
 `add` puts the route in as an AI entry, hidden from everyone but the admin until approved. It refuses notes that break NOTES_STYLE.md.
 The tool needs the local database, so it runs outside the sandbox. It works on the local database, and never on the server's.
 JSON for `add`: {"start":[lon,lat],"end":[lon,lat],"via":[],"from":"","to":"","usage_type":0,"usage_tags":[""],"note":"user note","ai_note":"Ends: …\nUnsure: …\nRecheck: …","link":null,"link_name":null,"hidden":false,"hidden_reason":null,"closed":false,"closed_on":null,"under_repair":false,"intended_backtracking":false,"sources":[{"ref":"URL or Timetable data (CP)","says":"what it states","date":"date of the source"}],"confidence":"high|medium|low"}
