@@ -18,6 +18,7 @@ export const ZOOM_RANGES = {
   scenicLines: { min: 4, max: 18 }, // Matches Martin configuration
   stations: { min: 9, max: 18 }, // Matches Martin configuration
   adminNotes: { min: 4, max: 18 }, // Admin notes visible at all zooms
+  aiNotes: { min: 8, max: 18 }, // The AI's among them, a filter on the same layer (AdminMap)
   publicNotes: { min: 7, max: 18 }, // Public Usage notes on the user map (from moderate zoom)
 } as const;
 

@@ -456,12 +456,25 @@ export function createAdminNotesLayer(): CircleLayerSpecification {
     source: "admin_notes",
     "source-layer": "admin_notes",
     minzoom: ZOOM_RANGES.adminNotes.min,
+    // The AI's notes outnumber the admin's, so they go under them
+    layout: { "circle-sort-key": ["match", ["get", "note_type"], "UsageAI", 0, 1] },
     paint: {
       "circle-radius": [
-        "case",
-        ["boolean", ["feature-state", "hover"], false],
-        CIRCLES.adminNote.hoverRadius,
-        CIRCLES.adminNote.radius,
+        "match",
+        ["get", "note_type"],
+        "UsageAI",
+        [
+          "case",
+          ["boolean", ["feature-state", "hover"], false],
+          CIRCLES.aiNote.hoverRadius,
+          CIRCLES.aiNote.radius,
+        ],
+        [
+          "case",
+          ["boolean", ["feature-state", "hover"], false],
+          CIRCLES.adminNote.hoverRadius,
+          CIRCLES.adminNote.radius,
+        ],
       ],
       "circle-color": [
         "case",

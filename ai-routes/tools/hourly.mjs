@@ -73,6 +73,26 @@ const on = (date) => {
   return s;
 };
 const services = dates.map(on);
+// A row of zeros has to mean no trains, never a date or a name the timetable doesn't have
+for (const [i, date] of dates.entries())
+  if (!services[i].size) {
+    console.log(date, "no trains at all on this date: is it in the timetable?");
+    process.exitCode = 1;
+  }
+const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/gi, "l").toLowerCase(),
+  known = new Set(names.values());
+const isKnown = (p) => {
+  const unknown = p.split(/[>|]/).filter((x) => !known.has(x));
+  if (!unknown.length && p.includes(">")) return true;
+  const like = unknown.flatMap((x) => [...known].filter((n) => fold(n) === fold(x)));
+  console.log(
+    p,
+    unknown.length ? `no such stop: ${unknown.join(", ")}` : 'expected "A>B"',
+    like.length ? `(did you mean ${like.join(", ")}?)` : "",
+  );
+  process.exitCode = 1;
+  return false;
+};
 const count = (a, b, sv) => {
   let day = 0,
     all = 0;
@@ -87,7 +107,7 @@ const count = (a, b, sv) => {
   return [day / (TO - FROM), all];
 };
 console.table(
-  rest.map((p) => {
+  rest.filter(isKnown).map((p) => {
     const [a, b] = p.split(">").map((x) => x.split("|"));
     const o = { stretch: p };
     ["weekday", "Sat", "Sun"].forEach((d, i) => {

@@ -5,8 +5,12 @@ import { type AdminNoteRow, NOTE_COLUMNS, rowToNote } from "./adminNotesQueries"
 import { asAdmin } from "./authHelpers";
 import pool from "./db";
 import { ValidationError } from "./errors";
-import { type NoteType, noteTypeOptions } from "./shared/constants";
+import { type EditableNoteType, editableNoteTypeOptions } from "./shared/constants";
 import type { AdminNote } from "./shared/types";
+
+/** The AI's notes are its tool's to write (`ai-routes/tools/lab`), never the app's. */
+const EDITABLE = "note_type <> 'UsageAI'";
+const NOT_EDITABLE = "Note not found, or it is the AI's, which is read-only";
 
 /**
  * The popup trims and validates before it calls, but every export here is an
@@ -15,14 +19,14 @@ import type { AdminNote } from "./shared/types";
  */
 function validNoteFields(
   text: string,
-  noteType: NoteType,
+  noteType: EditableNoteType,
   source: string | null,
-): { text: string; noteType: NoteType; source: string | null } {
+): { text: string; noteType: EditableNoteType; source: string | null } {
   const trimmedText = typeof text === "string" ? text.trim() : "";
   if (!trimmedText) {
     throw new ValidationError("Note text is required");
   }
-  if (!noteTypeOptions.some((option) => option.id === noteType)) {
+  if (!editableNoteTypeOptions.some((option) => option.id === noteType)) {
     throw new ValidationError(`Unknown note type: ${String(noteType)}`);
   }
   const trimmedSource = typeof source === "string" ? source.trim() : "";
@@ -36,7 +40,7 @@ function validNoteFields(
 export async function createAdminNote(
   coordinate: [number, number],
   text: string,
-  noteType: NoteType,
+  noteType: EditableNoteType,
   source: string | null = null,
 ): Promise<ActionResult<AdminNote>> {
   return asAdmin(async () => {
@@ -63,7 +67,7 @@ export async function createAdminNote(
 export async function updateAdminNote(
   id: number,
   text: string,
-  noteType: NoteType,
+  noteType: EditableNoteType,
   source: string | null = null,
 ): Promise<ActionResult<AdminNote>> {
   return asAdmin(async () => {
@@ -72,14 +76,14 @@ export async function updateAdminNote(
       `
     UPDATE admin_notes
     SET text = $1, note_type = $2, source = $3
-    WHERE id = $4
+    WHERE id = $4 AND ${EDITABLE}
     RETURNING ${NOTE_COLUMNS}
   `,
       [fields.text, fields.noteType, fields.source, id],
     );
 
     if (result.rows.length === 0) {
-      throw new ValidationError("Note not found");
+      throw new ValidationError(NOT_EDITABLE);
     }
 
     return rowToNote(result.rows[0]);
@@ -95,13 +99,13 @@ export async function deleteAdminNote(id: number): Promise<ActionResult<void>> {
     const result = await pool.query(
       `
     DELETE FROM admin_notes
-    WHERE id = $1
+    WHERE id = $1 AND ${EDITABLE}
   `,
       [id],
     );
 
     if (result.rowCount === 0) {
-      throw new ValidationError("Note not found");
+      throw new ValidationError(NOT_EDITABLE);
     }
   });
 }

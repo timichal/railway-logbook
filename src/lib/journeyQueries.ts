@@ -149,7 +149,8 @@ export async function journeyWithBoundsForUser(
       ulp.partial, ulp.covered_start, ulp.covered_end,
       ${routeBoxSql("rr", region)} AS box,
       rr.closed, rr.closed_on,
-      CASE WHEN ${HAS_STRETCH_SQL}
+      -- Not on a hidden route: its ride stays in the journey, but is drawn nowhere
+      CASE WHEN rr.is_public AND ${HAS_STRETCH_SQL}
         THEN ${coveredStretchGeoJsonSql("rr.geometry", "ulp.covered_start", "ulp.covered_end")}
       END AS stretch
     FROM user_logged_parts ulp

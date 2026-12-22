@@ -87,7 +87,7 @@ Schema in `database/init/01-schema.sql`. What the columns don't tell you:
 - `line_class` is 'highspeed' | 'main' | 'branch'. It is classified automatically on create/edit by a length-weighted majority of intersecting parts (>50% highspeed, else >50% main, else branch), and the admin can override. The countries of the two click points come from `countriesAt` (`countryBoundaries.ts`): OSM's borders in `country_boundaries`, falling back to country-coder (`countryAt`) only where no border covers the point. country-coder's generalized borders put border stations on the wrong side (Vrbovce, Šahy, Bad Schandau).
 - **Ownership is in the schema**: trips and journeys carry `UNIQUE (id, user_id)`, and the FKs into them are composite (`(trip_id, user_id)`, `(journey_id, user_id)`).
 - `user_preferences.selected_countries`: every write goes through `updateSelectedCountriesForUser` → `normalizeCountryCodes`.
-- `admin_notes.note_type`: only `Usage` is public. `UsageInternal` is an admin draft, promoted to `Usage` to publish.
+- `admin_notes.note_type`: only `Usage` is public. `UsageInternal` is an admin draft, promoted to `Usage` to publish. `UsageAI` is the AI's note on track it gave no route, written by `ai-routes/tools/lab` from its `explained` table (`mirrorTrackNotes`) and read-only in the app: the actions refuse it (`isEditableNoteType`).
 - **A new table holding user data needs `ON DELETE CASCADE` on its `users` FK** (or it blocks account deletion) and a place in the route data backup (`serverData.ts`).
 
 ## Routes and their invariants

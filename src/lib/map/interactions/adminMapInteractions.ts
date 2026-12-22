@@ -1,5 +1,6 @@
 import type * as maplibreglType from "maplibre-gl";
 import type { RefObject } from "react";
+import { noteWithoutSources } from "@/lib/aiEntry";
 import { featuresAt, ROUTE_HIT_LAYERS } from "@/lib/map/featuresAt";
 import { createMapHover, type FeatureProperties } from "@/lib/map/interactions/mapHover";
 import { loadRouteDetails, onRouteDetails, routeDetails } from "@/lib/map/routeDetails";
@@ -200,11 +201,13 @@ export function setupAdminMapInteractions(
         ? new Date(properties.updated_at).toISOString().replace("T", " ").slice(0, 19)
         : "";
       const source = popupLink(properties.source, "Source", DOUBLE_CLICK_HINT);
+      const byAi = properties.note_type === "UsageAI";
+      const text = byAi ? noteWithoutSources(String(properties.text)) : properties.text;
       return `<h3 style="font-weight: bold; margin-bottom: 2px;">Admin Note: ${escapeHtml(getNoteTypeLabel(properties.note_type))}</h3>
-      <div style="font-size: 0.85rem; color: var(--color-gray-700);">${escapeHtml(properties.text)}</div>
+      <div style="font-size: 0.85rem; color: var(--color-gray-700);">${escapeHtml(text)}</div>
       ${source ? `<div style="font-size: 0.8rem; margin-top: 4px;">${source}</div>` : ""}
       ${updatedAtStr ? `<div style="font-size: 0.75rem; color: var(--color-gray-500); margin-top: 2px;">Last updated ${updatedAtStr}</div>` : ""}
-      <div style="font-size: 0.75rem; color: var(--color-gray-500); margin-top: 2px;">Right-click to edit</div>`;
+      <div style="font-size: 0.75rem; color: var(--color-gray-500); margin-top: 2px;">${byAi ? "Right-click for all sources" : "Right-click to edit"}</div>`;
     },
   });
 

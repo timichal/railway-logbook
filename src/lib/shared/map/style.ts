@@ -320,6 +320,7 @@ export const DASHES = {
 export const CIRCLES = {
   station: { radius: 3, strokeWidth: 1 },
   adminNote: { radius: 6, hoverRadius: 8, strokeWidth: 2 },
+  aiNote: { radius: 4, hoverRadius: 6 }, // The AI's: many, so smaller; same outline
   // Picked start/end coordinate markers shown while creating/editing an admin route.
   pickedPoint: { radius: 8, strokeWidth: 2 },
   // Blue dots marking every existing route endpoint on the admin map.

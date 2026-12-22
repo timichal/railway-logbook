@@ -12,7 +12,7 @@ const { countriesAt } = await import(R + "lib/countryBoundaries.ts");
 const { lineLengthKmSql } = await import(R + "lib/lineLength.ts");
 const { AI_ENTRY } = await import(R + "lib/aiEntry.ts");
 const NO_TRACK = "track missing in OSM";
-const { exportRoutes, loadRoutes } = await import("./sync.mts");
+const { exportRoutes, loadRoutes, mirrorTrackNotes } = await import("./sync.mts");
 const { aiNote, checkNotes } = await import("./notes.mjs");
 type P = [number, number];
 const [cmd, ...a] = process.argv.slice(2);
@@ -29,7 +29,18 @@ if (
   );
 // Not before the check: lab_sync is what tells pullAllData this database is the AI's
 await pool.query(`create table if not exists explained(id serial,country text,g geometry,buffer_m int,note text,source text);
-  create table if not exists scope(id bigint primary key); create table if not exists lab_sync(hash text); alter table lab_sync add column if not exists files text`);
+  create table if not exists scope(id bigint primary key); create table if not exists lab_sync(hash text); alter table lab_sync add column if not exists files text;
+  create table if not exists lab_unfound(track_id int primary key,g geometry,reason text,route json)`);
+// A database set up before the AI's track notes went on the map: as addRouteAdminColumns.ts has it
+if (
+  !(
+    await q(
+      "select 1 from pg_constraint where conname='admin_notes_note_type_check' and pg_get_constraintdef(oid) like '%UsageAI%'",
+    )
+  ).length
+)
+  await pool.query(`alter table admin_notes drop constraint if exists admin_notes_note_type_check;
+    alter table admin_notes add constraint admin_notes_note_type_check check (note_type in ('Usage','UsageInternal','UsageAI','Works','Todo'))`);
 const pt = (s: string) => {
   const v = s.split(",").map(Number) as P;
   if (v.length !== 2 || v.some(Number.isNaN)) throw new Error("expected lon,lat, got " + s);
@@ -223,7 +234,9 @@ async function show(w: string, s: any, e: any, back: boolean) {
     [w],
   );
   if (o.length) {
-    console.log("WARNING: shares over 1 km of the same track with these, split where the lines meet:");
+    console.log(
+      "WARNING: shares over 1 km of the same track with these, split where the lines meet:",
+    );
     table(o);
   }
   return z.km;
@@ -590,10 +603,23 @@ else if (cmd === "fork") {
     w = x.w;
     console.log("stations:", (await along(w)).map((s) => `${s.name}@${s.km}`).join(", "));
   }
-  await q(
-    `insert into explained(g,buffer_m,note,source,country) values(st_transform(st_geomfromtext($1,4326),${M}),$2,$3,$4,$5)`,
-    [w, p.length === 1 ? 800 : 250, note, source, (await countriesAt(pool, [p[0]]))[0] ?? "XX"],
-  );
+  const country = (await countriesAt(pool, [p[0]]))[0] ?? "XX";
+  // Together: a note stored without its dot would be entered a second time
+  const client = await pool.connect();
+  try {
+    await client.query("begin");
+    await client.query(
+      `insert into explained(g,buffer_m,note,source,country) values(st_transform(st_geomfromtext($1,4326),${M}),$2,$3,$4,$5)`,
+      [w, p.length === 1 ? 800 : 250, note, source, country],
+    );
+    await mirrorTrackNotes(client);
+    await client.query("commit");
+  } catch (error) {
+    await client.query("rollback");
+    throw error;
+  } finally {
+    client.release();
+  }
   console.log("noted");
 } else if (cmd === "delete") {
   const [r] = await q(

@@ -13,6 +13,10 @@
  *
  * Countries in data/routes/parked/ are left alone: they are neither loaded nor exported.
  *
+ * A route whose track this computer's map doesn't have is loaded on whatever line there is,
+ * and marked. Until it is given another line, `export` writes back what its file said of
+ * the track (`lab_unfound`): the map is at fault, and the next computer's may have it.
+ *
  * `load` replaces every route outside Japan. It refuses to when the database has changes
  * that were never exported, or rides logged on those routes. `export` refuses to when the
  * files changed since the last export or load: they came from another computer.
@@ -94,6 +98,43 @@ const THROUGH = `(
 /** ~1.5 m, as partRoutes.ts has it: less than the way to the next track. */
 const ON_TRACK_DEGREES = 1.5e-5;
 
+/** Where a track note goes on the map: on the track, or at the one point it is about. */
+const NOTE_POINT = `CASE WHEN ST_GeometryType(g) = 'ST_LineString'
+  THEN ST_LineInterpolatePoint(g, 0.5) ELSE ST_PointOnSurface(g) END`;
+
+/**
+ * Brings the notes on the admin map (`admin_notes`, type UsageAI) in line with the track
+ * notes in `explained`, which they are made from. A place takes several of those to cover
+ * its track (each spur of a yard, for `todo`), all with the same text: the map gets one, on
+ * the piece nearest the middle. Only what changed is written, so a note keeps its id and date.
+ */
+export async function mirrorTrackNotes(db: Pool | PoolClient): Promise<void> {
+  const same = "n.text = w.text AND ST_DWithin(n.coordinate, w.coordinate, 1e-6)";
+  await db.query(`
+    WITH pieces AS (
+      SELECT country, note, source, ${NOTE_POINT} AS p FROM explained
+    ), places AS (
+      SELECT country, note, string_agg(DISTINCT source, E'\\n') AS source,
+             ST_Centroid(ST_Collect(p)) AS middle
+      FROM pieces GROUP BY country, note
+    ), wanted AS (
+      SELECT ST_Transform(nearest.p, 4326) AS coordinate,
+             note || E'\\n\\nSources:\\n' || source AS text,
+             substring(source FROM 'https?://[^\\s<>"]*[^\\s<>".,;:]') AS source
+      FROM places, LATERAL (
+        SELECT p FROM pieces
+        WHERE pieces.country = places.country AND pieces.note = places.note
+        ORDER BY ST_Distance(p, middle), ST_X(p), ST_Y(p) LIMIT 1
+      ) nearest
+    ), gone AS (
+      DELETE FROM admin_notes n WHERE note_type = 'UsageAI'
+        AND NOT EXISTS (SELECT 1 FROM wanted w WHERE ${same})
+    )
+    INSERT INTO admin_notes (coordinate, text, note_type, source)
+    SELECT coordinate, text, 'UsageAI', source FROM wanted w
+    WHERE NOT EXISTS (SELECT 1 FROM admin_notes n WHERE n.note_type = 'UsageAI' AND ${same})`);
+}
+
 /** Per file, its text: one route a line, so a change to one is a one-line diff. */
 type Files = Map<string, string>;
 
@@ -103,9 +144,9 @@ async function render(db: Pool): Promise<Files> {
   const { rows } = await db.query<{ country: string; route: StoredRoute }>(`
     SELECT coalesce(start_country, 'XX') AS country, json_strip_nulls(json_build_object(
       'from', from_station, 'to', to_station,
-      'state', CASE WHEN is_valid THEN 'approved' WHEN error_message = '${AI_ENTRY}' THEN 'entry'
+      'state', CASE WHEN u.route IS NOT NULL THEN u.route->>'state' WHEN is_valid THEN 'approved' WHEN error_message = '${AI_ENTRY}' THEN 'entry'
                     WHEN under_repair THEN 'under repair' ELSE 'invalid' END,
-      'reason', CASE WHEN NOT is_valid AND NOT under_repair AND error_message <> '${AI_ENTRY}'
+      'reason', CASE WHEN u.route IS NULL AND NOT is_valid AND NOT under_repair AND error_message <> '${AI_ENTRY}'
                      THEN error_message END,
       'type', usage_type, 'tags', usage_tags, 'note', description, 'ai_note', ai_note,
       'link', link, 'link_name', link_name, 'line_class', line_class,
@@ -113,13 +154,16 @@ async function render(db: Pool): Promise<Files> {
       'broken', nullif(under_repair AND error_message = '${AI_ENTRY}', false),
       'closed', nullif(closed, false), 'closed_on', closed_on,
       'backtracks', nullif(intended_backtracking, false),
-      'km', round(length_km::numeric, 2),
+      'km', coalesce((u.route->>'km')::numeric, round(length_km::numeric, 2)),
       'start', json_build_array(ST_X(starting_coordinate), ST_Y(starting_coordinate)),
       'end', json_build_array(ST_X(ending_coordinate), ST_Y(ending_coordinate)),
-      'through', CASE WHEN NOT ${WITH_LINE} THEN ${THROUGH} END,
-      'line', CASE WHEN ${WITH_LINE} THEN ST_AsText(geometry, 6) END
+      'through', CASE WHEN u.route IS NOT NULL THEN u.route->'through'
+                      WHEN NOT ${WITH_LINE} THEN ${THROUGH} END,
+      'line', CASE WHEN u.route IS NULL AND ${WITH_LINE} THEN ST_AsText(geometry, 6) END
     )) AS route
-    FROM railway_routes
+    FROM railway_routes r
+    LEFT JOIN lab_unfound u ON u.track_id = r.track_id AND u.g::bytea = r.geometry::bytea
+      AND u.reason = r.error_message AND NOT r.is_valid AND NOT r.under_repair AND NOT r.closed
     WHERE ${NOT_JAPAN}
     ORDER BY country, from_station COLLATE "C", to_station COLLATE "C",
              ST_X(starting_coordinate), ST_Y(starting_coordinate), length_km`);
@@ -175,6 +219,7 @@ async function lastSync(db: Pool): Promise<{ database?: string; files?: string }
 }
 
 export async function exportRoutes(db: Pool, overwrite: boolean): Promise<void> {
+  await mirrorTrackNotes(db);
   const files = await render(db);
   if (files.size === 0) throw new Error("The database has no routes to export");
   const onDisk = readFiles();
@@ -346,6 +391,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
     await client.query("BEGIN");
     await client.query(`DELETE FROM railway_routes WHERE ${NOT_JAPAN}`);
     await client.query("DELETE FROM explained");
+    await client.query("DELETE FROM lab_unfound");
     const countries = await countriesAt(
       client,
       routes.flatMap((route) => [route.start, route.end]),
@@ -361,14 +407,15 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
           : changed
             ? `The track has changed: ${changed}`
             : (route.reason ?? null);
-      await client.query(
+      const inserted = await client.query<{ track_id: number }>(
         `INSERT INTO railway_routes (from_station, to_station, usage_type, usage_tags, description,
            ai_note, link, link_name, line_class, hidden, closed, closed_on, intended_backtracking,
            geometry, length_km, starting_coordinate, ending_coordinate, start_country, end_country,
            is_valid, error_message, under_repair, has_backtracking)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
            ST_GeomFromText($14, 4326), coalesce($22, ${lineLengthKmSql("$14")}), ST_GeomFromText($15, 4326),
-           ST_GeomFromText($16, 4326), $17, $18, $19, $20, $21, $23)`,
+           ST_GeomFromText($16, 4326), $17, $18, $19, $20, $21, $23)
+         RETURNING track_id`,
         [
           route.from,
           route.to,
@@ -396,6 +443,13 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
           turnsBack === true,
         ],
       );
+      if (changed) {
+        await client.query(
+          `INSERT INTO lab_unfound (track_id, g, reason, route)
+           SELECT track_id, geometry, error_message, $2 FROM railway_routes WHERE track_id = $1`,
+          [inserted.rows[0].track_id, JSON.stringify(route)],
+        );
+      }
     }
     for (const name of names.filter((n) => n.endsWith(".track-notes.json"))) {
       for (const note of read<TrackNote>(name)) {
@@ -405,6 +459,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
         );
       }
     }
+    await mirrorTrackNotes(client);
     await refreshAllStationProximity(client);
     await client.query("COMMIT");
   } catch (error) {

@@ -4,8 +4,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { actionErrorMessage, unwrap } from "@/lib/actionResult";
 import { updateAdminNote } from "@/lib/adminNotesActions";
 import { fetchAdminNotes } from "@/lib/adminReads";
+import { noteWithoutSources } from "@/lib/aiEntry";
 import { useRegionId } from "@/lib/regionContext";
-import { getNoteTypeColor, type NoteType, noteTypeOptions } from "@/lib/shared/constants";
+import {
+  type EditableNoteType,
+  editableNoteTypeOptions,
+  getNoteTypeColor,
+  getNoteTypeLabel,
+  isEditableNoteType,
+  type NoteType,
+  noteTypeOptions,
+} from "@/lib/shared/constants";
 import type { AdminNote } from "@/lib/shared/types";
 import { useToast } from "@/lib/toast";
 import { btn } from "@/lib/ui/buttonStyles";
@@ -64,7 +73,7 @@ export default function AdminNotesTab({
     return notes.filter((n) => n.note_type === filter);
   }, [notes, filter]);
 
-  const handleTypeChange = async (note: AdminNote, newType: NoteType) => {
+  const handleTypeChange = async (note: AdminNote, newType: EditableNoteType) => {
     setSavingId(note.id);
     try {
       const updated = unwrap(await updateAdminNote(note.id, note.text, newType, note.source));
@@ -136,26 +145,32 @@ export default function AdminNotesTab({
                     title={note.note_type}
                   />
                   <span className="flex-1 min-w-0 text-sm text-gray-900 whitespace-pre-wrap break-words">
-                    {note.text}
+                    {isEditableNoteType(note.note_type) ? note.text : noteWithoutSources(note.text)}
                   </span>
                 </button>
                 <div className="mt-1.5 ml-5 flex items-center gap-2 text-xs text-gray-500">
-                  <label htmlFor={`note-${note.id}-type`} className="text-gray-600">
-                    Type:
-                  </label>
-                  <select
-                    id={`note-${note.id}-type`}
-                    value={note.note_type}
-                    disabled={savingId === note.id}
-                    onChange={(e) => handleTypeChange(note, e.target.value as NoteType)}
-                    className="text-xs px-1.5 py-0.5 border border-gray-300 rounded bg-surface text-gray-800"
-                  >
-                    {noteTypeOptions.map((opt) => (
-                      <option key={opt.id} value={opt.id}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
+                  {isEditableNoteType(note.note_type) ? (
+                    <>
+                      <label htmlFor={`note-${note.id}-type`} className="text-gray-600">
+                        Type:
+                      </label>
+                      <select
+                        id={`note-${note.id}-type`}
+                        value={note.note_type}
+                        disabled={savingId === note.id}
+                        onChange={(e) => handleTypeChange(note, e.target.value as EditableNoteType)}
+                        className="text-xs px-1.5 py-0.5 border border-gray-300 rounded bg-surface text-gray-800"
+                      >
+                        {editableNoteTypeOptions.map((opt) => (
+                          <option key={opt.id} value={opt.id}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </>
+                  ) : (
+                    <span>{getNoteTypeLabel(note.note_type)}</span>
+                  )}
                   <span className="ml-auto">
                     {new Date(note.updated_at).toISOString().slice(0, 10)}
                   </span>

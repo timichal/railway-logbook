@@ -63,6 +63,7 @@ import {
   getAdminRouteHeritageWidthExpression,
   getAdminRouteWidthExpression,
 } from "@/lib/shared/map/utils/userRouteStyling";
+import { ZOOM_RANGES } from "@/lib/shared/map/zoomRanges";
 import type { GeoJSONFeatureCollection, RouteBounds } from "@/lib/shared/types";
 import { useResolvedTheme } from "@/lib/theme";
 
@@ -348,9 +349,15 @@ export default function AdminMap({
   // The text of the routes the public details leave out, for their popups
   // biome-ignore lint/correctness/useExhaustiveDependencies: refreshTrigger is an intentional trigger to refetch the details after a save.
   useEffect(() => {
+    let current = true;
     fetchHiddenRouteDetails(regionId)
-      .then(addRouteDetails)
+      .then((rows) => {
+        if (current) addRouteDetails(rows);
+      })
       .catch((error) => console.error("Error fetching the hidden routes' details:", error));
+    return () => {
+      current = false;
+    };
   }, [refreshTrigger, regionId]);
 
   // Fetch total km of valid routes (refreshes when routes are saved/deleted)
@@ -389,6 +396,21 @@ export default function AdminMap({
       m.setFilter(ROUTE_CLICK_LAYER_ID, adminClosedFilter(showClosed, selected));
     }
   }, [showClosed, selectedRouteId, mapLoaded, map]);
+
+  // Notes: the admin's own and the AI's (`UsageAI`), each under its switch, the AI's
+  // only from closer in
+  const { notes: showNotes, aiNotes: showAiNotes } = layerVisibility.visible;
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !mapLoaded || !m.getLayer("admin_notes")) return;
+    m.setFilter("admin_notes", [
+      "match",
+      ["get", "note_type"],
+      "UsageAI",
+      showAiNotes ? [">=", ["zoom"], ZOOM_RANGES.aiNotes.min] : false,
+      showNotes,
+    ]);
+  }, [showNotes, showAiNotes, mapLoaded, map]);
 
   // Scenic lines: the user map's blue (`scenicLineColor`), grey when invalid, the selected one in the selected-route
   // orange. Nested single-condition `case`s, per the house rule for data-driven paint.

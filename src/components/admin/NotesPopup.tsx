@@ -5,13 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import IconButton from "@/components/ui/IconButton";
 import { actionErrorMessage, unwrap } from "@/lib/actionResult";
 import { createAdminNote, deleteAdminNote, updateAdminNote } from "@/lib/adminNotesActions";
-import { type NoteType, noteTypeOptions } from "@/lib/shared/constants";
+import { type EditableNoteType, editableNoteTypeOptions } from "@/lib/shared/constants";
 import { btn } from "@/lib/ui/buttonStyles";
 
 interface NotesPopupProps {
   noteId?: number | null; // If set, editing existing note; if null, creating new note
   initialText?: string;
-  initialNoteType?: NoteType | null; // null only while creating a note (nothing picked yet)
+  initialNoteType?: EditableNoteType | null; // null only while creating a note (nothing picked yet)
   initialSource?: string | null; // Optional external link
   updatedAt?: string; // ISO timestamp of last update (existing notes only)
   coordinate: [number, number]; // [lng, lat]
@@ -38,7 +38,7 @@ export default function NotesPopup({
   showError,
 }: NotesPopupProps) {
   const [text, setText] = useState(initialText);
-  const [noteType, setNoteType] = useState<NoteType | "">(initialNoteType ?? "");
+  const [noteType, setNoteType] = useState<EditableNoteType | "">(initialNoteType ?? "");
   const [source, setSource] = useState(initialSource ?? "");
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -137,11 +137,11 @@ export default function NotesPopup({
       <select
         id="note-type"
         value={noteType}
-        onChange={(e) => setNoteType(e.target.value as NoteType | "")}
+        onChange={(e) => setNoteType(e.target.value as EditableNoteType | "")}
         className="w-full px-2 py-1 mb-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-fg bg-surface"
       >
         <option value="">-- Select type --</option>
-        {noteTypeOptions.map((opt) => (
+        {editableNoteTypeOptions.map((opt) => (
           <option key={opt.id} value={opt.id}>
             {opt.label}
           </option>

@@ -127,16 +127,26 @@ export const getLineClassLabel = (lineClass: LineClass): string => {
  * "Usage" is the published, public-facing type — the only one on the public user
  * map (`public_notes_tile` filters on it in SQL); "UsageInternal" ("Usage
  * (internal)") is an admin-only draft that the admin manually promotes to "Usage"
- * once reviewed.
+ * once reviewed. "UsageAI" is the AI's note on track it gave no route: admin-only,
+ * written by `ai-routes/tools/lab` alone and read-only in the app.
  */
 export const noteTypeOptions = [
   { id: "Usage", label: "Usage", color: "#2563eb" }, // blue
   { id: "UsageInternal", label: "Usage (internal)", color: "#60a5fa" }, // light blue (draft)
+  { id: "UsageAI", label: "Usage (AI)", color: "#bfdbfe" }, // pale blue (the AI's)
   { id: "Works", label: "Works", color: "#ea580c" }, // orange
   { id: "Todo", label: "Todo", color: "#9333ea" }, // purple
 ] as const;
 
 export type NoteType = (typeof noteTypeOptions)[number]["id"];
+
+/** The types the admin writes: all but the AI's. */
+export type EditableNoteType = Exclude<NoteType, "UsageAI">;
+
+export const isEditableNoteType = (noteType: NoteType): noteType is EditableNoteType =>
+  noteType !== "UsageAI";
+
+export const editableNoteTypeOptions = noteTypeOptions.filter((opt) => isEditableNoteType(opt.id));
 
 const noteTypeById = Object.fromEntries(noteTypeOptions.map((opt) => [opt.id, opt])) as Record<
   NoteType,

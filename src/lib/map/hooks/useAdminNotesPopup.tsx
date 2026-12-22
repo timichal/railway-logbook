@@ -1,11 +1,12 @@
 import type * as maplibregl from "maplibre-gl";
 import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
+import AiTrackNotePopup from "@/components/admin/AiTrackNotePopup";
 import NotesPopup from "@/components/admin/NotesPopup";
 import { fetchAdminNote } from "@/lib/adminReads";
 import { featuresAt } from "@/lib/map/featuresAt";
 import { mapLibre } from "@/lib/map/maplibre";
-import type { NoteType } from "@/lib/shared/constants";
+import { type EditableNoteType, isEditableNoteType } from "@/lib/shared/constants";
 import type { AdminNote } from "@/lib/shared/types";
 import { useToast } from "@/lib/toast";
 
@@ -18,7 +19,7 @@ interface UseAdminNotesPopupOptions {
 
 /**
  * Manages the right-click notes popup system on the admin map:
- * - Right-click to create/edit notes
+ * - Right-click to create/edit notes, or to read one of the AI's
  * - Click outside to close popup
  */
 export function useAdminNotesPopup({ map, mapLoaded, onNotesChanged }: UseAdminNotesPopupOptions) {
@@ -51,8 +52,9 @@ export function useAdminNotesPopup({ map, mapLoaded, onNotesChanged }: UseAdminN
       let noteId: number | null = null;
       let noteText = "";
       let noteUpdatedAt: string | undefined;
-      let noteTypeValue: NoteType | null = null;
+      let noteTypeValue: EditableNoteType | null = null;
       let noteSource: string | null = null;
+      let isAiNote = false;
 
       if (noteFeatures.length > 0) {
         noteId = noteFeatures[0].properties?.id;
@@ -75,7 +77,8 @@ export function useAdminNotesPopup({ map, mapLoaded, onNotesChanged }: UseAdminN
           }
           noteText = note.text;
           noteUpdatedAt = note.updated_at;
-          noteTypeValue = note.note_type;
+          if (isEditableNoteType(note.note_type)) noteTypeValue = note.note_type;
+          else isAiNote = true;
           noteSource = note.source;
         }
       }
@@ -85,10 +88,10 @@ export function useAdminNotesPopup({ map, mapLoaded, onNotesChanged }: UseAdminN
 
       const popupContainer = document.createElement("div");
 
-      // Dynamic anchor based on click position
+      // Towards the larger half of the map, so a tall popup fits
       const clickY = e.point.y;
       const mapHeight = mapInstance.getContainer().clientHeight;
-      const anchor = clickY < mapHeight * 0.3 ? "top" : "bottom";
+      const anchor = clickY < mapHeight / 2 ? "top" : "bottom";
 
       const { Popup } = mapLibre();
       const popup = new Popup({
@@ -113,6 +116,10 @@ export function useAdminNotesPopup({ map, mapLoaded, onNotesChanged }: UseAdminN
       popup.setLngLat(e.lngLat).setDOMContent(popupContainer).addTo(mapInstance);
       notesPopupRef.current = popup;
 
+      if (isAiNote) {
+        root.render(<AiTrackNotePopup text={noteText} onClose={() => popup.remove()} />);
+        return;
+      }
       root.render(
         <NotesPopup
           noteId={noteId}

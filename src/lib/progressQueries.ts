@@ -263,7 +263,8 @@ export const MAX_PG_INT = 2147483647;
  *
  * The stored form is fractions along the route (see CoveredRange), so the
  * geometry is cut on read — which means it follows the route through an OSM
- * update instead of going stale.
+ * update instead of going stale. Only on public routes: the tile draws no line
+ * under the others, and a ride on one is drawn nowhere.
  */
 export function coveredStretchesSql(ranges: string): string {
   return `
@@ -278,7 +279,8 @@ export function coveredStretchesSql(ranges: string): string {
       rr.end_country,
       ${coveredStretchGeoJsonSql("rr.geometry", "t.covered_start", "t.covered_end")} AS geojson
     FROM ${ranges}
-    JOIN railway_routes rr ON rr.track_id = t.track_id`;
+    JOIN railway_routes rr ON rr.track_id = t.track_id
+    WHERE rr.is_public`;
 }
 
 /**
@@ -306,16 +308,15 @@ export function parseCoveredStretches(rows: CoveredStretchRow[]): CoveredStretch
 
 /**
  * Resolve covered fraction ranges into drawable geometry (see coveredStretchesSql),
- * for the maps' overlays. Only on public routes: the tile draws no line under the others.
+ * for the maps' overlays.
  */
 export async function buildCoveredStretches(ranges: CoveredRange[]): Promise<CoveredStretch[]> {
   if (ranges.length === 0) return [];
 
   const result = await pool.query<CoveredStretchRow>(
-    `${coveredStretchesSql(
+    coveredStretchesSql(
       "unnest($1::int[], $2::float8[], $3::float8[]) AS t(track_id, covered_start, covered_end)",
-    )}
-    WHERE rr.is_public`,
+    ),
     [
       ranges.map((r) => r.track_id),
       ranges.map((r) => r.covered_start),

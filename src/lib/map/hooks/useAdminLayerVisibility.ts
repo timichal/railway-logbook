@@ -31,7 +31,9 @@ export const ADMIN_LAYERS = [
     label: "Endpoints",
     layerIds: ["route-endpoints", SCENIC_ENDPOINTS_LAYER_ID],
   },
-  { key: "notes", label: "Admin Notes", layerIds: ["admin_notes"] },
+  // One layer for both, split by a filter (AdminMap)
+  { key: "notes", label: "Admin Notes", layerIds: [] },
+  { key: "aiNotes", label: "AI Notes", layerIds: [] },
 ] as const;
 
 export type AdminLayerKey = (typeof ADMIN_LAYERS)[number]["key"];

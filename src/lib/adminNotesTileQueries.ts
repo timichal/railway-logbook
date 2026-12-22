@@ -3,7 +3,7 @@
  *
  * Not a Martin source on purpose: Martin answers anyone who asks, and published
  * under `/tiles` this tile handed
- * the `Works`/`Todo`/`UsageInternal` notes — the ones `public_notes_tile` exists
+ * the `Works`/`Todo`/`UsageInternal`/`UsageAI` notes — the ones `public_notes_tile` exists
  * to hide — to whoever typed its URL. The SQL function behind it,
  * `admin_notes_tile` (`database/init/02-vector-tiles.sql`), is left out of
  * Martin's config, and its only caller is the admin-checking handler under

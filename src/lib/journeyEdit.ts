@@ -58,7 +58,7 @@ export function selectionFromJourney(
           (p) =>
             p.track_id === route.track_id && p.covered_start === start && p.covered_end === end,
         ) ?? {
-          // Outside what the load cut (another region's route): nothing to draw,
+          // Outside what the load cut (another region's route, a hidden one): nothing to draw,
           // but the stretch is still the ride's
           track_id: route.track_id,
           covered_start: start,

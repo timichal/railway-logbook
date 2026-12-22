@@ -40,7 +40,7 @@ To renew EGTRE or the timetables, and then commit in `ai-routes/data`:
 
 ## Day to day
 
-1. `git pull` and `git -C ai-routes/data pull`, then `ai-routes/tools/lab load`. It refuses if the database holds changes that were never exported.
+1. `git pull` and `git -C ai-routes/data pull`, then `ai-routes/tools/lab load`. It refuses if the database holds changes that were never exported. It lists the routes whose track this computer's map doesn't have ("track changed"): bring new map data, or re-pick them. Until then an export leaves what their files say of the track as it was.
 2. `npm run dev`. The AI adds routes, the admin approves them on http://localhost:3000/admin.
 3. `ai-routes/tools/lab export`, then commit and push in `ai-routes/data` (and here, where the tools or these documents changed). **What isn't exported and pushed stays on that computer.** It refuses if the files changed since the last export or load.
 
@@ -53,6 +53,8 @@ An AI route is invalid with the reason "AI entry" and grey on the admin map. The
 - The **AI note** says why the route is entered as it is, with its sources. It is for reading only: what the admin wants to note goes on the map, as an admin note.
 - A route the AI proposes to hide has "Hidden from the public map" ticked, and the button says "Approve as hidden".
 - A route whose track is missing in OSM is entered as under repair and hidden, on a line drawn across the gap: under repair to be found for the recheck, hidden so that users don't see it. Once OSM has the track, re-pick it and untick Hidden.
+
+Track that got no route has a pale blue note on the admin map, "Usage (AI)", saying why. Hover to read it, right-click for its sources. They are read-only as well, and "AI Notes" in the map's layers hides them.
 
 Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from the admin's feedback".
 
@@ -83,13 +85,13 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 
 ## Status
 
-| Country   | Routes                                   |                                                                                                                                                                 |
-| --------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Estonia   | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                                                                                                              |
-| Latvia    | 25 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                                                                                                              |
-| Lithuania | 32 with the 2 made with Latvia, 1 hidden | Done, all approved. Trakiszki - Mockava is in `PL.json`                                                                                                         |
+| Country   | Routes                                   |                                                                                                                                                                                                                                                                           |
+| --------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Estonia   | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                                                                                                                                                                                                                        |
+| Latvia    | 25 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                                                                                                                                                                                                                        |
+| Lithuania | 32 with the 2 made with Latvia, 1 hidden | Done, all approved. Trakiszki - Mockava is in `PL.json`                                                                                                                                                                                                                   |
 | Poland    | 198, 3 of them in `DE.json`, 13 hidden   | Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`), Pomorskie (`PL-22`), Zachodniopomorskie (`PL-32`) and Kujawsko-pomorskie (`PL-04`) done, all approved. The 13 hidden ones are under repair, as is Maksymilianowo - Wierzchucin, which is shown because its trains run |
-| Portugal  | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test                                                                                |
+| Portugal  | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test                                                                                                                                                                                          |
 
 A parked country comes back with `lab export`, moving its files from `data/routes/parked/` to `data/routes/`, then `lab load`. Check first that no file of the same name is there.
 
@@ -107,8 +109,8 @@ A parked country comes back with `lab export`, moving its files from `data/route
 4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
-   3. Put the local routes and rides on the server (import to be written; it replaces what is there).
-   4. Drop the tools' tables (`explained`, `scope`, `lab_sync`, `tt_*`), which lets the pull commands run again.
+   3. Put the local routes and rides on the server (import to be written; it replaces what is there), and the AI's track notes, which are the `admin_notes` of type `UsageAI`.
+   4. Drop the tools' tables (`explained`, `scope`, `lab_sync`, `lab_unfound`, `tt_*`), which lets the pull commands run again.
 
 ## Maybe later
 
