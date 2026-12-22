@@ -25,6 +25,10 @@
  *
  * **Valid routes only** (`is_valid`), closed ones included: an invalid route is
  * the admin's to re-pick anyway, and the audit looks again once it is valid.
+ * `--entries` adds the AI's routes that wait for approval and those under repair
+ * (`aiEntry.ts`), for the check of a region before the admin reviews it
+ * (`ai-routes/BRIEF.md`), and holds junction ends to one exact point. It ignores
+ * the baseline and can't save one: `lab load` gives those routes new ids.
  *
  * **Incremental by default.** `--save-baseline` records a fingerprint of every
  * audited route (labels, fields, click points) in `data/route-audit-baseline.json`.
@@ -33,11 +37,12 @@
  * quiet. `updated_at` can't serve for this: every recalculation after a map
  * deploy bumps it. `--all` ignores the baseline.
  *
- * Usage: npm run auditRoutes -- [--region=europe|japan] [--all] [--save-baseline]
+ * Usage: npm run auditRoutes -- [--region=europe|japan] [--all | --entries] [--save-baseline]
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { PoolClient } from "pg";
+import { AI_ENTRY } from "../lib/aiEntry";
 import pool from "../lib/db";
 import { withinMetersSql } from "../lib/mercatorDistance";
 import { haversineDistance } from "../lib/shared/geoUtils";
@@ -62,6 +67,8 @@ const LABEL_MATCH = 0.5;
 const STATION_MATCH = 0.4;
 /** Two ends this close are one point, which carries one name. */
 const SAME_POINT_M = 25;
+/** With `--entries`, junction ends of one name further apart than this are reported. */
+const JUNCTION_POINT_M = 1;
 /** Routes sharing a label are compared when their ends are this close. */
 const SAME_NAME_RADIUS_M = 5000;
 /** Labels differing in diacritics are compared when their ends are this close. */
@@ -95,6 +102,8 @@ const TRAM_TRAIN_TAG = "Tram-train";
 interface Options {
   region: RegionId | null;
   all: boolean;
+  /** Also the AI entries waiting for approval and the routes under repair. */
+  entries: boolean;
   saveBaseline: boolean;
 }
 
@@ -118,15 +127,19 @@ interface Baseline {
 }
 
 function parseOptions(argv: string[]): Options {
-  const options: Options = { region: null, all: false, saveBaseline: false };
+  const options: Options = { region: null, all: false, entries: false, saveBaseline: false };
   for (const arg of argv) {
     if (arg === "--all") options.all = true;
+    else if (arg === "--entries") options.entries = true;
     else if (arg === "--save-baseline") options.saveBaseline = true;
     else if (arg.startsWith("--region=")) {
       const region = arg.slice("--region=".length);
       if (!isRegionId(region)) throw new Error(`Unknown region "${region}"`);
       options.region = region;
     } else throw new Error(`Unknown argument "${arg}"`);
+  }
+  if (options.entries && options.saveBaseline) {
+    throw new Error("--entries can't save a baseline: it is for the approved routes");
   }
   return options;
 }
@@ -168,6 +181,9 @@ async function createWorkingTables(client: PoolClient, options: Options): Promis
   const scope = options.region
     ? `AND ${regionContainsSql(options.region, "starting_coordinate")}`
     : "";
+  const audited = options.entries
+    ? `(is_valid OR under_repair OR error_message = '${AI_ENTRY}')`
+    : "is_valid";
 
   await client.query(`
     CREATE TEMP TABLE audit_routes AS
@@ -178,6 +194,7 @@ async function createWorkingTables(client: PoolClient, options: Options): Promis
       usage_type, usage_tags, link, link_name, description, closed, length_km::float8 AS length_km,
       has_backtracking AND NOT intended_backtracking AND NOT hidden AS backtracks,
       start_country, end_country,
+      CASE WHEN is_valid THEN NULL WHEN error_message = '${AI_ENTRY}' THEN 'to approve' ELSE 'under repair' END AS state,
       starting_coordinate AS s, ending_coordinate AS e,
       ST_Transform(starting_coordinate, 3857) AS s3, ST_Transform(ending_coordinate, 3857) AS e3,
       ST_Transform(ST_Collect(starting_coordinate, ending_coordinate), 3857) AS ends3,
@@ -192,7 +209,7 @@ async function createWorkingTables(client: PoolClient, options: Options): Promis
               round(length_km::numeric, 1), has_backtracking, intended_backtracking)::text) AS fingerprint,
       true AS changed
     FROM railway_routes
-    WHERE is_valid ${scope}
+    WHERE ${audited} ${scope}
   `);
   await client.query(`CREATE INDEX ON audit_routes USING gist (g3)`);
   await client.query(`
@@ -578,6 +595,36 @@ async function bracketedNameTwoPoints(client: PoolClient): Promise<Section> {
     title: "One bracketed name at two points",
     note: "A junction name marks one point. Rename one of them ([north junction], [south junction]…), or fix a click.",
     findings,
+  };
+}
+
+/**
+ * Junction ends of one name that nearly meet. Within `JOIN_DISTANCE_M` a journey
+ * chains across, so `sameNameNotMeeting` lets them pass, but the AI's routes are
+ * to meet at one coordinate there (`ai-routes/BRIEF.md`). Only with `--entries`:
+ * the admin's own clicks are not held to it.
+ */
+async function junctionEndsApart(client: PoolClient): Promise<Section> {
+  const { rows } = await client.query<{ a: number; b: number; label: string; m: number }>(`
+    SELECT * FROM (
+      SELECT la.id AS a, lb.id AS b, la.label,
+        round((${metersSql("la.p3", "lb.p3", "ra.lat")})::numeric, 1)::float8 AS m
+      FROM audit_labels la
+      JOIN audit_labels lb ON la.label_key = lb.label_key AND la.id < lb.id
+      JOIN audit_routes ra ON ra.id = la.id
+      WHERE la.bracketed AND lb.bracketed
+        AND ${withinMetersSql("lb.p3", "la.p3", JOIN_DISTANCE_M, "ra.lat")}
+    ) x
+    WHERE m > ${JUNCTION_POINT_M}
+    ORDER BY m DESC, a, b
+  `);
+  return {
+    title: `Junction ends of one name that miss each other (${JUNCTION_POINT_M} to ${JOIN_DISTANCE_M} m)`,
+    note: "A junction is one coordinate on every route. Right only where two sides of a triangle run on as parallel tracks.",
+    findings: rows.map((row) => ({
+      ids: [row.a, row.b],
+      text: `"${row.label}": ${row.m} m apart`,
+    })),
   };
 }
 
@@ -1021,7 +1068,8 @@ async function routeFacts(client: PoolClient, ids: number[]): Promise<Map<number
 async function routeTitles(client: PoolClient, ids: number[]): Promise<Map<number, string>> {
   const { rows } = await client.query<{ id: number; title: string }>(
     `SELECT id, coalesce(name || ': ', '') || f || ' → ' || t
-       || CASE WHEN closed THEN ' (closed)' ELSE '' END AS title
+       || CASE WHEN closed THEN ' (closed)' ELSE '' END
+       || coalesce(' (' || state || ')', '') AS title
      FROM audit_routes WHERE id = ANY($1::int[])`,
     [ids],
   );
@@ -1055,7 +1103,7 @@ async function printSections(
 
 async function main(): Promise<void> {
   const options = parseOptions(process.argv.slice(2));
-  const baseline = options.all ? null : readBaseline();
+  const baseline = options.all || options.entries ? null : readBaseline();
   const client = await pool.connect();
 
   try {
@@ -1064,6 +1112,7 @@ async function main(): Promise<void> {
     const total = (await client.query<{ n: number }>(`SELECT count(*)::int AS n FROM audit_routes`))
       .rows[0].n;
     const scope = options.region ? REGIONS[options.region].label : "all regions";
+    const kind = options.entries ? "routes, valid, to approve or under repair" : "valid routes";
     if (baseline) {
       const changed = await markChanged(client, baseline);
       console.log(
@@ -1071,7 +1120,7 @@ async function main(): Promise<void> {
       );
     } else {
       console.log(
-        `${total} valid routes (${scope}), all audited${options.all ? "" : " (no baseline yet)"}.`,
+        `${total} ${kind} (${scope}), all audited${options.all || options.entries ? "" : " (no baseline yet)"}.`,
       );
     }
 
@@ -1081,6 +1130,7 @@ async function main(): Promise<void> {
       samePointDifferentNames,
       sameNameNotMeeting,
       bracketedNameTwoPoints,
+      ...(options.entries ? [junctionEndsApart] : []),
       spellingVariants,
       missingDiacritics,
       malformedLabels,

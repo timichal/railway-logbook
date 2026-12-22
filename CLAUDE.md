@@ -47,7 +47,7 @@ A unified Next.js app for OSM railway data. It fetches, processes and visualizes
 - `npx tsx src/scripts/importCountryBoundaries.ts` (no npm shorthand: it is rarely run): fetch OSM's country borders (`admin_level=2`, listed by Overpass, polygons from Nominatim) into `country_boundaries`, then correct the countries stored on every route's and scenic line's ends, listing the changes. All-or-nothing. **A setup step for every new database** (the table is in no backup or pull); rerun only when a border moves. On the server, run it from its checkout.
 - `npm run inspectPath -- "<from>" "<to>" ["<via>"...] [--special] [--closed]`: run the Journey Planner from the CLI and print the chain, the partial legs and the gaps.
 - `npm run showBacktracking`: list routes that backtrack unintentionally, with OpenRailwayMap links. Read-only.
-- `npm run auditRoutes -- [--all] [--region=<id>] [--save-baseline]`: the route data audit's candidate list, over valid routes only, by default only the ones new or changed since the last saved baseline (`data/route-audit-baseline.json`). Read-only. The procedure is the `route-audit` skill.
+- `npm run auditRoutes -- [--all] [--entries] [--region=<id>] [--save-baseline]`: the route data audit's candidate list, over valid routes only, by default only the ones new or changed since the last saved baseline (`data/route-audit-baseline.json`). `--entries` adds the AI entries and the routes under repair, for the AI's own check of a region before the approval (`ai-routes/BRIEF.md`). Read-only. The procedure is the `route-audit` skill.
 - `npm run listStations`: debug.
 
 ### Server data (run locally; the server only runs `pg_dump`)

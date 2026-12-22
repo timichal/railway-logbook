@@ -4,7 +4,7 @@ Findings from audits of the route data that were reviewed and **accepted as they
 
 ## Accepted overlaps between valid routes (2026-11-14)
 
-- **Poznań Franowo [junction] → Kobylnica** and **Złotniki → Poznań Franowo [junction]** (3.3 km): intentional. Brief parallel running is fine for Special routes. So is **Pisa → Vada** (via Collesalvetti, Special) sharing about 2 km into Pisa with **Mortellini [junction] → Pisa** (2026-12-15): a Special route sharing the approach of a regular one is not split for it.
+- **Poznań Franowo [junction] → Kobylnica** and **Złotniki → Poznań Franowo [junction]** (3.3 km): intentional. Brief parallel running is fine for Special routes. So is **Pisa → Vada** (via Collesalvetti, Special) sharing about 2 km into Pisa with **Mortellini [junction] → Pisa** (2026-12-15): a Special route sharing the approach of a regular one is not split for it. The same goes for **Gdańsk Główny → Gdańsk Olszynka [junction]** (Special) and **Gdańsk Główny → Pruszcz Gdański**, 2.8 km (2026-12-22).
 - **Ferencváros → Kőbánya-Kispest** and **Ferencváros → Ferencváros [junction]** (1.2 km): the OSM track layout allows no parallel path there.
 - **Watarase Keikoku Line: Aioi → Kiryū** and **Ryōmō Line: Isesaki → Kiryū** (1.35 km): a pathfinder artefact, tolerable.
 - **Hitahikosan Line: Jōno → Tagawa-Ita** and **Tagawa Line: Tagawa-Ita → Yukuhashi** (1 km): really shared single track.

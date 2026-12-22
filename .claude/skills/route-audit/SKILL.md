@@ -23,6 +23,7 @@ npm run auditRoutes > <scratchpad>/audit.txt
 - **Incremental by default.** With a baseline (`data/route-audit-baseline.json`, local, from the last audit's step 6), it reports only findings that involve a route that is new, changed, or valid again since then. Those routes are marked `*`. Its first line says how many there are.
 - `--all` ignores the baseline (a full pass, or when there is none). `--region=europe|japan` narrows the run.
 - **Run `--all` once after a check is added or changed** in `auditRoutes.ts` (check `git log` on it since the baseline date). The baseline only knows which routes changed, so a new check would never look at the old ones.
+- `--entries` is not for this audit: it adds the AI's unapproved routes, for the AI's own check before the approval (`ai-routes/BRIEF.md`).
 - About 10 seconds, read-only.
 
 The sections: labels that match no nearby station, ends sitting on another station, routes meeting at one point under different names, routes that don't meet the others of their name (a misclick on a parallel track or siding, a gap that journeys can't chain across), one junction name at two points, spelling variants, missing diacritics or macrons, malformed labels, duplicates, overlaps, detours and stubs, unintended backtracking, gaps inside a named line, missing region fields, retired usage tags (Seasonal), whitespace and bad links, and tag or line-name typos.
