@@ -34,6 +34,7 @@ The tool adds the reason a route is proposed as hidden, the confidence and the s
 - State the fact, not what it does to the entry. "Some trains terminate at Rakvere", never "Rakvere terminators do not change the tag".
 - Don't mention the feed, the tool, the path, the map's track or the rules, except under Unsure.
 - Plain verbs: run, terminate, stop, close, reopen. No "serves as", "notably", "thin", "through the season", "judgement call", no dashes joining clauses, no "not X but Y".
+- Full, ordinary sentences, not clipped maxims: "Trains are coordinated with the flight schedule and run only a few times a week in winter", never "The days follow the flights".
 - Station names as in From/To. Dates as "11 December 2026". Numbers as digits, except "one".
 - Same thing, same words, on every route.
 

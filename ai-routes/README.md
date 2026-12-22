@@ -78,7 +78,7 @@ Feedback that applies beyond one route goes into `BRIEF.md` under "Learned from 
 | Estonia   | 16 with Lugaži - Valga, 2 of them hidden | Done, all approved                                                               |
 | Latvia    | 24 with the 2 from Lithuania, 1 hidden   | Done, all approved                                                               |
 | Lithuania | 32 with the 2 made with Latvia, 1 hidden | Done, all approved. Trakiszki - Mockava is in `PL.json`                          |
-| Poland    | 24 with Trakiszki - Mockava              | Podlaskie (`PL-20`) is done, all approved. Next is Warmińsko-mazurskie           |
+| Poland    | 47 with Trakiszki - Mockava              | Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`) approved. Next is Pomorskie   |
 | Portugal  | 63 with Valença - Tui, parked            | Done but for the junctions below. None approved, the first approvals were a test |
 
 A parked country comes back with `lab export`, moving its files from `data/routes/parked/` to `data/routes/`, then `lab load`. Check first that no file of the same name is there.
@@ -87,12 +87,14 @@ A parked country comes back with `lab export`, moving its files from `data/route
 
 ## Next steps
 
-1. **AI:** Poland, one voivodeship at a time. Podlaskie is done, **Warmińsko-mazurskie** is next (agreed on 22 December 2026).
+1. **AI:** Poland, one voivodeship at a time. Podlaskie and Warmińsko-mazurskie are done, **Pomorskie** is next (agreed on 22 December 2026).
    - Fetch its border into `data/areas/` and renew the timetable, which covers 30 days, then `lab init PL ai-routes/data/gtfs/pl <area>`.
-   - Lines crossing the border of Podlaskie were made whole, up to Tłuszcz, Siedlce, Ostrołęka and Ełk. The next lines start at those ends. `Olecko - Suwałki` is done, `Ełk - Olecko` is not: trains reverse at Olecko, and it ends where the other starts, 22.4947775,54.0340968. At Ełk the line from Białystok ends at 22.3631392,53.8243693.
+   - Lines crossing a border were made whole, and the next lines start at their ends. From Podlaskie: Tłuszcz, Siedlce and Ostrołęka. From Warmińsko-mazurskie: Malbork (the Elbląg line on track 2, the Iława line on track 6), Jabłonowo Pomorskie, Nasielsk and Ostrołęka.
+   - Warmińsko-mazurskie had no search of OSM for heritage and miniature railways, as Overpass was overloaded on 22 December 2026. Run it and `lab leads` with the next voivodeship.
+   - TurKol (turkol.pl) sells tickets for excursion trains over lines without other passenger trains. Look through its trips of the last years for every voivodeship.
    - EGTRE's three pages on Poland are in `data/egtre/pages/`.
 2. **AI:** then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Big countries go by region (decided on 22 December 2026).
-3. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines (they stay plain text in the AI note, starting with the date) and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne, Valčiūnai - Stasylos), February 2027 (electric trains in Estonia, Panevėžys - Anykščiai), May 2027 (Baloži, whose site was down, Ventspils, Anykščiai - Rubikiai, and in Podlaskie Waliły, Siemianówka, Topiło and Krusznik), June 2027 (Łomża) and August 2027 (the September excursions in Lithuania).
+3. **AI:** a recheck procedure: which routes to look at again, from the "Recheck:" lines (they stay plain text in the AI note, starting with the date) and the timetable changes in June and December. The first are due in January 2027 (Jelgava and Liepāja timetable, Gulbene - Alūksne, Valčiūnai - Stasylos), February 2027 (electric trains in Estonia, Panevėžys - Anykščiai), May 2027 (Baloži, whose site was down, Ventspils, Anykščiai - Rubikiai, and in Podlaskie Waliły, Siemianówka, Topiło and Krusznik), April 2027 (Szymany Lotnisko), May 2027 (Sypitki and the TurKol trips to Braniewo and Skandawa), June 2027 (Łomża, and regular trains to Mrągowo) and August 2027 (the September excursions in Lithuania).
 4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
