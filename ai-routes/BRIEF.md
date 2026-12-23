@@ -24,7 +24,7 @@ Where the last excursion was last year, it depends: three lines in Lubuskie beca
 
 **One way, one route.** These don't get a second one:
 
-- Tracks beside a line that has a route, even where some trains use them alone and have their own platforms (the SKM tracks Gdańsk Główny - Gdańsk Śródmieście): `explain`.
+- Tracks beside a line that has a route, even where some trains use them alone and have their own platforms (the SKM tracks Gdańsk Główny - Gdańsk Śródmieście, the museum track Chabówka Skansen - Chabówka): `explain`.
 - Several tracks on essentially the same way, such as one north and one south of a depot (Vagonu parks). Say so in the AI note.
 - Two curves for trains between the same places: enter the one most trains use, name the other in the user note and `explain` its track (Białystok Starosielce - Białystok Zielone Wzgórza). Nobody should have to look up which curve their train took. The sides of a triangle used by different lines stay routes of their own, and so do approaches to a city several km apart (Szczecin Główny by Szczecin Port Centralny, and by Szczecin Wstowo).
 - Platform variants: end at the platform most trains use (Hajnówka), or a sensible guess where the timetable doesn't show it (Waliły trains at Białystok).
@@ -88,6 +88,7 @@ More cases:
 Trains that use a curve or link for a time only:
 
 - Holiday trains in the timetable every summer: 0 (Szczecin Podjuchy - Szczecin Zdroje).
+- Diverted trains on a few nights a year, with the next ones planned: 2, tag Diversions, shown (Kraków Łobzów - Kraków Płaszów).
 - Diverted trains every day for a few months: 2, tag Diversions (Idzikowice [junction] - Radzice [junction]).
 - Diverted trains every day for a year or more: 0 (the links by Warszawa Gdańska, 21 months). The user note says that it is a diversion and until when, and "Recheck" gives the end of the works, when the type changes.
 
