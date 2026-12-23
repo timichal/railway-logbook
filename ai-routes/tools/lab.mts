@@ -691,13 +691,13 @@ else if (cmd === "leads") {
     (select string_agg(name,', ') from (select name from stations where coordinates && st_expand(st_transform(st_envelope(s.g),4326),0.01) and st_dwithin(st_transform(coordinates,${M}),s.g,250) limit 6) n) stations from s order by l desc`),
   );
   console.log(
-    "Main and branch track over 30 m from every route and in no note (curves, and lines beside a route), over 400 m:",
+    "Main and branch track over 30 m from every route and in no note (curves, and lines beside a route), over 300 m:",
   );
   table(
     await q(`with p as materialized (select usage,st_transform(geometry,${M}) g from railway_parts join scope using(id) where usage in ('main','branch')),
     c as materialized (select usage,g,st_length(g)-${covered("p.g", "close", "note")} missing from p),
     k as (select *,st_clusterdbscan(g,60,1) over() k from c where missing>150),
-    s as (select sum(missing) l,string_agg(distinct usage,',') us,st_collect(g) g from k group by k having sum(missing)>400)
+    s as (select sum(missing) l,string_agg(distinct usage,',') us,st_collect(g) g from k group by k having sum(missing)>300)
     select round(l)::int missing_m,us usage,(select round(st_x(z)::numeric,4)||','||round(st_y(z)::numeric,4) from (select st_transform(st_pointonsurface(g),4326) z) y) at,
     (select string_agg(name,', ') from (select name from stations where coordinates && st_expand(st_transform(st_envelope(s.g),4326),0.03) order by st_distance(st_transform(coordinates,${M}),s.g) limit 3) n) stations from s order by l desc`),
   );
@@ -749,6 +749,22 @@ else if (cmd === "leads") {
       `select a.id,a.r a,b.id id2,b.r b,string_agg(round(st_x(w)::numeric,4)||','||round(st_y(w)::numeric,4),' ') at from (select a.id ai,b.id bi,(st_dump(st_collectionextract(st_intersection(a.g,b.g),1))).geom c from ck a join ck b on a.id<b.id and st_intersects(a.g,b.g) where ${mine}) x
         join ck a on a.id=ai join ck b on b.id=bi cross join lateral (select st_transform(x.c,4326) w) y
         where exists (select 1 from ck_end e where e.id in (ai,bi) and st_dwithin(e.p,x.c,2000)) and not (exists (select 1 from ck_end e where e.id=ai and st_dwithin(e.p,x.c,5)) and exists (select 1 from ck_end e where e.id=bi and st_dwithin(e.p,x.c,5))) group by 1,2,3,4 order by 2`,
+    ),
+  );
+  // The search above sees only points: lines that join a track, change sides and part again
+  // share a piece of line instead (Lubawka and Marciszów at Sędzisław shared 19 m)
+  console.log(
+    "Change sides on track they share (swap their ends at the station, or try another track):",
+  );
+  table(
+    await q(
+      `with s as (select a.id,a.r a,b.id id2,b.r b,a.g ag,b.g bg,st_length(a.g) al,st_length(b.g) bl,(st_dump(st_linemerge(st_collectionextract(st_intersection(a.g,b.g),2)))).geom s from ck a join ck b on a.id<b.id and st_intersects(a.g,b.g) where ${mine}),
+      f as (select *,st_linelocatepoint(ag,st_startpoint(s)) x,st_linelocatepoint(ag,st_endpoint(s)) y from s where st_length(s) between 1 and 6000),
+      p as (select *,v.k,st_lineinterpolatepoint(ag,v.at) p from f cross join lateral (values (1,least(x,y)-30/al),(2,greatest(x,y)+30/al)) v(k,at) where least(x,y)*al>40 and (1-greatest(x,y))*al>40),
+      n as (select *,st_linelocatepoint(bg,p) m from p),
+      d as (select *,st_lineinterpolatepoint(bg,m) c,st_lineinterpolatepoint(bg,least(1,m+3/bl)) d from n),
+      z as (select id,a,id2,b,s,sign((st_x(d)-st_x(c))*(st_y(p)-st_y(c))-(st_y(d)-st_y(c))*(st_x(p)-st_x(c))) side from d)
+      select id,a,id2,b,round(st_length(s))::int shared_m,(select round(st_x(w)::numeric,4)||','||round(st_y(w)::numeric,4) from st_transform(st_pointonsurface(s),4326) w) at from z group by id,a,id2,b,s having min(side)*max(side)<0 order by a`,
     ),
   );
 } else if (cmd === "rechecks") {
