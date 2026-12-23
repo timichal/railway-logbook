@@ -205,9 +205,9 @@ async function checkEnds(id: number, ends: [string, P][]) {
     `with e as (select track_id,from_station f,to_station t,n,p,st_transform(p,3857) w,st_azimuth(st_transform(p,3857),st_transform(st_lineinterpolatepoint(g,least(1,30/st_length(g::geography))),3857)) az from railway_routes,
       lateral (values(from_station,starting_coordinate::geometry,geometry),(to_station,ending_coordinate::geometry,st_reverse(geometry))) v(n,p,g)
       where geometry && (select st_expand(geometry,0.001) from railway_routes where track_id=$1))
-    select distinct o.track_id id,o.f,o.t,m.n name,round(abs(d*cos(turn))::numeric) m from e m join e o on o.track_id<>m.track_id,
+    select distinct o.track_id id,o.f,o.t,m.n name,round(abs(d*cos(turn))::numeric,1) m from e m join e o on o.track_id<>m.track_id,
       lateral (select st_distance(o.p::geography,m.p::geography) d,st_azimuth(m.w,o.w)-m.az turn) z
-    where m.track_id=$1 and m.n not like '%[%' and d between 1 and 40 and abs(d*cos(turn))>2`,
+    where m.track_id=$1 and m.n not like '%[%' and d between 1 and 40 and abs(d*cos(turn))>0.5`,
     [id],
   );
   for (const s of beside)
