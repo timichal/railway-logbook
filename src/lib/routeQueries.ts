@@ -337,8 +337,8 @@ const ROUTE_DETAILS_JSON = `json_strip_nulls(json_build_object(
  * is sent. The others' are the admin's alone (`nonPublicRouteDetails`).
  *
  * Built in SQL, so the ~850KB for Europe never becomes rows and objects in Node.
- * It costs ~300ms, most of it reading `usage_tags` (out of line, see TODO.md), so the route handler
- * keeps the answer per `routesFingerprint` rather than asking again.
+ * It costs ~300ms, so the route handler keeps the answer per `routesFingerprint`
+ * rather than asking again.
  */
 export async function routeDetailsJson(region: RegionId): Promise<string> {
   const result = await pool.query<{ details: string }>(`

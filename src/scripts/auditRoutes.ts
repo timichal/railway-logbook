@@ -2,12 +2,13 @@
 /**
  * The route data audit: candidate findings on the valid routes, for a review by
  * eye. Read-only. The procedure around it (fresh data first, what to drop, how
- * to report, where accepted findings go) is the `route-audit` skill
- * (`.claude/skills/route-audit/SKILL.md`), and the label conventions are in the
- * root CLAUDE.md ("Route labels").
+ * to report, where accepted findings go) is, for Japan, the `route-audit` skill
+ * (`.claude/skills/route-audit/SKILL.md`), and for Europe, whose routes the AI
+ * makes, `ai-routes/BRIEF.md`. The label conventions are in the root CLAUDE.md
+ * ("Route labels").
  *
  * Every check here is a heuristic, so a list is a set of places to look, never a
- * set of errors. Findings the admin has already accepted are in
+ * set of errors. Findings the admin has already accepted in Japan are in
  * `ROUTE_DATA_AUDIT.md`, which this script does not read. The checks:
  *
  * - **Labels**: a label no station near either end matches; an end that sits on

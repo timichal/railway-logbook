@@ -388,7 +388,7 @@ async function printLocalCounts(tables: string[]): Promise<void> {
 
 /**
  * The old export was a plain .sql script, which pg_restore rejects with a message
- * about psql - true, and the one thing not to do with those files (see CLAUDE.md).
+ * about psql - true, and the one thing not to do with those files.
  */
 function assertCustomFormat(file: string): void {
   const fd = fs.openSync(file, "r");
