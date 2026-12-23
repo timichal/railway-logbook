@@ -1,6 +1,6 @@
 /**
- * The local database's routes as files in the data repo, and back: how the work, approvals
- * included, gets from one computer to another.
+ * The local database's routes and notes as files in the data repo, and back: how the work,
+ * approvals included, gets from one computer to another.
  *
  *   ai-routes/tools/lab export [--overwrite]  local database → ai-routes/data/routes/<CC>.json
  *   ai-routes/tools/lab load [--discard]      ai-routes/data/routes/*.json → local database
@@ -17,7 +17,10 @@
  * and marked. Until it is given another line, `export` writes back what its file said of
  * the track (`lab_unfound`): the map is at fault, and the next computer's may have it.
  *
- * `load` replaces every route outside Japan. It refuses to when the database has changes
+ * The admin's own notes (`admin_notes`, all but the AI's, Japan's included) are in
+ * `admin-notes.json`, so that a deleted one is gone on the next computer too.
+ *
+ * `load` replaces every route outside Japan, and all of those notes. It refuses to when the database has changes
  * that were never exported, or rides logged on those routes. `export` refuses to when the
  * files changed since the last export or load: they came from another computer.
  */
@@ -80,6 +83,20 @@ interface TrackNote {
   line: string;
 }
 
+/** One of the admin's own notes. Its dates go along: the notes tab shows and sorts by them. */
+interface AdminNoteEntry {
+  type: string;
+  text: string;
+  source?: string;
+  at: [number, number];
+  created: string;
+  updated: string;
+}
+
+/** The admin's own notes. A data repo from before they were kept has no such file. */
+const ADMIN_NOTES = "admin-notes.json";
+const isRouteFile = (name: string) => /^[A-Z]{2}\.json$/.test(name);
+
 /** The routes that carry their line. */
 const WITH_LINE = `(closed OR under_repair OR NOT is_valid AND error_message IS DISTINCT FROM '${AI_ENTRY}')`;
 
@@ -140,7 +157,29 @@ type Files = Map<string, string>;
 
 const lines = (rows: unknown[]) => `[\n${rows.map((row) => JSON.stringify(row)).join(",\n")}\n]\n`;
 
-async function render(db: Pool): Promise<Files> {
+/** The text of `admin-notes.json`: written with no notes in it too, as that is a state to carry over. */
+export async function renderAdminNotes(db: Pool | PoolClient): Promise<string> {
+  const { rows } = await db.query<{ note: AdminNoteEntry }>(`
+    SELECT json_strip_nulls(json_build_object('type', note_type, 'text', text, 'source', source,
+             'at', json_build_array(ST_X(coordinate), ST_Y(coordinate)),
+             'created', created_at, 'updated', updated_at)) AS note
+    FROM admin_notes WHERE note_type <> 'UsageAI'
+    ORDER BY note_type COLLATE "C", text COLLATE "C", ST_X(coordinate), ST_Y(coordinate), created_at`);
+  return lines(rows.map((row) => row.note));
+}
+
+export async function replaceAdminNotes(db: PoolClient, notes: AdminNoteEntry[]): Promise<void> {
+  await db.query("DELETE FROM admin_notes WHERE note_type <> 'UsageAI'");
+  for (const note of notes) {
+    await db.query(
+      `INSERT INTO admin_notes (coordinate, text, note_type, source, created_at, updated_at)
+       VALUES (ST_SetSRID(ST_MakePoint($1, $2), 4326), $3, $4, $5, $6, $7)`,
+      [...note.at, note.text, note.type, note.source ?? null, note.created, note.updated],
+    );
+  }
+}
+
+async function render(db: Pool | PoolClient): Promise<Files> {
   const { rows } = await db.query<{ country: string; route: StoredRoute }>(`
     SELECT coalesce(start_country, 'XX') AS country, json_strip_nulls(json_build_object(
       'from', from_station, 'to', to_station,
@@ -185,6 +224,7 @@ async function render(db: Pool): Promise<Files> {
   };
   group(rows, ".json", (row) => row.route);
   group(notes.rows, ".track-notes.json", (row) => row.note);
+  files.set(ADMIN_NOTES, await renderAdminNotes(db));
   return files;
 }
 
@@ -194,6 +234,9 @@ function digest(files: Files): string {
     hash.update(name + text);
   return hash.digest("hex");
 }
+
+const withoutAdminNotes = (files: Files): Files =>
+  new Map([...files].filter(([name]) => name !== ADMIN_NOTES));
 
 /**
  * What the database and the files each held at the last export or load. Two hashes: a load
@@ -221,7 +264,7 @@ async function lastSync(db: Pool): Promise<{ database?: string; files?: string }
 export async function exportRoutes(db: Pool, overwrite: boolean): Promise<void> {
   await mirrorTrackNotes(db);
   const files = await render(db);
-  if (files.size === 0) throw new Error("The database has no routes to export");
+  if (![...files.keys()].some(isRouteFile)) throw new Error("The database has no routes to export");
   const onDisk = readFiles();
   if (onDisk.size > 0 && digest(onDisk) !== (await lastSync(db)).files && !overwrite) {
     throw new Error(
@@ -232,7 +275,7 @@ export async function exportRoutes(db: Pool, overwrite: boolean): Promise<void> 
   for (const name of filesOnDisk()) if (!files.has(name)) fs.unlinkSync(new URL(name, DIR));
   for (const [name, text] of files) fs.writeFileSync(new URL(name, DIR), text);
   await markSynced(db, digest(files), digest(files));
-  for (const [name, text] of files) console.log(`${name}: ${text.split("\n").length - 3}`);
+  for (const [name, text] of files) console.log(`${name}: ${JSON.parse(text).length}`);
 }
 
 type Leg = { line: [number, number][]; turnsBack: boolean };
@@ -336,22 +379,27 @@ export async function findLine(
 export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
   const synced = (await lastSync(db)).database;
   const before = await render(db);
-  if (before.size > 0 && digest(before) !== synced && !discard) {
-    throw new Error(
-      "The database has changes that were never exported. Export them, or load --discard.",
-    );
+  const files = readFiles();
+  if (digest(before) !== synced && !discard) {
+    if (digest(withoutAdminNotes(before)) !== synced)
+      throw new Error(
+        "The database has changes that were never exported. Export them, or load --discard.",
+      );
+    // Last synced without the admin's notes: by a lab from before they were kept, or from
+    // files without them. Files that still have none leave the notes here alone.
+    if (files.has(ADMIN_NOTES))
+      throw new Error(
+        `The routes are all exported, but the admin's own notes in this database never were. load --discard replaces them with the ones in ${ADMIN_NOTES}.`,
+      );
   }
   const rides = await db.query<{ n: number }>(
     `SELECT count(*)::int AS n FROM user_logged_parts JOIN railway_routes USING (track_id) WHERE ${NOT_JAPAN}`,
   );
   if (rides.rows[0].n > 0) throw new Error(`${rides.rows[0].n} rides are logged on these routes`);
 
-  const files = readFiles();
   const names = [...files.keys()];
   const read = <T,>(name: string) => JSON.parse(files.get(name) as string) as T[];
-  const routes = names
-    .filter((n) => /^[A-Z]{2}\.json$/.test(n))
-    .flatMap((n) => read<StoredRoute>(n));
+  const routes = names.filter(isRouteFile).flatMap((n) => read<StoredRoute>(n));
   if (routes.length === 0) throw new Error("ai-routes/data/routes has no routes");
 
   // Every path first, four at a time; the database is only changed once they are found
@@ -389,6 +437,12 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
   const client = await db.connect();
   try {
     await client.query("BEGIN");
+    // The paths took a while: what was saved in the app meanwhile must not be lost unseen
+    await client.query(
+      "LOCK TABLE railway_routes, explained, admin_notes IN SHARE ROW EXCLUSIVE MODE",
+    );
+    if (digest(await render(client)) !== digest(before))
+      throw new Error("The database was changed during the load. Nothing was loaded.");
     await client.query(`DELETE FROM railway_routes WHERE ${NOT_JAPAN}`);
     await client.query("DELETE FROM explained");
     await client.query("DELETE FROM lab_unfound");
@@ -459,8 +513,16 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
         );
       }
     }
+    if (files.has(ADMIN_NOTES)) await replaceAdminNotes(client, read<AdminNoteEntry>(ADMIN_NOTES));
     await mirrorTrackNotes(client);
     await refreshAllStationProximity(client);
+    const loaded = await render(client);
+    // Notes the files don't have are still to be exported
+    await markSynced(
+      client,
+      digest(files.has(ADMIN_NOTES) ? loaded : withoutAdminNotes(loaded)),
+      digest(files),
+    );
     await client.query("COMMIT");
   } catch (error) {
     await client.query("ROLLBACK");
@@ -468,7 +530,6 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
   } finally {
     client.release();
   }
-  await markSynced(db, digest(await render(db)), digest(files));
   console.log(`${routes.length} routes loaded`);
   for (const [i, { changed, moved }] of found.entries()) {
     const name = `${routes[i].from} - ${routes[i].to}`;
