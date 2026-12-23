@@ -19,6 +19,8 @@ A route is a stretch of line between two points with one usage type and one set 
 | Only on request, booking or charter. Park, beach and museum railways under 1 km in total           | Hidden. From 1 km up with published running days, however few: shown                                                                                                   |
 | Metros, trams, funiculars, freight                                                                 | Nothing. Mention light rail on former railway lines in the report                                                                                                      |
 
+Where the last excursion was last year, it depends: three lines in Lubuskie became notes. Put it in the report.
+
 **One way, one route.** These don't get a second one:
 
 - Tracks beside a line that has a route, even where some trains use them alone and have their own platforms (the SKM tracks Gdańsk Główny - Gdańsk Śródmieście): `explain`.

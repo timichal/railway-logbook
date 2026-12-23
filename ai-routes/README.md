@@ -92,7 +92,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 | Estonia   | 16 with Lugaži - Valga, 2 of them hidden                    | Done, all approved                                      |
 | Latvia    | 25 with the 2 from Lithuania, 1 hidden                      | Done, all approved                                      |
 | Lithuania | 31 with the 2 made with Latvia                              | Done, all approved. Trakiszki - Mockava is in `PL.json` |
-| Poland    | 486, 3 of them in `DE.json` and one in `SK.json`, 19 hidden | 11 of 16 voivodeships done, see `POLAND.md`             |
+| Poland    | 518, 7 of them in `DE.json` and one in `SK.json`, 20 hidden | 12 of 16 voivodeships done, see `POLAND.md`             |
 
 ## Next steps
 

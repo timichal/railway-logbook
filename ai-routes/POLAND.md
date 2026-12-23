@@ -2,11 +2,11 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Poland are in `data/egtre/pages/`.
 
-| Voivodeship                                                                                                                                                                                                                                                                   | State                            |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`), Pomorskie (`PL-22`), Zachodniopomorskie (`PL-32`), Kujawsko-pomorskie (`PL-04`), Mazowieckie (`PL-14`), Lubelskie (`PL-06`), Podkarpackie (`PL-18`), Świętokrzyskie (`PL-26`), Łódzkie (`PL-10`), Wielkopolskie (`PL-30`) | Done and approved                |
-| **Lubuskie (`PL-08`)**                                                                                                                                                                                                                                                        | Next, agreed on 23 December 2026 |
-| Śląskie (`PL-24`), Małopolskie (`PL-12`), Opolskie (`PL-16`), Dolnośląskie (`PL-02`)                                                                                                                                                                                          | To do                            |
+| Voivodeship                                                                                                                                                                                                                                                                                       | State                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`), Pomorskie (`PL-22`), Zachodniopomorskie (`PL-32`), Kujawsko-pomorskie (`PL-04`), Mazowieckie (`PL-14`), Lubelskie (`PL-06`), Podkarpackie (`PL-18`), Świętokrzyskie (`PL-26`), Łódzkie (`PL-10`), Wielkopolskie (`PL-30`), Lubuskie (`PL-08`) | Done and approved                |
+| **Dolnośląskie (`PL-02`)**                                                                                                                                                                                                                                                                        | Next, agreed on 23 December 2026 |
+| Śląskie (`PL-24`), Małopolskie (`PL-12`), Opolskie (`PL-16`)                                                                                                                                                                                                                                      | To do                            |
 
 ## Starting one
 
@@ -20,12 +20,11 @@ Lines crossing a border were made whole. The next line starts at the same point 
 
 | End                 | Point             | The line that ends there                                                     |
 | ------------------- | ----------------- | ---------------------------------------------------------------------------- |
-| **Lubuskie**        |                   |                                                                              |
-| Kostrzyn            | 14.64701,52.59132 | from Szczecin, track 1                                                       |
-| Zbąszynek           | 15.81805,52.24266 | from Zbąszyń, track 1                                                        |
-| Gorzów Wielkopolski | 15.22863,52.72770 | from Krzyż, the northern main track                                          |
 | **Dolnośląskie**    |                   |                                                                              |
-| Głogów              | 16.08004,51.66991 | from Leszno, track 7                                                         |
+| Głogów              | 16.08004,51.66991 | from Leszno and Zielona Góra, track 7                                        |
+| Głogów              | 16.07975,51.66948 | from Żagań, the southernmost main track                                      |
+| Rokitki             | 15.89335,51.33551 | from Żagań, the northern main track                                          |
+| Węgliniec           | 15.22293,51.28995 | from Jankowa Żagańska, the southern main track                               |
 | Wrocław Mikołajów   | 16.99842,51.11630 | from Leszno, track 1                                                         |
 | Grabowno Wielkie    | 17.40341,51.34321 | from Krotoszyn, the western main track                                       |
 | Grabowno Wielkie    | 17.40354,51.34324 | from Ostrów Wielkopolski, the eastern main track                             |
@@ -57,4 +56,5 @@ The routes carry their own dates: `lab rechecks`. These are for track that has o
 - **March 2027:** when the works at Krzyż end on the 13th, does any train still use the link between its platforms?
 - **May 2027:** does TurKol run again on the links with a note at Kiekrz, Kobylnica and Luboń koło Poznania, and do shuttle trains run Wolsztyn - Świętno? Each had trains in one year only.
 - **May 2027:** does the excursion train Nieśpieszny run again over the curves at Lublin and Rejowiec? Does TurKol run Chmielów - Machów, Żurawica - Hurko and the curve at Przemyśl Bakończyce? Does the narrow-gauge railway run Starachowice - Lipie?
+- **May 2027:** does TurKol run again Łagów - Sieniawa Lubuska, Skwierzyna - Rokitno, Międzyrzecz - Trzemeszno Lubuskie and Kostrzyn - Dębno Lubuskie? Each had one trip, in April 2025. Are there excursions again Przewóz - Jankowa Żagańska, Bieniów - Żagań and Nietoperek - Międzyrzecz? The last ones ran in 2025.
 - **January 2028:** the west to east curve at Zagórz, together with Krosno - Zagórz - Ustrzyki Dolne.
