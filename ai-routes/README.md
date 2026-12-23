@@ -12,6 +12,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `NOTES_STYLE.md`                    | How the user note and the AI note are written                                   |
 | `DECIDING_USAGE.md`                 | How to find out what really runs, and which timetable searches may be used      |
 | `POLAND.md`                         | Its voivodeships, the open ends at their borders, what to look at again         |
+| `SLOVAKIA.md`                       | What was found out before starting it: its timetable, open ends, what to look up |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -81,6 +82,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 | Latvia, `vivi`        | https://vivi.lv/uploads/GTFS.zip                                                                                                                                                                            |
 | Lithuania, `ltglink`  | https://jbb.ghsq.de/gtfs/lt-ltglink.gtfs.zip (community feed of LTG Link, to 18 February 2027)                                                                                                              |
 | Poland, `pl`          | https://mkuran.pl/gtfs/polish_trains.zip (PKP PLK, every operator, the next 30 days only, so nothing seasonal). Leave out `shapes.txt` and the vehicle files. Routes ending in `_BUS` are replacement buses |
+| Slovakia, `sk`        | https://data.slovensko.sk/download?id=65f12583-ddfc-4363-a82f-371cf62dd4ec (ŽSR, every operator, the whole timetable year). Linked from https://zsr.sk/sluzby-verejnosti/pre-cestujucich/fgtfs-info. The old address on zsr.sk, `gtfs.zip`, gives a web page |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                         |
@@ -97,7 +99,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 ## Next steps
 
 1. **AI:** Poland, one voivodeship at a time. The next one is in `POLAND.md`.
-2. **AI:** then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+2. **AI:** Slovakia, in one session: `SLOVAKIA.md`. Then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 3. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
