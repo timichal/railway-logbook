@@ -33,12 +33,15 @@ A route is a stretch of line between two points with one usage type and one set 
 **Where two lines come together**, ask in this order:
 
 1. **Is there a station within about 1 km of where they part?** Split at the station, each line on its own track, even if the trains of one don't stop there (Stalowa Wola Południe). What counts is where the _ways_ part, not where the tracks divide: the freight line past Tczew leaves at Miłobądz, though its own tracks begin at Pszczółki.
+   No split where the lines are already well apart at that station, some 30 m or more (Siedlce Wschodnie, Łuków Zapowiednik, Nakło nad Notecią Zachodnie). At Jaktorów, Dąbrowy and Gdańsk Zaspa they still run side by side.
    No split where each line has its own track and its own platform all the way through to the main station (Białystok Zielone Wzgórza).
 2. **No station there, and they share a track from there on?** Split at a [junction], on the switch.
 3. **No station there, and each has its own track beside the other?**
-   - Side by side for more than about 2 km: split at a [junction] where they part, and one route covers all the tracks from there to the station (Karsznice [junction] - Zduńska Wola Karsznice).
+   - Side by side for more than about 3 km: split at a [junction] where they part, and one route covers all the tracks from there to the station (Karsznice [junction] - Zduńska Wola Karsznice).
    - For less: no split, each line runs into the station on its own track.
-   - On the way into a main station the 2 km are not a fixed rule: a longer approach can stay unsplit. Ask the admin.
+   - The 3 km are a guide, for a dense network. No split where the tracks spread well apart on the way (Warszawa Rembertów, Dęblin), nor where lines are few (Suwałki, Šiauliai, Kužiai).
+   - On the way into a main station: no split up to about 5 km, where each line has its own track all the way (Tallinn, Rīga, Gdynia Główna, Lublin Główny).
+   - An excursion line on its own track beside a regular one gets more slack: 4 km is no split (Rogowiec - Piotrków Trybunalski), 10 km would be.
 
 **Where one line splits, everything beside it splits too**, at a station or a [junction], also a line that only runs past, and also where what branches off has only excursion trains or is a narrow-gauge line whose station has a name of its own (Zamków [junction] - Kutno [junction], Rzeszów Zachodni, Kalisz Pomorski, Gryfice, the museum circle at Ventspils).
 
@@ -52,7 +55,7 @@ More cases:
 - **A Special route may share a regular one's track into a station** where it finds none of its own. Neither is split for it, and the warning can stand (Gdańsk Główny - Gdańsk Olszynka [junction]).
 - Short routes between city junctions are fine.
 
-`lab check` lists what breaks these rules. Run it after changing any split, not only at the end. Routes approved before 23 December 2026 don't all follow the 2 km rule: leave them.
+`lab check` lists what breaks these rules, but not a station near the point where lines part (question 1): look for that yourself. Run it after changing any split, not only at the end. All routes made until 23 December 2026 were checked against these rules: what it still lists among the approved ones can stand.
 
 ## 3. Where a route ends, and on which track
 
@@ -101,6 +104,7 @@ A small exception, such as one train on Friday evening on a weekend line, goes i
 | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Interrupted, with replacement buses or for under two years                                                                             | The normal type and tags, "Replaced by buses until <date>" in the note, the date under "Recheck". No return date: confidence "low" |
 | No trains for two years or more, no buses, a return planned                                                                            | The same, hidden until they return (Zagórz - Ustrzyki Dolne)                                                                       |
+| Trains run, but none stops at the last station before a border where the map ends                                                      | Hidden, with a look again whether trains stop there (Chełm - Dorohusk)                                                             |
 | No trains for several years, no return planned, also if called temporary                                                               | A note (`explain`) only (Panevėžys - Rokiškis)                                                                                     |
 | Closed for good since the timetable change of December 2026                                                                            | `"closed": true` with `closed_on`, shown, so that people can log it (Krāslava - Indra)                                             |
 | Closed for good shortly before that, trains replaced by taxis or buses included, or a use that has ended, such as a finished diversion | Hidden                                                                                                                             |

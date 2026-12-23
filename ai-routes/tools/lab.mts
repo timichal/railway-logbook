@@ -711,12 +711,12 @@ else if (cmd === "leads") {
     create temp table ck_end as select id,r,ok,n,p,degrees(st_azimuth(p,st_lineinterpolatepoint(g,least(1,400/st_length(g))))) az
       from (select id,r,ok,f n,s p,g from ck union all select id,r,ok,t,e,st_reverse(g) from ck) x`);
   console.log(
-    "Side by side (within 35 m) for over 2 km: split where they part, unless one is Special:",
+    "Side by side (within 35 m) for over 3 km, or 6 km where one is Special: split where they part, unless BRIEF.md has a reason not to:",
   );
   table(
     await q(
       `select a.id,a.r a,b.id id2,b.r b,round((l/1000)::numeric,1) km,a.u=2 or b.u=2 special from ck a join ck b on a.id<b.id and st_dwithin(a.g,b.g,35)
-        cross join lateral (select st_length(st_intersection(a.g,st_buffer(b.g,35))) l) z where l>2000 and ${mine} order by l desc`,
+        cross join lateral (select st_length(st_intersection(a.g,st_buffer(b.g,35))) l) z where l>case when a.u=2 or b.u=2 then 6000 else 3000 end and ${mine} order by l desc`,
     ),
   );
   console.log(

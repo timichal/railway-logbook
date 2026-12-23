@@ -92,15 +92,14 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 | Estonia   | 16 with Lugaži - Valga, 2 of them hidden                    | Done, all approved                                      |
 | Latvia    | 25 with the 2 from Lithuania, 1 hidden                      | Done, all approved                                      |
 | Lithuania | 31 with the 2 made with Latvia                              | Done, all approved. Trakiszki - Mockava is in `PL.json` |
-| Poland    | 417, 3 of them in `DE.json` and one in `SK.json`, 18 hidden | 10 of 16 voivodeships done, see `POLAND.md`             |
+| Poland    | 419, 3 of them in `DE.json` and one in `SK.json`, 18 hidden | 10 of 16 voivodeships done, see `POLAND.md`             |
 
 ## Next steps
 
-1. **AI:** check every route made so far against the rules of `BRIEF.md`, starting from `lab check --all` (the admin's plan of 23 December 2026). When to split on the way into a main station is to be settled there.
-2. **AI:** Poland, one voivodeship at a time. The next one is in `POLAND.md`.
-3. **AI:** then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
-4. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
-5. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
+1. **AI:** Poland, one voivodeship at a time. The next one is in `POLAND.md`.
+2. **AI:** then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+3. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
+4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
    3. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.
