@@ -665,17 +665,19 @@ else if (cmd === "leads") {
 } else if (cmd === "todo") {
   // What routes and notes cover, as small indexed polygons: a track piece is then
   // compared with what is near it, and not with every route on the map
-  await q(`drop table if exists tt_cover; create table tt_cover(note boolean, g geometry);
-    insert into tt_cover select false,st_subdivide(st_buffer(st_transform(r.geometry,${M}),110),64) from railway_routes r
+  await q(`drop table if exists tt_cover; create table tt_cover(kind text, g geometry);
+    insert into tt_cover select w.kind,st_subdivide(st_buffer(st_transform(r.geometry,${M}),w.m),64) from railway_routes r, (values ('wide',110),('close',30)) w(kind,m)
       where r.geometry && (select st_expand(st_extent(st_transform(g,4326))::geometry,0.1) from (select g from tt_link where inside union all select st_transform(geometry,${M}) from railway_parts join scope using(id)) x);
-    insert into tt_cover select true,st_subdivide(st_buffer(st_transform(g,${M}),buffer_m),64) from explained;
+    insert into tt_cover select 'note',st_subdivide(st_buffer(st_transform(g,${M}),buffer_m),64) from explained;
     create index on tt_cover using gist(g); analyze tt_cover`);
-  const covered = (line: string, notes: boolean) =>
-    `coalesce((select st_length(st_intersection(${line},st_union(c.g))) from tt_cover c where st_intersects(c.g,${line})${notes ? "" : " and not c.note"}),0)`;
+  // 'wide' takes in the tracks and yards beside a route. A curve of its own can lie that near
+  // too (the Łuków avoiding curve), so numbered lines are also held against 'close'
+  const covered = (line: string, ...kinds: string[]) =>
+    `coalesce((select st_length(st_intersection(${line},st_union(c.g))) from tt_cover c where st_intersects(c.g,${line}) and c.kind in (${kinds.map((k) => `'${k}'`).join(",")})),0)`;
   console.log("timetabled links no route covers (over 400 m missing):");
   table(
     await q(
-      `select a,b,round(km,1) km,round(missing)::int missing_m from (select a,b,km,st_length(g)-${covered("l.g", false)} missing from tt_link l where inside) z where missing>400 order by missing desc limit 70`,
+      `select a,b,round(km,1) km,round(missing)::int missing_m from (select a,b,km,st_length(g)-${covered("l.g", "wide")} missing from tt_link l where inside) z where missing>400 order by missing desc limit 70`,
     ),
   );
   console.log(
@@ -683,10 +685,21 @@ else if (cmd === "leads") {
   );
   table(
     await q(`with p as materialized (select usage,st_transform(geometry,${M}) g from railway_parts join scope using(id)),
-    c as (select usage,g,st_clusterdbscan(g,30,1) over() k from p where ${covered("p.g", true)}<=0.6*st_length(p.g)),
+    c as (select usage,g,st_clusterdbscan(g,30,1) over() k from p where ${covered("p.g", "wide", "note")}<=0.6*st_length(p.g)),
     s as (select k,sum(st_length(g)) l,string_agg(distinct coalesce(usage,'-'),',') us,st_collect(g) g from c group by k having sum(st_length(g))>1000 order by 2 desc limit 60)
     select round((l/1000)::numeric,1) track_km,us usage,round((greatest(st_xmax(g)-st_xmin(g),st_ymax(g)-st_ymin(g))/1000)::numeric,1) span_km,(select round(st_x(z)::numeric,4)||','||round(st_y(z)::numeric,4) from (select st_transform(st_pointonsurface(g),4326) z) y) at,
     (select string_agg(name,', ') from (select name from stations where coordinates && st_expand(st_transform(st_envelope(s.g),4326),0.01) and st_dwithin(st_transform(coordinates,${M}),s.g,250) limit 6) n) stations from s order by l desc`),
+  );
+  console.log(
+    "Main and branch track over 30 m from every route and in no note (curves, and lines beside a route), over 400 m:",
+  );
+  table(
+    await q(`with p as materialized (select usage,st_transform(geometry,${M}) g from railway_parts join scope using(id) where usage in ('main','branch')),
+    c as materialized (select usage,g,st_length(g)-${covered("p.g", "close", "note")} missing from p),
+    k as (select *,st_clusterdbscan(g,60,1) over() k from c where missing>150),
+    s as (select sum(missing) l,string_agg(distinct usage,',') us,st_collect(g) g from k group by k having sum(missing)>400)
+    select round(l)::int missing_m,us usage,(select round(st_x(z)::numeric,4)||','||round(st_y(z)::numeric,4) from (select st_transform(st_pointonsurface(g),4326) z) y) at,
+    (select string_agg(name,', ') from (select name from stations where coordinates && st_expand(st_transform(st_envelope(s.g),4326),0.03) order by st_distance(st_transform(coordinates,${M}),s.g) limit 3) n) stations from s order by l desc`),
   );
 } else
   console.log(

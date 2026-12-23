@@ -6,7 +6,7 @@ Every route has a user note (the public description) and an AI note (why it is e
 
 What a traveller wants to know. One to three short sentences, in this order. Leave out what doesn't apply:
 
-1. **What it is**, where it has a name: "Bānītis narrow-gauge railway".
+1. **What it is**, where it has a name: "Bānītis narrow-gauge railway". Not what From or To already say: no "Lublin airport" on a route to Lublin Airport.
 2. **How often**, always each way, never both directions added up:
    - about one an hour or more: "About 3 daytime trains an hour each way", "1 to 2 daytime trains an hour each way". Daytime is 7:00 to 19:00 on a weekday. Add weekends only where they differ: "about one at weekends".
    - fewer: "5 trains a day each way".
