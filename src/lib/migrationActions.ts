@@ -2,6 +2,7 @@
 
 import { getUser } from "./authActions";
 import { withTransaction } from "./db";
+import { NOT_AI_ENTRY } from "./routeQueries";
 import { loggedRide } from "./shared/routeCoverage";
 
 export interface JourneyMigrationResult {
@@ -111,8 +112,9 @@ export async function migrateLocalJourneys(
       else result.journeysSkipped++;
     }
 
+    // An AI entry waiting for approval counts as missing (see assertNoAiEntry)
     const existingRoutes = await client.query<{ track_id: number }>(
-      "SELECT track_id FROM railway_routes WHERE track_id = ANY($1::int[])",
+      `SELECT track_id FROM railway_routes WHERE track_id = ANY($1::int[]) AND ${NOT_AI_ENTRY}`,
       [[...new Set(localParts.map((part) => part.track_id))]],
     );
     const existingTrackIds = new Set(existingRoutes.rows.map((row) => row.track_id));

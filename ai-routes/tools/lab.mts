@@ -701,8 +701,84 @@ else if (cmd === "leads") {
     select round(l)::int missing_m,us usage,(select round(st_x(z)::numeric,4)||','||round(st_y(z)::numeric,4) from (select st_transform(st_pointonsurface(g),4326) z) y) at,
     (select string_agg(name,', ') from (select name from stations where coordinates && st_expand(st_transform(st_envelope(s.g),4326),0.03) order by st_distance(st_transform(coordinates,${M}),s.g) limit 3) n) stations from s order by l desc`),
   );
+} else if (cmd === "check") {
+  // The rules on splitting and on ends that can be measured (BRIEF.md, sections 2 and 3).
+  // Only what involves an entry waiting for approval, or everything with --all
+  const mine = a.includes("--all") ? "true" : "not (a.ok and b.ok)";
+  await q(`create temp table ck as select track_id id,from_station f,to_station t,from_station||' - '||to_station r,usage_type u,usage_tags tags,(is_valid or error_message is distinct from '${AI_ENTRY}') ok,st_transform(geometry,${M}) g,
+      st_transform(starting_coordinate,${M}) s,st_transform(ending_coordinate,${M}) e from railway_routes where not closed and start_country is distinct from 'JP';
+    create index on ck using gist(g); analyze ck;
+    create temp table ck_end as select id,r,ok,n,p,degrees(st_azimuth(p,st_lineinterpolatepoint(g,least(1,400/st_length(g))))) az
+      from (select id,r,ok,f n,s p,g from ck union all select id,r,ok,t,e,st_reverse(g) from ck) x`);
+  console.log(
+    "Side by side (within 35 m) for over 2 km: split where they part, unless one is Special:",
+  );
+  table(
+    await q(
+      `select a.id,a.r a,b.id id2,b.r b,round((l/1000)::numeric,1) km,a.u=2 or b.u=2 special from ck a join ck b on a.id<b.id and st_dwithin(a.g,b.g,35)
+        cross join lateral (select st_length(st_intersection(a.g,st_buffer(b.g,35))) l) z where l>2000 and ${mine} order by l desc`,
+    ),
+  );
+  console.log(
+    "Only two routes meet here, one going on from the other, with the same type and tags: a split for nothing, unless a border or a line not made yet explains it:",
+  );
+  table(
+    await q(
+      `select a.n place,a.id,a.r a,b.id id2,b.r b from ck_end a join ck_end b on a.n=b.n and a.id<b.id and st_dwithin(a.p,b.p,500) join ck x on x.id=a.id join ck y on y.id=b.id
+        where abs((a.az-b.az+540)::numeric%360-180)>90 and x.u=y.u and x.tags@>y.tags and y.tags@>x.tags and ${mine} and (select count(*) from ck_end c where c.n=a.n and st_dwithin(c.p,a.p,1000))=2
+          and not exists (select 1 from ck z where z.id not in (a.id,b.id) and st_dwithin(z.g,a.p,300)) order by 1`,
+    ),
+  );
+  console.log("Runs past a [junction] beside it without ending there:");
+  table(
+    await q(
+      `select distinct on (b.n,a.id) b.n junction,a.id,a.r from ck a join ck_end b on b.n like '%junction]' and st_dwithin(a.g,b.p,35) and b.n not in (a.f,a.t) join ck c on c.id=b.id
+        where st_length(st_intersection(a.g,st_intersection(st_buffer(b.p,400),st_buffer(c.g,35))))>250 and ${mine} order by b.n,a.id`,
+    ),
+  );
+  console.log("Lines come in from opposite sides, and no two of them meet at one point:");
+  table(
+    await q(
+      `select a.n place,round(min(st_distance(a.p,b.p))::numeric,1) nearest_m,string_agg(distinct a.id||' '||a.r||' / '||b.id||' '||b.r,'; ') routes from ck_end a join ck_end b on a.n=b.n and a.id<b.id and st_dwithin(a.p,b.p,500)
+        where abs((a.az-b.az+540)::numeric%360-180)>120 group by a.n having min(st_distance(a.p,b.p))>0.5 and bool_or(${mine}) order by 1`,
+    ),
+  );
+  console.log("Cross within 2 km of an end (a preference: a flyover or a triangle is fine):");
+  table(
+    await q(
+      `select a.id,a.r a,b.id id2,b.r b,string_agg(round(st_x(w)::numeric,4)||','||round(st_y(w)::numeric,4),' ') at from (select a.id ai,b.id bi,(st_dump(st_collectionextract(st_intersection(a.g,b.g),1))).geom c from ck a join ck b on a.id<b.id and st_intersects(a.g,b.g) where ${mine}) x
+        join ck a on a.id=ai join ck b on b.id=bi cross join lateral (select st_transform(x.c,4326) w) y
+        where exists (select 1 from ck_end e where e.id in (ai,bi) and st_dwithin(e.p,x.c,2000)) and not (exists (select 1 from ck_end e where e.id=ai and st_dwithin(e.p,x.c,5)) and exists (select 1 from ck_end e where e.id=bi and st_dwithin(e.p,x.c,5))) group by 1,2,3,4 order by 2`,
+    ),
+  );
+} else if (cmd === "rechecks") {
+  // The "Recheck:" lines of the AI notes by month. [until], such as 2027-03, leaves out later ones
+  const months =
+    "January February March April May June July August September October November December".split(
+      " ",
+    );
+  const seen: Record<string, Record<string, string[]>> = {};
+  // "March 2027, whether …. January 2027, the way …": one route can have several
+  for (const r of await q(
+    "select from_station||' - '||to_station r,substring(ai_note from 'Recheck: ([^\\n]*)') w from railway_routes where start_country is distinct from 'JP' and ai_note ~ 'Recheck: ' order by 1",
+  ))
+    for (const part of r.w.split(/(?<=\.) (?=(?:[A-Z][a-z]+|[Ss]ummer) \d{4},)/)) {
+      const m = part.match(/^(\w+) (\d{4})(?:, )?(.*)$/);
+      const month = m ? (/summer/i.test(m[1]) ? 6 : months.indexOf(m[1]) + 1) : 0;
+      const key = m && month ? `${m[2]}-${String(month).padStart(2, "0")}` : "no date";
+      const what = (m && month ? m[3] : part) || "the season";
+      if (a[0] && key !== "no date" && key > a[0]) continue;
+      seen[key] ??= {};
+      seen[key][what] ??= [];
+      seen[key][what].push(r.r);
+    }
+  for (const key of Object.keys(seen).sort()) {
+    console.log("\n" + key);
+    for (const [what, routes] of Object.entries(seen[key]).sort())
+      console.log("- " + what + "\n    " + routes.join("; "));
+  }
 } else
   console.log(
-    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
+    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | check [--all] | rechecks [until YYYY-MM] | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
   );
 await pool.end();

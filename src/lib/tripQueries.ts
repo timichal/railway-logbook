@@ -99,7 +99,8 @@ function tripRouteCoverageSql(where: string): string {
  * over DISTINCT (trip_id, track_id) — a route ridden on several days of the
  * same trip counts once.
  *
- * Its distance is how much of it the trip covered (tripRouteCoverageSql).
+ * Its distance is how much of it the trip covered (tripRouteCoverageSql). A route
+ * that isn't public (a hidden one) is in neither, as in progress.
  *
  * `$1` must be the user id; callers may append further predicates on `ut`.
  * `tripIdsParam` (e.g. `"$2"`, an int[]) limits the aggregates to those trips:
@@ -136,7 +137,7 @@ function tripStatsSql(tripIdsParam?: string): string {
              SELECT SUM(upper(s) - lower(s)) FROM unnest(tr.stretches) s
            ) END) AS total_distance
     FROM (${tripRouteCoverageSql(`uj.user_id = $1 AND ${tripsWhere}`)}) tr
-    JOIN railway_routes rr ON rr.track_id = tr.track_id
+    JOIN railway_routes rr ON rr.track_id = tr.track_id AND rr.is_public
     GROUP BY tr.trip_id
   ) r ON r.trip_id = ut.id
 `;
@@ -151,18 +152,18 @@ export type JourneyWithStats = Journey & {
 /**
  * The journeys of the user in placeholder `userParam` (e.g. `"$1"`) matching
  * `where` (a condition on `uj`), each with the number of its logged routes and how
- * far they went (LOGGED_KM_SQL). The user condition is written here, so no caller
- * can forget it.
+ * far they went (LOGGED_KM_SQL), leaving out those that aren't public. The user
+ * condition is written here, so no caller can forget it.
  */
 function journeyStatsSql(userParam: string, where: string, orderBy?: string): string {
   return `
     SELECT
       uj.*,
-      COUNT(ulp.id)::int AS route_count,
+      COUNT(rr.track_id)::int AS route_count,
       COALESCE(SUM(${LOGGED_KM_SQL}), 0) AS total_distance
     FROM user_journeys uj
     LEFT JOIN user_logged_parts ulp ON uj.id = ulp.journey_id
-    LEFT JOIN railway_routes rr ON ulp.track_id = rr.track_id
+    LEFT JOIN railway_routes rr ON ulp.track_id = rr.track_id AND rr.is_public
     WHERE uj.user_id = ${userParam} AND (${where})
     GROUP BY uj.id
     ${orderBy ? `ORDER BY ${orderBy}` : ""}`;

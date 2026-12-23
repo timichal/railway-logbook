@@ -11,8 +11,6 @@
  * closed route, or one approved or entered on broken track, carries its line: a closed
  * one's is frozen, and no path would give the other's.
  *
- * Countries in data/routes/parked/ are left alone: they are neither loaded nor exported.
- *
  * A route whose track this computer's map doesn't have is loaded on whatever line there is,
  * and marked. Until it is given another line, `export` writes back what its file said of
  * the track (`lab_unfound`): the map is at fault, and the next computer's may have it.

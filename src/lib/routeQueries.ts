@@ -313,9 +313,10 @@ export async function trackIdsInRegion(region: RegionId): Promise<number[]> {
 
 /**
  * Not an AI entry waiting for approval, whose text nobody but the admin may read. For
- * the lookups by id, which a journey's hidden routes must still get through.
+ * the lookups by id, which a journey's hidden routes must still get through, and for
+ * logging a ride, which would let its text be read through the journey.
  */
-const NOT_AI_ENTRY = `(is_valid OR error_message IS DISTINCT FROM '${AI_ENTRY}')`;
+export const NOT_AI_ENTRY = `(is_valid OR error_message IS DISTINCT FROM '${AI_ENTRY}')`;
 
 /** A route's `RouteDetails` as JSON. Nulls and empty values are left out. */
 const ROUTE_DETAILS_JSON = `json_strip_nulls(json_build_object(

@@ -144,8 +144,9 @@ without a usable `covered` (absent, out of [0, 1], or empty) is a 400. The
 Journey Planner's result is what supplies a stretch.
 
 A `trackId` listed twice counts once, **the last entry winning**, whether the
-call creates the journey or edits it. A `trackId` that is not a route is a
-404 `Route not found`, and nothing is written.
+call creates the journey or edits it. A `trackId` that is not a route
+(or is one the admin has yet to approve) is a 404 `Route not found`, and nothing
+is written.
 
 Assignment is keyed on the journey because the journey is what changes: `trip_id`
 is a column on it, and a journey belongs to at most one trip.

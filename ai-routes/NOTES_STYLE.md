@@ -1,6 +1,6 @@
 # How to write route notes
 
-Every route has a user note (the public description) and an AI note (why it is entered this way). Both are written for someone who knows railways and doesn't know how the entry was made.
+Every route has a user note (the public description) and an AI note (why it is entered this way). Both are written for someone who knows railways and doesn't know how the entry was made. The usage tags, and what is hidden, are in `BRIEF.md`.
 
 ## User note
 
@@ -41,19 +41,3 @@ The tool adds the reason a route is proposed as hidden, the confidence and the s
 - Full, ordinary sentences, not clipped maxims: "Trains are coordinated with the flight schedule and run only a few times a week in winter", never "The days follow the flights".
 - Station names as in From/To. Dates as "11 December 2026". Numbers as digits, except "one".
 - Same thing, same words, on every route.
-
-## Usage tags
-
-Use an existing tag where one fits. Create one where every existing tag would be slightly wrong and the kind of service is likely on several routes across Europe. A small exception (one train on Friday evening on a weekend line) goes in the user note, not in a tag. None created so far.
-
-## What stays off the map
-
-These get a route with a **Hidden** flag and a one-line reason, so the admin sees the decision and can show it:
-
-- lines that run only on request, booking or charter
-- park, beach and museum railways under 1 km
-- uses that have ended, such as a finished diversion
-- lines under repair, whose track is missing in OSM, until it is there
-- lines closed for good before the timetable change of December 2026 (later ones are entered as closed, and shown)
-
-A railway of 1 km or more with published running days is shown, however few the days. An ordinary line used by one-off charters is no route at all, unless a public excursion runs there every year.

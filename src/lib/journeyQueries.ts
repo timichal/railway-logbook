@@ -22,7 +22,7 @@ import {
   HAS_STRETCH_SQL,
   parseCoveredStretches,
 } from "./progressQueries";
-import { routeBoxSql, routeEndsSql } from "./routeQueries";
+import { NOT_AI_ENTRY, routeBoxSql, routeEndsSql } from "./routeQueries";
 import { isDateOnly } from "./shared/getUntimezonedDateStr";
 import type { RegionId } from "./shared/regions";
 import { loggedRide } from "./shared/routeCoverage";
@@ -67,6 +67,19 @@ function inTransaction<T>(body: (client: PoolClient) => Promise<T>): Promise<T> 
   return withTransaction(body).catch((error: unknown) => {
     throw asMissingRow(error);
   });
+}
+
+/**
+ * Refuse a ride on an AI entry waiting for approval: opening the journey would show
+ * its text, which nobody but the admin may read. It answers as an id that isn't
+ * there does, so as not to tell which ids are entries.
+ */
+async function assertNoAiEntry(client: PoolClient, trackIds: number[]): Promise<void> {
+  const entries = await client.query(
+    `SELECT 1 FROM railway_routes WHERE track_id = ANY($1::int[]) AND NOT ${NOT_AI_ENTRY} LIMIT 1`,
+    [trackIds],
+  );
+  if (entries.rows.length > 0) throw new NotFoundError("Route not found");
 }
 
 /**
@@ -227,6 +240,7 @@ export async function createJourneyForUser(
     const journey = journeyResult.rows[0];
 
     if (trackIds.length > 0) {
+      await assertNoAiEntry(client, trackIds);
       const rows = loggedPartRows(userId, journey.id, trackIds, partialFlags, coveredRanges);
       await client.query(
         `INSERT INTO user_logged_parts (user_id, journey_id, track_id, partial, covered_start, covered_end)
@@ -326,10 +340,12 @@ export async function saveJourneyEditsForUser(
     }
 
     if (edits.upsert.length > 0) {
+      const trackIds = edits.upsert.map((u) => u.trackId);
+      await assertNoAiEntry(client, trackIds);
       const rows = loggedPartRows(
         userId,
         journeyId,
-        edits.upsert.map((u) => u.trackId),
+        trackIds,
         edits.upsert.map((u) => u.partial),
         edits.upsert.map((u) => u.range ?? null),
       );
