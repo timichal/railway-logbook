@@ -2,10 +2,11 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Poland are in `data/egtre/pages/`.
 
-| Voivodeship                                                                                                                                                                                                                                                                                                               | State             |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`), Pomorskie (`PL-22`), Zachodniopomorskie (`PL-32`), Kujawsko-pomorskie (`PL-04`), Mazowieckie (`PL-14`), Lubelskie (`PL-06`), Podkarpackie (`PL-18`), Świętokrzyskie (`PL-26`), Łódzkie (`PL-10`), Wielkopolskie (`PL-30`), Lubuskie (`PL-08`), Dolnośląskie (`PL-02`) | Done and approved |
-| Śląskie (`PL-24`), Małopolskie (`PL-12`), Opolskie (`PL-16`)                                                                                                                                                                                                                                                              | To do             |
+| Voivodeship                                                                                                                                                                                                                                                                                                                                   | State                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Podlaskie (`PL-20`), Warmińsko-mazurskie (`PL-28`), Pomorskie (`PL-22`), Zachodniopomorskie (`PL-32`), Kujawsko-pomorskie (`PL-04`), Mazowieckie (`PL-14`), Lubelskie (`PL-06`), Podkarpackie (`PL-18`), Świętokrzyskie (`PL-26`), Łódzkie (`PL-10`), Wielkopolskie (`PL-30`), Lubuskie (`PL-08`), Dolnośląskie (`PL-02`), Opolskie (`PL-16`) | Done and approved                |
+| **Małopolskie (`PL-12`)**                                                                                                                                                                                                                                                                                                                     | Next, agreed on 23 December 2026 |
+| Śląskie (`PL-24`)                                                                                                                                                                                                                                                                                                                             | The last one                     |
 
 ## Starting one
 
@@ -17,37 +18,35 @@ Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Poland are in `data
 
 Lines crossing a border were made whole. The next line starts at the same point if it continues the one named here, and on the next track if it leaves the same way.
 
-| End               | Point             | The line that ends there                                                     |
-| ----------------- | ----------------- | ---------------------------------------------------------------------------- |
-| **Opolskie**      |                   |                                                                              |
-| Kluczbork         | 18.20125,50.97114 | from Kępno, the westernmost main track                                       |
-| Kluczbork         | 18.20076,50.97101 | from Oleśnica, the next track to the west                                    |
-| Brzeg             | 17.47090,50.85292 | from Wrocław                                                                 |
-| Nysa              | 17.34202,50.47766 | from Kamieniec Ząbkowicki                                                    |
-| Opole Główne      | 17.92735,50.66210 | from Biskupice Oławskie, by Jelcz-Laskowice                                  |
-| **Śląskie**       |                   |                                                                              |
-| Herby Nowe        | 18.85461,50.74730 | from Wieluń, the western one of the two tracks by the station's dot          |
-| Herby Nowe        | 18.85475,50.74734 | from Kłobuck, the eastern one                                                |
-| Częstochowa       | 19.12130,50.80842 | from Radomsko, the easternmost main track                                    |
-| Koniecpol         | 19.70002,50.77644 | from Włoszczowa, northern main track                                         |
-| Koniecpol         | 19.70006,50.77635 | from Kozłów, southern main track                                             |
-| Zawiercie         | 19.42334,50.48066 | the central main line, the easternmost main track                            |
-| **Małopolskie**   |                   |                                                                              |
-| Kozłów            | 20.01235,50.47550 | from Sędziszów, western main track                                           |
-| Kozłów            | 20.01243,50.47548 | from the central main line, the middle main track                            |
-| Tarnów            | 20.97512,50.00527 | from Dębica, the southern one of the two main tracks                         |
-| Gorlice Zagórzany | 21.19540,49.69413 | from Jasło, on the main track. The next one south is for the line to Gorlice |
+| End               | Point             | The line that ends there                                                      |
+| ----------------- | ----------------- | ----------------------------------------------------------------------------- |
+| **Śląskie**       |                   |                                                                               |
+| Herby Nowe        | 18.85461,50.74730 | from Wieluń, the western one of the two tracks by the station's dot           |
+| Herby Nowe        | 18.85475,50.74734 | from Kłobuck, the eastern one                                                 |
+| Częstochowa       | 19.12130,50.80842 | from Radomsko, the easternmost main track                                     |
+| Koniecpol         | 19.70002,50.77644 | from Włoszczowa, northern main track                                          |
+| Koniecpol         | 19.70006,50.77635 | from Kozłów, southern main track                                              |
+| Zawiercie         | 19.42334,50.48066 | the central main line, the easternmost main track                             |
+| Lubliniec         | 18.69091,50.67248 | from Opole Główne, the southernmost main track                                |
+| Lubliniec         | 18.69102,50.67255 | from Kluczbork, the next track to the north                                   |
+| Gliwice Łabędy    | 18.62209,50.34005 | from Kędzierzyn-Koźle, the western one of the two                             |
+| Gliwice Łabędy    | 18.62264,50.34042 | from Opole Groszowice, by Strzelce Opolskie                                   |
+| Turze [junction]  | 18.29361,50.17146 | from Stare Koźle [junction]. The lines to Racibórz and Rybnik both start here |
+| **Małopolskie**   |                   |                                                                               |
+| Kozłów            | 20.01235,50.47550 | from Sędziszów, western main track                                            |
+| Kozłów            | 20.01243,50.47548 | from the central main line, the middle main track                             |
+| Tarnów            | 20.97512,50.00527 | from Dębica, the southern one of the two main tracks                          |
+| Gorlice Zagórzany | 21.19540,49.69413 | from Jasło, on the main track. The next one south is for the line to Gorlice  |
 
 ## Seen on the way
 
-For **Opolskie**, the next one. Its border is in `data/areas/PL-16.geojson`, and `lab init` still has to be run for it. From search results of 23 December 2026, to be confirmed:
+For **Śląskie**, from the work on Opolskie:
 
-- Nysa - Głuchołazy Miasto has trains every day since 13 December 2026, no longer at weekends alone. The Czech trains Jeseník - Krnov use the track Głuchołazy - border.
-- KSK Wrocław ran retro trains to Nysa and Głuchołazy in August 2025, June 2026 and October 2026, the last one by Prudnik too.
-- TurKol ran Prudnik - Krapkowice in 2020 and 2021. Nothing later found.
-- Racibórz - Głubczyce - Racławice Śląskie is to be rebuilt (Kolej Plus), with no contract as of March 2025.
-- EGTRE's sections "Kędzierzyn-Koźle" (three ways to Stare Koźle, and an avoiding curve in use until December 2026) and "Opole" (the by-pass, last used in March 2025).
-- Preserved track in OSM: Staniszczańska Kolej Drezynowa (rail trolleys, line 175), a miniature railway at 18.24763,50.38237. No narrow-gauge railway with trains found.
+- Toszek Północ - Rudziniec Gliwicki: diverted long-distance trains used it from 8 to 30 March 2026. That use ended this year, so a hidden route.
+- Zawadzkie - Tarnowskie Góry has a note as far as the border. Passenger trains ran to Kielcza until June 2017, and TurKol excursions over the whole line in May 2021 and May 2022.
+- The notes of Racibórz - Baborów and Pietrowice Wielkie - Kietrz cover only the track in Opolskie. TurKol ran there on 1 May 2022.
+- The sand railway at Kotlarnia goes on into Śląskie.
+- The narrow-gauge railways at Rudy and Bytom - Miasteczko Śląskie are on the atlas's map 77.
 
 ## To look at again
 

@@ -46,7 +46,7 @@ Where the last excursion was last year, it depends: three lines in Lubuskie beca
    - On the way into a main station: no split up to about 5 km, where each line has its own track all the way (Tallinn, Rīga, Gdynia Główna, Lublin Główny).
    - An excursion line on its own track beside a regular one gets more slack: 4 km is no split (Rogowiec - Piotrków Trybunalski), 10 km would be.
 
-**Where one line splits, everything beside it splits too**, at a station or a [junction], also a line that only runs past, and also where what branches off has only excursion trains or is a narrow-gauge line whose station has a name of its own (Zamków [junction] - Kutno [junction], Rzeszów Zachodni, Kalisz Pomorski, Gryfice, the museum circle at Ventspils).
+**Where one line splits, everything beside it splits too**, at a station or a [junction], also a line that only runs past, and also where what branches off has only excursion trains or is a narrow-gauge line whose station has a name of its own, or is closed (Zamków [junction] - Kutno [junction], Kędzierzyn-Koźle [east junction], Rzeszów Zachodni, Kalisz Pomorski, Gryfice, the museum circle at Ventspils).
 
 **One route then covers the shared stretch**, and its note counts the trains of all the lines on it. At the far station the line going on starts where that shared route ends (Kutno).
 
@@ -104,15 +104,15 @@ A small exception, such as one train on Friday evening on a weekend line, goes i
 
 ## 7. Lines without trains now
 
-| State                                                                                                                                                                                                 | Entered as                                                                                                                         |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Interrupted, with replacement buses or for under two years                                                                                                                                            | The normal type and tags, "Replaced by buses until <date>" in the note, the date under "Recheck". No return date: confidence "low" |
-| No trains for two years or more, no buses, a return planned                                                                                                                                           | The same, hidden until they return (Zagórz - Ustrzyki Dolne)                                                                       |
-| Trains run, but none stops at the last station before a border where the map ends                                                                                                                     | Hidden, with a look again whether trains stop there (Chełm - Dorohusk)                                                             |
-| No trains for several years, no return planned, also if called temporary                                                                                                                              | A note (`explain`) only (Panevėžys - Rokiškis)                                                                                     |
-| Closed for good since the timetable change of December 2026                                                                                                                                           | `"closed": true` with `closed_on`, shown, so that people can log it (Krāslava - Indra)                                             |
-| Closed for good shortly before that, trains replaced by taxis or buses included, or a use that ended this year, such as a finished diversion (the curve at Kępno). One that ended earlier gets a note | Hidden                                                                                                                             |
-| Trains run, or will again, but the track is missing in OSM                                                                                                                                            | `"under_repair": true`, see below                                                                                                  |
+| State                                                                                                                                                                         | Entered as                                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Interrupted, with replacement buses or for under two years                                                                                                                    | The normal type and tags, "Replaced by buses until <date>" in the note, the date under "Recheck". No return date: confidence "low" |
+| No trains for two years or more, no buses, a return planned                                                                                                                   | The same, hidden until they return (Zagórz - Ustrzyki Dolne)                                                                       |
+| Trains run, but none stops at the last station before a border where the map ends                                                                                             | Hidden, with a look again whether trains stop there (Chełm - Dorohusk)                                                             |
+| No trains for several years, no return planned, also if called temporary                                                                                                      | A note (`explain`) only (Panevėžys - Rokiškis)                                                                                     |
+| Closed for good since the timetable change of December 2026. A curve or link that lost its regular trains then counts too                                                     | `"closed": true` with `closed_on`, shown, so that people can log it (Krāslava - Indra, the curve at Kędzierzyn-Koźle)              |
+| Closed for good shortly before that, trains replaced by taxis or buses included, or a diversion that ended this year (the curve at Kępno). One that ended earlier gets a note | Hidden                                                                                                                             |
+| Trains run, or will again, but the track is missing in OSM                                                                                                                    | `"under_repair": true`, see below                                                                                                  |
 
 Hidden is `"hidden": true` with `"hidden_reason": "<short reason>"`, so that the admin sees the decision and can show it.
 
@@ -141,7 +141,7 @@ Hidden is `"hidden": true` with `"hidden_reason": "<short reason>"`, so that the
    - `lab check`: the rules of sections 2 and 3. `--all` takes in the approved routes too.
    - `npm run auditRoutes -- --entries --region=europe`: names, duplicates, junction ends that miss each other, routes that don't meet, tags, links. A label without a station near is fine where OSM lacks the station: check its spelling against the operator or a map.
    - `lab export`, then `node ai-routes/tools/checkNotes.mjs`.
-9. **Report.** The questions for the admin first, one line each (see "Your call" in `README.md`). Then what was added, in brief.
+9. **Report.** The questions for the admin first, one line each (see "Your call" in `README.md`). Then only what the map does not show: what went wrong or stayed uncertain. No list of what was added and no sources, as the admin sees both on the map.
 
 **Unclear cases:** decide, say what is unclear under "Unsure", and ask the admin where they could settle it.
 
