@@ -130,6 +130,7 @@ Incomplete track (`hidden`) is only for a line under repair that is partly made 
 - With either, `add` draws a straight line across the gap. With `under_repair` it enters the route as incomplete track as well, since part of its line is made up, which hides it from users. With `osm_error` users see it as any other route (Tłuszcz - Ostrołęka), and the admin has it on the list of what to correct in OSM. Where a detour would give a path, list the legs without track in `"gaps": [1, 2]` (leg 1 runs from the start to the first via point).
 - The AI note says where: "Unsure: track missing in OSM between A and B". For an `osm_error`, give the OSM way as a link, with what it is tagged as and since when.
 - A route that exists already keeps its geometry and its flag. Propose only new notes, type or tags.
+- Not for a line that has had no trains for years and gets none back for years more, though buses run and a return is planned: that is a note only (Krimml - Mittersill, closed in 2021, back in 2030 at the earliest; decided on 24 December 2026).
 - Try the path again after every map import. Once it works, tell the admin to re-pick it, which shows it again.
 
 ## 8. Procedure: every step, in this order

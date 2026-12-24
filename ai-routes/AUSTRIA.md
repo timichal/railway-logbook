@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Austria are in `data/egtre/pages/`.
 
-Made in three parts (decided on 24 December 2026), in this order. The east and the south were entered and approved that day. The west is next, and is prepared, with no routes yet. Leftover track is in `AT.track-notes.json`.
+Made in three parts (decided on 24 December 2026), in this order. All three were entered and approved that day. Leftover track is in `AT.track-notes.json`.
 
 | Part  | Bundesländer                                | Prepare it with                                      |
 | ----- | ------------------------------------------- | ---------------------------------------------------- |
@@ -12,9 +12,7 @@ Made in three parts (decided on 24 December 2026), in this order. The east and t
 
 Kittsee - Bratislava-Petržalka and Marchegg - Devínska Nová Ves were made with Slovakia. The points where they end are in `SLOVAKIA.md`.
 
-**Left for the west, though in Niederösterreich:** St. Valentin - Ernsthofen - Steyr, Ennsdorf - Enns and the curves there. `lab todo` for the east lists only these.
-
-**Left for the west, though in Steiermark and Kärnten:** Selzthal [junction] - Ardning - Spital am Pyhrn (- Linz) and Sillian - San Candido. The Taurachbahn, in Salzburg, was made with the south. `lab todo` for the south lists the first, and beside it only links whose missing part is in the west or in Slovenia.
+The lines around St. Valentin, Steyr, Spital am Pyhrn and Sillian were made with the west, though parts of them are in Niederösterreich and Steiermark. The Taurachbahn, in Salzburg, was made with the south.
 
 ## Tram-trains
 
@@ -47,46 +45,58 @@ The Badner Bahn (Wien Oper - Baden Josefsplatz), the Stubaitalbahn (Innsbruck) a
 - **Closures** come from ÖBB's list and are in the routes' notes. ÖBB's list doesn't say whether buses run.
 - **Villach** has four lines between the main station, Villach Westbahnhof and the Tauern line. The high-level line with platform 8 is a track of the main station, and Villach Süd is a freight yard: both have only a note.
 - **Frauental-Bad Gams [junction]:** the old line to Groß St. Florian leaves the new one there. It is inactive since the Koralmbahn opened.
-- **`lab check` still lists** as split for nothing: Frauental-Bad Gams [junction], Groß St. Florian, Mixnitz-Bärenschützklamm, Werndorf and Werndorf [junction] (what branches off is inactive), Kastenreith (the line to Steyr isn't made yet), and Rosenbach and Thörl-Maglern (borders).
+- **`lab check` still lists** as split for nothing: Frauental-Bad Gams [junction], Groß St. Florian, Mixnitz-Bärenschützklamm, Werndorf and Werndorf [junction] (what branches off is inactive), and Rosenbach and Thörl-Maglern (borders).
 - **OSM's preserved and narrow-gauge track** was read from `data/extracts/europe/austria.rail.pbf` with osmium, as Overpass refused.
 - The atlas (maps 63 and 65) was gone through. It shows a freight line to Gleinstätten that has no track in our map.
 
 **Lines leaving a station in the same direction start on different tracks** wherever it has them (`BRIEF.md`, section 3). This was missed at several stations in the east, and the checks don't list it: `add` and `move` only warn.
 
-## The west, prepared on 24 December 2026
+## The west, entered on 24 December 2026
 
-No route of it is entered yet. `lab init` has been run for it on the computer that made the south, so the lab there holds the west's trains and track until the next `init` or map import. On another computer, run it again (three minutes).
-
-- **`init` found no path, or a long way round, for some timetabled links.** Look at the track in OSM there first, as it may be broken by works or missing: Micheldorf in OÖ - Klaus an der Pyhrnbahn and Hinterstoder - Roßleithen (Pyhrnbahn), Linz Untergaumberg - Leonding Lokalbahn, both sides of Eferding, Neumarkt-Kallham - Kledt, Gmunden, Zell am See - Schüttdorf Tischlerhäusl (Pinzgauer Lokalbahn), and Innsbruck Stubaitalbahnhof - Sonnenburgerhof. The other links in Innsbruck are on tram tracks, which get no route.
-- **Closures:** go through ÖBB's list (see "The timetable") for the west before entering.
-- **To Germany, Switzerland, Liechtenstein and Italy:** no routes are made there yet, so the lines across those borders are made with the west, except Tarvisio Boscoverde - Thörl-Maglern, which is done.
+- **The lab's track search** found no path for some timetabled links (Pyhrnbahn, both sides of Eferding, Neumarkt-Kallham - Kledt, Linz Untergaumberg - Leonding), but the track is whole. On the Pyhrnbahn the search had started from a siding. `lab todo` goes on listing three of them, and the links that run on through Germany and Italy.
+- **Linz Hbf - Asten [junction]** starts at the southernmost track. From any other, the shortest path goes through the freight yard and not on the passenger tracks, and approval, which has only the ends, would find that one.
+- **Salzburg Kasern - Salzburg Gnigl**, the curve past Salzburg Hbf, has booked trains, though EGTRE had identified none. The timetable's distances prove it: Linz - Salzburg Süd is 128.9 km for them, and 132.2 km by Salzburg Hbf. A train without a stop at Hbf isn't enough: IC 1142 has none, but its 132.2 km show that it runs through Hbf.
+- **The timetable gives each train's distance** (`shape_dist_traveled` in `stop_times.txt`). Compare it where two ways between the same stations differ in length. Linz Ebelsberg - Linz Hbf is as long through the yard as on the main line, so there only the time tells: 10 to 11 minutes for the trains EGTRE lists, 7 for most others. The yard at Linz keeps only a note (decided on 24 December 2026).
+- **Fritzens-Wattens - Stans** is there twice: the old line by Schwaz and the new one. At Stans the outer tracks are the old line, and the new line then passes Jenbach on its own tracks.
+- **Timelkam, Vöcklabruck [junction], Lambach [junction], Braunau am Inn [junction]:** splits for the lines that branch off there. None at the stations Vöcklabruck and Schärding, where nothing branches off. `lab check` still lists Timelkam as split for nothing, and the borders.
+- **Krimml - Mittersill** has only a note, at Bramberg (decided on 24 December 2026): no trains since the flood of 16 July 2021, no track in OSM, and none to return before 2030.
+- **Not in the timetable:** the trains of the Außerfernbahn, for which Tirol has a PDF (https://www.vvt.at/data.cfm?vpath=ma-wartbare-inhalte/fahrplan-pdfs/oebb-fahrplaene/41041352), and those of the Bayerische Regiobahn from Kufstein. The Achenseebahn's own site refuses automated reading, so the admin has to look there: trains ran every day in summer 2026, and the dates for 2027 weren't out on 24 December 2026.
+- **The Wachtlbahn** (Kiefersfelden - Wachtl) has no track in our map. It has not run since 2017, and its owners don't expect it to: https://de.wikipedia.org/wiki/Kieferer_Grenzbahn. Leave it out when Germany is made too.
+- The atlas (maps 61 to 63) was gone through, and OSM's preserved and narrow-gauge track.
+- **Weitlanbrunn - Lendorf** was Sillian - Lendorf in the south. It goes on to the last station before the border since the west was made (the admin's yes, 24 December 2026).
+- **To Germany, Switzerland, Liechtenstein and Italy:** the lines across those borders were made with the west. Buchs SG - Feldkirch Tosters runs through Liechtenstein as one route, because the app has no such country to tick (decided on 24 December 2026).
 
 ## Open ends
 
 Where the next part or country goes on. The next line starts at the same point.
 
-| End                 | Point                 | The line that ends there                                                     |
-| ------------------- | --------------------- | ---------------------------------------------------------------------------- |
-| Ennsdorf            | 14.49618,48.21644     | from St. Valentin and from St. Pantaleon Pyburg                              |
-| St. Valentin        | 14.52203,48.17892     | from St. Johann-Weistrach                                                    |
-| Kastenreith         | 14.63799,47.85083     | from Waidhofen an der Ybbs                                                   |
-| Břeclav             | 16.89323,48.75399     | from Bernhardsthal                                                           |
-| Šatov               | 16.02600,48.78087     | from Unterretzbach                                                           |
-| České Velenice      | 14.95757,48.76936     | from Gmünd NÖ                                                                |
-| Hegyeshalom         | 17.14677,47.91325     | from Nickelsdorf                                                             |
-| Sopron              | 16.58691,47.67766     | from Baumgarten-Schattendorf                                                 |
-| Sopron              | 16.58686,47.67763     | from Loipersbach-Schattendorf and Deutschkreutz                              |
-| Fertőszentmiklós    | 16.85998,47.59985     | from Pamhagen                                                                |
-| Szentgotthárd       | 16.26345,46.95738     | from Mogersdorf                                                              |
-| Schwarzach-St. Veit | 13.1545942,47.318525  | from Lendorf                                                                 |
-| Bischofshofen       | 13.220015,47.417905   | from Stainach-Irdning                                                        |
-| Attnang-Puchheim    | 13.7209075,48.0126016 | from Stainach-Irdning                                                        |
-| Selzthal [junction] | 14.3307885,47.566534  | from Selzthal, and on to Weißenbach-St. Gallen. The line to Linz starts here |
-| Sillian             | 12.4250378,46.7455841 | from Lendorf                                                                 |
-| Tarvisio Boscoverde | 13.6071757,46.5063495 | from Thörl-Maglern                                                           |
-| Jesenice            | 14.0547711,46.4360166 | from Rosenbach                                                               |
-| Šentilj             | 15.6569293,46.675102  | from Spielfeld-Straß                                                         |
-| Holmec              | 14.8413751,46.5663639 | from Bleiburg                                                                |
+| End                 | Point                 | The line that ends there                        |
+| ------------------- | --------------------- | ----------------------------------------------- |
+| Břeclav             | 16.89323,48.75399     | from Bernhardsthal                              |
+| Šatov               | 16.02600,48.78087     | from Unterretzbach                              |
+| České Velenice      | 14.95757,48.76936     | from Gmünd NÖ                                   |
+| Hegyeshalom         | 17.14677,47.91325     | from Nickelsdorf                                |
+| Sopron              | 16.58691,47.67766     | from Baumgarten-Schattendorf                    |
+| Sopron              | 16.58686,47.67763     | from Loipersbach-Schattendorf and Deutschkreutz |
+| Fertőszentmiklós    | 16.85998,47.59985     | from Pamhagen                                   |
+| Szentgotthárd       | 16.26345,46.95738     | from Mogersdorf                                 |
+| Tarvisio Boscoverde | 13.6071757,46.5063495 | from Thörl-Maglern                              |
+| Jesenice            | 14.0547711,46.4360166 | from Rosenbach                                  |
+| Šentilj             | 15.6569293,46.675102  | from Spielfeld-Straß                            |
+| Holmec              | 14.8413751,46.5663639 | from Bleiburg                                   |
+| Horní Dvořiště      | 14.4219087,48.6018174 | from Summerau                                   |
+| Passau Hbf          | 13.4504723,48.5737324 | from Wernstein                                  |
+| Simbach (Inn)       | 13.023009,48.2627065  | from Braunau am Inn                             |
+| Freilassing         | 12.9767236,47.8369094 | from Salzburg Liefering                         |
+| Kiefersfelden       | 12.190479,47.6098679  | from Kufstein                                   |
+| Mittenwald          | 11.2656876,47.4400047 | from Scharnitz                                  |
+| Griesen (Oberbay)   | 10.9460865,47.478221  | from Ehrwald-Zugspitzbahn                       |
+| Pfronten-Steinach   | 10.5744719,47.5661127 | from Vils Stadt                                 |
+| Lindau-Reutin       | 9.7031144,47.5524865  | from Lochau-Hörbranz                            |
+| St. Margrethen SG   | 9.6382926,47.4532918  | from Lustenau                                   |
+| Buchs SG            | 9.4790597,47.1687597  | from Feldkirch Tosters                          |
+| Brennero            | 11.5054307,47.0024431 | from Gries am Brenner                           |
+| Vierschach-Helm     | 12.3282498,46.7324143 | from Weitlanbrunn                               |
 
 - **Sopron - Deutschkreutz** is one route. It has to be split at Harka once the Hungarian line to Szombathely is made.
 - St. Nikola-Struden and Mariazell are ends of lines. The museum tramway at Mariazell gets no route (decided on 24 December 2026).
@@ -99,4 +109,7 @@ The routes carry their own dates: `lab rechecks`. These are for track that has o
 - **July 2027:** do excursion trains run Perchtoldsdorf - Waldmühle again, once the bridges are repaired?
 - **December 2027:** did an excursion train run Tamsweg - St. Andrä-Andlwirt? None was found after 22 September 2024.
 - **December 2027:** did another excursion train run Leoben - Trofaiach? One did on 17 May 2025. A second year would make it a route.
+- **December 2027:** do trains run Mittersill - Hollersbach again, or is there a date for them? Works start in 2027. The rest to Krimml is due in 2030 at the earliest.
 - **May 2027:** does the museum railway Bad Pirawarth - Sulz-Nexing have a permit again? It last ran in 2022.
+- **December 2027:** do S-Bahn trains between Eferding and Aschach an der Donau have a date? They are planned, once the line is electrified.
+- **December 2027:** are diverted trains booked over the curve at Traun, or the line past Innsbruck Hbf? The timetable of 2027 has none.
