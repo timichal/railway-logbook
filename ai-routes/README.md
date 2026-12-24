@@ -2,25 +2,25 @@
 
 The AI rebuilds Europe's routes from scratch, country by country. The admin approves every route, one by one, on the admin map. Japan stays as it is.
 
-**Start here in a new session:** read this file and `BRIEF.md`, then the file of the country being worked on (`SLOVAKIA.md`), and carry on with "Next steps" below.
+**Start here in a new session:** read this file and `BRIEF.md`, then the file of the country being worked on, and carry on with "Next steps" below.
 
 ## What is here
 
-| File                                | What it is                                                                       |
-| ----------------------------------- | -------------------------------------------------------------------------------- |
-| `BRIEF.md`                          | The rules, by the question they answer, and the procedure                        |
-| `NOTES_STYLE.md`                    | How the user note and the AI note are written                                    |
-| `DECIDING_USAGE.md`                 | How to find out what really runs, and which timetable searches may be used       |
-| `POLAND.md`                         | Its voivodeships, what to look at again                                          |
-| `SLOVAKIA.md`                       | What was found out before starting it: its timetable, open ends, what to look up |
-| `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                              |
-| `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved  |
-| `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                 |
-| `data/routes/admin-notes.json`      | The admin's own notes on the map: Usage, internal, Works and Todo                |
-| `data/egtre/`, `data/gtfs/`         | The EGTRE wiki export, and the timetables                                        |
-| `data/areas/<area>.geojson`         | Borders of regions, for a country done in parts (OSM, from Nominatim)            |
-| `data/atlas/era.pdf`                | European Railway Atlas, M. G. Ball, October 2023                                 |
-| `tools/`                            | See below                                                                        |
+| File                                | What it is                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------- |
+| `BRIEF.md`                          | The rules, by the question they answer, and the procedure                       |
+| `NOTES_STYLE.md`                    | How the user note and the AI note are written                                   |
+| `DECIDING_USAGE.md`                 | How to find out what really runs, and which timetable searches may be used      |
+| `POLAND.md`                         | Its voivodeships, what to look at again                                         |
+| `SLOVAKIA.md`                       | Its timetable, open ends at the borders, what to look at again                  |
+| `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
+| `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
+| `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
+| `data/routes/admin-notes.json`      | The admin's own notes on the map: Usage, internal, Works and Todo               |
+| `data/egtre/`, `data/gtfs/`         | The EGTRE wiki export, and the timetables                                       |
+| `data/areas/<area>.geojson`         | Borders of regions, for a country done in parts (OSM, from Nominatim)           |
+| `data/atlas/era.pdf`                | European Railway Atlas, M. G. Ball, October 2023                                |
+| `tools/`                            | See below                                                                       |
 
 `data/` is a repo of its own, the private [railway-logbook-data](https://github.com/timichal/railway-logbook-data), cloned here and ignored by this one: this repo is public, and EGTRE, the atlas and the timetables are other people's text and data.
 
@@ -102,13 +102,15 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Estonia   | 14 with Lugaži - Valga                                                         | Done, all approved                                      |
 | Latvia    | 25 with the 2 from Lithuania                                                   | Done, all approved                                      |
 | Lithuania | 31 with the 2 made with Latvia                                                 | Done, all approved. Trakiszki - Mockava is in `PL.json` |
-| Poland    | 822, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 17 with incomplete track | Done, all approved. See `POLAND.md`                     |
+| Poland    | 823, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 17 with incomplete track | Done, all approved. See `POLAND.md`                     |
+| Slovakia  | 146, 4 in `CZ.json`, 2 in `AT.json`, 1 in `HU.json`                            | Done, all approved. See `SLOVAKIA.md`                   |
 
 ## Next steps
 
-1. **AI:** Slovakia, in one session: `SLOVAKIA.md`. Then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
-2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
-3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
+1. **Together:** some fixes to excursion routes, which the admin will name, then the choice of what comes next (agreed on 24 December 2026).
+2. **AI:** the next country, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+3. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
+4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
    3. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.
