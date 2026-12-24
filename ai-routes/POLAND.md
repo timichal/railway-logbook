@@ -2,10 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Poland are in `data/egtre/pages/`.
 
-| Voivodeship                                                                                  | State                                |
-| -------------------------------------------------------------------------------------------- | ------------------------------------ |
-| The other 15                                                                                 | Done and approved                    |
-| **Śląskie (`PL-24`)**, the last one, with Chałupki - Bohumín and Skalité-Serafínov - Zwardoń | Made on 24 December 2026, to approve |
+All 16 voivodeships are made and approved (24 December 2026). Śląskie, the last one, came with Chałupki - Bohumín and Skalité-Serafínov - Zwardoń.
 
 ## What the checks still list for Śląskie, and may stand
 

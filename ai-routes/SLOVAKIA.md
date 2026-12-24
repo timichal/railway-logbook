@@ -20,13 +20,13 @@ The whole country at once, not by region. It has about 8,600 km of track on the 
 
 ## Open ends
 
-Three routes in `SK.json` came with Małopolskie, Podkarpackie and Śląskie. The last one waits for approval. The next line starts at the same point.
+Three routes in `SK.json` came with Małopolskie, Podkarpackie and Śląskie. All are approved. The next line starts at the same point.
 
 | End               | Point             | The line that ends there |
 | ----------------- | ----------------- | ------------------------ |
 | Medzilaborce      | 21.90542,49.26135 | from Łupków, inactive    |
 | Plaveč            | 20.89331,49.34569 | from Muszyna             |
-| Skalité-Serafínov | 18.96407,49.50155 | from Zwardoń, to approve |
+| Skalité-Serafínov | 18.96407,49.50155 | from Zwardoń             |
 
 The crossings to Czechia, Austria and Hungary are all still to be made, whole, as in `BRIEF.md` section 2. Add their far ends here for those countries.
 
