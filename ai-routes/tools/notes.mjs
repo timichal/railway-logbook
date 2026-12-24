@@ -2,7 +2,7 @@
 
 const WORDING =
   /—|–|\bfeed\b|\btool\b|\bpath\b|\btags?\b|terminators?|do(es)? not change|judgement|notably|serves? as|\bthin\b|\bpairs?\b|both directions|\bnot \w+ but\b|;/i;
-const FIELD = /^(Ends|Type|Tags|Unsure|Recheck|Confidence|Track): /;
+const FIELD = /^(Ends|Type|Tags|Trains|Unsure|Recheck|Confidence|Track): /;
 
 /** The stored AI note: that its track is incomplete, the fields, the confidence, then the sources. */
 export function aiNote({ ai_note, under_repair, osm_error, confidence, sources }) {
@@ -23,13 +23,14 @@ export function checkNotes(user, ai) {
   if (WORDING.test(user)) say(`user: ${WORDING.exec(user)[0]}`);
   if (!/[^.\s]\.$/.test(user)) say("user: no full stop at the end");
   if (user.split(". ").length > 3) say("user: more than three sentences");
-  if (/\b(two|three|four|five|six|seven|eight|nine|ten)\b/.test(user.replace(/two routes/, ""))) {
+  if (/\b(three|four|five|six|seven|eight|nine|ten)\b/.test(user)) {
     say("user: number in words");
   }
-  for (const [, count] of user.matchAll(/(\d+)(?: trains)? a day/g)) {
-    if (+count > 15) say(`user: ${count} a day, say trains an hour`);
-  }
-  if (/frequent/i.test(user)) say('user: "frequent", give trains an hour');
+  // How often is told by level: the counts are in the AI note
+  const count = /\d+ (?:[a-z-]+ )*trains? (?:a day|an hour)/i.exec(user);
+  if (count) say(`user: "${count[0]}", give the level`);
+  if (/(a day|an hour) each way/.test(user)) say('user: "each way" goes without saying');
+  if (/frequent/i.test(user)) say('user: "frequent", give the level');
   for (const line of (ai ?? "")
     .split(/^Sources:\s*$/m)[0]
     .split("\n")

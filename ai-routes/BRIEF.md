@@ -48,7 +48,7 @@ Where the last excursion was last year, it depends: three lines in Lubuskie beca
 
 **Where one line splits, everything beside it splits too**, at a station or a [junction], also a line that only runs past, and also where what branches off has only excursion trains or is a narrow-gauge line whose station has a name of its own, or is closed (Kępno [east junction], Zamków [junction] - Kutno [junction], Kędzierzyn-Koźle [east junction], Rzeszów Zachodni, Kalisz Pomorski, Gryfice, the museum circle at Ventspils).
 
-**One route then covers the shared stretch**, and its note counts the trains of all the lines on it. At the far station the line going on starts where that shared route ends (Kutno). Where a high-speed line runs beside a regular one, the shared route lies on the high-speed line's tracks (Myszków Mrzygłód - Zawiercie).
+**One route then covers the shared stretch**, and its note gives the level for the trains of all the lines on it. At the far station the line going on starts where that shared route ends (Kutno). Where a high-speed line runs beside a regular one, the shared route lies on the high-speed line's tracks (Myszków Mrzygłód - Zawiercie).
 
 More cases:
 
@@ -149,7 +149,7 @@ Incomplete track (`hidden`) is only for a line under repair that is partly made 
 
 **Unclear cases:** decide, say what is unclear under "Unsure", and ask the admin where they could settle it.
 
-**An approved route is the admin's to change:** put it in the report. One changed with the admin's yes goes back to waiting for approval (`is_valid=false`, `error_message='AI entry'`).
+**An approved route is the admin's to change:** put it in the report. One changed with the admin's yes goes back to waiting for approval (`is_valid=false`, `error_message='AI entry'`), unless only its notes changed.
 
 ## 9. The tool: ai-routes/tools/lab
 

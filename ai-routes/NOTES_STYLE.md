@@ -7,13 +7,27 @@ Every route has a user note (the public description) and an AI note (why it is e
 What a traveller wants to know. One to three short sentences, in this order. Leave out what doesn't apply:
 
 1. **What it is**, where it has a name: "Bānītis narrow-gauge railway". Not what From or To already say: no "Lublin airport" on a route to Lublin Airport.
-2. **How often**, always each way, never both directions added up:
-   - about one an hour or more: "About 3 daytime trains an hour each way", "1 to 2 daytime trains an hour each way". Daytime is 7:00 to 19:00 on a weekday. Add weekends only where they differ: "about one at weekends".
-   - fewer: "5 trains a day each way".
-   - Count with `hourly.mjs` (by stops, from the timetable), not by matching shapes on the map, which misses trains.
-3. **What differs along the line:** "Some trains terminate at Rakvere".
+2. **How often**, by level and not by number (decided on 24 December 2026, as the counts change with every timetable). It means each way on a weekday, without saying so:
+
+   | Trains each way                | The note says                                               |
+   | ------------------------------ | ----------------------------------------------------------- |
+   | 2 or more an hour in daytime   | Multiple trains an hour.                                    |
+   | 1 to 2 an hour                 | One to two trains an hour.                                  |
+   | about one an hour              | About one train an hour.                                    |
+   | about 6 to 15 a day            | Regular service throughout the day.                         |
+   | the same, a gap of 5 h or more | Several trains a day, with long gaps between them.          |
+   | the same, spread not looked up | Several trains a day.                                       |
+   | 3 to 5 a day                   | A few trains a day.                                         |
+   | 1 to 2 a day                   | One train a day. Two trains a day. One to two trains a day. |
+   - Daytime is 7:00 to 19:00, and the gap is looked for between 6:00 and 20:00.
+   - Weekends only where the level changes and clearly fewer trains run: "about one at weekends", "less often at weekends".
+   - "Long-distance trains" where no others run.
+   - A seasonal or tourist line gives its running days, not its trips, unless there are only one or two a day.
+   - Count with `hourly.mjs` (by stops, from the timetable), not by matching shapes on the map, which misses trains. The count goes in the AI note.
+3. **What differs along the line:** "Some trains terminate at Rakvere". "More often between Rīga and Sloka".
 4. **What is at the end:** "No passenger trains over the border bridge to Ivangorod".
-5. **Season, works, closure, with dates:** "Runs May to October, Thursday to Sunday". "Replaced by buses until 24 March 2027".
+5. **What is worth knowing**, only with a source: a line opened or reopened since about 2015, and after how long ("Reopened on 11 June 2023 after 29 years"), steam trains, what is unusual about it.
+6. **Season, works, closure, with dates:** "Runs May to October, Thursday to Sunday". "Replaced by buses until 24 March 2027".
 
 Say "as of 2026" for anything likely to change. A route with nothing to add beyond its tags gets only the frequency.
 
@@ -27,6 +41,7 @@ The app shows it to the admin alone, and nobody edits it there. Fixed fields, on
 
 - **Ends:** why it starts or ends there, if it isn't obvious
 - **Type:** / **Tags:** only for a judgement call
+- **Trains:** how many run, where the sources below don't give the count
 - **Unsure:** what is not confirmed
 - **Recheck:** when, and what to look at
 
@@ -39,5 +54,5 @@ The tool adds "Track" where it is missing in OSM, the confidence and the sources
 - Don't mention the feed, the tool, the path, the map's track or the rules, except under Unsure.
 - Plain verbs: run, terminate, stop, close, reopen. No "serves as", "notably", "thin", "through the season", "judgement call", no dashes joining clauses, no "not X but Y".
 - Full, ordinary sentences, not clipped maxims: "Trains are coordinated with the flight schedule and run only a few times a week in winter", never "The days follow the flights".
-- Station names as in From/To. Dates as "11 December 2026". Numbers as digits, except "one".
+- Station names as in From/To. Dates as "11 December 2026". Numbers as digits, except "one" and "two".
 - Same thing, same words, on every route.
