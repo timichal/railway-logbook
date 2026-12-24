@@ -28,7 +28,7 @@ import {
  *   URL, so a country toggle refetches nothing.
  * - Scenic lines: visibility
  * - Closed lines: on every route layer, those not ridden are filtered out unless
- *   "All closed lines" is on (`closedRoutesFilter`)
+ *   "All inactive lines" is on (`closedRoutesFilter`)
  * - The rides themselves: with none known for an owner on the server, every route
  *   layer is hidden (`useRouteRides`)
  *
@@ -50,7 +50,7 @@ export function useLayerFilters(
   showScenicLines: boolean,
   /** The countries the routes and the scenic lines are filtered to. */
   selectedCountries: string[],
-  /** "All closed lines". */
+  /** "All inactive lines". */
   showClosed: boolean,
   /** The map owner's rides (`useRouteRides`); null hides the routes. */
   rides: RouteRides | null,

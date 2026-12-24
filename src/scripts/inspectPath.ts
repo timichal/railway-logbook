@@ -11,7 +11,7 @@
  * Usage: npm run inspectPath -- "Waren (Müritz)" "Rostock Hauptbahnhof" [via...] [--special] [--closed]
  *        Arguments are station names (exact, or a unique prefix) or station ids.
  *        --special searches Special routes too, as Japan's planner does by default.
- *        --closed searches closed lines too, as the planner does under "All closed lines".
+ *        --closed searches closed lines too, as the planner does under "All inactive lines".
  */
 import pool from "../lib/db";
 import { findRoutePathBetweenStations } from "../lib/routePathFinder";

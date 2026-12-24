@@ -89,19 +89,25 @@ CREATE TABLE railway_routes (
     is_valid BOOLEAN NOT NULL DEFAULT TRUE, -- Route validity flag (for recalculation errors)
     error_message TEXT, -- Error details if route recalculation fails. Admin-only: never served by a public query or tile
     under_repair BOOLEAN NOT NULL DEFAULT FALSE, -- Admin-set: this route is invalid only because the OSM layout is temporarily broken (bridge works etc.), not because the line really changed
-    -- Admin-set: the line has no passenger service any more (the tracks may still
-    -- be there or may be gone). Kept for the rides logged on it. A closed route
+    -- Admin-set, "Inactive" in the app: no train can be ridden here now (the tracks may
+    -- be gone, out of use, or waiting for works to end). Kept for the rides logged on it.
+    -- A closed route
     -- is left out of progress, drawn only to those who rode it (or who ask for
     -- every closed line), ridden by the planner only on request, and never
-    -- recalculated: its geometry is frozen at the last one it had
+    -- recalculated: its geometry is frozen at the last one it had, until it is reopened
     closed BOOLEAN NOT NULL DEFAULT FALSE,
-    closed_on DATE, -- When the service ended, where known. Only on a closed route
+    closed_on DATE, -- The last day of service, where known. Only on a closed route
     CONSTRAINT railway_routes_closed_on_needs_closed CHECK (closed_on IS NULL OR closed),
-    -- Under repair says the line comes back; closed says it doesn't
+    -- Under repair waits for OSM to be fixed; closed is frozen as it is
     CONSTRAINT railway_routes_closed_not_under_repair CHECK (NOT (closed AND under_repair)),
-    -- Admin-set: known, but deliberately left off the map (runs only on request, a
-    -- park railway of a few hundred metres). The admin map alone shows it
+    -- "Incomplete track" in the app: part of the line is made up, as its track is
+    -- missing in OSM. Left off the map: the admin map alone shows it
     hidden BOOLEAN NOT NULL DEFAULT FALSE,
+    CONSTRAINT railway_routes_hidden_is_under_repair CHECK (NOT hidden OR under_repair),
+    -- Admin-set: this route is invalid because of a mistake in OSM. Its trains run, over
+    -- track that OSM lacks (left as construction, say), so users see it as any other
+    osm_error BOOLEAN NOT NULL DEFAULT FALSE,
+    CONSTRAINT railway_routes_osm_error_alone CHECK (NOT (osm_error AND (under_repair OR closed))),
     intended_backtracking BOOLEAN NOT NULL DEFAULT FALSE, -- Flag to indicate backtracking is intentional
     has_backtracking BOOLEAN NOT NULL DEFAULT FALSE, -- Flag set by verification script indicating route uses backtracking path
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

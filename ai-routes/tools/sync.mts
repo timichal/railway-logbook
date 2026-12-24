@@ -45,7 +45,7 @@ export const NOT_JAPAN = "start_country IS DISTINCT FROM 'JP'";
 const MAX_LENGTH_CHANGE_KM = 0.1;
 const MAX_LENGTH_CHANGE_FRACTION = 0.01;
 
-type State = "entry" | "approved" | "under repair" | "invalid";
+type State = "entry" | "approved" | "under repair" | "osm error" | "invalid";
 
 interface StoredRoute {
   from: string;
@@ -63,6 +63,8 @@ interface StoredRoute {
   hidden?: true;
   /** An entry on broken track, to be approved as under repair. */
   broken?: true;
+  /** An entry to be approved as an OSM error. */
+  osm_error?: true;
   closed?: true;
   closed_on?: string;
   backtracks?: true;
@@ -96,7 +98,7 @@ const ADMIN_NOTES = "admin-notes.json";
 const isRouteFile = (name: string) => /^[A-Z]{2}\.json$/.test(name);
 
 /** The routes that carry their line. */
-const WITH_LINE = `(closed OR under_repair OR NOT is_valid AND error_message IS DISTINCT FROM '${AI_ENTRY}')`;
+const WITH_LINE = `(closed OR under_repair OR osm_error OR NOT is_valid AND error_message IS DISTINCT FROM '${AI_ENTRY}')`;
 
 /** Points along a route: every 2 km or so, and near both ends, where tracks run side by side. */
 const THROUGH = `(
@@ -182,13 +184,14 @@ async function render(db: Pool | PoolClient): Promise<Files> {
     SELECT coalesce(start_country, 'XX') AS country, json_strip_nulls(json_build_object(
       'from', from_station, 'to', to_station,
       'state', CASE WHEN u.route IS NOT NULL THEN u.route->>'state' WHEN is_valid THEN 'approved' WHEN error_message = '${AI_ENTRY}' THEN 'entry'
-                    WHEN under_repair THEN 'under repair' ELSE 'invalid' END,
-      'reason', CASE WHEN u.route IS NULL AND NOT is_valid AND NOT under_repair AND error_message <> '${AI_ENTRY}'
+                    WHEN under_repair THEN 'under repair' WHEN osm_error THEN 'osm error' ELSE 'invalid' END,
+      'reason', CASE WHEN u.route IS NULL AND NOT is_valid AND NOT under_repair AND NOT osm_error AND error_message <> '${AI_ENTRY}'
                      THEN error_message END,
       'type', usage_type, 'tags', usage_tags, 'note', description, 'ai_note', ai_note,
       'link', link, 'link_name', link_name, 'line_class', line_class,
       'hidden', nullif(hidden, false),
       'broken', nullif(under_repair AND error_message = '${AI_ENTRY}', false),
+      'osm_error', nullif(osm_error AND error_message = '${AI_ENTRY}', false),
       'closed', nullif(closed, false), 'closed_on', closed_on,
       'backtracks', nullif(intended_backtracking, false),
       'km', coalesce((u.route->>'km')::numeric, round(length_km::numeric, 2)),
@@ -200,7 +203,7 @@ async function render(db: Pool | PoolClient): Promise<Files> {
     )) AS route
     FROM railway_routes r
     LEFT JOIN lab_unfound u ON u.track_id = r.track_id AND u.g::bytea = r.geometry::bytea
-      AND u.reason = r.error_message AND NOT r.is_valid AND NOT r.under_repair AND NOT r.closed
+      AND u.reason = r.error_message AND NOT r.is_valid AND NOT r.under_repair AND NOT r.osm_error AND NOT r.closed
     WHERE ${NOT_JAPAN}
     ORDER BY country, from_station COLLATE "C", to_station COLLATE "C",
              ST_X(starting_coordinate), ST_Y(starting_coordinate), length_km`);
@@ -454,7 +457,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
       const valid = route.state === "approved" && !changed;
       const reason = entry
         ? AI_ENTRY
-        : route.state === "under repair"
+        : route.state === "under repair" || route.state === "osm error"
           ? AI_ENTRY_BROKEN
           : changed
             ? `The track has changed: ${changed}`
@@ -463,10 +466,10 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
         `INSERT INTO railway_routes (from_station, to_station, usage_type, usage_tags, description,
            ai_note, link, link_name, line_class, hidden, closed, closed_on, intended_backtracking,
            geometry, length_km, starting_coordinate, ending_coordinate, start_country, end_country,
-           is_valid, error_message, under_repair, has_backtracking)
+           is_valid, error_message, under_repair, has_backtracking, osm_error)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
            ST_GeomFromText($14, 4326), coalesce($22, ${lineLengthKmSql("$14")}), ST_GeomFromText($15, 4326),
-           ST_GeomFromText($16, 4326), $17, $18, $19, $20, $21, $23)
+           ST_GeomFromText($16, 4326), $17, $18, $19, $20, $21, $23, $24)
          RETURNING track_id`,
         [
           route.from,
@@ -493,6 +496,7 @@ export async function loadRoutes(db: Pool, discard: boolean): Promise<void> {
           // The length it was entered with, so that its approval sees the change too
           entry && changed ? route.km : null,
           turnsBack === true,
+          route.state === "osm error" || route.osm_error === true,
         ],
       );
       if (changed) {

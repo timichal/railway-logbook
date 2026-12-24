@@ -1,6 +1,6 @@
 # How to write route notes
 
-Every route has a user note (the public description) and an AI note (why it is entered this way). Both are written for someone who knows railways and doesn't know how the entry was made. The usage tags, and what is hidden, are in `BRIEF.md`.
+Every route has a user note (the public description) and an AI note (why it is entered this way). Both are written for someone who knows railways and doesn't know how the entry was made. The usage tags, and what is inactive, are in `BRIEF.md`.
 
 ## User note
 
@@ -30,7 +30,7 @@ The app shows it to the admin alone, and nobody edits it there. Fixed fields, on
 - **Unsure:** what is not confirmed
 - **Recheck:** when, and what to look at
 
-The tool adds the reason a route is proposed as hidden, the confidence and the sources.
+The tool adds "Track" where it is missing in OSM, the confidence and the sources.
 
 ## Both
 

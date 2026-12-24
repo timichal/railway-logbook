@@ -54,8 +54,7 @@ Work on one computer at a time: a load replaces what is in the database. It also
 An AI route is invalid with the reason "AI entry" and grey on the admin map. The "To approve" filter of the routes list shows them all. Clicking it opens the review panel. **Approve** saves the edits and makes it valid.
 
 - The **AI note** says why the route is entered as it is, with its sources. It is for reading only: what the admin wants to note goes on the map, as an admin note.
-- A route the AI proposes to hide has "Hidden from the public map" ticked, and the button says "Approve as hidden".
-- A route whose track is missing in OSM is entered as under repair and hidden, on a line drawn across the gap: under repair to be found for the recheck, hidden so that users don't see it. One whose trains run as usual is shown all the same (decided on 22 December 2026). Once OSM has the track, re-pick it and untick Hidden.
+- A route whose track is missing in OSM is entered as under repair with incomplete track, on a line drawn across the gap: under repair to be found for the recheck, incomplete so that users don't see it. One whose trains run as usual is an **OSM error** instead, shown to users as any other route (decided on 24 December 2026). The "OSM error" filter of the routes list is what to correct in OSM: the AI note names the way. Once OSM has the track and the map data is new, re-pick the route, which clears the mark.
 
 Track that got no route has a pale blue note on the admin map, "Usage (AI)", saying why. Hover to read it, right-click for its sources. They are read-only as well, and "AI Notes" in the map's layers hides them.
 
@@ -73,7 +72,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 
 ## Tools
 
-`tools/lab` without arguments lists its commands. `lab init <CC> ai-routes/data/gtfs/<name>` prepares a country (its timetable and track). For one region of it, add the name of its border in `data/areas/`: `lab init PL ai-routes/data/gtfs/pl PL-20` (Podlaskie). `lab todo` lists what is still uncovered, `lab check` what breaks the rules on splits and ends, and `lab rechecks` what to look at again and when.
+`tools/lab` without arguments lists its commands. `lab init <CC> ai-routes/data/gtfs/<name>` prepares a country (its timetable and track). For one region of it, add the name of its border in `data/areas/`: `lab init PL ai-routes/data/gtfs/pl PL-20` (Podlaskie). `lab todo` lists what is still uncovered, `lab check` what breaks the rules on splits and ends, `lab rechecks` what to look at again and when, and `lab osm` what to correct in OSM for the routes marked as OSM errors: the way, what happened to it, the tags to set and a link to the editor. It reads OSM only. The admin checks each correction and saves it, as OSM lets no AI edit it.
 
 For choosing where routes end at a station (`tracks.mts`, all read-only). A place is a station's name or lon,lat:
 
@@ -98,16 +97,16 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 
 ## Status
 
-| Country   | Routes                                                          |                                                                             |
-| --------- | --------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Estonia   | 16 with Lugaži - Valga, 2 of them hidden                        | Done, all approved                                                          |
-| Latvia    | 25 with the 2 from Lithuania, 1 hidden                          | Done. 1 to approve                                                          |
-| Lithuania | 31 with the 2 made with Latvia                                  | Done, all approved. Trakiszki - Mockava is in `PL.json`                     |
-| Poland    | 821, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 33 hidden | All 16 voivodeships made. What waits for approval is below. See `POLAND.md` |
+| Country   | Routes                                                                         |                                                                             |
+| --------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Estonia   | 14 with Lugaži - Valga                                                         | Done, all approved                                                          |
+| Latvia    | 25 with the 2 from Lithuania                                                   | Done, all approved                                                          |
+| Lithuania | 31 with the 2 made with Latvia                                                 | Done, all approved. Trakiszki - Mockava is in `PL.json`                     |
+| Poland    | 822, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 17 with incomplete track | All 16 voivodeships made. What waits for approval is below. See `POLAND.md` |
 
 ## Next steps
 
-1. **Admin:** approve the rest of Śląskie. Also these again, with one end moved by 5 m to meet the line opposite: Olsztyn Główny - Szczytno, Warszawa Gołąbki - Warszawa Ulrychów [junction], Międzyrzecz - Zbąszynek, Żary - Jankowa Żagańska and Zemitāni - Jāņavārti.
+1. **Admin:** approve the rest of Śląskie, and the two routes made by the split at Kępno [east junction]: Kępno - Kępno [east junction] and Kępno [east junction] - Herby Nowe.
 2. **AI:** Slovakia, in one session: `SLOVAKIA.md`. Then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 3. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).

@@ -17,3 +17,6 @@ ai-routes
 mobile
 
 .git
+
+# Not needed to build, and one imports from ai-routes, which isn't here either
+tests

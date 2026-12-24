@@ -11,7 +11,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Poland are in `data
 
 - Gliwice - Zabrze Maciejów, Gliwice - Zabrze Makoszowy [north junction] and Gliwice - Ruda Chebzie side by side for 3 to 4 km: the admin wants no split there (24 December 2026).
 - Crossings at flyovers and triangles, each looked at. The two ends at Sosnowiec Porąbka [junction] and those at Bohumín [north junction] lie 5 m apart, as no switch joins the tracks.
-- Janów [junction] as a split for nothing: the closed line to Mysłowice ends there.
+- Janów [junction] as a split for nothing: the inactive line to Mysłowice ends there.
 - Sumina - Rybnik and Rybnik - Żory end on opposite sides of Rybnik.
 
 ## To look at again

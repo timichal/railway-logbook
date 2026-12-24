@@ -6,12 +6,56 @@ import RouteMetadataFields, {
 } from "@/components/admin/RouteMetadataFields";
 import Icon from "@/components/ui/Icon";
 import type { AdminRouteDetail, RouteSuggestions } from "@/lib/adminRouteActions";
+import { ROUTE_BREAKAGES, type RouteBreakage, routeBreakage } from "@/lib/aiEntry";
 import { useRegion } from "@/lib/regionContext";
 import { btn } from "@/lib/ui/buttonStyles";
 
 /** What the form is busy with: each button names its own action while it runs. */
 export type RouteEditAction =
-  "save" | "delete" | "duplicate" | "markInvalid" | "approve" | "approveUnderRepair";
+  | "save"
+  | "delete"
+  | "duplicate"
+  | "markInvalid"
+  | "approve"
+  | "approveUnderRepair"
+  | "approveOsmError";
+
+export const approveAction = (breakage: RouteBreakage | null): RouteEditAction => {
+  if (breakage === null) return "approve";
+  return breakage === "underRepair" ? "approveUnderRepair" : "approveOsmError";
+};
+
+export const BREAKAGE_LABELS: Record<RouteBreakage, string> = {
+  underRepair: "under repair",
+  osmError: "OSM error",
+};
+
+/** The alert's colours by why the route is invalid; red where nothing says. */
+const ALERT_STYLES = {
+  none: {
+    box: "bg-red-50 border-red-200",
+    icon: "text-red-400",
+    heading: "text-red-800",
+    text: "text-red-700",
+  },
+  underRepair: {
+    box: "bg-violet-50 border-violet-200",
+    icon: "text-violet-400",
+    heading: "text-violet-800",
+    text: "text-violet-700",
+  },
+  osmError: {
+    box: "bg-teal-50 border-teal-200",
+    icon: "text-teal-500",
+    heading: "text-teal-800",
+    text: "text-teal-700",
+  },
+} as const;
+const ALERT_HEADINGS = {
+  none: "Invalid Route",
+  underRepair: "Under Repair",
+  osmError: "OSM Error",
+} as const;
 
 interface RouteEditFormProps {
   selectedRoute: AdminRouteDetail | null;
@@ -25,7 +69,8 @@ interface RouteEditFormProps {
   onDuplicate: () => void;
   onMarkInvalid: () => void;
   onEditGeometry: (route: AdminRouteDetail) => void;
-  onToggleUnderRepair: (underRepair: boolean) => void;
+  /** Says why the route is invalid, or takes that back (null). */
+  onSetBreakage: (breakage: RouteBreakage | null) => void;
   onUnselect: () => void;
 }
 
@@ -41,11 +86,12 @@ export default function RouteEditForm({
   onDuplicate,
   onMarkInvalid,
   onEditGeometry,
-  onToggleUnderRepair,
+  onSetBreakage,
   onUnselect,
 }: RouteEditFormProps) {
   const region = useRegion();
-  const underRepair = selectedRoute?.under_repair === true;
+  const breakage = selectedRoute && routeBreakage(selectedRoute);
+  const alert = ALERT_STYLES[breakage ?? "none"];
   // As stored, not as ticked in the form: what the route is until Save
   const closed = selectedRoute?.closed === true;
   const incomplete = !editForm || routeMetadataIncomplete(editForm, region);
@@ -81,53 +127,53 @@ export default function RouteEditForm({
               fix and can't be under repair: it says why its geometry stays put */}
           {closed && (
             <div className="border rounded-md p-3 bg-gray-50 border-gray-200">
-              <h3 className="text-sm font-medium text-gray-800">Closed line</h3>
+              <h3 className="text-sm font-medium text-gray-800">Inactive line</h3>
               <p className="mt-1 text-xs text-gray-600">
-                Not recalculated: the geometry stays as it is.
+                {editForm.closed || selectedRoute.is_valid === false
+                  ? "Not recalculated: the geometry stays as it is."
+                  : "Saving makes it active again and recalculates it. If its line isn't found, it becomes invalid."}
                 {selectedRoute.is_valid === false && " It was invalid when last checked."}
               </p>
             </div>
           )}
 
-          {/* Invalid Route Alert — violet variant for routes flagged under repair */}
+          {/* Invalid Route Alert, in the colour of why it is invalid */}
           {selectedRoute.is_valid === false && !closed && (
-            <div
-              className={`border rounded-md p-3 ${
-                underRepair ? "bg-violet-50 border-violet-200" : "bg-red-50 border-red-200"
-              }`}
-            >
+            <div className={`border rounded-md p-3 ${alert.box}`}>
               <div className="flex items-start">
                 <div className="flex-shrink-0">
-                  <Icon
-                    name="errorCircle"
-                    className={`h-5 w-5 ${underRepair ? "text-violet-400" : "text-red-400"}`}
-                  />
+                  <Icon name="errorCircle" className={`h-5 w-5 ${alert.icon}`} />
                 </div>
                 <div className="ml-3">
-                  <h3
-                    className={`text-sm font-medium ${
-                      underRepair ? "text-violet-800" : "text-red-800"
-                    }`}
-                  >
-                    {underRepair ? "Under Repair" : "Invalid Route"}
+                  <h3 className={`text-sm font-medium ${alert.heading}`}>
+                    {ALERT_HEADINGS[breakage ?? "none"]}
                   </h3>
                   {selectedRoute.error_message && (
-                    <div
-                      className={`mt-2 text-sm ${underRepair ? "text-violet-700" : "text-red-700"}`}
-                    >
-                      <p className="mt-1 font-mono text-xs">{selectedRoute.error_message}</p>
-                    </div>
+                    <p className={`mt-2 font-mono text-xs ${alert.text}`}>
+                      {selectedRoute.error_message}
+                    </p>
                   )}
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => onToggleUnderRepair(!underRepair)}
-                disabled={isLoading}
-                className={`${btn("repair", "md")} mt-3 w-full`}
-              >
-                {underRepair ? "Unmark as under repair" : "Mark as under repair"}
-              </button>
+              <div className="mt-3 space-y-2">
+                {ROUTE_BREAKAGES.map((option) => {
+                  const marked = option === breakage;
+                  // Made-up track says the route is under repair, until it is unticked
+                  const held = marked && selectedRoute.hidden;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => onSetBreakage(marked ? null : option)}
+                      disabled={isLoading || held}
+                      title={held ? "Untick Incomplete track first" : undefined}
+                      className={`${btn(option === "underRepair" ? "repair" : "osmError", "md")} w-full`}
+                    >
+                      {marked ? "Unmark as" : "Mark as"} {BREAKAGE_LABELS[option]}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
 
@@ -138,6 +184,7 @@ export default function RouteEditForm({
             layout="narrow"
             withLineClass
             withSwap
+            underRepair={selectedRoute.under_repair}
             aiNote={selectedRoute.ai_note}
             suggestions={suggestions}
           />

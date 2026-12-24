@@ -3,13 +3,29 @@
  * its `error_message`. The admin approves each one from the map
  * (`approveAiEntry`), or re-picks its geometry, which makes it valid as well.
  *
- * With `under_repair` it is one whose track is broken in OSM: no path runs
- * between its ends, and its line is drawn across the gap.
+ * With `under_repair` or `osm_error` it is one whose track is broken in OSM: no path
+ * runs between its ends, and its line is drawn across the gap.
  */
 export const AI_ENTRY = "AI entry";
 
-/** What an entry approved as under repair says instead. It stays invalid. */
+/** What an entry approved as under repair or as an OSM error says instead. It stays invalid. */
 export const AI_ENTRY_BROKEN = "Track broken in OSM";
+
+/**
+ * Why an invalid route is not a worklist item, a column of `railway_routes` each, never
+ * both: `underRepair` waits for works to end, `osmError` for a mistake in OSM to be
+ * corrected, as its trains run over track OSM doesn't have.
+ */
+export const ROUTE_BREAKAGES = ["underRepair", "osmError"] as const;
+export type RouteBreakage = (typeof ROUTE_BREAKAGES)[number];
+
+export function routeBreakage(route: {
+  under_repair: boolean;
+  osm_error: boolean;
+}): RouteBreakage | null {
+  if (route.under_repair) return "underRepair";
+  return route.osm_error ? "osmError" : null;
+}
 
 export function isAiEntry(route: { is_valid: boolean; error_message: string | null }): boolean {
   return !route.is_valid && route.error_message === AI_ENTRY;

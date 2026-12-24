@@ -12,13 +12,13 @@ import {
   routeUsageTags,
   usageTagsRequiredAt,
 } from "./adminValidation";
-import { AI_ENTRY, AI_ENTRY_BROKEN } from "./aiEntry";
+import { AI_ENTRY, AI_ENTRY_BROKEN, ROUTE_BREAKAGES, type RouteBreakage } from "./aiEntry";
 import { asAdmin } from "./authHelpers";
 import { coordinatesToWKT, lngLatSql, pointToWKT } from "./coordinateUtils";
 import { countriesAt } from "./countryBoundaries";
 import pool, { withTransaction } from "./db";
 import { ValidationError } from "./errors";
-import { lineLengthKmSql } from "./lineLength";
+import { lengthMismatchError, lineLengthKmSql, NO_PATH_ERROR } from "./lineLength";
 import type { LineClass, UsageType } from "./shared/constants";
 import { MAX_TOLERANCE_FRACTION, UNTRAVELLED_NOISE_KM } from "./shared/routeCoverage";
 import type { PathResult } from "./shared/types";
@@ -43,7 +43,7 @@ export interface SaveRouteData {
   /** What the link is shown as; required with a link, "" without one (`routeLink`). */
   link_name: string;
   intended_backtracking: boolean;
-  /** No passenger service any more (see railway_routes.closed). */
+  /** Inactive: no train can be ridden on it now (see railway_routes.closed). */
   closed: boolean;
   /** When the service ended, YYYY-MM-DD; "" where not known or not closed. */
   closed_on: string;
@@ -243,7 +243,9 @@ export async function saveRailwayRoute(
           has_backtracking = $6,
           is_valid = TRUE,
           error_message = NULL,
-          under_repair = FALSE
+          under_repair = FALSE,
+          osm_error = FALSE,
+          hidden = FALSE
         WHERE track_id = $7
         RETURNING track_id
       `;
@@ -376,18 +378,69 @@ export async function saveRailwayRoute(
   });
 }
 
+type ReopenedLine = { start: [number, number]; end: [number, number] } & (
+  | { error: string }
+  | { error: null; geometryWKT: string; lengthKm: number; hasBacktracking: boolean }
+);
+
+/**
+ * The line of a closed route that is being reopened, found again from its stored ends
+ * and judged as `verifyRouteData` does: recalculation passed it by while it was closed,
+ * so its track may have changed since. Null where there is nothing to find: the route
+ * isn't closed, or it is invalid, which reopening leaves to the admin's re-pick (or,
+ * for an AI entry, to its approval) as recalculation does.
+ */
+async function findReopenedLine(
+  trackId: number,
+  intendedBacktracking: boolean,
+): Promise<ReopenedLine | null> {
+  const stored = await pool.query<{
+    start: [number, number];
+    end: [number, number];
+    length_km: number;
+  }>(
+    `SELECT ${lngLatSql("starting_coordinate")} AS start, ${lngLatSql("ending_coordinate")} AS end, length_km
+     FROM railway_routes WHERE track_id = $1 AND closed AND is_valid`,
+    [trackId],
+  );
+  const route = stored.rows[0];
+  if (!route) return null;
+  const { start, end } = route;
+
+  const path = await findAdminPath(start, end, { scenic: false, trackId, intendedBacktracking });
+  if (!path || path.coordinates.length < 2) return { start, end, error: NO_PATH_ERROR };
+  const geometryWKT = coordinatesToWKT(path.coordinates);
+  const measured = await pool.query<{ length_km: number }>(
+    `SELECT ${lineLengthKmSql("$1")} AS length_km`,
+    [geometryWKT],
+  );
+  const lengthKm = measured.rows[0].length_km;
+  const mismatch = lengthMismatchError(route.length_km, lengthKm);
+  if (mismatch) return { start, end, error: mismatch };
+  return {
+    start,
+    end,
+    error: null,
+    geometryWKT,
+    lengthKm,
+    hasBacktracking: path.hasBacktracking === true,
+  };
+}
+
 /**
  * Update route metadata (line name, endpoints, description, usage_type, etc.)
- * Validity is left alone: a route is invalid because its geometry is, and only a
- * geometry re-pick can say otherwise.
+ * Validity is left alone, except when a route is reopened: a route is invalid
+ * because its geometry is, and only a geometry re-pick can say otherwise.
  *
- * Closing a route clears `under_repair` (a closed line is not coming back, and the
- * table's CHECK holds the two apart). It leaves the geometry and the validity as
- * they are: from then on recalculation passes the route by, so both stay frozen
- * at what they were when it closed.
+ * Closing a route (the app calls it inactive) clears `under_repair` and `osm_error`:
+ * the table's CHECKs hold them apart. It leaves the geometry and the validity as they are:
+ * from then on recalculation passes the route by, so both stay frozen at what they
+ * were when it closed. **Reopening it recalculates it** (`findReopenedLine`), and
+ * marks it invalid where its line is not found again.
  *
- * Hiding a route takes it off the public map with everything counted from it, and
- * the stations only it reached.
+ * `hidden` says that part of the line is made up, as its track is missing in OSM
+ * ("Incomplete track"), so it goes only with `under_repair`. It takes the route off
+ * the public map with everything counted from it, and the stations only it reached.
  */
 export async function updateRailwayRoute(
   trackId: number,
@@ -411,20 +464,58 @@ export async function updateRailwayRoute(
     const lineNames = routeLineNames(name, otherNames);
     const routeLinkValues = routeLink(link, linkName);
     const closure = routeClosure(closed, closedOn);
+    // Searched before the transaction: it takes seconds, and the row would stay locked
+    const reopened = closure.closed ? null : await findReopenedLine(trackId, intendedBacktracking);
     return withTransaction(async (client) => {
       // Whether a tag is required follows the route's region, read from where it
       // starts rather than from the client. Locked, so a geometry re-pick can't
       // move the start between this check and the write.
-      const start = await client.query<{ start: [number, number]; hidden: boolean }>(
-        `SELECT ${lngLatSql("starting_coordinate")} AS start, hidden FROM railway_routes
-         WHERE track_id = $1 FOR UPDATE`,
+      const current = await client.query<{
+        start: [number, number];
+        end: [number, number];
+        hidden: boolean;
+        under_repair: boolean;
+        is_valid: boolean;
+        closed: boolean;
+      }>(
+        `SELECT ${lngLatSql("starting_coordinate")} AS start, ${lngLatSql("ending_coordinate")} AS end,
+                hidden, under_repair, is_valid, closed
+         FROM railway_routes WHERE track_id = $1 FOR UPDATE`,
         [trackId],
       );
+      const stored = current.rows[0];
       // Deleted since it was opened (another tab, a split finished elsewhere)
-      if (!start.rows[0]) throw new ValidationError("Route not found");
-      const tags = routeUsageTags(usageTags, {
-        required: usageTagsRequiredAt(start.rows[0].start),
-      });
+      if (!stored) throw new ValidationError("Route not found");
+      const tags = routeUsageTags(usageTags, { required: usageTagsRequiredAt(stored.start) });
+      if (hidden && (closure.closed || !stored.under_repair)) {
+        throw new ValidationError(
+          "Only a route under repair can have incomplete track, and not an inactive one",
+        );
+      }
+
+      let stationsOnOldGeometry: string[] = [];
+      const reopening = stored.closed && stored.is_valid && !closure.closed;
+      if (reopening) {
+        const sameEnds =
+          reopened !== null &&
+          `${reopened.start}` === `${stored.start}` &&
+          `${reopened.end}` === `${stored.end}`;
+        if (!sameEnds) throw new ValidationError("The route was changed meanwhile");
+        if (reopened.error !== null) {
+          await client.query(
+            "UPDATE railway_routes SET is_valid = FALSE, error_message = $2 WHERE track_id = $1",
+            [trackId, reopened.error],
+          );
+        } else {
+          stationsOnOldGeometry = await getStationsNearRoute(client, trackId);
+          await client.query(
+            `UPDATE railway_routes
+             SET geometry = ST_GeomFromText($2, 4326), length_km = $3, has_backtracking = $4
+             WHERE track_id = $1`,
+            [trackId, reopened.geometryWKT, reopened.lengthKm, reopened.hasBacktracking],
+          );
+        }
+      }
 
       // The row is locked, so the update finds it
       const result = await client.query<AdminRouteDetail>(
@@ -433,7 +524,7 @@ export async function updateRailwayRoute(
       SET name = $2, from_station = $3, to_station = $4, description = $5, usage_type = $6, usage_tags = $7,
           link = $8, link_name = $12, line_class = $9, intended_backtracking = $10, other_names = $11,
           closed = $13, closed_on = $14, hidden = $15,
-          under_repair = under_repair AND NOT $13
+          under_repair = under_repair AND NOT $13, osm_error = osm_error AND NOT $13
       WHERE track_id = $1
       RETURNING ${ROUTE_DETAIL_COLUMNS}
     `,
@@ -455,48 +546,66 @@ export async function updateRailwayRoute(
           hidden,
         ],
       );
-      if (hidden !== start.rows[0].hidden) await refreshStationProximityFor(client, { trackId });
+      if (reopening || hidden !== stored.hidden) {
+        await refreshStationProximityFor(client, { trackId, stationIds: stationsOnOldGeometry });
+      }
       return result.rows[0];
     });
   });
 }
 
+/** The breakage as the client sent it, refused unless it is one: every action is an endpoint. */
+function requiredBreakage(value: unknown): RouteBreakage | null {
+  if (value === null) return null;
+  const breakage = ROUTE_BREAKAGES.find((known) => known === value);
+  if (!breakage) throw new ValidationError("Not a state a route can be marked with");
+  return breakage;
+}
+
 /**
- * Flag (or unflag) an invalid route as being under repair.
+ * Say why an invalid route is invalid, or (null) take that back.
  *
- * An invalid route is either genuinely gone (line dismantled, layout rebuilt) or
- * only temporarily unroutable because the OSM data is mid-works — a bridge being
- * rebuilt, a way split while the survey catches up. This flag separates the
- * second kind so it drops out of the plain "Invalid" worklist and paints violet
- * on the admin map, while still counting as invalid everywhere else.
+ * An invalid route is either genuinely gone (line dismantled, layout rebuilt) or only
+ * unroutable because of the state OSM is in. `underRepair` is for works: a bridge being
+ * rebuilt, a line switched to construction. `osmError` is for a mistake: the trains run,
+ * and OSM lacks the track they use, so those routes are the list of what to correct
+ * there. Both drop out of the plain "Invalid" worklist and have a colour of their own on
+ * the admin map, while still counting as invalid everywhere else.
  *
- * It qualifies invalidity, so it is never set on a valid route and is cleared
+ * They qualify invalidity, so neither is ever set on a valid route, and both are cleared
  * the moment a route becomes valid again, which only a geometry re-pick does
- * (recalculation passes invalid routes by). Nor on a closed one, which is not
- * coming back.
+ * (recalculation passes invalid routes by). Nor on a closed one, which is frozen as it
+ * is. Under repair is not simply taken off a hidden route, whose made-up line it accounts
+ * for. An OSM error is always shown, so marking one shows a hidden route.
  */
-export async function setRouteUnderRepair(
+export async function setRouteBreakage(
   trackId: number,
-  underRepair: boolean,
+  value: RouteBreakage | null,
 ): Promise<ActionResult<AdminRouteDetail>> {
   return asAdmin(async () => {
-    const result = await pool.query<AdminRouteDetail>(
-      `
-    UPDATE railway_routes
-    SET under_repair = $2
-    WHERE track_id = $1 AND ($2 = FALSE OR (is_valid = FALSE AND NOT closed))
-    RETURNING ${ROUTE_DETAIL_COLUMNS}
-  `,
-      [trackId, underRepair],
-    );
-
-    const row = result.rows[0];
-    if (!row) {
-      throw new ValidationError(
-        "Route not found, or it is valid or closed and cannot be marked under repair",
+    const breakage = requiredBreakage(value);
+    return withTransaction(async (client) => {
+      const result = await client.query<AdminRouteDetail>(
+        `
+      UPDATE railway_routes
+      SET under_repair = $2, osm_error = $3, hidden = hidden AND $2
+      WHERE track_id = $1 AND CASE WHEN $2 OR $3 THEN NOT is_valid AND NOT closed ELSE NOT hidden END
+      RETURNING ${ROUTE_DETAIL_COLUMNS}
+    `,
+        [trackId, breakage === "underRepair", breakage === "osmError"],
       );
-    }
-    return row;
+      const row = result.rows[0];
+      if (!row) {
+        throw new ValidationError(
+          breakage
+            ? "Route not found, or it is valid or inactive, and only an invalid route can be marked so"
+            : "Route not found, or its track is incomplete: untick that first",
+        );
+      }
+      // It may have been hidden
+      if (breakage === "osmError") await refreshStationProximityFor(client, { trackId });
+      return row;
+    });
   });
 }
 
@@ -506,8 +615,8 @@ export async function setRouteUnderRepair(
  *
  * One way only: there is no "mark valid" (`approveAiEntry` takes only what the AI
  * entered). A route becomes valid again the way any invalid one does, by a geometry
- * re-pick; recalculation never looks at it again. A closed route is refused: it is in no "Invalid" worklist, so the mark
- * would do nothing.
+ * re-pick; recalculation never looks at it again. A closed route is refused: it is in
+ * no "Invalid" worklist, so the mark would do nothing.
  */
 export async function markRouteInvalid(trackId: number): Promise<ActionResult<AdminRouteDetail>> {
   return asAdmin(async () => {
@@ -524,16 +633,12 @@ export async function markRouteInvalid(trackId: number): Promise<ActionResult<Ad
     const row = result.rows[0];
     if (!row) {
       throw new ValidationError(
-        "Route not found, or it is already invalid or closed and cannot be marked invalid",
+        "Route not found, or it is already invalid or inactive and cannot be marked invalid",
       );
     }
     return row;
   });
 }
-
-/** A recalculated length this far off the stored one is another path (as in verifyRouteData). */
-const MAX_LENGTH_CHANGE_KM = 0.1;
-const MAX_LENGTH_CHANGE_FRACTION = 0.01;
 
 /**
  * Approve a route the AI entered (`AI_ENTRY`), making it valid.
@@ -547,26 +652,27 @@ const MAX_LENGTH_CHANGE_FRACTION = 0.01;
  * A closed entry is approved on the line it was entered with: a closed route's geometry
  * is frozen, and its track may be gone.
  *
- * With `underRepair` the route is right but its track is broken in OSM, so there is
- * no path to find: it leaves the entries as an invalid route under repair, on the
- * line it was entered with, to be re-picked once OSM is fixed.
+ * With a `value` (`RouteBreakage`) the route is right but its track is broken in OSM, so
+ * there is no path to find: it leaves the entries as an invalid route under repair or an
+ * OSM error, on the line it was entered with, to be re-picked once OSM is fixed.
  */
 export async function approveAiEntry(
   trackId: number,
-  underRepair: boolean,
+  value: RouteBreakage | null,
 ): Promise<ActionResult<AdminRouteDetail>> {
   return asAdmin(async () => {
-    if (underRepair) {
+    const breakage = requiredBreakage(value);
+    if (breakage) {
       return withTransaction(async (client) => {
         const result = await client.query<AdminRouteDetail>(
           `UPDATE railway_routes
-           SET under_repair = TRUE, error_message = $2
+           SET under_repair = $4, osm_error = $5, hidden = hidden AND $4, error_message = $2
            WHERE track_id = $1 AND NOT is_valid AND NOT closed AND error_message = $3
            RETURNING ${ROUTE_DETAIL_COLUMNS}`,
-          [trackId, AI_ENTRY_BROKEN, AI_ENTRY],
+          [trackId, AI_ENTRY_BROKEN, AI_ENTRY, breakage === "underRepair", breakage === "osmError"],
         );
         if (!result.rows[0]) {
-          throw new ValidationError("Route not found, closed, or not waiting for approval");
+          throw new ValidationError("Route not found, inactive, or not waiting for approval");
         }
         // Public from now on, like an approved one
         await refreshStationProximityFor(client, { trackId });
@@ -612,7 +718,7 @@ export async function approveAiEntry(
     });
     if (!path || path.coordinates.length < 2) {
       throw new ValidationError(
-        "The track has changed and no path is left. Edit the geometry, or approve it as under repair.",
+        "The track has changed and no path is left. Edit the geometry, or approve it as under repair or as an OSM error.",
       );
     }
     const geometryWKT = coordinatesToWKT(path.coordinates);
@@ -623,8 +729,7 @@ export async function approveAiEntry(
         [geometryWKT],
       );
       const lengthKm = measured.rows[0].length_km;
-      const change = Math.abs(lengthKm - route.length_km);
-      if (change > MAX_LENGTH_CHANGE_KM && change > route.length_km * MAX_LENGTH_CHANGE_FRACTION) {
+      if (lengthMismatchError(route.length_km, lengthKm)) {
         throw new ValidationError(
           `The track has changed: ${route.length_km.toFixed(2)} km when entered, ${lengthKm.toFixed(2)} km now. Edit the geometry.`,
         );
@@ -633,7 +738,8 @@ export async function approveAiEntry(
       const result = await client.query<AdminRouteDetail>(
         `UPDATE railway_routes
          SET geometry = ST_GeomFromText($2, 4326), length_km = $3, has_backtracking = $4,
-             is_valid = TRUE, error_message = NULL, under_repair = FALSE
+             is_valid = TRUE, error_message = NULL, under_repair = FALSE,
+             osm_error = FALSE, hidden = FALSE
          WHERE track_id = $1 AND NOT is_valid AND NOT closed AND error_message = $5
          RETURNING ${ROUTE_DETAIL_COLUMNS}`,
         [trackId, geometryWKT, lengthKm, path.hasBacktracking === true, AI_ENTRY],
@@ -677,14 +783,14 @@ export async function duplicateRailwayRoute(
         name, other_names, from_station, to_station, description, ai_note, usage_type, usage_tags, link,
         link_name, line_class, geometry, length_km, start_country, end_country,
         starting_coordinate, ending_coordinate,
-        is_valid, error_message, under_repair, intended_backtracking, has_backtracking,
+        is_valid, error_message, under_repair, osm_error, intended_backtracking, has_backtracking,
         closed, closed_on, hidden
       )
       SELECT
         name, other_names, from_station || ' [duplicate]', to_station || ' [duplicate]', description, ai_note,
         usage_type, usage_tags, link, link_name, line_class, geometry, length_km,
         start_country, end_country, starting_coordinate, ending_coordinate,
-        is_valid, error_message, under_repair, intended_backtracking, has_backtracking,
+        is_valid, error_message, under_repair, osm_error, intended_backtracking, has_backtracking,
         closed, closed_on, hidden
       FROM railway_routes
       WHERE track_id = $1

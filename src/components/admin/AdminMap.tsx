@@ -72,7 +72,7 @@ const NO_USAGE_TYPES: UsageType[] = [];
 const NO_ENDPOINTS: GeoJSONFeatureCollection = { type: "FeatureCollection", features: [] };
 
 /**
- * Which routes the admin map draws: the closed ones only under "Closed Routes",
+ * Which routes the admin map draws: the closed ones only under "Inactive Routes",
  * and the selected route always (one picked from the list must show, closed or
  * not). Null — no filter — when every route is drawn.
  */
@@ -88,14 +88,14 @@ function adminClosedFilter(
 
 /**
  * Apply the admin route paint (selected-route highlight + invalid-route grey,
- * violet for the ones flagged under repair, closed and hidden ones faded, but for those
- * under repair) to all three route line layers at once. `line-dasharray` is left untouched, so the dotted/dashed styles baked
+ * violet for the ones flagged under repair, teal for OSM errors, closed ones faded) to all three route line
+ * layers at once. `line-dasharray` is left untouched, so the dotted/dashed styles baked
  * into the heritage/special factories survive.
  */
 function applyAdminRouteLinePaint(m: maplibregl.Map, selectedRouteId: number | null) {
   const trackIdNum = selectedRouteId ?? null;
 
-  // `under_repair` only qualifies an invalid route, so it is asked only inside the
+  // `under_repair` and `osm_error` only qualify an invalid route, so they are asked only inside the
   // invalid branch — which also keeps a stale flag on a valid route from showing.
   // Nested single-condition `case`s rather than an `["all", ...]`, per the house
   // rule for data-driven paint (see src/lib/shared/map/CLAUDE.md).
@@ -106,6 +106,8 @@ function applyAdminRouteLinePaint(m: maplibregl.Map, selectedRouteId: number | n
       "case",
       ["==", ["get", "under_repair"], true],
       COLORS.railwayRoutes.underRepair,
+      ["==", ["get", "osm_error"], true],
+      COLORS.railwayRoutes.osmError,
       COLORS.railwayRoutes.invalid,
     ],
     lineClassColorExpression(COLORS.railwayRoutes.unvisited),
@@ -119,16 +121,7 @@ function applyAdminRouteLinePaint(m: maplibregl.Map, selectedRouteId: number | n
   // Heritage dots' diameter equals the line width, so they use their own width.
   const heritageWidthExpression = getAdminRouteHeritageWidthExpression(trackIdNum);
 
-  // A hidden route is faded as a closed one is. Not one under repair, which usually is
-  // hidden too: its violet, faded, is lost on the blue of the parts under it.
-  const statusOpacity: maplibregl.ExpressionSpecification = [
-    "case",
-    ["==", ["get", "under_repair"], true],
-    OPACITIES.defaultRoute,
-    ["==", ["get", "hidden"], true],
-    OPACITIES.closedRoute,
-    closedRouteOpacityExpression(OPACITIES.defaultRoute),
-  ];
+  const statusOpacity = closedRouteOpacityExpression(OPACITIES.defaultRoute);
   const opacityExpression: maplibregl.ExpressionSpecification =
     trackIdNum !== null
       ? ["case", ["==", ["id"], trackIdNum], OPACITIES.selectedRoute, statusOpacity]
@@ -251,7 +244,7 @@ export default function AdminMap({
         createScenicLinesLayer({ visible: true, theme }),
         // Regular solid; Heritage (dotted) and Special (dashed) get their own layers
         // so the gaps aren't filled by a solid line underneath. All three always show.
-        // Every route at first, closed ones included, as "Closed Routes" starts ticked
+        // Every route at first, closed ones included, as "Inactive Routes" starts ticked
         createRouteLineLayer(0),
         createRouteLineLayer(1, { visible: true }),
         createRouteLineLayer(2, { visible: true }),
@@ -380,7 +373,7 @@ export default function AdminMap({
     applyAdminRouteLinePaint(map.current, selectedRouteId ?? null);
   }, [selectedRouteId, mapLoaded, map]);
 
-  // Closed routes: drawn under "Closed Routes", and the selected one always
+  // Closed routes: drawn under "Inactive Routes", and the selected one always
   const showClosed = layerVisibility.visible.closed;
   useEffect(() => {
     const m = map.current;

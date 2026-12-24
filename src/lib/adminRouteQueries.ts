@@ -30,8 +30,10 @@ export type AdminRouteSummary = {
   is_valid: boolean;
   error_message: string | null;
   under_repair: boolean;
+  /** Trains run, over track that OSM doesn't have or has wrong. Never with `under_repair`. */
+  osm_error: boolean;
   closed: boolean;
-  /** Left off the public map by the admin; as an AI entry, proposed to be. */
+  /** Part of the line is made up, so it is left off the public map. Only with `under_repair`. */
   hidden: boolean;
   intended_backtracking: boolean;
   has_backtracking: boolean;
@@ -71,7 +73,7 @@ export type AdminRouteDetail = AdminRouteSummary & {
 export async function adminRoutes(region: RegionId): Promise<AdminRouteSummary[]> {
   const result = await pool.query<AdminRouteSummary>(`
     SELECT track_id, name, other_names, from_station, to_station, description, usage_type, line_class,
-           is_valid, error_message, under_repair, closed, hidden, intended_backtracking, has_backtracking
+           is_valid, error_message, under_repair, osm_error, closed, hidden, intended_backtracking, has_backtracking
     FROM railway_routes
     WHERE ${regionContainsSql(region, "starting_coordinate")}
   `);
@@ -140,7 +142,7 @@ export const ROUTE_DETAIL_COLUMNS = `
   ${boundsSql("geometry")} as bounds, length_km,
   ${lngLatSql("starting_coordinate")} as starting_coordinate,
   ${lngLatSql("ending_coordinate")} as ending_coordinate,
-  is_valid, error_message, under_repair, closed, closed_on, hidden,
+  is_valid, error_message, under_repair, osm_error, closed, closed_on, hidden,
   intended_backtracking, has_backtracking
 `;
 

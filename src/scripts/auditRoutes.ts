@@ -183,7 +183,7 @@ async function createWorkingTables(client: PoolClient, options: Options): Promis
     ? `AND ${regionContainsSql(options.region, "starting_coordinate")}`
     : "";
   const audited = options.entries
-    ? `(is_valid OR under_repair OR error_message = '${AI_ENTRY}')`
+    ? `(is_valid OR under_repair OR osm_error OR error_message = '${AI_ENTRY}')`
     : "is_valid";
 
   await client.query(`
@@ -195,7 +195,7 @@ async function createWorkingTables(client: PoolClient, options: Options): Promis
       usage_type, usage_tags, link, link_name, description, closed, length_km::float8 AS length_km,
       has_backtracking AND NOT intended_backtracking AND NOT hidden AS backtracks,
       start_country, end_country,
-      CASE WHEN is_valid THEN NULL WHEN error_message = '${AI_ENTRY}' THEN 'to approve' ELSE 'under repair' END AS state,
+      CASE WHEN is_valid THEN NULL WHEN error_message = '${AI_ENTRY}' THEN 'to approve' WHEN osm_error THEN 'OSM error' ELSE 'under repair' END AS state,
       starting_coordinate AS s, ending_coordinate AS e,
       ST_Transform(starting_coordinate, 3857) AS s3, ST_Transform(ending_coordinate, 3857) AS e3,
       ST_Transform(ST_Collect(starting_coordinate, ending_coordinate), 3857) AS ends3,

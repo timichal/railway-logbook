@@ -30,6 +30,8 @@ export const COLORS = {
     // Violet for invalid routes the admin flagged as under repair — the OSM
     // layout is only temporarily broken, so they are parked, not a worklist item.
     underRepair: "#8b5cf6",
+    // Teal for the ones whose trains run over track OSM has wrong: to be corrected there.
+    osmError: "#0d9488",
   },
   /**
    * The visit states over the dark basemap (`routeColors`). Not the light values
@@ -207,6 +209,7 @@ export const COLORS = {
     closed: { color: "#374151", bgColor: "#e5e7eb" },
     // The violet the admin map draws these routes in
     underRepair: { color: "#5b21b6", bgColor: "#ede9fe" },
+    osmError: { color: "#115e59", bgColor: "#ccfbf1" },
   },
   /**
    * The same badges on a dark popup: a deep fill with light text, the dark-mode
@@ -220,6 +223,7 @@ export const COLORS = {
     usageTag: { color: "#bbf7d0", bgColor: "#14532d" },
     closed: { color: "#e5e7eb", bgColor: "#374151" },
     underRepair: { color: "#ddd6fe", bgColor: "#4c1d95" },
+    osmError: { color: "#99f6e4", bgColor: "#134e4a" },
   },
 } as const;
 

@@ -58,13 +58,13 @@ test("rides on routes that are not public", async (t) => {
     const { rows } = await client.query<{ track_id: number }>(
       `INSERT INTO railway_routes
          (from_station, to_station, description, usage_type, geometry, length_km,
-          starting_coordinate, ending_coordinate, hidden, is_valid, error_message)
+          starting_coordinate, ending_coordinate, hidden, under_repair, is_valid, error_message)
        VALUES ('A', 'B', 'secret', 0,
                ST_GeomFromText('LINESTRING(14 50, 14.1 50)', 4326), $1,
                ST_SetSRID(ST_MakePoint(14, 50), 4326), ST_SetSRID(ST_MakePoint(14.1, 50), 4326),
-               $2, $3, $4)
+               $2, $2, $3, $4)
        RETURNING track_id`,
-      [km, state.hidden ?? false, !state.entry, state.entry ? AI_ENTRY : null],
+      [km, state.hidden ?? false, !state.entry && !state.hidden, state.entry ? AI_ENTRY : null],
     );
     return rows[0].track_id;
   };

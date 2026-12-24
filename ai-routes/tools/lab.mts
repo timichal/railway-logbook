@@ -11,9 +11,9 @@ const { coordinatesToWKT } = await import(R + "lib/coordinateUtils.ts");
 const { countriesAt } = await import(R + "lib/countryBoundaries.ts");
 const { lineLengthKmSql } = await import(R + "lib/lineLength.ts");
 const { AI_ENTRY } = await import(R + "lib/aiEntry.ts");
-const NO_TRACK = "track missing in OSM";
 const { exportRoutes, loadRoutes, mirrorTrackNotes } = await import("./sync.mts");
 const { aiNote, checkNotes } = await import("./notes.mjs");
+const { showOsmErrors } = await import("./osm.mts");
 const { draw, showBest, showMeetings, showSwitches, showTracks } = await import("./tracks.mts");
 type P = [number, number];
 const [cmd, ...a] = process.argv.slice(2);
@@ -141,11 +141,11 @@ async function route(j: any) {
   for (let i = 1; i < p.length; i++) {
     // A leg listed in "gaps" has no track on the map, though a detour would give it a path
     const x =
-      j.under_repair && j.gaps?.includes(i)
+      (j.under_repair || j.osm_error) && j.gaps?.includes(i)
         ? null
         : await path(i === 1 ? p[0] : e.at, p[i], { back: j.intended_backtracking });
     // Track broken in OSM: straight across the gap
-    if (!x && j.under_repair) {
+    if (!x && (j.under_repair || j.osm_error)) {
       const a = i === 1 ? { at: p[0], off: 0 } : e;
       s ??= a;
       e = { at: p[i], off: 0 };
@@ -466,7 +466,8 @@ else if (cmd === "fork") {
     if (!j.usage_tags.length) throw new Error("no usage tag");
     if (j.gaps) {
       const legs = (j.via?.length ?? 0) + 1;
-      if (!j.under_repair) throw new Error("gaps are for a route with under_repair");
+      if (!j.under_repair && !j.osm_error)
+        throw new Error("gaps are for a route with under_repair or osm_error");
       if (
         !Array.isArray(j.gaps) ||
         j.gaps.some((g: any) => !Number.isInteger(g) || g < 1 || g > legs)
@@ -474,15 +475,15 @@ else if (cmd === "fork") {
         throw new Error(`gaps are the numbers of legs, 1 to ${legs}`);
     }
     // Part of its line is made up: under repair for the recheck, hidden from the users
-    if (j.under_repair) {
-      j.hidden = true;
-      j.hidden_reason ??= NO_TRACK;
-      if (j.closed)
-        console.log(
-          "WARNING: a closed route can't be under repair: entered as hidden alone, as part of its line is made up",
-        );
-    }
-    if (j.hidden && !j.hidden_reason) throw new Error("missing hidden_reason");
+    if (j.hidden && !j.under_repair)
+      throw new Error("nothing is hidden but a route under repair: use explain, or closed");
+    if (j.under_repair && j.osm_error)
+      throw new Error("under_repair where the works stop the trains, osm_error where they run");
+    if ((j.under_repair || j.osm_error) && j.closed)
+      throw new Error(
+        "a route under repair or with an OSM error can't be inactive: leave out closed, and say in the note that no trains run",
+      );
+    j.hidden = j.under_repair === true;
     if (j.link && !j.link_name) throw new Error("missing link_name");
     if (/\bTurKol\b/.test(j.note ?? "") && !j.link)
       throw new Error("the note names TurKol: add link https://turkol.pl/ and link_name TurKol");
@@ -502,7 +503,7 @@ else if (cmd === "fork") {
     process.exit(1);
   }
   const km = await show(x.w, x.s, x.e, x.back);
-  if (j.via?.length && !j.under_repair) {
+  if (j.via?.length && !j.under_repair && !j.osm_error) {
     // The app keeps the ends alone, and finds the path between them again
     const y = await route({ ...j, start: x.s.at, end: x.e.at, via: [] });
     const [z] = y
@@ -515,8 +516,8 @@ else if (cmd === "fork") {
   }
   if (cmd === "add") {
     const [{ track_id }] = await q(
-      `insert into railway_routes(from_station,to_station,description,usage_type,usage_tags,link,link_name,geometry,length_km,starting_coordinate,ending_coordinate,has_backtracking,intended_backtracking,closed,closed_on,hidden,under_repair,ai_note,start_country,end_country,is_valid,error_message)
-      values($1,$2,$3,$4,$5,$6,$7,st_geomfromtext($8,4326),$9,st_setsrid(st_makepoint($10,$11),4326),st_setsrid(st_makepoint($12,$13),4326),$14,$15,$16,$17,$18,$19,$20,$21,$22,false,$23) returning track_id`,
+      `insert into railway_routes(from_station,to_station,description,usage_type,usage_tags,link,link_name,geometry,length_km,starting_coordinate,ending_coordinate,has_backtracking,intended_backtracking,closed,closed_on,hidden,under_repair,ai_note,start_country,end_country,is_valid,error_message,osm_error)
+      values($1,$2,$3,$4,$5,$6,$7,st_geomfromtext($8,4326),$9,st_setsrid(st_makepoint($10,$11),4326),st_setsrid(st_makepoint($12,$13),4326),$14,$15,$16,$17,$18,$19,$20,$21,$22,false,$23,$24) returning track_id`,
       [
         j.from,
         j.to,
@@ -534,10 +535,11 @@ else if (cmd === "fork") {
         j.closed === true,
         j.closed ? (j.closed_on ?? null) : null,
         j.hidden === true,
-        j.under_repair === true && !j.closed,
+        j.under_repair === true,
         aiNote(j),
         ...(await countriesAt(pool, [x.s.at, x.e.at])),
         AI_ENTRY,
+        j.osm_error === true,
       ],
     );
     await q(
@@ -557,7 +559,7 @@ else if (cmd === "fork") {
   if (end !== "start" && end !== "end") throw new Error("move <id> start|end lon,lat");
   const [r] = await q(
     `select from_station f,to_station t,intended_backtracking back,array[st_x(starting_coordinate),st_y(starting_coordinate)] s,array[st_x(ending_coordinate),st_y(ending_coordinate)] e
-    from railway_routes where track_id=$1 and not is_valid and error_message=$2 and not under_repair`,
+    from railway_routes where track_id=$1 and not is_valid and error_message=$2 and not under_repair and not osm_error`,
     [id, AI_ENTRY],
   );
   if (!r) throw new Error("not an entry waiting for approval, or one on broken track");
@@ -783,6 +785,7 @@ else if (cmd === "switches") await showSwitches(pool, pt(a[0]), Number(a[1] ?? 4
 else if (cmd === "meet") await showMeetings(pool, a);
 else if (cmd === "best") await showBest(pool, a);
 else if (cmd === "draw") await draw(pool, a[0], a.slice(1));
+else if (cmd === "osm") await showOsmErrors(pool, a[0], a[1]);
 else if (cmd === "rechecks") {
   // The "Recheck:" lines of the AI notes by month. [until], such as 2027-03, leaves out later ones
   const months =
@@ -811,6 +814,6 @@ else if (cmd === "rechecks") {
   }
 } else
   console.log(
-    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | check [--all] | tracks <place> [m] | switches lon,lat [m] | meet "A;B;C" … | best "<place>;id;id" … | draw out.png "<place>;<half width km>[;id,id…]" … | rechecks [until YYYY-MM] | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
+    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | check [--all] | tracks <place> [m] | switches lon,lat [m] | meet "A;B;C" … | best "<place>;id;id" … | draw out.png "<place>;<half width km>[;id,id…]" … | rechecks [until YYYY-MM] | osm [text|way id] ["comment"] | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
   );
 await pool.end();

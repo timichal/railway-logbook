@@ -29,7 +29,7 @@ export interface RouteRide {
    * `isRouteFullyRidden`). Otherwise it reads as ridden in part.
    */
   whole: boolean;
-  /** `railway_routes.closed`: kept on the map though "All closed lines" is off. */
+  /** `railway_routes.closed`: kept on the map though "All inactive lines" is off. */
   closed: boolean;
   /**
    * The most recent journey over it (by date, then the latest logged), for the

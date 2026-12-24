@@ -381,8 +381,9 @@ RETURNS bytea AS $$
             -- Closed lines are in every tile: the client hides those its map's
             -- owner hasn't ridden (closedRoutesFilter)
             rr.closed,
-            -- Only where true, and so only in the admin map's tiles
+            -- Only where true, so they cost the other routes nothing
             NULLIF(rr.hidden, FALSE) AS hidden,
+            NULLIF(rr.osm_error, FALSE) AS osm_error,
             ST_AsMVTGeom(ST_Simplify(rr.geometry_3857, tile_unit(z), true), envelope, 4096, 64, true) AS geom
         FROM railway_routes rr
         CROSS JOIN ST_TileEnvelope(z, x, y) AS envelope

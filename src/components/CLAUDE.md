@@ -37,7 +37,7 @@ One directory per part of the app. Always import a component by its full path (`
 
 ## Map & Stats
 
-**Show on map** first: switches for lines drawn but never counted (`LayerToggles`), "All closed lines" and the scenic highlight. Then, where `hasStatsView`, the counted rows: an unticked entry is hidden on the map _and_ left out of the numbers. In Europe those are countries, persisted in `user_preferences` (the admin map ignores them); where `hasOrdinaryNonRegular` (Japan) they are usage types, whose checkboxes are the layer switches.
+**Show on map** first: switches for lines drawn but never counted (`LayerToggles`), "All inactive lines" and the scenic highlight. Then, where `hasStatsView`, the counted rows: an unticked entry is hidden on the map _and_ left out of the numbers. In Europe those are countries, persisted in `user_preferences` (the admin map ignores them); where `hasOrdinaryNonRegular` (Japan) they are usage types, whose checkboxes are the layer switches.
 
 ## Admin
 

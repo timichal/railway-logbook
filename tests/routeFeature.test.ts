@@ -66,14 +66,14 @@ describe("routeLinkLabel", () => {
 
 describe("closedLabel", () => {
   test("the month and year where the day is known, as mm/yyyy", () => {
-    assert.equal(closedLabel("2024-12-15"), "Closed 12/2024");
-    assert.equal(closedLabel("2025-03-01"), "Closed 03/2025");
+    assert.equal(closedLabel("2024-12-15"), "Inactive since 12/2024");
+    assert.equal(closedLabel("2025-03-01"), "Inactive since 03/2025");
   });
 
-  test("just Closed where it isn't", () => {
-    assert.equal(closedLabel(null), "Closed");
-    assert.equal(closedLabel(""), "Closed");
-    assert.equal(closedLabel(undefined), "Closed");
+  test("just Inactive where it isn't", () => {
+    assert.equal(closedLabel(null), "Inactive");
+    assert.equal(closedLabel(""), "Inactive");
+    assert.equal(closedLabel(undefined), "Inactive");
   });
 });
 
@@ -87,20 +87,20 @@ describe("closedRowBadge", () => {
   });
 
   test("every route closed reads as one would, the month only where they agree", () => {
-    assert.equal(label([{ closed: true, closed_on: "2025-12-14" }]), "Closed 12/2025");
+    assert.equal(label([{ closed: true, closed_on: "2025-12-14" }]), "Inactive since 12/2025");
     assert.equal(
       label([
         { closed: true, closed_on: "2025-12-01" },
         { closed: true, closed_on: "2025-12-14" },
       ]),
-      "Closed 12/2025",
+      "Inactive since 12/2025",
     );
     assert.equal(
       label([
         { closed: true, closed_on: "2025-12-14" },
         { closed: true, closed_on: "2024-06-01" },
       ]),
-      "Closed",
+      "Inactive",
     );
   });
 
@@ -110,12 +110,12 @@ describe("closedRowBadge", () => {
         { closed: true, closed_on: "2025-12-14" },
         { closed: true, closed_on: null },
       ]),
-      "Closed",
+      "Inactive",
     );
   });
 
-  test("some closed is partly closed", () => {
-    assert.equal(label([{ closed: true, closed_on: "2025-12-14" }, open]), "Partly closed");
+  test("some closed is partly inactive", () => {
+    assert.equal(label([{ closed: true, closed_on: "2025-12-14" }, open]), "Partly inactive");
   });
 });
 
@@ -127,8 +127,8 @@ describe("chainClosedBadge", () => {
   ];
 
   test("looks only at the chain's own routes", () => {
-    assert.equal(chainClosedBadge([1, 3], routes)?.label, "Closed 12/2025");
-    assert.equal(chainClosedBadge([1, 2], routes)?.label, "Partly closed");
+    assert.equal(chainClosedBadge([1, 3], routes)?.label, "Inactive since 12/2025");
+    assert.equal(chainClosedBadge([1, 2], routes)?.label, "Partly inactive");
     assert.equal(chainClosedBadge([2], routes), null);
   });
 });
@@ -144,12 +144,14 @@ describe("routeBadges", () => {
       options,
     ).map((badge) => badge.label);
 
-  test("tells an under-repair route only where asked, after Hidden", () => {
+  test("tells an under-repair route only where asked, after Incomplete track", () => {
     const route = { hidden: true, under_repair: true };
     assert.deepEqual(labels(route, { withUnderRepair: true }).slice(0, 2), [
-      "Hidden",
+      "Incomplete track",
       "Under repair",
     ]);
+    assert.equal(labels({ osm_error: true }, { withUnderRepair: true })[0], "OSM error");
+    assert.equal(labels({ osm_error: true }).includes("OSM error"), false);
     // The public tiles carry the flag, and the user maps say nothing of it
     assert.equal(labels({ under_repair: true }).includes("Under repair"), false);
     assert.equal(

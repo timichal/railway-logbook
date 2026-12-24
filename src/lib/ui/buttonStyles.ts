@@ -93,6 +93,9 @@ const VARIANTS = {
   /** `under_repair`, matching the violet the map draws those routes in. */
   repair:
     "bg-violet-600 text-white not-disabled:hover:bg-violet-700 not-disabled:active:bg-violet-800 dark:not-disabled:hover:bg-[#6d28d9] dark:not-disabled:active:bg-[#5b21b6]",
+  /** `osm_error`, matching the teal of those routes. */
+  osmError:
+    "bg-[#0f766e] text-white not-disabled:hover:bg-[#115e59] not-disabled:active:bg-[#134e4a]",
 
   // Tinted — secondary actions that sit in a bar or next to a heading, where a row of
   // solid buttons would all shout at once. These need nothing for dark: the tint

@@ -24,7 +24,7 @@ test("hidden routes and unapproved AI entries are not public", async (t) => {
 
   const isPublic = async (valid: boolean, message: string | null, hidden: boolean) => {
     const { rows } = await client.query<{ is_public: boolean }>(
-      `UPDATE railway_routes SET is_valid = $1, error_message = $2, hidden = $3
+      `UPDATE railway_routes SET is_valid = $1, error_message = $2, hidden = $3, under_repair = $3, osm_error = FALSE, closed = FALSE, closed_on = NULL
        WHERE track_id = (SELECT min(track_id) FROM railway_routes)
        RETURNING is_public`,
       [valid, message, hidden],
@@ -40,7 +40,15 @@ test("hidden routes and unapproved AI entries are not public", async (t) => {
     assert.equal(await isPublic(false, null, false), true, "invalid without a reason");
     assert.equal(await isPublic(false, AI_ENTRY_BROKEN, false), true, "approved as broken");
     assert.equal(await isPublic(false, AI_ENTRY, false), false, "waiting for approval");
-    assert.equal(await isPublic(true, null, true), false, "hidden");
+    assert.equal(await isPublic(false, AI_ENTRY_BROKEN, true), false, "hidden");
+    // Incomplete track goes only with under repair
+    await assert.rejects(
+      client.query(
+        `UPDATE railway_routes SET hidden = TRUE, under_repair = FALSE
+         WHERE track_id = (SELECT min(track_id) FROM railway_routes)`,
+      ),
+      /railway_routes_hidden_is_under_repair/,
+    );
   } finally {
     await client.query("ROLLBACK");
     await client.end();

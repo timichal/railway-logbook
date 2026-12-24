@@ -44,7 +44,7 @@ export function LayerToggles(): ReactNode {
       })}
       {/* The closed lines ridden are drawn whatever this says (closedRoutesFilter) */}
       <ToggleSwitch
-        label="All closed lines"
+        label="All inactive lines"
         value={prefs.showClosed}
         onChange={(value) => prefs.setPref("showClosed", value)}
       />

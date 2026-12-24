@@ -229,7 +229,7 @@ export function PlannerProvider({ children }: { children: ReactNode }): ReactNod
     reset();
   }, [regionId, reset]);
 
-  // Flipping "All closed lines" drops the answer, as the form's own switch does: a
+  // Flipping "All inactive lines" drops the answer, as the form's own switch does: a
   // plan over lines just hidden must not stay one tap from the selection
   const shownClosed = useRef(showClosed);
   useEffect(() => {

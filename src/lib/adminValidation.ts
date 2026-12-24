@@ -52,13 +52,13 @@ export function routeClosure(
   closed: unknown,
   closedOn: unknown,
 ): { closed: boolean; closedOn: string | null } {
-  if (typeof closed !== "boolean") throw new ValidationError("Closed must be true or false");
+  if (typeof closed !== "boolean") throw new ValidationError("Inactive must be true or false");
   if (closedOn !== null && closedOn !== undefined && typeof closedOn !== "string") {
-    throw new ValidationError("The closing date must be a day (YYYY-MM-DD)");
+    throw new ValidationError("The last day of service must be a day (YYYY-MM-DD)");
   }
   const day = closed && typeof closedOn === "string" && closedOn.trim() ? closedOn.trim() : null;
   if (day !== null && !isDateOnly(day)) {
-    throw new ValidationError("The closing date must be a day (YYYY-MM-DD)");
+    throw new ValidationError("The last day of service must be a day (YYYY-MM-DD)");
   }
   return { closed, closedOn: day };
 }

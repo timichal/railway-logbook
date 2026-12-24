@@ -137,7 +137,7 @@ export function clickBufferFilter(clickable: readonly UsageType[]): FilterSpecif
 }
 
 /**
- * Which closed routes the user map draws: every one under "All closed lines",
+ * Which closed routes the user map draws: every one under "All inactive lines",
  * otherwise only those the map's owner has ridden (`riddenClosed`, the closed ones
  * among `RouteRides`). Null — no filter — when all are shown.
  *
@@ -164,7 +164,7 @@ interface UserRoutesFilterOptions {
    * The countries the map is filtered to (`countryFilter`). Omitted, every country.
    */
   countries?: readonly string[];
-  /** "All closed lines" (`closedRoutesFilter`). */
+  /** "All inactive lines" (`closedRoutesFilter`). */
   showClosed: boolean;
   /** The closed routes the map's owner has ridden (`closedRoutesFilter`). */
   riddenClosed?: readonly number[];
@@ -220,7 +220,7 @@ export function createUserMapLayers(
     // "Scenic lines" toggle shows it (useLayerFilters).
     createScenicLinesLayer({ theme }),
     // Closed routes not ridden start out filtered away (in the configs), as "All
-    // closed lines" starts off, and so do the countries not ticked; useLayerFilters
+    // inactive lines" starts off, and so do the countries not ticked; useLayerFilters
     // applies the switches once loaded
     createRouteLineLayer(0, { ...configs.route, visible: shown }),
     createRouteLineLayer(1, configs.heritage),

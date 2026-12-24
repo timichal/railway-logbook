@@ -181,9 +181,9 @@ enforced by the server, not left to the client: Europe's Special routes are
 irregular services, never in the searched network whatever is asked, so there
 the flag changes nothing. Heritage routes are never searched.
 
-Closed lines (`closed` on a route) are searched only with `includeClosed`
+Inactive lines (`closed` on a route) are searched only with `includeClosed`
 (boolean, default `false`). The app sends it while its map shows every closed
-line ("All closed lines"): that is how a past trip over a line since closed is
+line ("All inactive lines"): that is how a past trip over a line since closed is
 planned. Route rows (`POST /routes/metadata`) carry `closed` and `closed_on`.
 
 **"No path found" is a 200 with an `error` string**, not an HTTP failure: the

@@ -3,7 +3,7 @@ import type { Pool } from "pg";
 import { SCENIC_BACKTRACKING_ERROR } from "../lib/adminValidation";
 import { coordinatesToWKT } from "../lib/coordinateUtils";
 import { createPool } from "../lib/db";
-import { lineLengthKmSql } from "../lib/lineLength";
+import { lengthMismatchError, lineLengthKmSql, NO_PATH_ERROR } from "../lib/lineLength";
 import { formatStationProximity, refreshAllStationProximity } from "../lib/stationProximity";
 import { PartCatalog } from "./lib/partCatalog";
 import { emptySearchTimings, type SearchTimings } from "./lib/partNetwork";
@@ -169,8 +169,6 @@ async function recalculateGeometry(
   | { status: "invalid"; error: string }
   | { status: "ok"; lineString: string; newLength: number; hasBacktracking: boolean }
 > {
-  const originalLength = row.length_km;
-
   // Quiet rather than silenced from outside: a bulk run makes thousands of these
   // searches, several at a time, and their progress logging would bury the
   // summary. See PathFinderOptions for why patching the global console.log —
@@ -187,7 +185,7 @@ async function recalculateGeometry(
   // instead.
   const path = await pathFinder.findPathFromCoordinates(db, row.start_point, row.end_point);
   if (!path) {
-    return { status: "invalid", error: "No path found between starting and ending coordinates" };
+    return { status: "invalid", error: NO_PATH_ERROR };
   }
 
   const lineString = coordinatesToWKT(path.coordinates);
@@ -199,22 +197,8 @@ async function recalculateGeometry(
   timings.writeMs += performance.now() - lengthStart;
 
   const newLength = lengthQuery.rows[0].new_length_km;
-  const lengthDiff = Math.abs(newLength - originalLength);
-  const lengthDiffPercent = (lengthDiff / originalLength) * 100;
-
-  // A row with no usable stored length (NULL or 0) has nothing to compare
-  // against — the percentage would be NaN/Infinity — so accept the
-  // recalculated geometry, which also backfills the missing length.
-  const comparable = Number.isFinite(originalLength) && originalLength > 0;
-
-  // Check if the new length differs significantly from the original
-  // Consider invalid if difference is more than 0.1 km AND more than 1%
-  if (comparable && lengthDiff > 0.1 && lengthDiffPercent > 1) {
-    return {
-      status: "invalid",
-      error: `Distance mismatch: original ${originalLength.toFixed(2)} km, recalculated ${newLength.toFixed(2)} km (diff: ${lengthDiff.toFixed(2)} km, ${lengthDiffPercent.toFixed(1)}%)`,
-    };
-  }
+  const mismatch = lengthMismatchError(row.length_km, newLength);
+  if (mismatch) return { status: "invalid", error: mismatch };
 
   return { status: "ok", lineString, newLength, hasBacktracking: path.hasBacktracking ?? false };
 }

@@ -33,7 +33,7 @@ export interface LayerPrefs {
   /** "Scenic lines" — the blue band under the admin-drawn scenic stretches. */
   showScenicLines: boolean;
   /**
-   * "Show all closed lines" — closed routes (railway_routes.closed) the user hasn't
+   * "All inactive lines" — closed routes (railway_routes.closed) the user hasn't
    * ridden; those they have are drawn regardless. Also lets the planner ride them,
    * for logging a past trip.
    */

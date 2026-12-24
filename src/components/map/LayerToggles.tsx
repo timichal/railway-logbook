@@ -21,7 +21,7 @@ import { isOrdinaryUsage, type Region, regionUsagePluralLabel } from "@/lib/shar
  * lines), as Europe's countries are — so the switches carry Heritage alone there.
  * The shared map has no such tab, so it asks for them here (`withOrdinaryTypes`).
  *
- * "All closed lines" reveals the closed routes not ridden; the ridden ones are on
+ * "All inactive lines" reveals the closed routes not ridden; the ridden ones are on
  * the map whatever it says (`closedRoutesFilter`).
  */
 
@@ -58,7 +58,7 @@ export default function LayerToggles({
         );
       })}
       <ToggleSwitch
-        label="All closed lines"
+        label="All inactive lines"
         checked={prefs.showClosed}
         onChange={() => prefs.toggle("showClosed")}
         compact={compact}

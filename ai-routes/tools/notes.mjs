@@ -2,12 +2,12 @@
 
 const WORDING =
   /—|–|\bfeed\b|\btool\b|\bpath\b|\btags?\b|terminators?|do(es)? not change|judgement|notably|serves? as|\bthin\b|\bpairs?\b|both directions|\bnot \w+ but\b|;/i;
-const FIELD = /^(Ends|Type|Tags|Unsure|Recheck|Confidence|Proposed as hidden): /;
+const FIELD = /^(Ends|Type|Tags|Unsure|Recheck|Confidence|Track): /;
 
-/** The stored AI note: the reason to hide it, the fields, the confidence, then the sources. */
-export function aiNote({ ai_note, hidden, hidden_reason, confidence, sources }) {
+/** The stored AI note: that its track is incomplete, the fields, the confidence, then the sources. */
+export function aiNote({ ai_note, under_repair, osm_error, confidence, sources }) {
   const head = [
-    hidden ? `Proposed as hidden: ${hidden_reason.replace(/\.?$/, ".")}` : "",
+    under_repair || osm_error ? "Track: missing in OSM, so part of the line is made up." : "",
     ai_note?.trim(),
     `Confidence: ${confidence}.`,
   ];

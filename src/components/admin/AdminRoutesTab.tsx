@@ -3,7 +3,11 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import AdminList, { usePagedList } from "@/components/admin/AdminList";
 import AiEntryForm from "@/components/admin/AiEntryForm";
-import RouteEditForm, { type RouteEditAction } from "@/components/admin/RouteEditForm";
+import RouteEditForm, {
+  approveAction,
+  BREAKAGE_LABELS,
+  type RouteEditAction,
+} from "@/components/admin/RouteEditForm";
 import { type EditRouteData, NO_ROUTE_SUGGESTIONS } from "@/components/admin/RouteMetadataFields";
 import { actionErrorMessage, unwrap } from "@/lib/actionResult";
 import { fetchAdminRoutes } from "@/lib/adminReads";
@@ -15,10 +19,10 @@ import {
   duplicateRailwayRoute,
   markRouteInvalid,
   type RouteSuggestions,
-  setRouteUnderRepair,
+  setRouteBreakage,
   updateRailwayRoute,
 } from "@/lib/adminRouteActions";
-import { isAiEntry } from "@/lib/aiEntry";
+import { isAiEntry, type RouteBreakage, routeBreakage } from "@/lib/aiEntry";
 import { useRegion } from "@/lib/regionContext";
 import { routeTitle } from "@/lib/shared/map/routeFeature";
 import { foldForSearch } from "@/lib/shared/searchText";
@@ -28,7 +32,13 @@ import { compareByEndpoints, compareText } from "@/lib/ui/adminListSort";
 import { useSingleFlight } from "@/lib/ui/useSingleFlight";
 
 type RouteFilterKey =
-  "toApprove" | "invalid" | "underRepair" | "closed" | "hidden" | "unintendedBacktracking";
+  | "toApprove"
+  | "invalid"
+  | "underRepair"
+  | "osmError"
+  | "closed"
+  | "hidden"
+  | "unintendedBacktracking";
 
 interface RouteFilter {
   key: RouteFilterKey;
@@ -39,10 +49,11 @@ interface RouteFilter {
 }
 
 const ROUTE_FILTERS: RouteFilter[] = [
-  // The three invalid filters split the failing routes between them: "to approve" is
+  // The four invalid filters split the failing routes between them: "to approve" is
   // the AI's entries, whatever else they are marked as, "invalid" the plain worklist,
-  // "under repair" the ones parked pending OSM works. Ticking all three is how you see
-  // every invalid route that still runs. A closed route is in neither of the last two:
+  // "under repair" the ones parked pending OSM works, "OSM error" the ones to correct in
+  // OSM. Ticking all four is how you see every invalid route that still runs. A closed
+  // route is in none of the last three:
   // it is no longer recalculated, so there is nothing to fix.
   {
     key: "toApprove",
@@ -55,7 +66,7 @@ const ROUTE_FILTERS: RouteFilter[] = [
     label: "Invalid",
     predicate: (route) =>
       route.is_valid === false &&
-      route.under_repair !== true &&
+      routeBreakage(route) === null &&
       route.closed !== true &&
       !isAiEntry(route),
     group: "invalid",
@@ -68,14 +79,22 @@ const ROUTE_FILTERS: RouteFilter[] = [
     group: "invalid",
   },
   {
+    key: "osmError",
+    label: "OSM error",
+    // The AI's entries too: OSM can be corrected before the route is approved
+    predicate: (route) => route.is_valid === false && route.osm_error === true,
+    group: "invalid",
+  },
+  {
     key: "closed",
-    label: "Closed",
+    label: "Inactive",
     predicate: (route) => route.closed === true,
   },
-  // The AI entries proposed as hidden are here too, and in "To approve" until approved
+  // Always under repair as well. The AI's entries are here too, and in "To approve"
+  // until approved
   {
     key: "hidden",
-    label: "Hidden",
+    label: "Incomplete track",
     predicate: (route) => route.hidden,
   },
   // Invalid and closed routes are left out: their has_backtracking flag is left
@@ -330,7 +349,7 @@ export default function AdminRoutesTab({
   // Saves what is in the form, then approves. A refused approval (the track has
   // changed) leaves the entry selected with its edits saved. An approved one is
   // unselected, which brings the list back and leaves the map to the next click.
-  const handleApprove = (underRepair: boolean) => {
+  const handleApprove = (breakage: RouteBreakage | null) => {
     if (!selectedRoute || !editForm) return;
     const trackId = selectedRoute.track_id;
     const form = editForm;
@@ -342,7 +361,7 @@ export default function AdminRoutesTab({
         onSuggestionsChanged?.();
         let route: AdminRouteDetail;
         try {
-          route = unwrap(await approveAiEntry(trackId, underRepair));
+          route = unwrap(await approveAiEntry(trackId, breakage));
         } finally {
           // Refused or not, the map has the saved edits to show
           onRoutesChanged();
@@ -350,17 +369,15 @@ export default function AdminRoutesTab({
         storeRoute(route);
         if (currentRef.current.selectedRouteId === trackId) onRouteSelect?.(null);
         showSuccess(
-          underRepair
-            ? `${routeLabel(route)} approved as under repair.`
-            : `${routeLabel(route)} approved${route.hidden ? " as hidden" : ""}.`,
+          `${routeLabel(route)} approved${breakage ? ` as ${BREAKAGE_LABELS[breakage]}` : ""}.`,
         );
       },
-      { action: underRepair ? "approveUnderRepair" : "approve", trackId },
+      { action: approveAction(breakage), trackId },
     );
   };
 
-  // A re-pick makes the entry valid, and so public: what is in the form (Hidden, above
-  // all) is saved first, since the form is gone once the New Route tab opens.
+  // A re-pick makes the entry valid, and so public: what is in the form is
+  // saved first, since the form is gone once the New Route tab opens.
   const handleEditEntryGeometry = () => {
     if (!selectedRoute || !editForm) return;
     const trackId = selectedRoute.track_id;
@@ -383,6 +400,7 @@ export default function AdminRoutesTab({
     if (!selectedRoute || !editForm) return;
     const trackId = selectedRoute.track_id;
     const form = editForm;
+    const wasClosed = selectedRoute.closed;
 
     run(
       "update route",
@@ -398,22 +416,36 @@ export default function AdminRoutesTab({
         onRoutesChanged();
         // Editing a route may add new tags or names, or drop the last use of one.
         onSuggestionsChanged?.();
-        showSuccess("Route updated successfully!");
+        // Reopening recalculates the route, which may find that its line is gone
+        if (!wasClosed || route.closed || isAiEntry(route)) {
+          showSuccess("Route updated successfully!");
+        } else if (route.is_valid === false) {
+          showError(`The route is active again, but invalid: ${route.error_message}`);
+        } else {
+          showSuccess("The route is active again, and was recalculated.");
+        }
       },
       { action: "save", trackId },
     );
   };
 
-  const handleToggleUnderRepair = (underRepair: boolean) => {
+  const handleSetBreakage = (breakage: RouteBreakage | null) => {
     if (!selectedRoute) return;
     const trackId = selectedRoute.track_id;
 
-    run("update under repair flag", async () => {
-      storeRoute(unwrap(await setRouteUnderRepair(trackId, underRepair)));
-      // Repaints the admin map: the flag decides violet vs grey.
+    run("mark route", async () => {
+      const route = unwrap(await setRouteBreakage(trackId, breakage));
+      // An OSM error unticks Incomplete track: in the form too, or the next save would
+      // send it back. The rest of the form may hold edits, and stays
+      if (storeRoute(route)) {
+        setEditForm((current) => current && { ...current, hidden: route.hidden });
+      }
+      // Repaints the admin map: the mark decides violet or teal vs grey.
       onRoutesChanged();
       showSuccess(
-        underRepair ? "Route marked as under repair." : "Route no longer marked as under repair.",
+        breakage
+          ? `Route marked as ${BREAKAGE_LABELS[breakage]}.`
+          : "Route marked as invalid alone.",
       );
     });
   };
@@ -601,7 +633,7 @@ It is no longer recalculated, and becomes valid again only by re-picking its geo
           onDuplicate={handleDuplicateRoute}
           onMarkInvalid={() => setMarkInvalidConfirmOpen(true)}
           onEditGeometry={onEditGeometry}
-          onToggleUnderRepair={handleToggleUnderRepair}
+          onSetBreakage={handleSetBreakage}
           onUnselect={handleUnselect}
         />
       </div>

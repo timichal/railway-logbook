@@ -89,7 +89,7 @@ async function getRouteDetails(
 function closedLinesHint(options: PlannerOptions): string {
   return options.includeClosed
     ? ""
-    : ' Closed lines are searched only while "All closed lines" is switched on.';
+    : ' Inactive lines are searched only while "All inactive lines" is switched on.';
 }
 
 function searchedLinesLabel(regionId: RegionId | null, options: PlannerOptions): string {

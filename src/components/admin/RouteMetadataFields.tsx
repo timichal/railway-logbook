@@ -15,11 +15,11 @@ import { btn } from "@/lib/ui/buttonStyles";
 /**
  * What the edit form edits: the create form's fields plus the line class, which a
  * new route is given by auto-classification on save rather than by the admin, and
- * whether the route is hidden.
+ * whether its track is incomplete.
  */
 export type EditRouteData = SaveRouteData & {
   line_class: LineClass;
-  /** Left off the public map. */
+  /** Part of its line is made up, so it is left off the public map (railway_routes.hidden). */
   hidden: boolean;
 };
 
@@ -72,14 +72,20 @@ interface CommonProps {
 const DAILY_TAG = "Daily";
 
 /**
- * `withLineClass` adds the Line class select and the Hidden box, and can only be
- * asked for with a value that carries them: a new route is classified on save, so
- * the create form has none to offer.
+ * `withLineClass` adds the Line class select and the Incomplete track box, and can only
+ * be asked for with a value that carries them: a new route is classified on save, so
+ * the create form has none to offer. The box is there only for a route `underRepair`,
+ * which the server requires of one with incomplete track.
  */
 type RouteMetadataFieldsProps = CommonProps &
   (
     | { withLineClass?: false; value: SaveRouteData; onChange: (value: SaveRouteData) => void }
-    | { withLineClass: true; value: EditRouteData; onChange: (value: EditRouteData) => void }
+    | {
+        withLineClass: true;
+        underRepair: boolean;
+        value: EditRouteData;
+        onChange: (value: EditRouteData) => void;
+      }
   );
 
 /** The route metadata fields shared by the create and edit forms. */
@@ -114,24 +120,28 @@ export default function RouteMetadataFields(props: RouteMetadataFieldsProps) {
     </label>
   );
 
-  // A closed line keeps its rides but leaves progress, the planner (unless asked)
-  // and the map of anyone who never rode it. The day is optional, and goes with
-  // the box: unticking it drops the day on save
+  const hidden = props.withLineClass ? props.value.hidden : undefined;
+
+  // An inactive line (`closed`) keeps its rides but leaves progress, the planner
+  // (unless asked) and the map of anyone who never rode it. The day is optional, and
+  // goes with the box: unticking it drops the day on save. Not beside Incomplete
+  // track, which says the route is under repair
   const closedFields = (
     <div className="space-y-2">
       <label className="flex items-center gap-2">
         <input
           type="checkbox"
           checked={value.closed}
+          disabled={hidden === true && !value.closed}
           onChange={(e) => set({ closed: e.target.checked })}
           className={CHECKBOX}
         />
-        <span className="text-sm font-medium text-gray-700">Route closed</span>
+        <span className="text-sm font-medium text-gray-700">Inactive</span>
       </label>
       {value.closed && (
         <TextField
           id={`${idPrefix}-closed-on`}
-          label="Closed on"
+          label="Last day of service"
           type="date"
           value={value.closed_on}
           onChange={(closed_on) => set({ closed_on })}
@@ -140,16 +150,18 @@ export default function RouteMetadataFields(props: RouteMetadataFieldsProps) {
     </div>
   );
 
-  const hidden = props.withLineClass ? props.value.hidden : undefined;
-  const hiddenField = hidden !== undefined && (
-    <label className="flex items-center gap-2">
+  const hiddenField = props.withLineClass && (props.underRepair || hidden) && !value.closed && (
+    <label
+      className="flex items-center gap-2"
+      title="Part of the line is made up, as its track is missing in OSM. Left off the public map. A re-pick of the geometry clears it."
+    >
       <input
         type="checkbox"
-        checked={hidden}
+        checked={hidden === true}
         onChange={(e) => set({ hidden: e.target.checked })}
         className={CHECKBOX}
       />
-      <span className="text-sm font-medium text-gray-700">Hidden from the public map</span>
+      <span className="text-sm font-medium text-gray-700">Incomplete track</span>
     </label>
   );
 

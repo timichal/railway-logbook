@@ -24,7 +24,7 @@ Three routes in `SK.json` came with Małopolskie, Podkarpackie and Śląskie. Th
 
 | End               | Point             | The line that ends there |
 | ----------------- | ----------------- | ------------------------ |
-| Medzilaborce      | 21.90542,49.26135 | from Łupków, hidden      |
+| Medzilaborce      | 21.90542,49.26135 | from Łupków, inactive    |
 | Plaveč            | 20.89331,49.34569 | from Muszyna             |
 | Skalité-Serafínov | 18.96407,49.50155 | from Zwardoń, to approve |
 
@@ -33,4 +33,4 @@ The crossings to Czechia, Austria and Hungary are all still to be made, whole, a
 ## To settle on the way
 
 - Buses in place of trains: EGTRE lists eight lines ZSSK sought buses for, possibly from February 2027. The ministry said on 18 December 2026 that Turzovka - Makov and Skalité - Zwardoń keep their trains. Look for news on the others, and give those routes a "Recheck".
-- Zvolen - Šahy closed on 13 December 2025, a year before the date from which `BRIEF.md` section 7 enters a closed line as shown.
+- Zvolen - Šahy closed on 13 December 2025: an inactive route, by `BRIEF.md` section 7.

@@ -1,11 +1,16 @@
 "use client";
 
-import type { RouteEditAction } from "@/components/admin/RouteEditForm";
+import {
+  approveAction,
+  BREAKAGE_LABELS,
+  type RouteEditAction,
+} from "@/components/admin/RouteEditForm";
 import RouteMetadataFields, {
   type EditRouteData,
   routeMetadataIncomplete,
 } from "@/components/admin/RouteMetadataFields";
 import type { AdminRouteDetail, RouteSuggestions } from "@/lib/adminRouteActions";
+import { ROUTE_BREAKAGES, type RouteBreakage, routeBreakage } from "@/lib/aiEntry";
 import { useRegion } from "@/lib/regionContext";
 import { btn } from "@/lib/ui/buttonStyles";
 
@@ -16,8 +21,8 @@ interface AiEntryFormProps {
   busyAction: RouteEditAction | null;
   suggestions: RouteSuggestions;
   onFormChange: (form: EditRouteData) => void;
-  /** Saves the form and approves the route, as valid or as under repair. */
-  onApprove: (underRepair: boolean) => void;
+  /** Saves the form and approves the route: as valid (null), under repair or an OSM error. */
+  onApprove: (breakage: RouteBreakage | null) => void;
   onSave: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
@@ -47,24 +52,28 @@ export default function AiEntryForm({
 }: AiEntryFormProps) {
   const region = useRegion();
   const incomplete = routeMetadataIncomplete(form, region);
-  // The likelier one is the big button: under repair where the AI found the track
-  // broken, which a closed route can't be
-  const approveButton = (underRepair: boolean, className: string) => (
+  // The likelier one is the big button: under repair or OSM error where the AI found the
+  // track broken, neither of which a closed route can be. As ticked in the form, which
+  // is saved before the approval: closing the route there clears the mark
+  const proposed = form.closed ? null : routeBreakage(route);
+  const others = [null, ...ROUTE_BREAKAGES].filter((option) => option !== proposed);
+  const approveButton = (breakage: RouteBreakage | null, className: string) => (
     <button
+      key={breakage ?? "valid"}
       type="button"
-      onClick={() => onApprove(underRepair)}
+      onClick={() => onApprove(breakage)}
       disabled={disabled || incomplete}
       className={className}
     >
-      {busyAction === (underRepair ? "approveUnderRepair" : "approve")
+      {busyAction === approveAction(breakage)
         ? "Approving..."
-        : underRepair
-          ? "Approve as under repair"
-          : form.hidden
-            ? "Approve as hidden"
-            : "Approve"}
+        : breakage
+          ? `Approve as ${BREAKAGE_LABELS[breakage]}`
+          : "Approve"}
     </button>
   );
+  const proposedStyle =
+    proposed === null ? "success" : proposed === "underRepair" ? "repair" : "osmError";
 
   return (
     <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
@@ -75,7 +84,7 @@ export default function AiEntryForm({
           </h4>
           <p className="text-xs text-gray-500">
             AI entry, {Number(route.length_km).toFixed(1)} km
-            {route.closed && ", closed"}
+            {route.closed && ", inactive"}
           </p>
         </div>
         <button type="button" onClick={onUnselect} className={btn("outline", "sm")}>
@@ -90,6 +99,12 @@ export default function AiEntryForm({
             here until you re-pick it.
           </p>
         )}
+        {route.osm_error && (
+          <p className="border rounded-md p-3 text-sm bg-teal-50 border-teal-200 text-teal-800">
+            Trains run, but OSM lacks the track they use. Approved as an OSM error, the route is
+            shown to users on the line drawn here, until OSM is corrected and you re-pick it.
+          </p>
+        )}
         <RouteMetadataFields
           value={form}
           onChange={onFormChange}
@@ -97,16 +112,14 @@ export default function AiEntryForm({
           layout="review"
           withLineClass
           withSwap
+          underRepair={route.under_repair}
           aiNote={route.ai_note}
           suggestions={suggestions}
         />
       </div>
 
       <div className="p-4 border-t border-gray-200 flex-shrink-0 space-y-2">
-        {approveButton(
-          route.under_repair,
-          `${btn(route.under_repair ? "repair" : "success", "md")} w-full`,
-        )}
+        {approveButton(proposed, `${btn(proposedStyle, "md")} w-full`)}
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -132,7 +145,7 @@ export default function AiEntryForm({
           >
             {busyAction === "duplicate" ? "Duplicating..." : "Duplicate"}
           </button>
-          {!route.closed && approveButton(!route.under_repair, btn("outline", "sm"))}
+          {!form.closed && others.map((option) => approveButton(option, btn("outline", "sm")))}
           <button
             type="button"
             onClick={onDelete}

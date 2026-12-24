@@ -17,7 +17,7 @@ export const ADMIN_LAYERS = [
   { key: "routes", label: "Railway Routes", layerIds: ROUTE_LINE_LAYERS },
   // Not a layer of its own but a filter on the route layers (AdminMap): unticked,
   // the map shows the network as it runs today. On by default, like the others
-  { key: "closed", label: "Closed Routes", layerIds: [] },
+  { key: "closed", label: "Inactive Routes", layerIds: [] },
   {
     key: "scenic",
     label: "Scenic Lines",

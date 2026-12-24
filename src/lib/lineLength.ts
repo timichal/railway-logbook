@@ -11,3 +11,20 @@
 export function lineLengthKmSql(wktSql: string): string {
   return `ST_Length(ST_GeomFromText(${wktSql}, 4326)::geography) / 1000`;
 }
+
+/** The error message of a route or scenic line whose stored ends no longer have a path. */
+export const NO_PATH_ERROR = "No path found between starting and ending coordinates";
+
+/**
+ * What is wrong with a line found again from its stored ends, judged by its length:
+ * more than 0.1 km AND more than 1% off the stored one is another path. Null when it
+ * is the same line. A stored length that can't be compared with (NULL or 0) accepts
+ * the new one, which backfills it.
+ */
+export function lengthMismatchError(storedKm: number, foundKm: number): string | null {
+  if (!Number.isFinite(storedKm) || storedKm <= 0) return null;
+  const diff = Math.abs(foundKm - storedKm);
+  const percent = (diff / storedKm) * 100;
+  if (diff <= 0.1 || percent <= 1) return null;
+  return `Distance mismatch: original ${storedKm.toFixed(2)} km, recalculated ${foundKm.toFixed(2)} km (diff: ${diff.toFixed(2)} km, ${percent.toFixed(1)}%)`;
+}

@@ -44,7 +44,7 @@ export default function JourneyPlanner({
   // ordinary service there.
   const offersSpecial = hasOrdinaryNonRegular(regionId);
   const [includeSpecial, setIncludeSpecial] = useState(true);
-  // Closed lines are ridden while the map shows them all ("All closed lines" in Map
+  // Closed lines are ridden while the map shows them all ("All inactive lines" in Map
   // & Stats): that is how a past trip over a line since closed gets planned
   const { showClosed } = useLayerPrefs();
 
@@ -210,7 +210,7 @@ export default function JourneyPlanner({
     resetForm();
   }, [regionId]);
 
-  // Flipping "All closed lines" drops the result, as the Include switch below does:
+  // Flipping "All inactive lines" drops the result, as the Include switch below does:
   // a plan over lines just hidden must not stay one tap from the selection
   // biome-ignore lint/correctness/useExhaustiveDependencies: showClosed is the trigger; clearResult is redefined every render and must not re-run this.
   useEffect(() => {

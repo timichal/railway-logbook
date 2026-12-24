@@ -50,10 +50,12 @@ export interface RouteFeatureProperties extends RouteTitleProperties {
   /** A closed route (railway_routes.closed), and when, where known (YYYY-MM-DD). */
   closed?: boolean;
   closed_on?: string | null;
-  /** Left off the public map (railway_routes.hidden): only in the admin map's tiles. */
+  /** Part of its line is made up (railway_routes.hidden): only in the admin map's tiles. */
   hidden?: boolean;
   /** Its track is broken in OSM (railway_routes.under_repair). In every tile, but a badge on the admin map alone. */
   under_repair?: boolean;
+  /** Its trains run over track OSM has wrong (railway_routes.osm_error). Likewise. */
+  osm_error?: boolean;
 }
 
 /**
@@ -119,21 +121,28 @@ const UNDER_REPAIR_BADGE: BadgeColors = {
   dark: COLORS.badgesDark.underRepair,
 };
 
+const OSM_ERROR_BADGE: BadgeColors = {
+  ...COLORS.badges.osmError,
+  dark: COLORS.badgesDark.osmError,
+};
+
 /**
- * A closed route's badge text: "Closed", with the month where known ("Closed
- * 12/2024"). The day is stored, but a month is what a reader wants of it.
+ * A closed route's badge text: "Inactive", with the month of its last train where known
+ * ("Inactive since 12/2024"). The day is stored, but a month is what a reader wants of
+ * it. "Inactive" is what the app calls `closed` everywhere: the track may be gone, out
+ * of use, or waiting for works to end.
  */
 export function closedLabel(closedOn: unknown): string {
   const match = typeof closedOn === "string" ? /^(\d{4})-(\d{2})/.exec(closedOn) : null;
-  return match ? `Closed ${match[2]}/${match[1]}` : "Closed";
+  return match ? `Inactive since ${match[2]}/${match[1]}` : "Inactive";
 }
 
 /**
  * The closed badge of a row in an open journey: one route, or a line of stations
  * standing for several (`journeyChains`). Only the closure, as the rest of
  * `routeBadges` is noise in a list of rides. Every route closed reads as one would
- * ("Closed 12/2024", the month dropped where they differ); some of them "Partly
- * closed"; none, no badge. A journey keeps its rides on a line after it closes, so
+ * ("Inactive since 12/2024", the month dropped where they differ); some of them "Partly
+ * inactive"; none, no badge. A journey keeps its rides on a line after it closes, so
  * this is where the closure has to be told.
  */
 export function closedRowBadge(
@@ -141,11 +150,11 @@ export function closedRowBadge(
 ): RouteBadge | null {
   const closed = routes.filter((route) => route.closed === true);
   if (closed.length === 0) return null;
-  if (closed.length < routes.length) return { label: "Partly closed", ...CLOSED_BADGE };
+  if (closed.length < routes.length) return { label: "Partly inactive", ...CLOSED_BADGE };
   // An undated closure is a month not known, not a month that differs: one in the
   // row drops the month, rather than lending it the others' date
   const labels = new Set(closed.map((route) => closedLabel(route.closed_on)));
-  return { label: labels.size === 1 ? [...labels][0] : "Closed", ...CLOSED_BADGE };
+  return { label: labels.size === 1 ? [...labels][0] : "Inactive", ...CLOSED_BADGE };
 }
 
 /**
@@ -160,8 +169,8 @@ export function chainClosedBadge<
 }
 
 /**
- * Every badge a route earns, in the order they are shown: hidden (the admin map's
- * alone), under repair (the same, asked for with `withUnderRepair`, as the public
+ * Every badge a route earns, in the order they are shown: incomplete track (`hidden`, the
+ * admin map's alone), under repair or OSM error (the same, asked for with `withUnderRepair`, as the public
  * tiles carry the flag too), closed (before the rest, as it says the rest no longer holds), line class (unless branch, the unremarkable
  * default), usage type, then one per usage tag. Usage types are labelled per
  * region — Japan calls them JR / non-JR lines.
@@ -173,10 +182,13 @@ export function routeBadges(
 ): RouteBadge[] {
   const badges: RouteBadge[] = [];
 
-  if (properties.hidden === true) badges.push({ label: "Hidden", ...CLOSED_BADGE });
+  if (properties.hidden === true) badges.push({ label: "Incomplete track", ...CLOSED_BADGE });
 
   if (withUnderRepair && properties.under_repair === true) {
     badges.push({ label: "Under repair", ...UNDER_REPAIR_BADGE });
+  }
+  if (withUnderRepair && properties.osm_error === true) {
+    badges.push({ label: "OSM error", ...OSM_ERROR_BADGE });
   }
 
   if (properties.closed === true) {
