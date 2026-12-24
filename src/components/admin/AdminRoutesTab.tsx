@@ -43,6 +43,8 @@ type RouteFilterKey =
 interface RouteFilter {
   key: RouteFilterKey;
   label: string;
+  /** What users see of the routes it matches (`is_public`, `closedRoutesFilter`). */
+  visibility: string;
   predicate: (route: AdminRouteSummary) => boolean;
   /** Ticked filters sharing a group are OR'd; groups are AND'd. Defaults to the key. */
   group?: string;
@@ -58,12 +60,14 @@ const ROUTE_FILTERS: RouteFilter[] = [
   {
     key: "toApprove",
     label: "To approve",
+    visibility: "Not shown until approved, whatever else the route is marked as.",
     predicate: isAiEntry,
     group: "invalid",
   },
   {
     key: "invalid",
     label: "Invalid",
+    visibility: "Shown like any other route.",
     predicate: (route) =>
       route.is_valid === false &&
       routeBreakage(route) === null &&
@@ -74,6 +78,7 @@ const ROUTE_FILTERS: RouteFilter[] = [
   {
     key: "underRepair",
     label: "Under repair",
+    visibility: "Shown like any other route, unless it is also Incomplete track.",
     predicate: (route) =>
       route.is_valid === false && route.under_repair === true && !isAiEntry(route),
     group: "invalid",
@@ -81,6 +86,7 @@ const ROUTE_FILTERS: RouteFilter[] = [
   {
     key: "osmError",
     label: "OSM error",
+    visibility: "Shown like any other route.",
     // The AI's entries too: OSM can be corrected before the route is approved
     predicate: (route) => route.is_valid === false && route.osm_error === true,
     group: "invalid",
@@ -88,6 +94,7 @@ const ROUTE_FILTERS: RouteFilter[] = [
   {
     key: "closed",
     label: "Inactive",
+    visibility: "Shown only to those who rode it, or with “All inactive lines” on.",
     predicate: (route) => route.closed === true,
   },
   // Always under repair as well. The AI's entries are here too, and in "To approve"
@@ -95,6 +102,7 @@ const ROUTE_FILTERS: RouteFilter[] = [
   {
     key: "hidden",
     label: "Incomplete track",
+    visibility: "Never shown, not even to those who logged it.",
     predicate: (route) => route.hidden,
   },
   // Invalid and closed routes are left out: their has_backtracking flag is left
@@ -103,6 +111,7 @@ const ROUTE_FILTERS: RouteFilter[] = [
   {
     key: "unintendedBacktracking",
     label: "Unintended backtracking",
+    visibility: "Shown like any other route.",
     predicate: (route) =>
       route.has_backtracking === true &&
       route.intended_backtracking !== true &&
@@ -291,6 +300,7 @@ export default function AdminRoutesTab({
   const filterOptions = ROUTE_FILTERS.map((filter, i) => ({
     key: filter.key,
     label: filter.label,
+    visibility: filter.visibility,
     count: filterCounts[i],
     checked: checkedFilters.has(filter.key),
     onChange: (checked: boolean) =>

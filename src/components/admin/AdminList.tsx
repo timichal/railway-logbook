@@ -1,7 +1,8 @@
 "use client";
 
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { INPUT } from "@/components/admin/TextField";
+import IconButton from "@/components/ui/IconButton";
 import { plural } from "@/lib/plural";
 import { btn, filterChip, optionRow, segmentBtn } from "@/lib/ui/buttonStyles";
 
@@ -10,6 +11,8 @@ export interface FilterChipOption {
   label: string;
   /** Items matching the filter, out of the whole list. */
   count: number;
+  /** What users see of the items it matches, for the (i) after the chips. */
+  visibility?: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
 }
@@ -149,11 +152,15 @@ export default function AdminList<T>({
 
 /**
  * The list filters as toggle chips with their counts. One matching nothing is
- * dimmed rather than hidden, so the row doesn't reflow as the counts change.
+ * dimmed rather than hidden, so the row doesn't reflow as the counts change. The (i)
+ * after them tells what users see of each kind, where the caller says. Its tooltip is
+ * as wide as the row, since the list around it clips.
  */
 function FilterChips({ filters }: { filters: FilterChipOption[] }) {
+  const tooltipId = useId();
+  const explained = filters.filter((filter) => filter.visibility);
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="relative flex flex-wrap items-center gap-1.5">
       {filters.map((filter) => (
         <button
           key={filter.key}
@@ -168,6 +175,32 @@ function FilterChips({ filters }: { filters: FilterChipOption[] }) {
           </span>
         </button>
       ))}
+      {explained.length > 0 && (
+        <>
+          <IconButton
+            icon="info"
+            label="What users see"
+            size="responsive"
+            aria-describedby={tooltipId}
+            className="peer"
+          />
+          <div
+            id={tooltipId}
+            role="tooltip"
+            className="hidden peer-hover:block peer-focus:block absolute top-full inset-x-0 mt-1 z-20 bg-surface border border-gray-200 rounded shadow-lg p-3 text-xs text-gray-600"
+          >
+            <div className="font-medium text-gray-900 mb-1.5">What users see</div>
+            <ul className="space-y-1">
+              {explained.map((filter) => (
+                <li key={filter.key}>
+                  <span className="font-medium text-gray-900">{filter.label}:</span>{" "}
+                  {filter.visibility}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
     </div>
   );
 }
