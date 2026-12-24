@@ -16,6 +16,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `AUSTRIA.md`                        | Its three parts, its timetable, open ends, what to look at again                |
 | `SLOVENIA.md`                       | Its timetable, open ends at the borders, what to look at again                  |
 | `CROATIA.md`                        | Its timetable, where lines are split, open ends, what to look at again          |
+| `BOSNIA.md`                         | Its timetable, where lines are split, open ends, what to look at again          |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -97,6 +98,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Austria, `at`         | https://data.mobilitaetsverbuende.at (needs the admin's login). See `AUSTRIA.md`                                                                                                                                                                             |
 | Slovenia, `si`        | https://gitlab.com/api/v4/projects/derp-si%2Fgtfs-generators/packages/generic/IJPP/latest/ijpp_intl_gtfs.zip (the national feed, trains and buses: take the trains with `mergeFeeds.mjs`). See `SLOVENIA.md`                                                 |
 | Croatia, `hr`         | https://www.hzpp.hr/GTFS_files.zip (HŽPP, the whole timetable year, no international trains). To be credited, see `CROATIA.md`                                                                                                                               |
+| Bosnia, `ba`          | No feed: typed in from ŽFBH's table and EGTRE. The times of ŽRS are made up. See `BOSNIA.md`                                                                                                                                                                 |
 | Hungary, `hu`         | https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip (MÁV, GYSEV within Hungary and HÉV). Needs the admin's personal key, at most 10 downloads an hour. Not to be republished or passed on                                                   |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
@@ -116,18 +118,14 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |           | West: 84, 6 in `DE.json`, 2 in `CH.json`, 1 in `IT.json`, 1 in `CZ.json`       | West done, all approved                                 |
 | Slovenia  | 50, 2 in `IT.json`, 1 in `HR.json`                                             | Done, all approved. See `SLOVENIA.md`                   |
 | Croatia   | 68, 1 in `HU.json`                                                             | Done, all approved. See `CROATIA.md`                    |
+| Bosnia    | 10                                                                             | Done, all approved. See `BOSNIA.md`                     |
 
 ## Next steps
 
-1. **AI:** Bosnia and Herzegovina, in the next session (decided on 24 December 2026). What is known already:
-   - **Timetable:** no feed is known yet. The two railways, ŽFBH and ŽRS, have a site each, and EGTRE's page says how to find their timetables.
-   - **Start from Croatia's end:** Metković - Čapljina, at 17.69771,43.10986. Its trains and their dates are in the AI notes of Ploče - Metković and Metković - Čapljina.
-   - **Only track notes so far:** Dobrljin - Volinja (`CROATIA.md` has the ends for a route), Slavonski Šamac - Šamac and Gunja - Brčko. The notes on the last two cover the Croatian side.
-   - **The admin's Todo at 19.15245,44.42586:** is the terminus Zvornik Novi since December 2026?
-2. **AI:** Hungary, once its timetable is here, in two parts (decided on 24 December 2026). First the west, the counties of Transdanubia, then the east with Budapest and all of Pest county, which can be cut again at the Tisza if it gets too long. The HÉV suburban lines get routes. It waits for MÁV's timetable: the admin asked for access on 24 December 2026, and the key comes by email. The admin downloads the file to `data/gtfs/gtfsMavMenetrend.zip`. The key stays out of the repo and the chat.
-3. **AI:** the countries after them, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
-4. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
-5. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
+1. **AI:** Hungary, once its timetable is here, in two parts (decided on 24 December 2026). First the west, the counties of Transdanubia, then the east with Budapest and all of Pest county, which can be cut again at the Tisza if it gets too long. The HÉV suburban lines get routes. It waits for MÁV's timetable: the admin asked for access on 24 December 2026, and the key comes by email. The admin downloads the file to `data/gtfs/gtfsMavMenetrend.zip`. The key stays out of the repo and the chat.
+2. **AI:** the countries after them, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+3. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
+4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
    3. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.
