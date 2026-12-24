@@ -33,7 +33,7 @@ All work happens in the normal local database. Nothing goes to the server until 
 
 ## Setting up a computer
 
-1. The app itself as in the root `CLAUDE.md`, with `.env`, `docker-compose up -d`, and the server's data (`npm run pullAllData`, which works until step 3 is done).
+1. The app itself as in the root `CLAUDE.md`, with `.env`, `docker-compose up -d`, and the server's data (`npm run pullAllData`, which works until step 3 is done). Then `npx tsx src/scripts/importCountryBoundaries.ts`: without OSM's borders, `lab load` puts routes that end at a border into the wrong country's file.
 2. `git clone git@github.com:timichal/railway-logbook-data.git ai-routes/data`
 3. `ai-routes/tools/setup.sh`, once: keeps a copy as `railmap_prod`, then removes Europe's old routes with their rides and every account but the admin's, and loads `data/routes/`. Japan stays.
 
@@ -108,10 +108,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Poland    | 823, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 17 with incomplete track | Done, all approved. See `POLAND.md`                     |
 | Slovakia  | 146, 4 in `CZ.json`, 2 in `AT.json`, 1 in `HU.json`                            | Done, all approved. See `SLOVAKIA.md`                   |
 | Austria   | East: 135, 1 in `CZ.json`, 2 in `HU.json`, 3 with incomplete track             | East done, all approved. See `AUSTRIA.md`               |
+|           | South: 82, 1 in `IT.json`                                                      | South done, all approved                                |
 
 ## Next steps
 
-1. **AI:** Austria, in three parts (decided on 24 December 2026). The east is done, and the south is next: its timetable is in place, and what is known so far is in `AUSTRIA.md`.
+1. **AI:** Austria, in three parts (decided on 24 December 2026). The east and the south are done. The west is next: its timetable is in place, and what is known so far is in `AUSTRIA.md`.
 2. **AI:** Hungary, in two parts (decided on 24 December 2026). First the west, the counties of Transdanubia, then the east with Budapest and all of Pest county, which can be cut again at the Tisza if it gets too long. The HÉV suburban lines get routes. It waits for MÁV's timetable: the admin asked for access on 24 December 2026, and the key comes by email. The admin downloads the file to `data/gtfs/gtfsMavMenetrend.zip`. The key stays out of the repo and the chat.
 3. **AI:** the countries after them, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 4. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).

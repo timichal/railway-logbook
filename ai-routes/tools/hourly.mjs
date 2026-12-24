@@ -53,7 +53,12 @@ const trips = new Map(
     .filter((t) => rail.has(t.route_id))
     .map((t) => [t.trip_id, { s: t.service_id, st: [] }]),
 );
-const names = new Map(csv("stops.txt").map((s) => [s.stop_id, s.stop_name]));
+// A platform can be named otherwise than its station ("Graz Hbf" at Graz Hauptbahnhof): the
+// station's name counts, as in lab init
+const stops = new Map(csv("stops.txt").map((s) => [s.stop_id, s]));
+const names = new Map(
+  [...stops].map(([id, s]) => [id, (stops.get(s.parent_station) ?? s).stop_name]),
+);
 for (const s of csv("stop_times.txt"))
   trips.get(s.trip_id)?.st.push([+s.stop_sequence, names.get(s.stop_id), s.departure_time]);
 for (const t of trips.values()) t.st.sort((a, b) => a[0] - b[0]);
