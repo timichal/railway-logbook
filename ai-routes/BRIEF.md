@@ -36,11 +36,11 @@ Where the last excursion was last year, it depends: three lines in Lubuskie beca
 **Where two lines come together**, ask in this order:
 
 1. **Is there a station within about 1 km of where they part?** Split at the station, each line on its own track, even if the trains of one don't stop there (Stalowa Wola Południe). What counts is where the _ways_ part, not where the tracks divide: the freight line past Tczew leaves at Miłobądz, though its own tracks begin at Pszczółki.
-   No split where the lines are already well apart at that station, some 30 m or more (Siedlce Wschodnie, Łuków Zapowiednik, Nakło nad Notecią Zachodnie). At Jaktorów, Dąbrowy and Gdańsk Zaspa they still run side by side.
+   No split where the lines are already well apart at that station, some 30 m or more (Siedlce Wschodnie, Łuków Zapowiednik, Nakło nad Notecią Zachodnie). At Jaktorów, Dąbrowy and Gdańsk Zaspa they still run side by side. A curve that passes well beside a station without platforms there doesn't end at it either: it ends at a [junction], on the switch where it joins, and the station's line splits there too (Bytom Karb).
    No split where each line has its own track and its own platform all the way through to the main station (Białystok Zielone Wzgórza).
 2. **No station there, and they share a track from there on?** Split at a [junction], on the switch.
 3. **No station there, and each has its own track beside the other?**
-   - Side by side for more than about 3 km: split at a [junction] where they part, and one route covers all the tracks from there to the station (Karsznice [junction] - Zduńska Wola Karsznice).
+   - Side by side for more than about 3 km: split at a [junction] where they part, and one route covers all the tracks from there to the station (Karsznice [junction] - Zduńska Wola Karsznice, and with 3.2 to 3.4 km Tychy [junction], Sosnowiec Porąbka [junction] and Bohumín [north junction]). Where no switch joins the tracks there, the ends lie straight across from each other.
    - For less: no split, each line runs into the station on its own track.
    - The 3 km are a guide, for a dense network. No split where the tracks spread well apart on the way (Warszawa Rembertów, Dęblin), nor where lines are few (Suwałki, Šiauliai, Kužiai).
    - On the way into a main station: no split up to about 5 km, where each line has its own track all the way (Tallinn, Rīga, Gdynia Główna, Lublin Główny).
@@ -48,7 +48,7 @@ Where the last excursion was last year, it depends: three lines in Lubuskie beca
 
 **Where one line splits, everything beside it splits too**, at a station or a [junction], also a line that only runs past, and also where what branches off has only excursion trains or is a narrow-gauge line whose station has a name of its own, or is closed (Zamków [junction] - Kutno [junction], Kędzierzyn-Koźle [east junction], Rzeszów Zachodni, Kalisz Pomorski, Gryfice, the museum circle at Ventspils).
 
-**One route then covers the shared stretch**, and its note counts the trains of all the lines on it. At the far station the line going on starts where that shared route ends (Kutno).
+**One route then covers the shared stretch**, and its note counts the trains of all the lines on it. At the far station the line going on starts where that shared route ends (Kutno). Where a high-speed line runs beside a regular one, the shared route lies on the high-speed line's tracks (Myszków Mrzygłód - Zawiercie).
 
 More cases:
 
@@ -69,7 +69,7 @@ More cases:
 - Lines leaving in the same direction start on different tracks, wherever the station has them (Tapa: Tallinn - Tapa and Tapa - Narva meet on one track, Tapa - Tartu starts on the next).
 - Ends on neighbouring tracks lie on one line that crosses the tracks at 90 degrees, through the station's dot or the shared point.
 - **Which track:** the one the trains use, or the next platform track, in the order the lines part. Not one at the far side of the station. Where two lines have a track each into the station, each keeps to its own.
-- Not crossing another route goes before all that (the Szczecinek line ends on track 1 at Piła Główna, as from track 6 it crossed others). Try the other tracks, or swap the two ends (Wieliszew). Leave a crossing where avoiding it takes a reversal, a longer shared stretch or a track at the far side (Sierpc, Tłuszcz), or where the lines really cross.
+- Not crossing another route goes before all that (the Szczecinek line ends on track 1 at Piła Główna, as from track 6 it crossed others). Try the other tracks, or swap the two ends (Wieliszew, Nędza Wieś). Look at every crossing that `lab check` lists near an end, one by one: most can be avoided, and `lab best` ranks the tracks by crossings. Look at the result with `lab draw`. Leave a crossing where avoiding it takes a reversal, a longer shared stretch or a track at the far side (Sierpc, Tłuszcz), or where the lines really cross.
 
 **At a [junction]:** exactly on the switch where the tracks part, one point shared by every route there. Lines on tracks of their own end beside it, straight across. After moving an end, check that the others still meet it.
 
@@ -97,9 +97,9 @@ Trains that use a curve or link for a time only:
 Judge by all trains over the stretch across a whole year.
 
 - **How often:** Daily, Weekdays, Weekends, Daily except Sundays, Daily except Saturdays, Sundays, Twice a week, Limited service, Daily in summer, Regularly in summer, Summer weekends, Summer Sundays, Summer Saturdays, A few times a year, Once a year
-- **What kind:** Event, Excursions, Diversions, Night trains only, Long-distance trains, Regional trains
+- **What kind:** Event, Excursions, Diversions, Night trains only, Fast trains, Stopping trains
 
-"Limited service" is a pattern too complicated for a tag, explained in the user note (Panevėžys - Anykščiai). "Summer Sundays" allows a single extra date, given in the note (Jędrzejów Wąskotorowy - Motkowice). "Regularly in summer" is for more days than that, or days that change over the season. "Event" is for trains that run only for matches, concerts and the like (Gdańsk Główny - Gdańsk Stadion Expo). Long-distance/Regional trains are for a pair of parallel lines used by different trains.
+"Limited service" is a pattern too complicated for a tag, explained in the user note (Panevėžys - Anykščiai). "Summer Sundays" allows a single extra date, given in the note (Jędrzejów Wąskotorowy - Motkowice). "Regularly in summer" is for more days than that, or days that change over the season. "Event" is for trains that run only for matches, concerts and the like (Gdańsk Główny - Gdańsk Stadion Expo). "Fast trains" and "Stopping trains" are for two lines between the same places, used by different trains, where the map doesn't show which goes where (Sumina - Rybnik direct, and by Rydułtowy). They go beside the tag for how often, one on each line, and only on the stretch where the lines are apart. What counts is whether the trains call at the stations on the way, not whether they are long-distance or regional. No such tag where it is obvious, as with a high-speed line.
 
 A small exception, such as one train on Friday evening on a weekend line, goes in the note. A new tag only where every listed one would be slightly wrong and the service is of a kind likely on several routes across Europe. Report each one.
 
@@ -134,7 +134,7 @@ Hidden is `"hidden": true` with `"hidden_reason": "<short reason>"`, so that the
 4. **Non-timetabled railways.** `lab leads <file>` lists OSM's preserved, narrow-gauge, miniature and tourism track from an Overpass answer (JSON, `out tags center`): resolve each. Then search in English AND the local language: museum, heritage, narrow-gauge, beach, park railways; steam and historic trains; charters and annual specials; lines reopened or closed recently.
 5. **Atlas, as a checklist.** Only now, after your own research: look at the region's maps in the European Railway Atlas (`tools/atlasPage.ps1`, the countries' map numbers are on page 4 of the PDF). Every pink line (heritage), pink "H" (heritage trains on a freight line), seasonal note and passenger line on it ends as a route or a note.
    It is of 8 October 2023, schematic, and leaves out minor stations and, in Germany and Great Britain, minor lines. So a current source must confirm what it shows, a line missing from it means nothing, and it says nothing about where a route ends. EGTRE's map squares ("76C2") are this atlas's: map 76, square C2.
-6. **Leftover track.** Run `todo`. Every timetabled link and piece of track in its three lists ends as a route or an `explain` note. The third list is for curves and lines so close beside a route that the second one passes them over.
+6. **Leftover track.** Run `todo`. Every timetabled link and piece of track in its three lists ends as a route or an `explain` note. A note round one point hides every curve within its 800 m from the lists, so look on the map for curves between lines there, and give each a note of its own (Miasteczko Śląskie). The third list is for curves and lines so close beside a route that the second one passes them over.
    A note follows the line of the track. It says what the track is, when passenger trains ended, and whether you searched for it by name or merely found nothing. The admin reads these notes on the map, where all with the same text are one dot: give every piece of one yard, branch or line the same text, word for word, and name the place in it. To correct or remove one, change its row in the table `explained`, never in `admin_notes`: `explain`, `export` and `load` bring the map in line with it.
 7. **Contradictions.** The operator beats EGTRE, newer beats older; say so in the AI note. Trains in a timetable may be replacement buses. A single source for something unusual means confidence "low".
    Try two differently worded searches, one in the local language, before concluding a service does not exist. If a site refuses automated reading, don't work round it: use search results or another source, and say so.

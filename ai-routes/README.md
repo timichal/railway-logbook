@@ -2,25 +2,25 @@
 
 The AI rebuilds Europe's routes from scratch, country by country. The admin approves every route, one by one, on the admin map. Japan stays as it is.
 
-**Start here in a new session:** read this file and `BRIEF.md`, then the file of the country being worked on (`POLAND.md`), and carry on with "Next steps" below.
+**Start here in a new session:** read this file and `BRIEF.md`, then the file of the country being worked on (`SLOVAKIA.md`), and carry on with "Next steps" below.
 
 ## What is here
 
-| File                                | What it is                                                                      |
-| ----------------------------------- | ------------------------------------------------------------------------------- |
-| `BRIEF.md`                          | The rules, by the question they answer, and the procedure                       |
-| `NOTES_STYLE.md`                    | How the user note and the AI note are written                                   |
-| `DECIDING_USAGE.md`                 | How to find out what really runs, and which timetable searches may be used      |
-| `POLAND.md`                         | Its voivodeships, the open ends at their borders, what to look at again         |
+| File                                | What it is                                                                       |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| `BRIEF.md`                          | The rules, by the question they answer, and the procedure                        |
+| `NOTES_STYLE.md`                    | How the user note and the AI note are written                                    |
+| `DECIDING_USAGE.md`                 | How to find out what really runs, and which timetable searches may be used       |
+| `POLAND.md`                         | Its voivodeships, what to look at again                                          |
 | `SLOVAKIA.md`                       | What was found out before starting it: its timetable, open ends, what to look up |
-| `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
-| `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
-| `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
-| `data/routes/admin-notes.json`      | The admin's own notes on the map: Usage, internal, Works and Todo               |
-| `data/egtre/`, `data/gtfs/`         | The EGTRE wiki export, and the timetables                                       |
-| `data/areas/<area>.geojson`         | Borders of regions, for a country done in parts (OSM, from Nominatim)           |
-| `data/atlas/era.pdf`                | European Railway Atlas, M. G. Ball, October 2023                                |
-| `tools/`                            | See below                                                                       |
+| `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                              |
+| `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved  |
+| `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                 |
+| `data/routes/admin-notes.json`      | The admin's own notes on the map: Usage, internal, Works and Todo                |
+| `data/egtre/`, `data/gtfs/`         | The EGTRE wiki export, and the timetables                                        |
+| `data/areas/<area>.geojson`         | Borders of regions, for a country done in parts (OSM, from Nominatim)            |
+| `data/atlas/era.pdf`                | European Railway Atlas, M. G. Ball, October 2023                                 |
+| `tools/`                            | See below                                                                        |
 
 `data/` is a repo of its own, the private [railway-logbook-data](https://github.com/timichal/railway-logbook-data), cloned here and ignored by this one: this repo is public, and EGTRE, the atlas and the timetables are other people's text and data.
 
@@ -74,31 +74,40 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 ## Tools
 
 `tools/lab` without arguments lists its commands. `lab init <CC> ai-routes/data/gtfs/<name>` prepares a country (its timetable and track). For one region of it, add the name of its border in `data/areas/`: `lab init PL ai-routes/data/gtfs/pl PL-20` (Podlaskie). `lab todo` lists what is still uncovered, `lab check` what breaks the rules on splits and ends, and `lab rechecks` what to look at again and when.
+
+For choosing where routes end at a station (`tracks.mts`, all read-only). A place is a station's name or lon,lat:
+
+- `lab tracks <place> [m]`: the tracks straight across, with the exact point on each and the routes that use it.
+- `lab switches lon,lat [m]`: where tracks part, for a [junction].
+- `lab meet "A;B;C"`: the point where the ways from A and from B to C come together.
+- `lab best "<place>;id;id"`: tries two routes on every track there, those with the fewest crossings first.
+- `lab draw out.png "<place>;<half width km>;id,id"`: a picture of the tracks with those routes in colour, a panel for each place given. Give the file's full path, outside the repo.
+
 `hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording.
 
-| Timetable             | Where from                                                                                                                                                                                                  |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Estonia, `elron`      | https://eu-gtfs.remix.com/elron.zip                                                                                                                                                                         |
-| Latvia, `vivi`        | https://vivi.lv/uploads/GTFS.zip                                                                                                                                                                            |
-| Lithuania, `ltglink`  | https://jbb.ghsq.de/gtfs/lt-ltglink.gtfs.zip (community feed of LTG Link, to 18 February 2027)                                                                                                              |
-| Poland, `pl`          | https://mkuran.pl/gtfs/polish_trains.zip (PKP PLK, every operator, the next 30 days only, so nothing seasonal). Leave out `shapes.txt` and the vehicle files. Routes ending in `_BUS` are replacement buses |
+| Timetable             | Where from                                                                                                                                                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Estonia, `elron`      | https://eu-gtfs.remix.com/elron.zip                                                                                                                                                                                                                          |
+| Latvia, `vivi`        | https://vivi.lv/uploads/GTFS.zip                                                                                                                                                                                                                             |
+| Lithuania, `ltglink`  | https://jbb.ghsq.de/gtfs/lt-ltglink.gtfs.zip (community feed of LTG Link, to 18 February 2027)                                                                                                                                                               |
+| Poland, `pl`          | https://mkuran.pl/gtfs/polish_trains.zip (PKP PLK, every operator, the next 30 days only, so nothing seasonal). Leave out `shapes.txt` and the vehicle files. Routes ending in `_BUS` are replacement buses                                                  |
 | Slovakia, `sk`        | https://data.slovensko.sk/download?id=65f12583-ddfc-4363-a82f-371cf62dd4ec (ŽSR, every operator, the whole timetable year). Linked from https://zsr.sk/sluzby-verejnosti/pre-cestujucich/fgtfs-info. The old address on zsr.sk, `gtfs.zip`, gives a web page |
-| Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                |
-| Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                |
-| Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                         |
+| Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
+| Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
+| Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                                                                          |
 
 ## Status
 
-| Country   | Routes                                                          |                                                          |
-| --------- | --------------------------------------------------------------- | -------------------------------------------------------- |
-| Estonia   | 16 with Lugaži - Valga, 2 of them hidden                        | Done, all approved                                       |
-| Latvia    | 25 with the 2 from Lithuania, 1 hidden                          | Done, all approved                                       |
-| Lithuania | 31 with the 2 made with Latvia                                  | Done, all approved. Trakiszki - Mockava is in `PL.json`  |
-| Poland    | 709, 11 in `DE.json`, 3 in `CZ.json`, 2 in `SK.json`, 24 hidden | 15 of 16 voivodeships done and approved, see `POLAND.md` |
+| Country   | Routes                                                          |                                                                             |
+| --------- | --------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Estonia   | 16 with Lugaži - Valga, 2 of them hidden                        | Done, all approved                                                          |
+| Latvia    | 25 with the 2 from Lithuania, 1 hidden                          | Done. 1 to approve                                                          |
+| Lithuania | 31 with the 2 made with Latvia                                  | Done, all approved. Trakiszki - Mockava is in `PL.json`                     |
+| Poland    | 821, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 33 hidden | All 16 voivodeships made. What waits for approval is below. See `POLAND.md` |
 
 ## Next steps
 
-1. **AI:** Poland, one voivodeship at a time. The next one is in `POLAND.md`.
+1. **Admin:** approve the rest of Śląskie. Also these again, with one end moved by 5 m to meet the line opposite: Olsztyn Główny - Szczytno, Warszawa Gołąbki - Warszawa Ulrychów [junction], Międzyrzecz - Zbąszynek, Żary - Jankowa Żagańska and Zemitāni - Jāņavārti.
 2. **AI:** Slovakia, in one session: `SLOVAKIA.md`. Then outwards from the finished countries, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 3. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).

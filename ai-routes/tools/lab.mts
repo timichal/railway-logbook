@@ -14,6 +14,7 @@ const { AI_ENTRY } = await import(R + "lib/aiEntry.ts");
 const NO_TRACK = "track missing in OSM";
 const { exportRoutes, loadRoutes, mirrorTrackNotes } = await import("./sync.mts");
 const { aiNote, checkNotes } = await import("./notes.mjs");
+const { draw, showBest, showMeetings, showSwitches, showTracks } = await import("./tracks.mts");
 type P = [number, number];
 const [cmd, ...a] = process.argv.slice(2);
 const q = async (s: string, p: unknown[] = []) => (await pool.query(s, p)).rows as any[];
@@ -743,6 +744,16 @@ else if (cmd === "leads") {
         where abs((a.az-b.az+540)::numeric%360-180)>120 group by a.n having min(st_distance(a.p,b.p))>0.5 and bool_or(${mine}) order by 1`,
     ),
   );
+  console.log(
+    "Two ends face each other within 60 m and nothing continues from either: join them on one track, unless they belong on different platforms:",
+  );
+  table(
+    await q(
+      `with u as (select a.* from ck_end a where not exists (select 1 from ck_end b where b.id<>a.id and st_dwithin(a.p,b.p,2) and cos(radians(a.az-b.az))<-0.3))
+        select a.n place,round(st_distance(a.p,b.p)::numeric,1) m,a.id,a.r a,b.id id2,b.r b from u a join u b on a.id<b.id and a.n=b.n and st_dwithin(a.p,b.p,60)
+        where cos(radians(a.az-b.az))<-0.7 and ${mine} order by 2`,
+    ),
+  );
   console.log("Cross within 2 km of an end (a preference: a flyover or a triangle is fine):");
   table(
     await q(
@@ -767,7 +778,12 @@ else if (cmd === "leads") {
       select id,a,id2,b,round(st_length(s))::int shared_m,(select round(st_x(w)::numeric,4)||','||round(st_y(w)::numeric,4) from st_transform(st_pointonsurface(s),4326) w) at from z group by id,a,id2,b,s having min(side)*max(side)<0 order by a`,
     ),
   );
-} else if (cmd === "rechecks") {
+} else if (cmd === "tracks") await showTracks(pool, a[0], Number(a[1] ?? 60));
+else if (cmd === "switches") await showSwitches(pool, pt(a[0]), Number(a[1] ?? 400));
+else if (cmd === "meet") await showMeetings(pool, a);
+else if (cmd === "best") await showBest(pool, a);
+else if (cmd === "draw") await draw(pool, a[0], a.slice(1));
+else if (cmd === "rechecks") {
   // The "Recheck:" lines of the AI notes by month. [until], such as 2027-03, leaves out later ones
   const months =
     "January February March April May June July August September October November December".split(
@@ -795,6 +811,6 @@ else if (cmd === "leads") {
   }
 } else
   console.log(
-    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | check [--all] | rechecks [until YYYY-MM] | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
+    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | check [--all] | tracks <place> [m] | switches lon,lat [m] | meet "A;B;C" … | best "<place>;id;id" … | draw out.png "<place>;<half width km>[;id,id…]" … | rechecks [until YYYY-MM] | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
   );
 await pool.end();

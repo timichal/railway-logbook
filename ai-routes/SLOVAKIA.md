@@ -1,6 +1,6 @@
 # Slovakia, in one session
 
-Read with `README.md` and `BRIEF.md`. Looked into on 24 December 2026, before any route was made, apart from the two that came with Poland. EGTRE's three pages on Slovakia are in `data/egtre/pages/`, last edited on 21 December 2026.
+Read with `README.md` and `BRIEF.md`. Looked into on 24 December 2026, before any route was made, apart from the three that came with Poland. EGTRE's three pages on Slovakia are in `data/egtre/pages/`, last edited on 21 December 2026.
 
 The whole country at once, not by region. It has about 8,600 km of track on the map, over twice as much as Dolnośląskie, the largest voivodeship by routes. Leftover track comes last and is the bulk of it, so `lab export` once the timetabled routes are in, and let the admin commit there.
 
@@ -20,14 +20,15 @@ The whole country at once, not by region. It has about 8,600 km of track on the 
 
 ## Open ends
 
-Two routes in `SK.json` came with Małopolskie and Podkarpackie, both approved. The next line starts at the same point.
+Three routes in `SK.json` came with Małopolskie, Podkarpackie and Śląskie. The last one waits for approval. The next line starts at the same point.
 
-| End          | Point             | The line that ends there |
-| ------------ | ----------------- | ------------------------ |
-| Medzilaborce | 21.90542,49.26135 | from Łupków, hidden      |
-| Plaveč       | 20.89331,49.34569 | from Muszyna             |
+| End               | Point             | The line that ends there |
+| ----------------- | ----------------- | ------------------------ |
+| Medzilaborce      | 21.90542,49.26135 | from Łupków, hidden      |
+| Plaveč            | 20.89331,49.34569 | from Muszyna             |
+| Skalité-Serafínov | 18.96407,49.50155 | from Zwardoń, to approve |
 
-Skalité - Zwardoń is on the border of Śląskie: see what was made there. The crossings to Czechia, Austria and Hungary are all still to be made, whole, as in `BRIEF.md` section 2. Add their far ends here for those countries.
+The crossings to Czechia, Austria and Hungary are all still to be made, whole, as in `BRIEF.md` section 2. Add their far ends here for those countries.
 
 ## To settle on the way
 
