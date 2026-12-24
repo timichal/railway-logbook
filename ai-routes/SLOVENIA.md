@@ -36,14 +36,14 @@ Where the routes end on the other side of the border. The next line of that coun
 | Villa Opicina    | 13.79119,45.69446 | from Sežana                         |
 | Gorizia Centrale | 13.60682,45.93302 | from Šempeter pri Gorici [junction] |
 
-Sutla - Harmica is still to be made, with Croatia: the line leaves at Sutla, where Dobova - Savski Marof is split for it.
+Harmica - Sutla was made with Croatia: the line leaves at Sutla, where Dobova - Savski Marof is split for it.
 
-Rosalnice - Kamanje has only a note: no passenger trains since 5 April 2021.
+Rosalnice - Bubnjarci has only a note: no passenger trains since 5 April 2021.
 
 ## To look at again
 
 The routes carry their own dates: `lab rechecks`. These are for track that has only a note:
 
-- **July 2027:** do trains run again Rosalnice - Kamanje, once the works on the Croatian side end on 30 June?
+- **July 2027:** do trains run again Rosalnice - Bubnjarci, once the works on the Croatian side end on 30 June?
 - **August 2027:** does an excursion train run to Gornja Radgona for the AGRA fair? The last one found ran on 24 August 2024.
 - **October 2027:** the new line Divača - Koper, whose trials are planned from 1 October 2027. When passenger trains move to it, the old line needs a look too.
