@@ -18,6 +18,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `CROATIA.md`                        | Its timetable, where lines are split, open ends, what to look at again          |
 | `BOSNIA.md`                         | Its timetable, where lines are split, open ends, what to look at again          |
 | `SOUTH_BALKANS.md`                  | Montenegro, Kosovo, North Macedonia, Albania: the same                          |
+| `GREECE.md`                         | Its timetable, where lines are split, what to look at again                     |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -104,6 +105,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Kosovo, `xk`          | No feed: typed in from Trainkos's site                                                                                                                                                                                                                       |
 | N. Macedonia, `mk`    | No feed: typed in from the sites of ŽRSM                                                                                                                                                                                                                     |
 | Albania, `al`         | No trains, so an empty timetable                                                                                                                                                                                                                             |
+| Greece, `gr`          | No feed: typed in from Hellenic Train's tables. See `GREECE.md`                                                                                                                                                                                              |
 | Hungary, `hu`         | https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip (MÁV, GYSEV within Hungary and HÉV). Needs the admin's personal key, at most 10 downloads an hour. Not to be republished or passed on                                                   |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
@@ -128,6 +130,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Kosovo       | 2                                                                              | Done, all approved                                      |
 | N. Macedonia | 5                                                                              | Done, all approved                                      |
 | Albania      | None until trains run again                                                    | Done, notes only                                        |
+| Greece       | 22, 1 of them inactive, 1 with incomplete track                                | Done, all approved. See `GREECE.md`                     |
 
 ## Next steps
 

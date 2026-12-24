@@ -184,9 +184,10 @@ describe("romanizeGreek", () => {
     assert.equal(romanizeGreek("Ευαγγελισμός"), "Evangelismos");
   });
 
-  test("μπ is b at either end of a word and mb inside; γγ ng, γκ gk, γξ nx", () => {
+  test("μπ is b at either end of a word and mp inside; γγ ng, γκ gk, γξ nx", () => {
     assert.equal(romanizeGreek("Μπράλος"), "Bralos");
-    assert.equal(romanizeGreek("Κομποτάδες"), "Kombotades");
+    assert.equal(romanizeGreek("Κομποτάδες"), "Kompotades");
+    assert.equal(romanizeGreek("Ολυμπία"), "Olympia");
     assert.equal(romanizeGreek("Άγκυρα"), "Agkyra");
     assert.equal(romanizeGreek("Σφίγξ"), "Sfinx");
   });

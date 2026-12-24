@@ -414,10 +414,10 @@ const ELOT_743: System = {
       return [vowel + (voiced ? "v" : "f"), 2];
     },
     (chars, i) => (chars[i] === "ο" && chars[i + 1] === "υ" ? ["ou", 2] : undefined),
-    // μπ is b at either end of a word, mb inside one: Μπράλος Bralos, Κομποτάδες Kombotades.
+    // μπ is b at either end of a word, mp inside one: Μπράλος Bralos, Ολυμπία Olympia.
     (chars, i) => {
       if (chars[i] !== "μ" || chars[i + 1] !== "π") return undefined;
-      return [startsWord(chars, i) || !isLetter(chars[i + 2]) ? "b" : "mb", 2];
+      return [startsWord(chars, i) || !isLetter(chars[i + 2]) ? "b" : "mp", 2];
     },
     (chars, i) => {
       const pair = GREEK_NASAL_PAIRS[chars[i] + (chars[i + 1] ?? "")];
