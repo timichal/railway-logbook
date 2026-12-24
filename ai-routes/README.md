@@ -13,6 +13,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `DECIDING_USAGE.md`                 | How to find out what really runs, and which timetable searches may be used      |
 | `POLAND.md`                         | Its voivodeships, what to look at again                                         |
 | `SLOVAKIA.md`                       | Its timetable, open ends at the borders, what to look at again                  |
+| `AUSTRIA.md`                        | Its three parts, its timetable, open ends, what to look at again                |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -106,10 +107,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Lithuania | 31 with the 2 made with Latvia                                                 | Done, all approved. Trakiszki - Mockava is in `PL.json` |
 | Poland    | 823, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 17 with incomplete track | Done, all approved. See `POLAND.md`                     |
 | Slovakia  | 146, 4 in `CZ.json`, 2 in `AT.json`, 1 in `HU.json`                            | Done, all approved. See `SLOVAKIA.md`                   |
+| Austria   | East: 135, 1 in `CZ.json`, 2 in `HU.json`, 3 with incomplete track             | East done, all approved. See `AUSTRIA.md`               |
 
 ## Next steps
 
-1. **AI:** Austria, in three parts, the east first (decided on 24 December 2026). See `AUSTRIA.md`: the timetable and the borders for the east are ready.
+1. **AI:** Austria, in three parts (decided on 24 December 2026). The east is done, and the south is next: its timetable is in place, and what is known so far is in `AUSTRIA.md`.
 2. **AI:** Hungary, in two parts (decided on 24 December 2026). First the west, the counties of Transdanubia, then the east with Budapest and all of Pest county, which can be cut again at the Tisza if it gets too long. The HÉV suburban lines get routes. It waits for MÁV's timetable: the admin asked for access on 24 December 2026, and the key comes by email. The admin downloads the file to `data/gtfs/gtfsMavMenetrend.zip`. The key stays out of the repo and the chat.
 3. **AI:** the countries after them, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 4. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
