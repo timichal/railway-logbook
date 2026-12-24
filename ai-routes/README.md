@@ -17,6 +17,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `SLOVENIA.md`                       | Its timetable, open ends at the borders, what to look at again                  |
 | `CROATIA.md`                        | Its timetable, where lines are split, open ends, what to look at again          |
 | `BOSNIA.md`                         | Its timetable, where lines are split, open ends, what to look at again          |
+| `SOUTH_BALKANS.md`                  | Montenegro, Kosovo, North Macedonia, Albania: the same                          |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -99,6 +100,10 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Slovenia, `si`        | https://gitlab.com/api/v4/projects/derp-si%2Fgtfs-generators/packages/generic/IJPP/latest/ijpp_intl_gtfs.zip (the national feed, trains and buses: take the trains with `mergeFeeds.mjs`). See `SLOVENIA.md`                                                 |
 | Croatia, `hr`         | https://www.hzpp.hr/GTFS_files.zip (HŽPP, the whole timetable year, no international trains). To be credited, see `CROATIA.md`                                                                                                                               |
 | Bosnia, `ba`          | No feed: typed in from ŽFBH's table and EGTRE. The times of ŽRS are made up. See `BOSNIA.md`                                                                                                                                                                 |
+| Montenegro, `me`      | No feed: typed in from ŽICG's PDF. See `SOUTH_BALKANS.md`, also for the next three                                                                                                                                                                           |
+| Kosovo, `xk`          | No feed: typed in from Trainkos's site                                                                                                                                                                                                                       |
+| N. Macedonia, `mk`    | No feed: typed in from the sites of ŽRSM                                                                                                                                                                                                                     |
+| Albania, `al`         | No trains, so an empty timetable                                                                                                                                                                                                                             |
 | Hungary, `hu`         | https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip (MÁV, GYSEV within Hungary and HÉV). Needs the admin's personal key, at most 10 downloads an hour. Not to be republished or passed on                                                   |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
@@ -106,19 +111,23 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 
 ## Status
 
-| Country   | Routes                                                                         |                                                         |
-| --------- | ------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| Estonia   | 14 with Lugaži - Valga                                                         | Done, all approved                                      |
-| Latvia    | 25 with the 2 from Lithuania                                                   | Done, all approved                                      |
-| Lithuania | 31 with the 2 made with Latvia                                                 | Done, all approved. Trakiszki - Mockava is in `PL.json` |
-| Poland    | 823, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 17 with incomplete track | Done, all approved. See `POLAND.md`                     |
-| Slovakia  | 146, 4 in `CZ.json`, 2 in `AT.json`, 1 in `HU.json`                            | Done, all approved. See `SLOVAKIA.md`                   |
-| Austria   | East: 135, 1 in `CZ.json`, 2 in `HU.json`, 3 with incomplete track             | East done, all approved. See `AUSTRIA.md`               |
-|           | South: 82, 1 in `IT.json`                                                      | South done, all approved                                |
-|           | West: 84, 6 in `DE.json`, 2 in `CH.json`, 1 in `IT.json`, 1 in `CZ.json`       | West done, all approved                                 |
-| Slovenia  | 50, 2 in `IT.json`, 1 in `HR.json`                                             | Done, all approved. See `SLOVENIA.md`                   |
-| Croatia   | 68, 1 in `HU.json`                                                             | Done, all approved. See `CROATIA.md`                    |
-| Bosnia    | 10                                                                             | Done, all approved. See `BOSNIA.md`                     |
+| Country      | Routes                                                                         |                                                         |
+| ------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| Estonia      | 14 with Lugaži - Valga                                                         | Done, all approved                                      |
+| Latvia       | 25 with the 2 from Lithuania                                                   | Done, all approved                                      |
+| Lithuania    | 31 with the 2 made with Latvia                                                 | Done, all approved. Trakiszki - Mockava is in `PL.json` |
+| Poland       | 823, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 17 with incomplete track | Done, all approved. See `POLAND.md`                     |
+| Slovakia     | 146, 4 in `CZ.json`, 2 in `AT.json`, 1 in `HU.json`                            | Done, all approved. See `SLOVAKIA.md`                   |
+| Austria      | East: 135, 1 in `CZ.json`, 2 in `HU.json`, 3 with incomplete track             | East done, all approved. See `AUSTRIA.md`               |
+|              | South: 82, 1 in `IT.json`                                                      | South done, all approved                                |
+|              | West: 84, 6 in `DE.json`, 2 in `CH.json`, 1 in `IT.json`, 1 in `CZ.json`       | West done, all approved                                 |
+| Slovenia     | 50, 2 in `IT.json`, 1 in `HR.json`                                             | Done, all approved. See `SLOVENIA.md`                   |
+| Croatia      | 68, 1 in `HU.json`                                                             | Done, all approved. See `CROATIA.md`                    |
+| Bosnia       | 10                                                                             | Done, all approved. See `BOSNIA.md`                     |
+| Montenegro   | 4                                                                              | Done, all approved. See `SOUTH_BALKANS.md`              |
+| Kosovo       | 2                                                                              | Done, all approved                                      |
+| N. Macedonia | 5                                                                              | Done, all approved                                      |
+| Albania      | None until trains run again                                                    | Done, notes only                                        |
 
 ## Next steps
 
