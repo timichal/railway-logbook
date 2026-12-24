@@ -33,7 +33,7 @@ Say "as of 2026" for anything likely to change. A route with nothing to add beyo
 
 An excursion route doesn't say "No regular trains", which is plain from its being one. When they ended, or are to come back, is worth saying: "The last regular trains ran in summer 2018". Say when the excursions ran: "TurKol excursion trains ran in 2023 and 2026", never "seen in" or "found in", which is about the search and not the trains.
 
-A note that names an operator ("TurKol excursion trains") goes with a link to its website, in `link` and `link_name`.
+A Special route always has a link, in `link` and `link_name`, unless it is a diversion: the operator's website or, where there is none that is up to date, an article about the trains. So does any note that names an operator ("TurKol excursion trains").
 
 ## AI note
 

@@ -487,8 +487,10 @@ else if (cmd === "fork") {
     if (j.link && !j.link_name) throw new Error("missing link_name");
     if (/\bTurKol\b/.test(j.note ?? "") && !j.link)
       throw new Error("the note names TurKol: add link https://turkol.pl/ and link_name TurKol");
-    if (j.usage_type === 2 && !j.link)
-      console.log("WARNING: if the note names an operator, link its website: link and link_name");
+    if (j.usage_type === 2 && !j.usage_tags?.includes("Diversions") && !j.link)
+      throw new Error(
+        "a Special route other than a diversion needs a link and link_name: the operator's site, or an article about the trains",
+      );
     if (j.usage_type === 1 && !j.link)
       console.log("WARNING: a museum railway links to its operator's site: add link and link_name");
     const w = checkNotes(j.note, j.ai_note);
