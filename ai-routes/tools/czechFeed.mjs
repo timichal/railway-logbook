@@ -1,0 +1,127 @@
+// node ai-routes/tools/czechFeed.mjs <out folder> <cz-czptt-gtfs.zip>
+//
+// The Czech trains for `lab init`, from Oběhy's GTFS of the national timetable. It cuts a train
+// into trips where its line's name changes (S5 to S50 at Kladno) and where a bus takes over.
+// `lab` counts trains over a stretch, so the trips of one train that follow each other by rail are
+// joined again, under the first one's route. Buses, shapes and transfers are left out.
+//
+// `lab init` finds the track between two stations from one point at each. Where a station's lines
+// aren't joined near that point, it goes the long way round (listed as "suspicious"): BRANCHES
+// then gives the trains of one line a point on their own track.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+
+// The station, a point on the branch's track, and the stops next to it that tell its trains
+const BRANCHES = [
+  {
+    station: "Hulín",
+    lon: "17.4778",
+    lat: "49.3152",
+    next: ["Třebětice", "Holešov", "Bystřice pod Hostýnem"],
+  },
+  {
+    station: "Valašské Meziříčí",
+    lon: "17.9611",
+    lat: "49.4745",
+    next: ["Branky na Moravě", "Podhradní Lhota"],
+  },
+];
+
+const [out, zip] = process.argv.slice(2);
+if (!zip) throw new Error("czechFeed.mjs <out folder> <cz-czptt-gtfs.zip>");
+fs.mkdirSync(out, { recursive: true });
+
+const fields = (line) =>
+  [...line.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)]
+    .slice(0, line.endsWith(",") ? undefined : -1)
+    .map((m) => (m[1].startsWith('"') ? m[1].slice(1, -1).replaceAll('""', '"') : m[1]));
+
+function read(file) {
+  const text = execFileSync("unzip", ["-p", zip, file], { maxBuffer: 2 ** 30 }).toString("utf8");
+  const [head, ...lines] = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const names = fields(head);
+  return lines.filter(Boolean).map((line) => {
+    const values = fields(line);
+    if (values.length !== names.length) throw new Error(`${file}: ${line}`);
+    return Object.fromEntries(names.map((name, i) => [name, values[i]]));
+  });
+}
+
+function write(file, rows) {
+  const head = Object.keys(rows[0]);
+  const line = (r) => head.map((k) => `"${r[k].replaceAll('"', '""')}"`).join();
+  fs.writeFileSync(`${out}/${file}`, `${[head.join(), ...rows.map(line)].join("\n")}\n`);
+  console.log(`${file}: ${rows.length}`);
+}
+
+const routes = new Map(read("routes.txt").map((r) => [r.route_id, r]));
+const isRail = (trip) => /^(2|1\d\d)$/.test(routes.get(trip.route_id).route_type);
+const times = Map.groupBy(read("stop_times.txt"), (s) => s.trip_id);
+for (const list of times.values()) list.sort((a, b) => a.stop_sequence - b.stop_sequence);
+const stops = new Map(read("stops.txt").map((s) => [s.stop_id, s]));
+const stationOf = (time) => stops.get(time.stop_id).parent_station || time.stop_id;
+
+const trips = [];
+const stopTimes = [];
+let joined = 0;
+let buses = 0;
+// The parts of a train have its id with :1, :2 … after it
+const trains = Map.groupBy(read("trips.txt"), (t) => t.trip_id.replace(/:\d+$/, ""));
+for (const parts of trains.values()) {
+  parts.sort((a, b) => a.trip_id.split(":").at(-1) - b.trip_id.split(":").at(-1));
+  let last = null;
+  for (const part of parts) {
+    if (!isRail(part)) {
+      buses++;
+      last = null;
+      continue;
+    }
+    const own = times.get(part.trip_id);
+    if (last && last.service === part.service_id && last.station === stationOf(own[0])) {
+      // The stop where the parts meet is in both
+      for (const s of own.slice(1))
+        stopTimes.push({ ...s, trip_id: last.id, stop_sequence: String(++last.n) });
+      last.station = stationOf(own.at(-1));
+      joined++;
+      continue;
+    }
+    trips.push({ ...part, shape_id: "" });
+    last = { id: part.trip_id, service: part.service_id, station: stationOf(own.at(-1)), n: 0 };
+    for (const s of own) stopTimes.push({ ...s, stop_sequence: String(++last.n) });
+  }
+}
+console.log(`${trips.length} trains, ${joined} parts joined, ${buses} bus parts left out`);
+
+let moved = 0;
+const nameOf = (time) => time && stops.get(stationOf(time)).stop_name;
+for (const list of Map.groupBy(stopTimes, (s) => s.trip_id).values())
+  for (const [i, time] of list.entries()) {
+    const branch = BRANCHES.find((b) => b.station === nameOf(time));
+    if (!branch?.next.some((n) => n === nameOf(list[i - 1]) || n === nameOf(list[i + 1]))) continue;
+    const station = stops.get(stationOf(time));
+    const id = `${station.stop_id}:branch`;
+    stops.set(id, { ...station, stop_id: id, stop_lon: branch.lon, stop_lat: branch.lat });
+    time.stop_id = id;
+    moved++;
+  }
+console.log(`${moved} calls moved to a branch's own track`);
+
+const services = new Set(trips.map((t) => t.service_id));
+const usedRoutes = new Set(trips.map((t) => t.route_id));
+const usedStops = new Set(stopTimes.flatMap((s) => [s.stop_id, stationOf(s)]));
+write("trips.txt", trips);
+write("stop_times.txt", stopTimes);
+write(
+  "routes.txt",
+  [...routes.values()].filter((r) => usedRoutes.has(r.route_id)),
+);
+write(
+  "stops.txt",
+  [...stops.values()].filter((s) => usedStops.has(s.stop_id)),
+);
+for (const file of ["calendar.txt", "calendar_dates.txt"])
+  write(
+    file,
+    read(file).filter((r) => services.has(r.service_id)),
+  );
+for (const file of ["agency.txt", "feed_info.txt", "attributions.txt"]) write(file, read(file));

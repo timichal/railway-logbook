@@ -20,6 +20,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `SOUTH_BALKANS.md`                  | Montenegro, Kosovo, North Macedonia, Albania: the same                          |
 | `GREECE.md`                         | Its timetable, where lines are split, what to look at again                     |
 | `SERBIA.md`                         | Its timetable, where lines are split, open ends, what to look at again          |
+| `CZECHIA.md`                        | Its kraje, its timetable, and for each kraj where lines are split and open ends |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -89,7 +90,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 - `lab best "<place>;id;id"`: tries two routes on every track there, those with the fewest crossings first.
 - `lab draw out.png "<place>;<half width km>;id,id"`: a picture of the tracks with those routes in colour, a panel for each place given. Give the file's full path, outside the repo.
 
-`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `mergeFeeds.mjs` makes one timetable of trains out of several zips.
+`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's.
 
 | Timetable             | Where from                                                                                                                                                                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -108,6 +109,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Albania, `al`         | No trains, so an empty timetable                                                                                                                                                                                                                             |
 | Greece, `gr`          | No feed: typed in from Hellenic Train's tables. See `GREECE.md`                                                                                                                                                                                              |
 | Serbia, `rs`          | No feed: made from the PDFs of Srbijavoz, with BG Voz from vozovi.rs. See `SERBIA.md`                                                                                                                                                                           |
+| Czechia, `cz`         | https://motis.obehy.cz/get-feeds/cz-czptt-gtfs.zip (Oběhy, from the national timetable, the whole year, CC0), then `czechFeed.mjs`. See `CZECHIA.md`                                                                                                         |
 | Hungary, `hu`         | https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip (MÁV, GYSEV within Hungary and HÉV). Needs the admin's personal key, at most 10 downloads an hour. Not to be republished or passed on                                                   |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
@@ -134,13 +136,15 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Albania      | None until trains run again                                                    | Done, notes only                                        |
 | Greece       | 22, 1 of them inactive, 1 with incomplete track                                | Done, all approved. See `GREECE.md`                     |
 | Serbia       | 47, 1 in `HU.json`, 1 of them inactive                                         | Done, all approved. See `SERBIA.md`                     |
+| Czechia      | Zlínský kraj: 27                                                               | Zlínský done, all approved. See `CZECHIA.md`            |
 
 ## Next steps
 
 1. **AI:** Hungary, once its timetable is here, in two parts (decided on 24 December 2026). First the west, the counties of Transdanubia, then the east with Budapest and all of Pest county, which can be cut again at the Tisza if it gets too long. The HÉV suburban lines get routes. It waits for MÁV's timetable: the admin asked for access on 24 December 2026, and the key comes by email. The admin downloads the file to `data/gtfs/gtfsMavMenetrend.zip`. The key stays out of the repo and the chat.
-2. **AI:** the countries after them, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
-3. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
-4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
+2. **AI:** Czechia, kraj by kraj, while Hungary waits (decided on 25 December 2026). Zlínský is done, Moravskoslezský comes next (decided on 25 December 2026). See `CZECHIA.md`.
+3. **AI:** the countries after them, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+4. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
+5. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
    3. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.
