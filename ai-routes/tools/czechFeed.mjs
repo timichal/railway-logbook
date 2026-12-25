@@ -104,6 +104,12 @@ const BRANCHES = [
   },
   { station: "Libuň", lon: "15.3035348", lat: "50.4898356", next: ["Kněžnice"] },
   { station: "Turnov", lon: "15.1385285", lat: "50.5866899", next: ["Turnov město"] },
+  {
+    station: "Česká Lípa hlavní nádraží",
+    lon: "14.5327552",
+    lat: "50.6769247",
+    next: ["Zahrádky u České Lípy"],
+  },
 ];
 
 const [out, zip] = process.argv.slice(2);

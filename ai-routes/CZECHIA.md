@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Czechia are in `data/egtre/pages/`.
 
-Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský, Kraj Vysočina, Pardubický and Královéhradecký came next, and then it goes on westwards. Whether Praha and Středočeský go together is still to be decided.
+Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský, Kraj Vysočina, Pardubický, Královéhradecký and Liberecký came next, and then it goes on westwards. Whether Praha and Středočeský go together is still to be decided.
 
 | Kraj            | Prepare it with                            | State                                             |
 | --------------- | ------------------------------------------ | ------------------------------------------------- |
@@ -13,12 +13,13 @@ Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký
 | Vysočina        | `lab init CZ ai-routes/data/gtfs/cz CZ-63` | Done, 21 routes, all approved                     |
 | Pardubický      | `lab init CZ ai-routes/data/gtfs/cz CZ-53` | Done, 30 routes, all approved                     |
 | Královéhradecký | `lab init CZ ai-routes/data/gtfs/cz CZ-52` | Done, 42 routes, all approved                     |
+| Liberecký       | `lab init CZ ai-routes/data/gtfs/cz CZ-51` | Done, 32 routes, all approved                     |
 
 A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
 ## Usage type
 
-**Tourist trains in the national timetable on a public line are Regular**, with the tag for how often, even where no other trains run (Svobodné Heřmanice - Kylešovice [junction], Malá Morávka - Bruntál; decided on 25 December 2026). It is a special case of Czechia. It holds for Dolní Bousov - Kopidlno too, though AŽD owns that line (decided on 25 December 2026). Excursion trains over works and mining lines stay Special. So does Tovačov - Kojetín (decided on 25 December 2026): its summer trains used to be in the national timetable, but are now run independently, and the timetable of the line is empty but for 13 December 2026.
+**Tourist trains in the national timetable on a public line are Regular**, with the tag for how often, even where no other trains run (Svobodné Heřmanice - Kylešovice [junction], Malá Morávka - Bruntál; decided on 25 December 2026). It is a special case of Czechia. It holds for Dolní Bousov - Kopidlno too, though AŽD owns that line, and for Česká Kamenice - Kamenický Šenov, though KŽC does (both decided on 25 December 2026). Excursion trains over works and mining lines stay Special. So does Tovačov - Kojetín (decided on 25 December 2026): its summer trains used to be in the national timetable, but are now run independently, and the timetable of the line is empty but for 13 December 2026.
 
 **Žacléř - Královec is Heritage & tourist** (decided on 25 December 2026): a privately owned line with a club's tourist trains alone, outside the national timetable.
 
@@ -311,3 +312,48 @@ Lines mostly in another kraj are left to it: Velký Osek - Chlumec nad Cidlinou 
 
 - **May 2027:** the running days of the railway at Žacléř and of the excursions Hněvčeves - Smiřice.
 - **2029 to 2032:** the rebuilding of Náchod - Meziměstí.
+
+## Liberecký kraj
+
+EGTRE, the timetable, the atlas (maps 92 and 94), museum track in OSM, the calendar of Zubačka and the web were gone through on 25 December 2026.
+
+### Where lines are split
+
+- **Žizníkov**, the triangle south-east of Česká Lípa, has a junction at each corner: [west junction], [north junction] and [south junction]. The tracks run side by side for 3.3 km to Česká Lípa, 1 km towards Liberec and 2 km to Srní u České Lípy, and one route covers them on each (decided on 25 December 2026). Only the north one lies on a switch. Elsewhere the ends lie straight across from each other. The curve has a train on summer weekends.
+- **Česká Lípa hlavní nádraží** is the end of the other lines there. **Srní u České Lípy** is no end, as no line branches there.
+- **Liberec** is the end of all its lines. Those from Hrádek nad Nisou and Raspenava have their own tracks for 2.8 km. **Liberec [junction]** is the switch where the siding to Babylon leaves the line to Česká Lípa. The siding is a Special route, up to the end of the track (decided on 25 December 2026).
+- **Crossings that can't be avoided:** the line from Turnov passes over the one from Česká Lípa, and the siding to Babylon crosses the line to Jablonec nad Nisou.
+- **Raspenava, Frýdlant v Čechách, Smržovka, Tanvald, Turnov, Železný Brod** and **Ústí u Staré Paky** are ends because lines branch there. Fast trains don't stop at Ústí u Staré Paky.
+- **Nové Město pod Smrkem** and **Jablonec nad Jizerou** are ends because daily trains end there, and only weekend trains go on.
+- **Hrádek nad Nisou** and **Harrachov** are where the approved lines from Germany and Poland end.
+- **Own tracks beside another line, so no split where they part:** Železný Brod - Tanvald (2.5 km), Stará Paka - Martinice v Krkonoších (2.4 km).
+- **Jablonec nad Nisou, Nový Bor, Svor, Jilemnice, Kořenov and Desná** are no ends, as no line branches there.
+
+### Open ends
+
+Lines mostly in another kraj are left to it: Česká Lípa - Lovosice, Jedlová - Rybniště and Česká Kamenice - Jedlová to Ústecký, Bakov nad Jizerou - Turnov to Středočeský. `lab todo` still lists 11 links and four pieces of track, all of them on these. Žizníkov [south junction] - Bakov nad Jizerou was made here, as more than half of it lies in this kraj.
+
+| End                       | Point                 | The line that ends there                 |
+| ------------------------- | --------------------- | ---------------------------------------- |
+| Benešov nad Ploučnicí     | 14.3053782,50.7383819 | from Česká Lípa                          |
+| Česká Lípa hlavní nádraží | 14.5327552,50.6769247 | none yet: the track of the Lovosice line |
+| Jedlová                   | 14.5704053,50.8427674 | from Česká Lípa                          |
+| Jedlová                   | 14.5702881,50.8427703 | none yet: the track from Česká Kamenice  |
+| Česká Kamenice            | 14.4139201,50.7957369 | from Kamenický Šenov                     |
+| Bakov nad Jizerou         | 14.9227536,50.4721866 | from Žizníkov [south junction]           |
+| Turnov                    | 15.1388783,50.5871025 | from Liberec and Železný Brod            |
+
+The note on the yard at Česká Lípa reaches 800 m, so it hides the first of the Lovosice line from `lab todo`.
+
+### No routes for
+
+- **Černousy - Zawidów**: a test train on 8 February 2024, and no trains since. The region wants to extend trains there.
+- **The third side of the triangle at Liberec-Rochlice**, between the lines to Česká Lípa and Jablonec nad Nisou.
+- **Sidings** at Noviny pod Ralskem (DIAMO) and to the old station of Mimoň, each with a note.
+- **Museum track:** the mine railway at Kořenov (about 0.25 km), the narrow gauge in the old depot at Turnov, and the remains of the 750 mm railway Frýdlant - Heřmanice at Frýdlant and Dětřichov, each with a note.
+
+### To look at again
+
+- **May 2027:** the steam trains Martinice v Krkonoších - Rokytnice nad Jizerou. The timetable has nine days in 2027.
+- **October 2027:** did trains run to Babylon in Liberec?
+- **December 2027:** the train over the curve at Žizníkov, the season of Kamenický Šenov, and trains to Zawidów. EGTRE expects works that straighten Česká Lípa - Mimoň, from 2027 at the earliest.

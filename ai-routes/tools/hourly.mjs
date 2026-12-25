@@ -77,6 +77,9 @@ const on = (date) => {
     if (c.date === k) c.exception_type === "1" ? s.add(c.service_id) : s.delete(c.service_id);
   return s;
 };
+// Any other form of date would leave out the weekly calendar, and count too few trains
+for (const date of dates)
+  if (!/^\d{4}-\d\d-\d\d$/.test(date)) throw new Error(`expected YYYY-MM-DD, got ${date}`);
 const services = dates.map(on);
 // A row of zeros has to mean no trains, never a date or a name the timetable doesn't have
 for (const [i, date] of dates.entries())
