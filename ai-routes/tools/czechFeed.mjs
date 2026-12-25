@@ -123,6 +123,88 @@ const BRANCHES = [
     next: ["Ústí nad Labem-Střekov"],
   },
   { station: "Děčín hlavní nádraží", lon: "14.2016440", lat: "50.7734190", next: ["Děčín východ"] },
+  {
+    station: "Mariánské Lázně",
+    lon: "12.6945540",
+    lat: "49.9569867",
+    next: ["Mariánské Lázně město"],
+  },
+  { station: "Bečov nad Teplou", lon: "12.8310384", lat: "50.0829525", next: ["Otročín"] },
+  { station: "Aš", lon: "12.2000152", lat: "50.2094092", next: ["Aš město"] },
+  {
+    station: "Lužná u Rakovníka",
+    lon: "13.7703051",
+    lat: "50.1448367",
+    next: ["Rakovník zastávka", "Rakovník"],
+  },
+  {
+    station: "Čerčany",
+    lon: "14.7017725",
+    lat: "49.8503774",
+    next: ["Lštění"],
+  },
+  {
+    station: "Čerčany",
+    lon: "14.7014458",
+    lat: "49.8504221",
+    next: ["Poříčí nad Sázavou", "Týnec nad Sázavou"],
+  },
+  { station: "Praha-Bubny", lon: "14.4400314", lat: "50.1002697", next: ["Praha-Podbaba"] },
+  {
+    station: "Praha-Bubny",
+    lon: "14.4398301",
+    lat: "50.1002488",
+    next: ["Praha-Výstaviště", "Praha-Dejvice", "Praha Masarykovo nádraží", "Praha hlavní nádraží"],
+  },
+  {
+    station: "Kralupy nad Vltavou",
+    lon: "14.3133144",
+    lat: "50.2383696",
+    next: ["Kralupy nad Vltavou-Minice", "Kralupy nad Vltavou předměstí"],
+  },
+  {
+    station: "Kolín",
+    lon: "15.2145327",
+    lat: "50.0254498",
+    next: [
+      "Kolín-Zálabí",
+      "Velký Osek",
+      "Poděbrady",
+      "Hlízov",
+      "Kutná Hora hlavní nádraží",
+      "Havlíčkův Brod",
+    ],
+  },
+  {
+    station: "Kamenný Přívoz",
+    lon: "14.5169582",
+    lat: "49.8668645",
+    next: ["Krhanice", "Prosečnice"],
+  },
+  {
+    station: "Benešov u Prahy",
+    lon: "14.6827825",
+    lat: "49.7798030",
+    next: ["Myslíč"],
+  },
+  {
+    station: "Beroun",
+    lon: "14.0766632",
+    lat: "49.9573815",
+    next: ["Beroun-Závodí", "Nižbor"],
+  },
+  {
+    station: "Beroun-Závodí",
+    lon: "14.0837043",
+    lat: "49.9670567",
+    next: ["Beroun", "Vráž u Berouna"],
+  },
+  {
+    station: "Praha Masarykovo nádraží",
+    lon: "14.4342012",
+    lat: "50.0881961",
+    next: ["Praha-Bubny"],
+  },
 ];
 
 const [out, zip] = process.argv.slice(2);
