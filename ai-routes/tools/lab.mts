@@ -140,12 +140,10 @@ async function route(j: any) {
     e: any;
   for (let i = 1; i < p.length; i++) {
     // A leg listed in "gaps" has no track on the map, though a detour would give it a path
-    const x =
-      (j.under_repair || j.osm_error) && j.gaps?.includes(i)
-        ? null
-        : await path(i === 1 ? p[0] : e.at, p[i], { back: j.intended_backtracking });
-    // Track broken in OSM: straight across the gap
-    if (!x && (j.under_repair || j.osm_error)) {
+    const gap = j.gaps?.includes(i) === true,
+      x = gap ? null : await path(i === 1 ? p[0] : e.at, p[i], { back: j.intended_backtracking });
+    // Track broken in OSM: straight across the gap. An inactive route gets one only where listed
+    if (!x && (gap || j.under_repair || j.osm_error)) {
       const a = i === 1 ? { at: p[0], off: 0 } : e;
       s ??= a;
       e = { at: p[i], off: 0 };
@@ -466,8 +464,8 @@ else if (cmd === "fork") {
     if (!j.usage_tags.length) throw new Error("no usage tag");
     if (j.gaps) {
       const legs = (j.via?.length ?? 0) + 1;
-      if (!j.under_repair && !j.osm_error)
-        throw new Error("gaps are for a route with under_repair or osm_error");
+      if (!j.under_repair && !j.osm_error && !j.closed)
+        throw new Error("gaps are for a route with under_repair, osm_error or closed");
       if (
         !Array.isArray(j.gaps) ||
         j.gaps.some((g: any) => !Number.isInteger(g) || g < 1 || g > legs)
@@ -505,7 +503,8 @@ else if (cmd === "fork") {
     process.exit(1);
   }
   const km = await show(x.w, x.s, x.e, x.back);
-  if (j.via?.length && !j.under_repair && !j.osm_error) {
+  // A closed route is approved on the line it was entered with
+  if (j.via?.length && !j.under_repair && !j.osm_error && !j.closed) {
     // The app keeps the ends alone, and finds the path between them again
     const y = await route({ ...j, start: x.s.at, end: x.e.at, via: [] });
     const [z] = y

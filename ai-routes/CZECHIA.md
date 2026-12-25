@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Czechia are in `data/egtre/pages/`.
 
-Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský, Kraj Vysočina, Pardubický, Královéhradecký and Liberecký came next, and then it goes on westwards. Whether Praha and Středočeský go together is still to be decided.
+Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský, Kraj Vysočina, Pardubický, Královéhradecký, Liberecký and Ústecký came next, and then it goes on westwards. Whether Praha and Středočeský go together is still to be decided.
 
 | Kraj            | Prepare it with                            | State                                             |
 | --------------- | ------------------------------------------ | ------------------------------------------------- |
@@ -14,6 +14,7 @@ Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký
 | Pardubický      | `lab init CZ ai-routes/data/gtfs/cz CZ-53` | Done, 30 routes, all approved                     |
 | Královéhradecký | `lab init CZ ai-routes/data/gtfs/cz CZ-52` | Done, 42 routes, all approved                     |
 | Liberecký       | `lab init CZ ai-routes/data/gtfs/cz CZ-51` | Done, 32 routes, all approved                     |
+| Ústecký         | `lab init CZ ai-routes/data/gtfs/cz CZ-42` | Done, 86 routes, all approved, 2 of them inactive |
 
 A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
@@ -357,3 +358,57 @@ The note on the yard at Česká Lípa reaches 800 m, so it hides the first of th
 - **May 2027:** the steam trains Martinice v Krkonoších - Rokytnice nad Jizerou. The timetable has nine days in 2027.
 - **October 2027:** did trains run to Babylon in Liberec?
 - **December 2027:** the train over the curve at Žizníkov, the season of Kamenický Šenov, and trains to Zawidów. EGTRE expects works that straighten Česká Lípa - Mimoň, from 2027 at the earliest.
+
+## Ústecký kraj
+
+EGTRE, the timetable, the atlas (map 92), museum track in the local OSM extract (Overpass refused) and the web were gone through on 25 December 2026.
+
+### Where lines are split
+
+- **Triangles and their corners:** Postoloprty has a [north junction] and an [east junction], and Louny město a [junction] where the lines to Postoloprty and Rakovník part. The curve between the two junctions at Postoloprty has one train a day, on weekdays.
+- **Most** splits all four lines there (decided on 25 December 2026). Those to Louka u Litvínova and Obrnice have tracks of their own beside the main line, for 2.5 and 1.3 km, so they need no [junction] where they leave it. **Obrnice [junction]** is where the lines to Čížkovice, Louny and Postoloprty part.
+- **Trmice [junction]**: the lines from Řetenice and Úpořiny meet there, west of Ústí nad Labem západ.
+- **Straškov [junction]**: the lines to Roudnice nad Labem and Vraňany share 1.2 km east of the station.
+- **Jirkov zastávka [junction]** is where the branch to Jirkov leaves.
+- **Osek město, Mikulášovice dolní nádraží** and **Panský** are ends because the trains beyond run on other days. **Krupka město, Chotiměř** and **Poláky** are where trains end.
+- **Kadaň předměstí - Poláky** is inactive. 1.3 km of it, with the bridge over the Ohře, are missing on the map since OSM tagged them as disused on 19 December 2026. The route follows that disused track.
+- **Kadaň-Prunéřov**: the line from Chomutov goes on to Karlovy Vary from its own point. The one to Kadaň předměstí starts on the next track.
+- **Teplice v Čechách, Litvínov město, Litvínov-Záluží, Žatec západ, Kadaň** and **Hněvice** are no ends, as no line branches there with passenger trains.
+- **Crossings that can't be avoided:** the lines at Úpořiny, the flyover at Ústí nad Labem hlavní nádraží, the Lovosice line at Česká Lípa, and the port line to Děčín-Loubí, which passes twice under the line to Děčín-Prostřední Žleb. The lines from Louka u Litvínova and from Lovosice change sides over a few metres of shared track.
+- **Moldava v Krušných horách**: trains reverse at Dubí, and those from Děčín to Krupka město at Děčín, both intended.
+
+### Open ends
+
+Lines mostly in another kraj are left to it: Kadaň-Prunéřov - Karlovy Vary to Karlovarský, those from Blatno u Jesenice to Plzeň, Rakovník and Bečov nad Teplou to the krajs beyond, Vraňany - Kralupy nad Vltavou and Straškov - Zlonice to Středočeský. `lab todo` lists these, and Kadaň předměstí - Želina, as the timetable still has its trains and the track is missing on the map.
+
+| End               | Point                 | The line that ends there                   |
+| ----------------- | --------------------- | ------------------------------------------ |
+| Vraňany           | 14.3715388,50.3351027 | from Roudnice nad Labem                    |
+| Mělník            | 14.4924300,50.3530197 | from Ústí nad Labem-Střekov                |
+| Zlonice           | 14.0783143,50.2849463 | from Louny                                 |
+| Rakovník          | 13.7361474,50.0991154 | from Louny město, on the northern platform |
+| Lužná u Rakovníka | 13.7703126,50.1449194 | from Krupá                                 |
+| Blatno u Jesenice | 13.3899118,50.1000342 | from Kaštice                               |
+| Kadaň-Prunéřov    | 13.2587662,50.4116675 | from Chomutov                              |
+
+The line Krupá - Kolešovice leaves Žatec - Lužná u Rakovníka at Krupá (13.7229395,50.1697066), which is split there. It lies wholly in Středočeský kraj and is left to it, starting on the next track. Its excursion trains run from Rakovník, four each way on 14 days from 1 January to 20 November 2027.
+
+The line Straškov - Zlonice leaves Straškov to the west. It has one train each way on 76 days, from 6 March to 31 October 2027.
+
+### No routes for
+
+- **Krupka město - Jeníkov-Oldřichov**: out of use. In 2026 the ministry's commission refused its repair as too costly, and the costs are being worked out again.
+- **Chotiměř - Radejčín**: broken by a landslide in June 2013. The works were put off until after 2032.
+- **Zubrnice-Týniště - Lovečkovice**: the museum has rebuilt 1.7 km. Occasional trains are to run once the paperwork is done.
+- **Curves and avoiding lines without booked trains:** Ústí nad Labem jih - západ, the flyover to Hrbovice, Obrnice - Želenice nad Bílinou, Třebušice - Most-Kopisty, Žatec západ - Chomutov, Kadaň-Prunéřov - Žatec, Louny město, Velké Žernoseky - Žalhostice, and the loop behind the depot at Děčín.
+- **The tracks west of the depot at Most-Kopisty:** the timetable sends the first train to Moldava over them, but in four tries between 2022 and 2025 it kept to the normal line. They lie beside the route Louka u Litvínova - Most, whose note names them.
+- **Mine, power station and works lines** around Třebušice, Počerady, Tušimice, Ledvice and Záluží. No excursions over them were found.
+- **Small railways:** the 600 mm ones in the mining museum at Kopisty (0.4 km) and at the Velichov estate near Velké Březno (0.4 km), and narrow-gauge track in an industrial site at Chomutov.
+
+### To look at again
+
+- **March 2027:** the season of the museum railway to Zubrnice, and whether trains run on beyond it.
+- **August 2027:** the pump trolley championship in the port of Děčín-Loubí and its trains.
+- **October 2027:** excursions Rumburk - Ebersbach (Sachsen).
+- **December 2027:** the tourist lines' next season, the train over the curve at Postoloprty, and Velké Březno - Děčín východ, whose trains ended on 12 December 2026.
+- **From 2027:** Litoměřice - Ústí nad Labem-Střekov is being upgraded until June 2030, and Chomutov station is to move, not before 2028.

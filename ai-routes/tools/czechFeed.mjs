@@ -110,6 +110,19 @@ const BRANCHES = [
     lat: "50.6769247",
     next: ["Zahrádky u České Lípy"],
   },
+  {
+    station: "Ústí nad Labem hlavní nádraží",
+    lon: "14.0443864",
+    lat: "50.6595237",
+    next: ["Ústí nad Labem západ", "Ústí nad Labem-Střekov", "Teplice v Čechách"],
+  },
+  {
+    station: "Ústí nad Labem západ",
+    lon: "14.0298082",
+    lat: "50.6580429",
+    next: ["Ústí nad Labem-Střekov"],
+  },
+  { station: "Děčín hlavní nádraží", lon: "14.2016440", lat: "50.7734190", next: ["Děčín východ"] },
 ];
 
 const [out, zip] = process.argv.slice(2);

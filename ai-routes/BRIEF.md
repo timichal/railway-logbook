@@ -127,6 +127,8 @@ A small exception, such as one train on Friday evening on a weekend line, goes i
 
 Inactive is `"closed": true` with `closed_on`, the last day trains ran, where a source gives it. It means that no train can be ridden there now, for whatever reason: the track may be gone, unused, waiting for works to end, or out of reach. The route stays as it was then, and is recalculated only once it is active again.
 
+An inactive route may run over track that OSM has as disused, which our map leaves out. Take the points of that track from OSM as `via`, and list the legs between them in `gaps`, so that the route follows it exactly (Kadaň předměstí - Poláky; decided on 25 December 2026). It isn't hidden, as nothing of it is made up.
+
 Incomplete track (`hidden`) is only for a line under repair that is partly made up, because its track is missing in OSM: `add` marks it by itself. Nothing else is hidden (decided on 24 December 2026). What isn't worth showing gets a note instead.
 
 **Track missing in OSM.** Never take a detour to get a path, and never leave the route out. Signs of it: no path between two stations trains run between, or a path much longer than the railway's own length, which you check against another source.
