@@ -29,8 +29,8 @@ Made in one session, as a whole, on 24 and 25 December 2026: 48 routes, 1 of the
 
 The next line of that country starts at the same point.
 
-| End     | Point             | The line that ends there |
-| ------- | ----------------- | ------------------------ |
+| End     | Point                 | The line that ends there |
+| ------- | --------------------- | ------------------------ |
 | Röszke  | 20.0303974,46.1926948 | from Horgoš, to Szeged   |
 | Kelebia | 19.6101695,46.1947690 | from Subotica (inactive) |
 

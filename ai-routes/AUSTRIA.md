@@ -4,11 +4,11 @@ Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Austria are in `dat
 
 Made in three parts (decided on 24 December 2026), in this order. All three were entered and approved that day. Leftover track is in `AT.track-notes.json`.
 
-| Part  | Bundesländer                                | Prepare it with                                      |
-| ----- | ------------------------------------------- | ---------------------------------------------------- |
-| East  | Wien, Niederösterreich, Burgenland          | `lab init AT ai-routes/data/gtfs/at AT-east`         |
-| South | Steiermark, Kärnten                         | the same with `AT-south`                             |
-| West  | Oberösterreich, Salzburg, Tirol, Vorarlberg | the same with `AT-west`                              |
+| Part  | Bundesländer                                | Prepare it with                              |
+| ----- | ------------------------------------------- | -------------------------------------------- |
+| East  | Wien, Niederösterreich, Burgenland          | `lab init AT ai-routes/data/gtfs/at AT-east` |
+| South | Steiermark, Kärnten                         | the same with `AT-south`                     |
+| West  | Oberösterreich, Salzburg, Tirol, Vorarlberg | the same with `AT-west`                      |
 
 Kittsee - Bratislava-Petržalka and Marchegg - Devínska Nová Ves were made with Slovakia. The points where they end are in `SLOVAKIA.md`.
 

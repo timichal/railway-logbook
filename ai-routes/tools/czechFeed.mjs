@@ -46,6 +46,12 @@ const BRANCHES = [
     next: ["Albrechtice u Českého Těšína"],
   },
   { station: "Český Těšín", lon: "18.6226920", lat: "49.7432765", next: ["Ropice"] },
+  {
+    station: "Olomouc hlavní nádraží",
+    lon: "17.2784993",
+    lat: "49.5928739",
+    next: ["Bystrovany", "Velká Bystřice", "Hlubočky-Mariánské Údolí"],
+  },
 ];
 
 const [out, zip] = process.argv.slice(2);
