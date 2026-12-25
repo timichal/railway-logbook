@@ -59,6 +59,18 @@ const BRANCHES = [
     lat: "48.8897048",
     next: ["Velké Pavlovice", "Kobylí na Moravě"],
   },
+  {
+    station: "Světlá nad Sázavou",
+    lon: "15.4171904",
+    lat: "49.6703720",
+    next: ["Světlá nad Sázavou město"],
+  },
+  {
+    station: "Havlíčkův Brod",
+    lon: "15.5876825",
+    lat: "49.5991164",
+    next: ["Mírovka", "Šlapanov", "Jihlava"],
+  },
 ];
 
 const [out, zip] = process.argv.slice(2);
