@@ -695,13 +695,13 @@ else if (cmd === "leads") {
     (select string_agg(name,', ') from (select name from stations where coordinates && st_expand(st_transform(st_envelope(s.g),4326),0.01) and st_dwithin(st_transform(coordinates,${M}),s.g,250) limit 6) n) stations from s order by l desc`),
   );
   console.log(
-    "Main and branch track over 30 m from every route and in no note (curves, and lines beside a route), over 300 m:",
+    "Main and branch track over 30 m from every route and in no note (curves, and lines beside a route), over 100 m:",
   );
   table(
     await q(`with p as materialized (select usage,st_transform(geometry,${M}) g from railway_parts join scope using(id) where usage in ('main','branch')),
     c as materialized (select usage,g,st_length(g)-${covered("p.g", "close", "note")} missing from p),
-    k as (select *,st_clusterdbscan(g,60,1) over() k from c where missing>150),
-    s as (select sum(missing) l,string_agg(distinct usage,',') us,st_collect(g) g from k group by k having sum(missing)>300)
+    k as (select *,st_clusterdbscan(g,60,1) over() k from c where missing>60),
+    s as (select sum(missing) l,string_agg(distinct usage,',') us,st_collect(g) g from k group by k having sum(missing)>100)
     select round(l)::int missing_m,us usage,(select round(st_x(z)::numeric,4)||','||round(st_y(z)::numeric,4) from (select st_transform(st_pointonsurface(g),4326) z) y) at,
     (select string_agg(name,', ') from (select name from stations where coordinates && st_expand(st_transform(st_envelope(s.g),4326),0.03) order by st_distance(st_transform(coordinates,${M}),s.g) limit 3) n) stations from s order by l desc`),
   );
