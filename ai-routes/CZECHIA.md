@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Czechia are in `data/egtre/pages/`.
 
-Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský and Kraj Vysočina came next, and then it goes on westwards. Whether Praha and Středočeský go together is still to be decided.
+Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský, Kraj Vysočina and Pardubický came next, and then it goes on westwards. Whether Praha and Středočeský go together is still to be decided.
 
 | Kraj            | Prepare it with                            | State                                             |
 | --------------- | ------------------------------------------ | ------------------------------------------------- |
@@ -11,6 +11,7 @@ Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký
 | Olomoucký       | `lab init CZ ai-routes/data/gtfs/cz CZ-71` | Done, 38 routes, all approved                     |
 | Jihomoravský    | `lab init CZ ai-routes/data/gtfs/cz CZ-64` | Done, 50 routes, all approved                     |
 | Vysočina        | `lab init CZ ai-routes/data/gtfs/cz CZ-63` | Done, 21 routes, all approved                     |
+| Pardubický      | `lab init CZ ai-routes/data/gtfs/cz CZ-53` | Done, 30 routes, all approved                     |
 
 A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
@@ -125,13 +126,10 @@ EGTRE, the timetable, the atlas (maps 94 and 95), museum track in OSM and the we
 
 ### Open ends
 
-| End                 | Point                 | The line that ends there |
-| ------------------- | --------------------- | ------------------------ |
-| Rudoltice v Čechách | 16.5720621,49.8926651 | from Zábřeh na Moravě    |
-| Moravská Třebová    | 16.6662854,49.7667032 | from Dzbel               |
-| Dolní Lipka         | 16.7210474,50.0894209 | from Hanušovice          |
-| Nezamyslice         | 17.1614596,49.3357339 | from Prostějov           |
-| Nezamyslice         | 17.1615030,49.3356976 | from Kojetín             |
+| End         | Point                 | The line that ends there |
+| ----------- | --------------------- | ------------------------ |
+| Nezamyslice | 17.1614596,49.3357339 | from Prostějov           |
+| Nezamyslice | 17.1615030,49.3356976 | from Kojetín             |
 
 `lab todo` still lists eight links. All belong to the lines to Česká Třebová and Vyškov, and so does the track it lists at Nezamyslice, which has no note.
 
@@ -168,7 +166,6 @@ EGTRE, the timetable, the atlas (map 95), the calendars of SVD-JZM and Muzeum pr
 
 | End                 | Point                 | The line that ends there                               |
 | ------------------- | --------------------- | ------------------------------------------------------ |
-| Svitavy             | 16.4797699,49.7594191 | from Skalice nad Svitavou                              |
 | Křižanov            | 16.0804386,49.3846393 | from Tišnov                                            |
 | Studenec            | 16.0696407,49.2224058 | from Zastávka u Brna                                   |
 | Moravské Budějovice | 15.8092147,49.0575713 | from Znojmo                                            |
@@ -207,7 +204,6 @@ EGTRE, the timetable, the atlas (maps 92, 93 and 95), museum track in OSM and th
 | ----------------- | --------------------- | -------------------------------------------------- |
 | Čáslav            | 15.3947390,49.9152637 | from Světlá nad Sázavou                            |
 | Zruč nad Sázavou  | 15.1039239,49.7386197 | from Světlá nad Sázavou                            |
-| Žďárec u Skutče   | 15.9780289,49.8262809 | from Havlíčkův Brod                                |
 | Obrataň           | 14.9534616,49.4289295 | from Horní Cerekev                                 |
 | Jindřichův Hradec | 15.0042071,49.1551324 | the shared track from Jindřichův Hradec [junction] |
 
@@ -227,3 +223,44 @@ Obrataň - Tábor has only about 4 of its 24 km here, so it is left to Jihočesk
 - **April 2027:** do buses replace the trains between Horní Cerekev and Kostelec u Jihlavy? Closures were planned until November, but the timetable shows none.
 - **June 2027:** were there rides on the siding at Chotěboř again?
 - **December 2027:** the works on Slavonice - Kostelec u Jihlavy (from 2028) and Havlíčkův Brod - Hlinsko v Čechách, and the running days of Jemnice - Moravské Budějovice in 2028.
+
+## Pardubický kraj
+
+EGTRE, the timetable, the atlas (maps 94 and 95), museum track in OSM, the calendar of PSHŽD and the web were gone through on 25 December 2026.
+
+### Where lines are split
+
+- **Pardubice-Rosice nad Labem** is where trains between Pardubice and Chrudim reverse. The line to Chrudim runs beside the one to Pardubice for 1.5 km and crosses the main line without a station.
+- **Pardubice centrum** is no end, as no line branches there, although local trains terminate.
+- **Žleby**: all trains between Čáslav and Třemošnice reverse there, so it is a split (decided on 25 December 2026).
+- **Mladějov na Moravě** splits the line to Moravská Třebová because of the narrow-gauge line to Hřebeč (decided on 25 December 2026), and **Borohrádek** and **Holice** are ends because of the excursion line between them.
+- **Own tracks beside another line, so no split where they part:** Česká Třebová to Svitavy and Třebovice v Čechách (4 km), Přelouč - Heřmanův Městec (3 km, with a platform of its own at Valy u Přelouče), Choceň - Litomyšl (2 km), Lichkov - Dolní Lipka (2 km).
+- **Žďárec u Skutče - Svitavy** and **Choceň - Litomyšl** are one route each, although many trains cover only a part. The difference is in the note.
+- **Kolín - Přelouč**, **Pardubice-Rosice nad Labem - Hradec Králové**, **Borohrádek - Choceň** and **Doudleby nad Orlicí - Letohrad** lie partly in the kraje around, and were made whole here. Don't make them again.
+
+### Open ends
+
+| End                           | Point                 | The line that ends there |
+| ----------------------------- | --------------------- | ------------------------ |
+| Kolín                         | 15.2146588,50.0255609 | from Přelouč             |
+| Žleby                         | 15.4774532,49.8902963 | from Třemošnice          |
+| Hradec Králové hlavní nádraží | 15.8100826,50.2145444 | from Pardubice-Rosice    |
+| Borohrádek                    | 16.0856610,50.0971441 | from Choceň              |
+| Doudleby nad Orlicí           | 16.2588773,50.1093401 | from Letohrad            |
+
+Čáslav - Žleby lies wholly in Středočeský kraj, and is left to it. It starts on the branch line's own track at Čáslav, 15.3962282,49.9153717, not at the main line's. `lab todo` still lists four links, all of them on the way to Praha or in the station at Kolín.
+
+### No routes for
+
+- **The goods lines and the yard at Česká Třebová**: a few long-distance trains were diverted over them on single nights in 2025 and, as announced, in January 2026. No next ones are published. A note only (decided on 25 December 2026). The staff train and the shuttles to the depot on open days run there too.
+- **Heřmanův Městec - Prachovice**: regular trains ended on 27 September 2020, excursion trains last ran in August 2024.
+- **Moravský Karlov - Mlýnický Dvůr**: the weekend trains ended in December 2024.
+- **The museum track at Žamberk** (about 500 m, on event days) and **the sugar factory siding at Slatiňany**, with rides on a day in 2024 and in 2025.
+- **Sidings** of the works at Semtín, Chvaletice, Opatovice nad Labem and elsewhere, and the mountain coaster at Dolní Morava, each with a note.
+- **Excursion trains** Pardubice - Hlinsko, Skuteč, Hrochův Týnec and Hořice run on lines that have their routes, or get them with Královéhradecký kraj.
+
+### To look at again
+
+- **March 2027:** does the electrification of Rudoltice v Čechách - Lanškroun, planned until November 2027, stop the trains?
+- **April and May 2027:** the running days of the railway at Mladějov, and the excursions of PSHŽD to Borohrádek.
+- **December 2027:** the doubling of Týniště nad Orlicí - Choceň, planned until December 2030. The rebuilding of Česká Třebová, planned until 2031: are trains diverted over the goods lines again?

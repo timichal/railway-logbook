@@ -71,6 +71,31 @@ const BRANCHES = [
     lat: "49.5991164",
     next: ["Mírovka", "Šlapanov", "Jihlava"],
   },
+  {
+    station: "Ústí nad Orlicí",
+    lon: "16.3780069",
+    lat: "49.9715380",
+    next: ["Dolní Libchavy", "Letohrad"],
+  },
+  { station: "Moravany", lon: "15.9463653", lat: "50.0024938", next: ["Platěnice"] },
+  {
+    station: "Pardubice centrum",
+    lon: "15.7726306",
+    lat: "50.0314511",
+    next: ["Pardubice hlavní nádraží"],
+  },
+  {
+    station: "Choceň",
+    lon: "16.2230514",
+    lat: "49.9938520",
+    next: ["Újezd u Chocně", "Čermná nad Orlicí", "Borohrádek"],
+  },
+  {
+    station: "Rudoltice v Čechách",
+    lon: "16.5721281",
+    lat: "49.8927343",
+    next: ["Luková u Rudoltic v Čechách", "Lanškroun"],
+  },
 ];
 
 const [out, zip] = process.argv.slice(2);

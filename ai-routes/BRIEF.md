@@ -35,7 +35,7 @@ Where the last excursion was last year, it depends: three lines in Lubuskie beca
 
 ## 2. Where to split
 
-**Split** where passenger lines branch or join, where passenger service ends, and where the tags change for good. Never where nothing branches off and the tags stay the same, however long the route gets: that some trains terminate on the way, or that there are fewer beyond, goes in the user note (Poddębice, Wieluń Dąbrowa). Where the tags differ only a little and the point where they change is uncertain, don't split either: the difference goes in the note (the zoo stop on Ostrava střed - Karviná-Doly [junction]; decided on 25 December 2026). A city's main station is no reason either (Radom Główny). A place where trains reverse is: the two lines stay two routes (Żnin Potockiego).
+**Split** where passenger lines branch or join, where passenger service ends, and where the tags change for good. Never where nothing branches off and the tags stay the same, however long the route gets: that some trains terminate on the way, or that there are fewer beyond, goes in the user note (Poddębice, Wieluń Dąbrowa). Where the tags differ only a little and the point where they change is uncertain, don't split either: the difference goes in the note (the zoo stop on Ostrava střed - Karviná-Doly [junction]; decided on 25 December 2026). A city's main station is no reason either (Radom Główny). A place where trains reverse is: the two lines stay two routes (Żnin Potockiego, Žleby).
 
 **Where two lines come together**, ask in this order:
 
