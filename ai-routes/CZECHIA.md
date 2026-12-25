@@ -4,25 +4,25 @@ Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Czechia are in `dat
 
 Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský, Kraj Vysočina, Pardubický, Královéhradecký, Liberecký, Ústecký and Karlovarský came next, and then come Praha and Středočeský, before Plzeňský, so that they don't end up encircled. Those two are one area, entered in parts that are approved one at a time (both decided on 25 December 2026).
 
-| Kraj                  | Prepare it with                               | State                                             |
-| --------------------- | --------------------------------------------- | ------------------------------------------------- |
-| Zlínský               | `lab init CZ ai-routes/data/gtfs/cz CZ-72`    | Done, 27 routes, all approved                     |
-| Moravskoslezský       | `lab init CZ ai-routes/data/gtfs/cz CZ-80`    | Done, 58 routes, all approved, 3 of them inactive |
-| Olomoucký             | `lab init CZ ai-routes/data/gtfs/cz CZ-71`    | Done, 38 routes, all approved                     |
-| Jihomoravský          | `lab init CZ ai-routes/data/gtfs/cz CZ-64`    | Done, 50 routes, all approved                     |
-| Vysočina              | `lab init CZ ai-routes/data/gtfs/cz CZ-63`    | Done, 21 routes, all approved                     |
-| Pardubický            | `lab init CZ ai-routes/data/gtfs/cz CZ-53`    | Done, 30 routes, all approved                     |
-| Královéhradecký       | `lab init CZ ai-routes/data/gtfs/cz CZ-52`    | Done, 42 routes, all approved                     |
-| Liberecký             | `lab init CZ ai-routes/data/gtfs/cz CZ-51`    | Done, 32 routes, all approved                     |
-| Ústecký               | `lab init CZ ai-routes/data/gtfs/cz CZ-42`    | Done, 86 routes, all approved, 2 of them inactive |
-| Karlovarský           | `lab init CZ ai-routes/data/gtfs/cz CZ-41`    | Done, 38 routes, all approved                     |
-| Praha and Středočeský | `lab init CZ ai-routes/data/gtfs/cz CZ-10-20` | West and Praha done, 79 routes, all approved      |
+| Kraj                  | Prepare it with                               | State                                              |
+| --------------------- | --------------------------------------------- | -------------------------------------------------- |
+| Zlínský               | `lab init CZ ai-routes/data/gtfs/cz CZ-72`    | Done, 27 routes, all approved                      |
+| Moravskoslezský       | `lab init CZ ai-routes/data/gtfs/cz CZ-80`    | Done, 58 routes, all approved, 3 of them inactive  |
+| Olomoucký             | `lab init CZ ai-routes/data/gtfs/cz CZ-71`    | Done, 38 routes, all approved                      |
+| Jihomoravský          | `lab init CZ ai-routes/data/gtfs/cz CZ-64`    | Done, 50 routes, all approved                      |
+| Vysočina              | `lab init CZ ai-routes/data/gtfs/cz CZ-63`    | Done, 21 routes, all approved                      |
+| Pardubický            | `lab init CZ ai-routes/data/gtfs/cz CZ-53`    | Done, 30 routes, all approved                      |
+| Královéhradecký       | `lab init CZ ai-routes/data/gtfs/cz CZ-52`    | Done, 42 routes, all approved                      |
+| Liberecký             | `lab init CZ ai-routes/data/gtfs/cz CZ-51`    | Done, 32 routes, all approved                      |
+| Ústecký               | `lab init CZ ai-routes/data/gtfs/cz CZ-42`    | Done, 86 routes, all approved, 2 of them inactive  |
+| Karlovarský           | `lab init CZ ai-routes/data/gtfs/cz CZ-41`    | Done, 38 routes, all approved                      |
+| Praha and Středočeský | `lab init CZ ai-routes/data/gtfs/cz CZ-10-20` | Done, 127 routes, all approved, 1 of them inactive |
 
 A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
 ## Usage type
 
-**Tourist trains in the national timetable on a public line are Regular**, with the tag for how often, even where no other trains run (Svobodné Heřmanice - Kylešovice [junction], Malá Morávka - Bruntál; decided on 25 December 2026). It is a special case of Czechia. It holds for Dolní Bousov - Kopidlno too, though AŽD owns that line, and for Česká Kamenice - Kamenický Šenov, though KŽC does (both decided on 25 December 2026). Excursion trains over works and mining lines stay Special. So does Tovačov - Kojetín (decided on 25 December 2026): its summer trains used to be in the national timetable, but are now run independently, and the timetable of the line is empty but for 13 December 2026.
+**Tourist trains in the national timetable on a public line are Regular**, with the tag for how often, even where no other trains run (Svobodné Heřmanice - Kylešovice [junction], Malá Morávka - Bruntál; decided on 25 December 2026). It is a special case of Czechia. It holds for Dolní Bousov - Kopidlno too, though AŽD owns that line, and for Česká Kamenice - Kamenický Šenov, though KŽC does (both decided on 25 December 2026). **Čelákovice - Mochov is Special** (decided on 25 December 2026): it is in the national timetable, but one train a year is not a regular service. Krupá - Kolešovice, with 14 days a year, is Regular. Excursion trains over works and mining lines stay Special. So does Tovačov - Kojetín (decided on 25 December 2026): its summer trains used to be in the national timetable, but are now run independently, and the timetable of the line is empty but for 13 December 2026.
 
 **Žacléř - Královec is Heritage & tourist** (decided on 25 December 2026): a privately owned line with a club's tourist trains alone, outside the national timetable.
 
@@ -249,7 +249,7 @@ EGTRE, the timetable, the atlas (maps 94 and 95), museum track in OSM, the calen
 
 | End                           | Point                 | The line that ends there |
 | ----------------------------- | --------------------- | ------------------------ |
-| Kolín                         | 15.2146588,50.0255609 | from Přelouč             |
+| Kolín                         | 15.2143633,50.0252974 | from Přelouč             |
 | Žleby                         | 15.4774532,49.8902963 | from Třemošnice          |
 | Hradec Králové hlavní nádraží | 15.8100826,50.2145444 | from Pardubice-Rosice    |
 | Borohrádek                    | 16.0856610,50.0971441 | from Choceň              |
@@ -522,15 +522,15 @@ EGTRE, the timetable, the atlas (map 92), museum track in the local OSM extract 
 
 ### Open ends around Praha
 
-| End               | Point                 | The line that ends there                       |
-| ----------------- | --------------------- | ---------------------------------------------- |
-| Čelákovice        | 14.7545269,50.1582076 | from Praha-Rajská zahrada                      |
-| Neratovice        | 14.5174750,50.2627152 | from Praha-Rajská zahrada                      |
-| Poříčany          | 14.9221553,50.1111279 | from Praha-Běchovice                           |
-| Čerčany           | 14.7016432,49.8504085 | from Praha-Hostivař                            |
-| Vrané nad Vltavou | 14.3811070,49.9385594 | from Praha-Krč, the way to Čerčany and Dobříš  |
+| End        | Point                 | The line that ends there                      |
+| ---------- | --------------------- | --------------------------------------------- |
+| Čelákovice | 14.7545269,50.1582076 | from Praha-Rajská zahrada                     |
+| Neratovice | 14.5174750,50.2627152 | from Praha-Rajská zahrada                     |
+| Poříčany   | 14.9221553,50.1111279 | from Praha-Běchovice                          |
+| Čerčany    | 14.7016432,49.8504085 | from Praha-Hostivař                           |
+| Skochovice | 14.3762345,49.9247108 | from Praha-Krč, the way to Čerčany and Dobříš |
 
-The yard at Kralupy nad Vltavou (14.3235,50.2381) has no note yet, as one would hide the line to Neratovice from `lab todo`.
+All of them have been carried on from with the east and south.
 
 ### No routes for in Praha
 
@@ -550,13 +550,41 @@ The yard at Kralupy nad Vltavou (14.3235,50.2381) has no note yet, as one would 
 - **Links listed as suspicious that are right:** the reversals at Kutná Hora, Neratovice and Mladá Boleslav, which EGTRE names.
 - **Krupá - Lužná u Rakovníka** stays listed: the Kolešovice trains change tracks at Lužná, and one point can't serve both sides.
 
-### Still to look into, from EGTRE
+## Středočeský kraj, the east and south
 
-- **Avoiding lines with trains:** both ways round at Velký Osek.
-- **Excursions:** Čáslav - Chotusice air base (every other year).
-- **Few trains or a season:** Vlašim - Trhový Štěpánov (2027 not published), Čelákovice - Mochov (only 4 September 2027), and Mělník - Mšeno - Mladá Boleslav.
-- **Museum railway:** Kolín-Sendražice - Býchory.
+48 routes, all approved. Two of the earlier ones were changed with them: Skochovice - Praha-Krč, which ended at Vrané nad Vltavou, and Kolín - Přelouč, which ended on the wrong side of the yard. EGTRE, the timetable, the atlas (map 92), museum track in the local OSM extract and the web were gone through on that day.
 
-### Still to look into, found while making the west
+### Where lines are split
 
-- **South:** weekday trains to Dobříš are to end at the end of 2027 (novinky.cz, 10 June 2026).
+- **Velký Osek** has two ways to Chlumec nad Cidlinou. The local trains from Kolín leave the station northwards. The fast ones from Praha take a loop south of it. They come together at Kanín [junction]. **Velký Osek [junction]** is 1 km south of the station, just before the loop turns away from the line to Kolín. The loop starts on its own track, 5 m beside the point of the other two routes (moved there by the admin on 25 December 2026). The way back through the station is shorter than the loop, and the path takes the loop only because the other way is another route's track. So check the loop after changing any route there.
+- **Nymburk město** splits Poříčany - Nymburk because of the curve to Veleliby. The curve has an inactive route, as a seasonal train used it until 1 November 2026 (decided on 25 December 2026).
+- **Nymburk - Veleliby** is one route, though each of the lines beyond has a track of its own there.
+- **Bakov nad Jizerou město, Ledečko** and **Skochovice** are ends, as the lines part 1.0, 1.3 and 0.4 km beyond them.
+- **No split** at Bošice, Bečváry and Křinec (the branches have no trains), or at Mšeno, Brandýs nad Labem, Kutná Hora město, Mladá Boleslav město and Čisovice, where trains only terminate.
+- **Reversals:** Neratovice - Čelákovice at Neratovice, Mělník - Mladá Boleslav at Mladá Boleslav, Zruč nad Sázavou - Kutná Hora 0.5 km south of Kutná Hora hlavní nádraží. Between Čáslav - Žleby and Žleby - Třemošnice trains reverse at Žleby.
+- **Čerčany - Ledečko** starts at a dead end of its own platform track, which isn't joined to the line from Týnec nad Sázavou. A start on any other track goes round by Praha.
+- **Kolín:** the lines to Kutná Hora and from Velký Osek run north of the yard, on one pair of tracks. The pair south of it is the line to Přelouč, where Pečky - Kolín ends as well (decided on 25 December 2026).
+- **Olbramovice - Tábor** is made whole, though Tábor is in Jihočeský kraj.
+- **Crossings that can't be avoided:** the flyover south of Všetaty, and the lines to Bakov nad Jizerou and Dolní Bousov at Mladá Boleslav.
+
+### Open ends for the next kraje
+
+| End   | Point                 | The line that ends there |
+| ----- | --------------------- | ------------------------ |
+| Tábor | 14.6770055,49.4142401 | from Olbramovice         |
+
+Left to Jihočeský kraj, though they start in Středočeský: Březnice - Bělčice - Strakonice and Březnice - Mirovice - Písek.
+
+### No routes for
+
+- **Čáslav - Chotusice air base**: a military branch with shuttle trains to an open day every other year, last in 2025. A note is enough (decided on 25 December 2026).
+- **Bošice - Zásmuky - Bečváry**, without trains since June 2021, and **Křinec - Městec Králové**, since December 2022. No excursions were found.
+- **The test centre at Velim**: no open day or trains for the public were found.
+- **Yards and sidings**, the larger ones at Nymburk, Neratovice, Chvatěruby, Kolín, Mělník, Mladá Boleslav, Dobrovice and Kutná Hora. They were not searched for by name.
+- **Garden railways** at Benešov u Prahy and Kutná Hora.
+
+### To look at again
+
+- **May 2027:** whether the open day at the air base of Čáslav has trains.
+- **June 2027:** the season of Vlašim - Trhový Štěpánov. The timetable has only the trains of New Year's Eve 2026.
+- **December 2027:** whether weekday trains to Dobříš end, whether the train to Jičín runs over Nymburk město - Veleliby again, and the date of the train to Mochov.

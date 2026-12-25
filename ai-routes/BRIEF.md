@@ -90,7 +90,7 @@ More cases:
 
 1. **2 Special**: ordinary track that public passenger trains use only now and then (diversions, pilgrimages, excursions).
 2. **1 Heritage & tourist**: a line given over to tourist traffic with a regular heritage or tourist operation; museum, park, beach railways.
-3. **0 Regular**: otherwise, a way into a place people live in or stay at. Subsidised public transport all year is 0 even on a narrow-gauge line with tourist trains on top, and so is a regular train extended in summer. So is an ordinary line to a town whose trains now run only at weekends, even if they are offered as a leisure trip (Feldbach - Bad Gleichenberg). In Czechia so is a line whose only trains are for tourists, where they are in the national timetable and run on a public line (Malá Morávka - Bruntál, see `CZECHIA.md`).
+3. **0 Regular**: otherwise, a way into a place people live in or stay at. Subsidised public transport all year is 0 even on a narrow-gauge line with tourist trains on top, and so is a regular train extended in summer. So is an ordinary line to a town whose trains now run only at weekends, even if they are offered as a leisure trip (Feldbach - Bad Gleichenberg). In Czechia so is a line whose only trains are for tourists, where they are in the national timetable and run on a public line (Malá Morávka - Bruntál, see `CZECHIA.md`), but not where they run once a year: that is 2 Special (Čelákovice - Mochov).
 
 Trains that use a curve or link for a time only:
 
