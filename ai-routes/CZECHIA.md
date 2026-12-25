@@ -16,7 +16,7 @@ Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký
 | Liberecký             | `lab init CZ ai-routes/data/gtfs/cz CZ-51`    | Done, 32 routes, all approved                     |
 | Ústecký               | `lab init CZ ai-routes/data/gtfs/cz CZ-42`    | Done, 86 routes, all approved, 2 of them inactive |
 | Karlovarský           | `lab init CZ ai-routes/data/gtfs/cz CZ-41`    | Done, 38 routes, all approved                     |
-| Praha and Středočeský | `lab init CZ ai-routes/data/gtfs/cz CZ-10-20` | Next. Prepared, no routes yet                     |
+| Praha and Středočeský | `lab init CZ ai-routes/data/gtfs/cz CZ-10-20` | West and Praha done, 79 routes, all approved      |
 
 A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
@@ -458,7 +458,7 @@ The line from Protivec goes on to Rakovník from Blatno u Jesenice, on one track
 
 ## Praha and Středočeský kraj
 
-`data/areas/CZ-10-20.geojson` is both borders joined. The area has about 3,100 km of track, several times Karlovarský kraj, so it is made in three parts: the west (Rakovník, Kladno, Beroun, Příbram) up to the edge of Praha, then Praha, then the east and south. The west was made on 25 December 2026.
+`data/areas/CZ-10-20.geojson` is both borders joined. The area has about 3,100 km of track, several times Karlovarský kraj, so it is made in three parts: the west (Rakovník, Kladno, Beroun, Příbram) up to the edge of Praha, then Praha, then the east and south. The west was made on 25 December 2026, and so was Praha.
 
 ### Where lines are split in the west
 
@@ -487,7 +487,7 @@ The line from Protivec goes on to Rakovník from Blatno u Jesenice, on one track
 | Rokycany (Plzeňský kraj)     | 13.5918640,49.7401620 | from Zdice               |
 | Blatno u Jesenice (Plzeňský) | 13.3898551,50.1000079 | from Rakovník            |
 
-`lab check` names Zadní Třebaň until the line to Praha is there. The line from Liteň comes in from the Praha side.
+The line from Liteň comes in at Zadní Třebaň from the Praha side.
 
 ### No routes for in the west
 
@@ -501,21 +501,62 @@ The line from Protivec goes on to Rakovník from Blatno u Jesenice, on one track
 - **During 2027:** whether excursions run to Mayrau and to Čertovy schody again. Then they may get routes.
 - **December 2027:** the seasons of Zlonice - Straškov, Krupá - Kolešovice and Rožmitál pod Třemšínem, whether trains run on from Kralovice u Rakovníka to Mariánská Týnice, and whether works stop the trains between Kladno and Hostivice.
 
+### Where lines are split in Praha
+
+EGTRE, the timetable, the atlas (map 92), museum track in the local OSM extract and the web were gone through on 25 December 2026.
+
+- **Praha-Vítkov [junction]** is on the line from Praha Masarykovo nádraží alone, on the switch where the ways to Praha-Libeň and Praha-Balabenka [south junction] part. The lines from Praha hlavní nádraží run past on tracks of their own, one pair to each, with no switch to the others, so they have a route each and don't split there (decided on 25 December 2026).
+- **Praha-Balabenka** has two junctions, 0.6 km apart, each on its switch: at the [south junction] the ways to Praha-Holešovice and Praha-Vysočany part, and at the [north junction] the curve from Praha-Libeň joins the Holešovice line. The curve runs past the south junction on its own tracks.
+- **Praha Masarykovo nádraží** has a [north junction] at the south end of the Negrelli viaduct and an [east junction] at the former halt Praha-Hrabovka. The curve between them has one train a day.
+- **Praha-Stromovka [junction]** is where the ways to Praha-Holešovice and Praha-Bubny part.
+- **Praha-Malešice [junction]** is where the ways to Praha-Libeň and Praha-Běchovice part. The lines to Praha-Zahradní Město and Praha-Hostivař run side by side for 2.4 km south of it, on tracks of their own, so there is no junction where they part.
+- **Praha-Vyšehrad [junction]** is the switch where the curve to Praha-Vršovice leaves the main line.
+- **Stations close to where lines part, so they are ends:** Praha-Velká Chuchle, Praha-Krč, Praha-Kačerov, Praha-Eden, Praha-Zahradní Město, Praha-Hostivař, Praha-Běchovice and Praha-Rajská zahrada.
+- **Praha-Michle autovlak** splits the way through the depot Praha jih, which is a loop.
+- **Praha-Vysočany** is an end because the excursion line from Praha-Libeň ends there, on its own track all the way. Valenta Rail's trains reverse there.
+- **Praha-Holešovice, Praha-Čakovice, Praha-Radotín, Říčany** and **Strančice** are no ends, as no line with passenger trains branches there.
+- **Own tracks into Praha-Smíchov:** the lines from Rudná u Prahy and Hostivice, for 2 km beside the main line.
+- **Crossings that can't be avoided:** the flyovers north of Praha-Velká Chuchle, at Praha-Balabenka and east of Praha-Zahradní Město.
+- **Praha-Velká Chuchle - Praha-Krč** is Regular, as the fast trains to Plzeň are diverted over it for several years.
+- **The car train at Praha-Michle autovlak** doesn't count as a passenger train. The two routes there are for Valenta Rail's excursions.
+
+### Open ends around Praha
+
+| End               | Point                 | The line that ends there                       |
+| ----------------- | --------------------- | ---------------------------------------------- |
+| Čelákovice        | 14.7545269,50.1582076 | from Praha-Rajská zahrada                      |
+| Neratovice        | 14.5174750,50.2627152 | from Praha-Rajská zahrada                      |
+| Poříčany          | 14.9221553,50.1111279 | from Praha-Běchovice                           |
+| Čerčany           | 14.7016432,49.8504085 | from Praha-Hostivař                            |
+| Vrané nad Vltavou | 14.3811070,49.9385594 | from Praha-Krč, the way to Čerčany and Dobříš  |
+
+The yard at Kralupy nad Vltavou (14.3235,50.2381) has no note yet, as one would hide the line to Neratovice from `lab todo`.
+
+### No routes for in Praha
+
+- **Praha-Čakovice - Praha-Čakovice zámecký park**: a new station with one test train so far, on 5 September 2025.
+- **Yards, depots and sidings** at Praha-Hostivař, Libeň, Malešice, Radotín, Zličín, Uhříněves, Eden, Vršovice and Praha jih. No excursions over them were found.
+- **Further tunnels** under Vinohrady, beside the line to Praha-Vršovice.
+- **Strančice - Velké Popovice**: a branch to a brewery, which said in August 2025 that its summer train no longer runs. The last trains ran on its open day of 7 June 2025, so it has a note (decided on 25 December 2026).
+
+### To look at again in Praha
+
+- **June 2027:** whether trains run to Velké Popovice on the brewery's open day. Nothing was found for 2026. A route there would split Praha-Hostivař - Čerčany at Strančice.
+- **September 2027:** whether all trains run to Praha Masarykovo nádraží again. Until 31 August many end at Praha-Bubny.
+- **December 2027:** Valenta Rail's excursions, trains to Praha-Čakovice zámecký park, works between Praha-Bubny and Hostivice, and whether the fast trains to Plzeň still avoid Praha-Smíchov.
+
 ### What the preparation showed
 
-- **Links listed as suspicious that are right:** the reversals at Kutná Hora, Neratovice and Mladá Boleslav, which EGTRE names, Praha-Vysočany - Praha-Čakovice by Satalice, Praha-Jinonice - Praha-Smíchov, and Praha-Bubny - Praha hlavní nádraží, where trains reverse at Praha-Libeň.
+- **Links listed as suspicious that are right:** the reversals at Kutná Hora, Neratovice and Mladá Boleslav, which EGTRE names.
 - **Krupá - Lužná u Rakovníka** stays listed: the Kolešovice trains change tracks at Lužná, and one point can't serve both sides.
-- **Praha Masarykovo nádraží:** the line from Praha-Bubny comes in on a track of its own, 57 m north of the others. The station is being rebuilt until 2027.
 
 ### Still to look into, from EGTRE
 
-- **Avoiding lines with trains:** Praha-Zahradní Město - Praha-Malešice - Praha-Běchovice, Praha-Radotín - Praha-Krč (the fast trains to Plzeň while Praha-Smíchov is rebuilt), the curve past Praha Masarykovo nádraží (one train each way at night), both ways round at Velký Osek, and Praha-Eden - Praha-Michle, for the car train.
-- **Excursions:** Strančice - Velké Popovice, Čáslav - Chotusice air base (every other year), and Praha-Zahradní Město - Praha-Krč (diversions only).
+- **Avoiding lines with trains:** both ways round at Velký Osek.
+- **Excursions:** Čáslav - Chotusice air base (every other year).
 - **Few trains or a season:** Vlašim - Trhový Štěpánov (2027 not published), Čelákovice - Mochov (only 4 September 2027), and Mělník - Mšeno - Mladá Boleslav.
 - **Museum railway:** Kolín-Sendražice - Býchory.
-- **Praha-Čakovice zámecký park:** a new station that had no trains yet.
 
 ### Still to look into, found while making the west
 
-- **Praha:** Valenta Rail's train through the tunnels and over the bridges of Praha on 27 February 2027, by Praha-Krč, Praha-Malešice and Praha-Vysočany (https://valenta-rail.cz/vyletni-vlaky/prazske-tunely/). The track of the metro depot at Zličín (14.2821,50.0517) needs a note.
 - **South:** weekday trains to Dobříš are to end at the end of 2027 (novinky.cz, 10 June 2026).
