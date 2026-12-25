@@ -205,6 +205,36 @@ const BRANCHES = [
     lat: "50.0881961",
     next: ["Praha-Bubny"],
   },
+  {
+    station: "Nezvěstice",
+    lon: "13.5168176",
+    lat: "49.6424783",
+    next: ["Šťáhlavice"],
+  },
+  {
+    station: "Nepomuk",
+    lon: "13.6089796",
+    lat: "49.4974665",
+    next: ["Třebčice"],
+  },
+  {
+    station: "Pňovany",
+    lon: "13.0902001",
+    lat: "49.7886843",
+    next: ["Blahousty"],
+  },
+  {
+    station: "Nýřany",
+    lon: "13.2093579",
+    lat: "49.7151303",
+    next: ["Kamenný Újezd u Nýřan"],
+  },
+  {
+    station: "Plzeň hlavní nádraží",
+    lon: "13.3879489",
+    lat: "49.7437725",
+    next: ["Plzeň zastávka", "Plzeň-Doudlevce"],
+  },
 ];
 
 const [out, zip] = process.argv.slice(2);

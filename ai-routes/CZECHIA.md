@@ -17,6 +17,7 @@ Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký
 | Ústecký               | `lab init CZ ai-routes/data/gtfs/cz CZ-42`    | Done, 86 routes, all approved, 2 of them inactive  |
 | Karlovarský           | `lab init CZ ai-routes/data/gtfs/cz CZ-41`    | Done, 38 routes, all approved                      |
 | Praha and Středočeský | `lab init CZ ai-routes/data/gtfs/cz CZ-10-20` | Done, 127 routes, all approved, 1 of them inactive |
+| Plzeňský              | `lab init CZ ai-routes/data/gtfs/cz CZ-32`    | Done, 33 routes, all approved                      |
 
 A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
@@ -588,3 +589,43 @@ Left to Jihočeský kraj, though they start in Středočeský: Březnice - Běl�
 - **May 2027:** whether the open day at the air base of Čáslav has trains.
 - **June 2027:** the season of Vlašim - Trhový Štěpánov. The timetable has only the trains of New Year's Eve 2026.
 - **December 2027:** whether weekday trains to Dobříš end, whether the train to Jičín runs over Nymburk město - Veleliby again, and the date of the train to Mochov.
+
+## Plzeňský kraj
+
+33 routes, all approved, one of which starts in Germany and is in `DE.json`. EGTRE, the timetable, the atlas (maps 92 and 93), OSM's museum track and the web were gone through on 25 December 2026.
+
+### Where lines are split
+
+- **Plzeň hlavní nádraží** is an end for all six lines. Those to Cheb and Domažlice have two tracks each until they part, 1.3 km beyond Plzeň-Jižní Předměstí, so there is no split there. The Klatovy line ends on the northern side, with the one to Žatec, the Domažlice line in the middle, with the one to Rokycany, and the Cheb line on the southern side, with the one to České Budějovice.
+- **Staňkov [junction]** is where the line to Poběžovice parts, 2.5 km from the station. Staňkov itself is no end.
+- **Havlovice [junction]** is where the lines to Furth im Wald and Bor part. The halt lies 0.25 km beyond it, on the line to Bor.
+- **Stupno**: trains to Radnice reverse there, so the line is two routes. Many trains reverse at Ejpovice too.
+- **Bor** and **Svojšín** are ends because of the line between them, which has one tourist train each way on summer Saturdays. It is in the national timetable, so the route is Regular (decided on 25 December 2026).
+- **At the border** the ends are Česká Kubice and Furth im Wald. At Železná Ruda-Alžbětín the station itself lies on the border.
+- **Příkosice, Přeštice, Stod, Nýrsko, Sušice, Plasy, Žihle, Bělá nad Radbuzou** and **Horšovský Týn** are no ends, as no line branches there, though many trains terminate at some of them.
+- **Crossings that can't be avoided:** the Klatovy line and those to Cheb and Domažlice at Plzeň, and the two lines at Tachov, which have a track each for 0.8 km.
+
+### Open ends
+
+| End                   | Point                 | The line that ends there |
+| --------------------- | --------------------- | ------------------------ |
+| Horažďovice předměstí | 13.7389654,49.3314359 | from Nepomuk             |
+| Horažďovice předměstí | 13.7388604,49.3312811 | from Klatovy             |
+| Blatná                | 13.8725577,49.4309186 | from Nepomuk             |
+
+Horažďovice předměstí - Strakonice lies mostly in Jihočeský kraj and is left to it. `lab todo` lists its two links and its track.
+
+### No routes for
+
+- **Plzenecká železnice** at Starý Plzenec, a 600 mm museum railway of 0.4 km, and the mine train of the open-air museum at **Stříbro**, 0.3 km.
+- **Nýřany - Tlučná**: a siding with historic steam trains on 31 August 2025 alone.
+- **Nýřany Dioss - Nýřany**: a works railway of 3.2 km with historic trains at the festivals of 2016 and 2025. A note is enough (decided on 25 December 2026).
+- **Mladotice - Kralovice**: out of use. No news of a reopening was found.
+- **The curve that avoids Plzeň hlavní nádraží**, between the lines to České Budějovice and Rokycany: no trains in the timetable.
+- **Yards and sidings**, the larger ones at Plzeň, Hrádek u Rokycan, Kaznějov, Chotěšov and Domažlice. They were not searched for by name.
+
+### To look at again
+
+- **15 May 2027:** whether the trains cross the border to Furth im Wald again. The timetable has none from 1 April to 14 May 2027, and no announcement was found.
+- **October 2027:** whether historic trains ran to Nýřany Dioss, and to Tlučná.
+- **December 2027:** the season of the Saturday train between Bor and Svojšín, and whether the rebuilding of the lines to Domažlice and Heřmanova Huť, or the electrification to Železná Ruda, stops the trains.
