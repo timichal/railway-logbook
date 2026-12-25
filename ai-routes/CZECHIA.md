@@ -2,13 +2,14 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Czechia are in `data/egtre/pages/`.
 
-Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský comes next, in a new session (decided on 25 December 2026), then westwards. Whether Praha and Středočeský go together is still to be decided.
+Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský came next, and then it goes on westwards. Whether Praha and Středočeský go together is still to be decided.
 
 | Kraj            | Prepare it with                            | State                                             |
 | --------------- | ------------------------------------------ | ------------------------------------------------- |
 | Zlínský         | `lab init CZ ai-routes/data/gtfs/cz CZ-72` | Done, 27 routes, all approved                     |
 | Moravskoslezský | `lab init CZ ai-routes/data/gtfs/cz CZ-80` | Done, 58 routes, all approved, 3 of them inactive |
 | Olomoucký       | `lab init CZ ai-routes/data/gtfs/cz CZ-71` | Done, 38 routes, all approved                     |
+| Jihomoravský    | `lab init CZ ai-routes/data/gtfs/cz CZ-64` | Done, 50 routes, all approved                     |
 
 A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
@@ -144,3 +145,44 @@ EGTRE, the timetable, the atlas (maps 94 and 95), museum track in OSM and the we
 - **May 2027:** the summer running days of Kroměřížská dráha (Kojetín - Tovačov).
 - **June 2027:** buses are expected in place of trains between Přerov and Nezamyslice from July, for the rebuilding of the line. The timetable doesn't show it yet. It would touch Přerov - Kojetín, already approved, as well.
 - **March 2028:** the season of Mladeč - Litovel předměstí.
+
+## Jihomoravský kraj
+
+EGTRE, the timetable, the atlas (map 95), the calendars of SVD-JZM and Muzeum průmyslových železnic and the web were gone through on 25 December 2026. The search of OSM for museum track failed, as Overpass refused it, so the tourist track comes from the local map data.
+
+### Where lines are split
+
+- **Brno-Komárov [junction]**: the lines to Holubice and Brno-Slatina (a loop by Brno-Černovice) part there, 3 km from Brno hlavní nádraží. No switch joins them there, so the ends lie straight across from each other. The junction is needed, though each line has its own track into the main station: without it the path to Holubice takes the shorter way by Brno-Slatina (decided on 25 December 2026).
+- **Brno-Černovice** has an [east junction] and a [north junction], the corners of a triangle with Brno-Židenice and Brno dolní nádraží. The halt itself is no end.
+- **Brno-Horní Heršpice [junction]**, 0.9 km towards Střelice: the track from Brno dolní nádraží joins there, with excursion trains.
+- **Brno-Židenice**: the lines to Tišnov and Skalice nad Svitavou have their own tracks for the 2.5 km they run side by side.
+- **Zastávka u Brna**: the museum railway to Zbýšov starts there.
+- **Kobylí na Moravě** is where the daily trains from Zaječí end. Trains to Hodonín run at weekends, with one on Fridays.
+- **Bohutice, Miroslav, Velká nad Veličkou, Vyškov na Moravě, Blansko, Letovice, Sokolnice-Telnice and Křenovice horní nádraží** are no ends, as no line branches there, although some trains terminate.
+- **Moravské Budějovice - Znojmo**, **Studenec - Zastávka u Brna**, **Křižanov - Tišnov** and **Svitavy - Skalice nad Svitavou** lie partly in Kraj Vysočina and Pardubický kraj, and were made whole here. Don't make them again.
+
+### Open ends
+
+| End                 | Point                 | The line that ends there                               |
+| ------------------- | --------------------- | ------------------------------------------------------ |
+| Svitavy             | 16.4797699,49.7594191 | from Skalice nad Svitavou                              |
+| Křižanov            | 16.0804386,49.3846393 | from Tišnov                                            |
+| Studenec            | 16.0696407,49.2224058 | from Zastávka u Brna                                   |
+| Moravské Budějovice | 15.8092147,49.0575713 | from Znojmo                                            |
+| Tišnov              | 16.4183096,49.3470896 | none yet: the track for the line from Žďár nad Sázavou |
+
+The line Žďár nad Sázavou - Nedvědice - Tišnov has only 16 of its 56 km here, so it is left to Kraj Vysočina. It is all that `lab todo` still lists, with the long-distance links to Pardubice and Česká Třebová.
+
+### No routes for
+
+- **Closed to passengers**, each with a note: Boskovice - Velké Opatovice (10 June 2023), Velké Opatovice - Chornice (December 2020), Ivančice - Oslavany (December 2016, with excursion trains until 2024), Vranovice - Pohořelice (December 2008) and Čejč - Krumvíř.
+- **Krumvíř - Klobouky u Brna - Uhřice u Kyjova**: the railcar of Zážitková železnice ran there in 2023. The line is privately owned and not likely to reopen, so it has only a note (decided on 25 December 2026).
+- **Hodonín - Holíč nad Moravou**: closed to passengers in December 2004. Trains were diverted over it in 2023, 2024 and October 2025. None were found in 2026.
+- **Rohatec - Ratíškovice**, which the atlas shows, has only its first kilometre in the map data, as a siding with a note.
+- **Sidings** to the power station at Dukovany, the cement works at Mokrá and the substation at Čebín, and the yards of Brno and Břeclav, each with a note.
+- **Garden railways** at Vracov (with a note) and Drásov (not in the map data).
+
+### To look at again
+
+- **April 2027:** the running days of 2027 at Zbýšov and to Hevlín.
+- **December 2027:** do two trains a day from Praha still end at Brno dolní nádraží? Did the steam trains from there to Ivančice run again? Have trains been diverted between Hodonín and Holíč nad Moravou?

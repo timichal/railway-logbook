@@ -52,6 +52,13 @@ const BRANCHES = [
     lat: "49.5928739",
     next: ["Bystrovany", "Velká Bystřice", "Hlubočky-Mariánské Údolí"],
   },
+  { station: "Skalice nad Svitavou", lon: "16.6102977", lat: "49.4800351", next: ["Boskovice"] },
+  {
+    station: "Zaječí",
+    lon: "16.7815241",
+    lat: "48.8897048",
+    next: ["Velké Pavlovice", "Kobylí na Moravě"],
+  },
 ];
 
 const [out, zip] = process.argv.slice(2);

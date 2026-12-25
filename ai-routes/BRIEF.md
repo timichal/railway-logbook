@@ -175,7 +175,7 @@ Run it without arguments for its commands. It needs the local database, so it ru
 
 Where the search goes wrong:
 
-- Approval keeps only the ends and finds the path again, so two routes can't share both ends: split the longer one at a station on the way.
+- Approval keeps only the ends and finds the path again, so two routes can't share both ends, and a line can't be the longer of two ways between its ends. Split it at a [junction] where the two ways part, also where section 2 would ask for no split on the way into a main station (Brno-Komárov [junction]; decided on 25 December 2026). Only where that doesn't help, split it at a station on the way.
 - An end just beyond a switch can send the line the long way round. Where `add` gives a longer line than it should, put the end exactly on the switch (Ventspils).
 - The search keeps a route off track another one runs along. Where two lines share their only track into a station, the second may be sent round by a freight line: compare its length with `path` run before the first was added, and force it with a via point on the shared track (Ulikowo - Piła Główna). The warning about approval is then wrong, as a route may keep to track it already runs along.
 - A feed without track shapes gets them inferred along the shortest track: check stations and length, above all on the links `init` lists as suspicious.

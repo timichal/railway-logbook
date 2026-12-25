@@ -136,12 +136,13 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Albania      | None until trains run again                                                        | Done, notes only                                        |
 | Greece       | 22, 1 of them inactive, 1 with incomplete track                                    | Done, all approved. See `GREECE.md`                     |
 | Serbia       | 47, 1 in `HU.json`, 1 of them inactive                                             | Done, all approved. See `SERBIA.md`                     |
-| Czechia      | Zlínský kraj: 27, Moravskoslezský kraj: 58, 3 of them inactive, Olomoucký kraj: 38 | All three done, all approved. See `CZECHIA.md`          |
+| Czechia      | Zlínský kraj: 27, Moravskoslezský kraj: 58, 3 of them inactive, Olomoucký kraj: 38 | Done, all approved. See `CZECHIA.md`                    |
+|              | Jihomoravský kraj: 50                                                              | Done, all approved                                      |
 
 ## Next steps
 
 1. **AI:** Hungary, once its timetable is here, in two parts (decided on 24 December 2026). First the west, the counties of Transdanubia, then the east with Budapest and all of Pest county, which can be cut again at the Tisza if it gets too long. The HÉV suburban lines get routes. It waits for MÁV's timetable: the admin asked for access on 24 December 2026, and the key comes by email. The admin downloads the file to `data/gtfs/gtfsMavMenetrend.zip`. The key stays out of the repo and the chat.
-2. **AI:** Czechia, kraj by kraj, while Hungary waits (decided on 25 December 2026). Zlínský, Moravskoslezský and Olomoucký are done. Jihomoravský comes next, in a new session (decided on 25 December 2026). See `CZECHIA.md`.
+2. **AI:** Czechia, kraj by kraj, while Hungary waits (decided on 25 December 2026). Zlínský, Moravskoslezský, Olomoucký and Jihomoravský are done. Then westwards: Kraj Vysočina (`CZ-63`) is the AI's proposal for the next session, as three lines already end open in it, and Žďár nad Sázavou - Tišnov was left to it. See `CZECHIA.md`.
 3. **AI:** the countries after them, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 4. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 5. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
