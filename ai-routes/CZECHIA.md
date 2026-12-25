@@ -440,7 +440,7 @@ Mariánské Lázně - Planá u Mariánských Lázní lies mostly in Plzeňský k
 | --------------- | --------------------- | ------------------------ |
 | Mariánské Lázně | 12.6944820,49.9568896 | from Cheb                |
 
-The line from Protivec ends at Blatno u Jesenice on a track of its own (13.3898551,50.1000079).
+The line from Protivec goes on to Rakovník from Blatno u Jesenice, on one track (13.3898551,50.1000079).
 
 ### No routes for
 
@@ -458,7 +458,49 @@ The line from Protivec ends at Blatno u Jesenice on a track of its own (13.38985
 
 ## Praha and Středočeský kraj
 
-Prepared on 25 December 2026, with no routes yet. `data/areas/CZ-10-20.geojson` is both borders joined. The area has about 3,100 km of track, several times Karlovarský kraj, so the plan is three parts: the west (Rakovník, Kladno, Beroun, Příbram) up to the edge of Praha, then Praha, then the east and south.
+`data/areas/CZ-10-20.geojson` is both borders joined. The area has about 3,100 km of track, several times Karlovarský kraj, so it is made in three parts: the west (Rakovník, Kladno, Beroun, Příbram) up to the edge of Praha, then Praha, then the east and south. The west was made on 25 December 2026.
+
+### Where lines are split in the west
+
+- **Rakovník [junction]** is where the lines to Blatno u Jesenice and Kralovice u Rakovníka part, 1.3 km west of the station. The line to Louny has its own track beside it.
+- **Hostivice [junction]** is where the lines to Kladno, Rudná u Prahy and Noutonice leave one track, within 40 m of each other.
+- **Březnice [junction]** is where the line to Rožmitál pod Třemšínem parts from the one to Příbram.
+- **Noutonice** is an end because trains beyond it to Podlešín run at weekends alone.
+- **Liteň** is an end because nearly twice as many trains run between it and Zadní Třebaň on weekdays. The path search would also send the whole line Lochovice - Zadní Třebaň round by Beroun, as it charges for every switch on the branch, and a route keeps no via points.
+- **Kralupy nad Vltavou předměstí** is an end because the line to Velvary branches off 0.2 km west of it. At Kralupy nad Vltavou the lines from Kladno and from Slaný have a track each.
+- **Kladno-Dubí** became an end because of the excursions to Mayrau, before those got only a note. Both routes were approved as they are, so the split stays, though `lab check --all` names it.
+- **Nučice** is an end because of the excursion line to Lomy Mořina. The Mořina trains reverse in a yard west of Nučice, and their line then crosses the one from Beroun, which can't be avoided.
+- **Hořovice, Příbram, Slaný** and **Kladno-Ostrovec** are no ends, as no line branches there. Rokycany and Kralovice u Rakovníka lie in Plzeňský kraj, but their lines were made whole.
+
+### Open ends in the west
+
+| End                          | Point                 | The line that ends there |
+| ---------------------------- | --------------------- | ------------------------ |
+| Kralupy nad Vltavou          | 14.3134087,50.2385412 | from Vraňany             |
+| Kralupy nad Vltavou          | 14.3132874,50.2383247 | from Slaný and Velvary   |
+| Kralupy nad Vltavou          | 14.3132403,50.2382405 | from Kladno              |
+| Hostivice                    | 14.2583673,50.0840967 | from the junction        |
+| Rudná u Prahy                | 14.2426639,50.0393529 | from Beroun              |
+| Rudná u Prahy                | 14.2426556,50.0393972 | from Hostivice           |
+| Zadní Třebaň                 | 14.2026099,49.9187574 | from Beroun              |
+| Zadní Třebaň                 | 14.2026379,49.9186338 | from Liteň               |
+| Březnice (Jihočeský kraj)    | 13.9640234,49.5583566 | from Příbram             |
+| Rokycany (Plzeňský kraj)     | 13.5918640,49.7401620 | from Zdice               |
+| Blatno u Jesenice (Plzeňský) | 13.3898551,50.1000079 | from Rakovník            |
+
+`lab check` names Zadní Třebaň until the line to Praha is there. The line from Liteň comes in from the Praha side.
+
+### No routes for in the west
+
+- **Kladno-Dubí - Mayrau** and **Beroun - Čertovy schody**: sidings with excursions on dates found in 2025 alone, so a note each (decided on 25 December 2026). The quarry at Čertovy schody no longer allows trains.
+- **Museum railways under 1 km:** Mayrau (580 and 800 mm), the 800 mm loop at Lužná u Rakovníka, the mine railways at Chrustenice and Příbram, and short pieces at Zlonice and Lešetice.
+- **Yards and sidings** of Kladno, Vinařice, Kamenné Žehrovice, Příbram, Rakovník, Králův Dvůr and other places. No excursions over them were found.
+
+### To look at again in the west
+
+- **April and May 2027:** whether Vraňany - Lužec nad Vltavou has trains in 2027, the running days to Lomy Mořina, and the season of Solvayovy lomy.
+- **During 2027:** whether excursions run to Mayrau and to Čertovy schody again. Then they may get routes.
+- **December 2027:** the seasons of Zlonice - Straškov, Krupá - Kolešovice and Rožmitál pod Třemšínem, whether trains run on from Kralovice u Rakovníka to Mariánská Týnice, and whether works stop the trains between Kladno and Hostivice.
 
 ### What the preparation showed
 
@@ -466,10 +508,15 @@ Prepared on 25 December 2026, with no routes yet. `data/areas/CZ-10-20.geojson` 
 - **Krupá - Lužná u Rakovníka** stays listed: the Kolešovice trains change tracks at Lužná, and one point can't serve both sides.
 - **Praha Masarykovo nádraží:** the line from Praha-Bubny comes in on a track of its own, 57 m north of the others. The station is being rebuilt until 2027.
 
-### To look into, from EGTRE
+### Still to look into, from EGTRE
 
 - **Avoiding lines with trains:** Praha-Zahradní Město - Praha-Malešice - Praha-Běchovice, Praha-Radotín - Praha-Krč (the fast trains to Plzeň while Praha-Smíchov is rebuilt), the curve past Praha Masarykovo nádraží (one train each way at night), both ways round at Velký Osek, and Praha-Eden - Praha-Michle, for the car train.
-- **Excursions:** Nučice - Lomy Mořina, Kladno-Dubí - Mayrau, Beroun - Čertovy schody (not since 2025), Strančice - Velké Popovice, Čáslav - Chotusice air base (every other year), and Praha-Zahradní Město - Praha-Krč (diversions only).
-- **Few trains or a season:** Vlašim - Trhový Štěpánov (2027 not published), Čelákovice - Mochov (only 4 September 2027), Vraňany - Lužec nad Vltavou (2027 undecided), Zlonice - Straškov, Krupá - Kolešovice, Rakovník - Kralovice u Rakovníka, Středokluky - Podlešín, Březnice - Rožmitál pod Třemšínem, and Mělník - Mšeno - Mladá Boleslav.
-- **Museum railways:** Solvayovy lomy near Beroun, and Kolín-Sendražice - Býchory.
+- **Excursions:** Strančice - Velké Popovice, Čáslav - Chotusice air base (every other year), and Praha-Zahradní Město - Praha-Krč (diversions only).
+- **Few trains or a season:** Vlašim - Trhový Štěpánov (2027 not published), Čelákovice - Mochov (only 4 September 2027), and Mělník - Mšeno - Mladá Boleslav.
+- **Museum railway:** Kolín-Sendražice - Býchory.
 - **Praha-Čakovice zámecký park:** a new station that had no trains yet.
+
+### Still to look into, found while making the west
+
+- **Praha:** Valenta Rail's train through the tunnels and over the bridges of Praha on 27 February 2027, by Praha-Krč, Praha-Malešice and Praha-Vysočany (https://valenta-rail.cz/vyletni-vlaky/prazske-tunely/). The track of the metro depot at Zličín (14.2821,50.0517) needs a note.
+- **South:** weekday trains to Dobříš are to end at the end of 2027 (novinky.cz, 10 June 2026).
