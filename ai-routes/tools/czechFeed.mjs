@@ -235,6 +235,24 @@ const BRANCHES = [
     lat: "49.7437725",
     next: ["Plzeň zastávka", "Plzeň-Doudlevce"],
   },
+  {
+    station: "Tábor",
+    lon: "14.6767034",
+    lat: "49.4134973",
+    next: ["Horky u Tábora", "Slapy"],
+  },
+  {
+    station: "Strakonice",
+    lon: "13.9166632",
+    lat: "49.2553412",
+    next: ["Řepice"],
+  },
+  {
+    station: "Rybník",
+    lon: "14.4315823",
+    lat: "48.6495515",
+    next: ["Rožmberk nad Vltavou"],
+  },
 ];
 
 const [out, zip] = process.argv.slice(2);

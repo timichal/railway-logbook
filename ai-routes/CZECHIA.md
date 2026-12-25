@@ -18,6 +18,7 @@ Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký
 | Karlovarský           | `lab init CZ ai-routes/data/gtfs/cz CZ-41`    | Done, 38 routes, all approved                      |
 | Praha and Středočeský | `lab init CZ ai-routes/data/gtfs/cz CZ-10-20` | Done, 127 routes, all approved, 1 of them inactive |
 | Plzeňský              | `lab init CZ ai-routes/data/gtfs/cz CZ-32`    | Done, 33 routes, all approved                      |
+| Jihočeský             | `lab init CZ ai-routes/data/gtfs/cz CZ-31`    | Done, 36 routes, all approved                      |
 
 A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
@@ -27,7 +28,7 @@ A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
 **Žacléř - Královec is Heritage & tourist** (decided on 25 December 2026): a privately owned line with a club's tourist trains alone, outside the national timetable.
 
-**The narrow-gauge lines from Jindřichův Hradec are Heritage & tourist**, both the one to Obrataň and the one to Nová Bystřice, still to be made with Jihočeský kraj (decided on 25 December 2026). They run daily in season and the kraje pay for them, but they are for tourists, and far slower than the buses. They are not in the national timetable.
+**The narrow-gauge lines from Jindřichův Hradec are Heritage & tourist**, both the one to Obrataň and the one to Nová Bystřice (decided on 25 December 2026). They run daily in season and the kraje pay for them, but they are for tourists, and far slower than the buses. The national timetable has their trains only as far as the first station out of Jindřichův Hradec, Horní Skrýchov and Jindřiš, but with the running days of 2027.
 
 ## The timetable
 
@@ -201,7 +202,7 @@ EGTRE, the timetable, the atlas (maps 92, 93 and 95), museum track in OSM and th
 
 ### Where lines are split
 
-- **Jindřichův Hradec [junction]**, 2 km from the station: the narrow-gauge line from Obrataň joins the track of the line to Horní Cerekev there, which has a third rail from there on. One route covers the shared track.
+- **Dolní Skrýchov [junction]** and **Kanclov [junction]**, 2 and 2.6 km from Jindřichův Hradec: the narrow-gauge lines from Obrataň and Nová Bystřice join the track of the line to Horní Cerekev there, which has a third rail as far as Kanclov. Each shared stretch is a route, and the names are the railway's own (decided on 25 December 2026).
 - **Okříšky, Horní Cerekev, Kostelec u Jihlavy and Studenec**: the lines part within 1 km, so they split at the station.
 - **Havlíčkův Brod**: the line to Žďárec u Skutče ends at platforms of its own, apart from the others. The link that joins it to the line to Žďár nad Sázavou has only a note.
 - **Žďár nad Sázavou - Tišnov** and **Slavonice - Kostelec u Jihlavy** are one route each, although many trains cover only a part, at Nové Město na Moravě, Nedvědice, Telč and Dačice. The difference is in the note.
@@ -213,7 +214,7 @@ EGTRE, the timetable, the atlas (maps 92, 93 and 95), museum track in OSM and th
 | Čáslav            | 15.3947390,49.9152637 | from Světlá nad Sázavou                            |
 | Zruč nad Sázavou  | 15.1039239,49.7386197 | from Světlá nad Sázavou                            |
 | Obrataň           | 14.9534616,49.4289295 | from Horní Cerekev                                 |
-| Jindřichův Hradec | 15.0042071,49.1551324 | the shared track from Jindřichův Hradec [junction] |
+| Jindřichův Hradec | 15.0042071,49.1551324 | the shared track from Dolní Skrýchov [junction] |
 
 Obrataň - Tábor has only about 4 of its 24 km here, so it is left to Jihočeský kraj. It is all that `lab todo` still lists, with the long-distance link to Kolín.
 
@@ -227,7 +228,7 @@ Obrataň - Tábor has only about 4 of its 24 km here, so it is left to Jihočesk
 
 ### To look at again
 
-- **March 2027:** the running days of 2027 between Obrataň and Jindřichův Hradec.
+- **March 2027:** the operator's timetable of 2027 between Obrataň and Jindřichův Hradec. The running days are known from the national one.
 - **April 2027:** do buses replace the trains between Horní Cerekev and Kostelec u Jihlavy? Closures were planned until November, but the timetable shows none.
 - **June 2027:** were there rides on the siding at Chotěboř again?
 - **December 2027:** the works on Slavonice - Kostelec u Jihlavy (from 2028) and Havlíčkův Brod - Hlinsko v Čechách, and the running days of Jemnice - Moravské Budějovice in 2028.
@@ -629,3 +630,30 @@ Horažďovice předměstí - Strakonice lies mostly in Jihočeský kraj and is l
 - **15 May 2027:** whether the trains cross the border to Furth im Wald again. The timetable has none from 1 April to 14 May 2027, and no announcement was found.
 - **October 2027:** whether historic trains ran to Nýřany Dioss, and to Tlučná.
 - **December 2027:** the season of the Saturday train between Bor and Svojšín, and whether the rebuilding of the lines to Domažlice and Heřmanova Huť, or the electrification to Železná Ruda, stops the trains.
+
+## Jihočeský kraj
+
+36 routes, all approved. EGTRE, the timetable, the atlas (map 93), museum track in OSM, the steam programme of České dráhy and the web were gone through on 25 December 2026.
+
+### Where lines are split
+
+- **České Budějovice [north junction]** is the switch at Nemanice where the lines to Číčenice and Veselí nad Lužnicí part, 3.4 km from the station and 1.1 km beyond České Budějovice severní zastávka. **České Budějovice [south junction]** is the switch where the lines to Rybník and Český Krumlov part, 3.7 km from the station and 0.8 km beyond České Budějovice jižní zastávka. The ways themselves part 1.3 km beyond each of the two halts, so neither halt is an end. One route covers each shared stretch.
+- **The line to České Velenice** has its own track out of České Budějovice, so it has no [junction].
+- **Dívčice** and **Číčenice** are ends because of the excursion lines to Netolice and Týn nad Vltavou, and **Temelín** because of the siding to the power station.
+- **Jaderná elektrárna Temelín** is the end of the siding's route, where the tracks of the handover yard Křtěnov spread. It is named after the destination, not as a [junction] (decided on 25 December 2026). The trains go somewhat further. The siding stays a Special route, though its excursions are years apart (decided on 25 December 2026).
+- **Putim, Volary** and **Tábor**: the lines run side by side on tracks of their own for the last 1.4 to 2.1 km, so there is no [junction].
+- **Kanclov [junction]** is where the line to Nová Bystřice starts. See Kraj Vysočina.
+- **Vimperk, Prachatice, Český Krumlov, Milevsko, Kaplice** and **Borovany** are no ends, as no line branches there, though trains terminate at them.
+
+### No routes for
+
+- **Hluboká nad Vltavou - Hrdějovice**, the curve that avoids České Budějovice: one excursion train, announced for 16 August 2026.
+- **Pošumavská jižní dráha** at Nové Údolí, 0.1 km to the border at Haidmühle, and the garden railway at **Dačice**, 0.3 km.
+- **The mine train of the graphite mine at Český Krumlov**: 1.2 km on a guided tour, almost all of it missing in OSM.
+- **Yards and sidings**, the larger ones at České Budějovice, České Velenice, Temelín, Dívčice, Milevsko and the airfield at Bechyně. They were not searched for by name.
+
+### To look at again
+
+- **March 2027:** the operator's timetable for Nová Bystřice and Obrataň, with the days of the steam trains.
+- **April 2027:** whether the trip to the Temelín power station on 10 April takes place.
+- **December 2027:** the excursions to Týn nad Vltavou and Netolice, and an excursion over the curve at České Budějovice in a second year.
