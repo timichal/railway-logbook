@@ -21,6 +21,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `GREECE.md`                         | Its timetable, where lines are split, what to look at again                     |
 | `SERBIA.md`                         | Its timetable, where lines are split, open ends, what to look at again          |
 | `CZECHIA.md`                        | Its kraje, its timetable, and for each kraj where lines are split and open ends |
+| `HUNGARY.md`                        | Its two parts, its timetable, open ends, what to look at again                  |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -110,7 +111,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Greece, `gr`          | No feed: typed in from Hellenic Train's tables. See `GREECE.md`                                                                                                                                                                                              |
 | Serbia, `rs`          | No feed: made from the PDFs of Srbijavoz, with BG Voz from vozovi.rs. See `SERBIA.md`                                                                                                                                                                        |
 | Czechia, `cz`         | https://motis.obehy.cz/get-feeds/cz-czptt-gtfs.zip (Oběhy, from the national timetable, the whole year, CC0), then `czechFeed.mjs`. See `CZECHIA.md`                                                                                                         |
-| Hungary, `hu`         | https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip (MÁV, GYSEV within Hungary and HÉV). Needs the admin's personal key, at most 10 downloads an hour. Not to be republished or passed on                                                   |
+| Hungary, `hu`         | https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip (MÁV, GYSEV within Hungary and HÉV). Needs the admin's personal key, at most 10 downloads an hour. Not to be republished or passed on. See `HUNGARY.md`                                 |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                                                                          |
@@ -149,10 +150,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Středočeský kraj, the east and south: 48, 1 of them inactive                       | Done, all approved                                      |
 |              | Plzeňský kraj: 33, 1 of them in `DE.json`                                          | Done, all approved                                      |
 |              | Jihočeský kraj: 36                                                                 | Done, all approved                                      |
+| Hungary      | West: 97, and Sopron - Harka [junction] made with Austria                          | West done, all approved. See `HUNGARY.md`               |
 
 ## Next steps
 
-1. **AI:** Hungary, the next one, in two parts (decided on 24 December 2026). First the west, the counties of Transdanubia, then the east with Budapest and all of Pest county, which can be cut again at the Tisza if it gets too long. The HÉV suburban lines get routes. MÁV's timetable of 25 December 2026 is in `data/gtfs/gtfsMavMenetrend.zip`, downloaded by the admin. The key stays out of the repo and the chat.
+1. **AI:** Hungary, the east, with Budapest and all of Pest county, which can be cut again at the Tisza if it gets too long (decided on 24 December 2026). The west, the counties of Transdanubia, is done. The HÉV suburban lines get routes. MÁV's timetable of 25 December 2026 is in `data/gtfs/hu/`. The key stays out of the repo and the chat.
 2. **AI:** the countries after them, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 3. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 4. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).

@@ -77,7 +77,7 @@ Where the next part or country goes on. The next line starts at the same point.
 | České Velenice      | 14.95757,48.76936     | from Gmünd NÖ                                   |
 | Hegyeshalom         | 17.14677,47.91325     | from Nickelsdorf                                |
 | Sopron              | 16.58691,47.67766     | from Baumgarten-Schattendorf                    |
-| Sopron              | 16.58686,47.67763     | from Loipersbach-Schattendorf and Deutschkreutz |
+| Sopron              | 16.58686,47.67763     | from Loipersbach-Schattendorf and Harka         |
 | Fertőszentmiklós    | 16.85998,47.59985     | from Pamhagen                                   |
 | Szentgotthárd       | 16.26345,46.95738     | from Mogersdorf                                 |
 | Tarvisio Boscoverde | 13.6071757,46.5063495 | from Thörl-Maglern                              |
@@ -98,7 +98,7 @@ Where the next part or country goes on. The next line starts at the same point.
 | Brennero            | 11.5054307,47.0024431 | from Gries am Brenner                           |
 | Vierschach-Helm     | 12.3282498,46.7324143 | from Weitlanbrunn                               |
 
-- **Sopron - Deutschkreutz** is one route. It has to be split at Harka once the Hungarian line to Szombathely is made.
+- **Sopron - Deutschkreutz** was split at Harka [junction] when the Hungarian line to Szombathely was made (the admin's yes, 25 December 2026).
 - St. Nikola-Struden and Mariazell are ends of lines. The museum tramway at Mariazell gets no route (decided on 24 December 2026).
 
 ## To look at again
