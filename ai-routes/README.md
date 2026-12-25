@@ -144,7 +144,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Liberecký kraj: 32                                                                 | Done, all approved                                      |
 |              | Ústecký kraj: 86, 2 of them inactive                                               | Done, all approved                                      |
 |              | Karlovarský kraj: 38, 5 of them in `DE.json`                                       | Done, all approved                                      |
-|              | Středočeský kraj, the west: 35                                                     | Done, all approved                                      |
+|              | Středočeský kraj, the west: 34                                                     | Done, all approved                                      |
 
 ## Next steps
 

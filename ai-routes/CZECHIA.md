@@ -468,9 +468,8 @@ The line from Protivec goes on to Rakovník from Blatno u Jesenice, on one track
 - **Noutonice** is an end because trains beyond it to Podlešín run at weekends alone.
 - **Liteň** is an end because nearly twice as many trains run between it and Zadní Třebaň on weekdays. The path search would also send the whole line Lochovice - Zadní Třebaň round by Beroun, as it charges for every switch on the branch, and a route keeps no via points.
 - **Kralupy nad Vltavou předměstí** is an end because the line to Velvary branches off 0.2 km west of it. At Kralupy nad Vltavou the lines from Kladno and from Slaný have a track each.
-- **Kladno-Dubí** became an end because of the excursions to Mayrau, before those got only a note. Both routes were approved as they are, so the split stays, though `lab check --all` names it.
 - **Nučice** is an end because of the excursion line to Lomy Mořina. The Mořina trains reverse in a yard west of Nučice, and their line then crosses the one from Beroun, which can't be avoided.
-- **Hořovice, Příbram, Slaný** and **Kladno-Ostrovec** are no ends, as no line branches there. Rokycany and Kralovice u Rakovníka lie in Plzeňský kraj, but their lines were made whole.
+- **Hořovice, Příbram, Slaný, Kladno-Ostrovec** and **Kladno-Dubí** are no ends, as no line with passenger trains branches there. Rokycany and Kralovice u Rakovníka lie in Plzeňský kraj, but their lines were made whole.
 
 ### Open ends in the west
 
