@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's three pages on Czechia are in `data/egtre/pages/`.
 
-Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský, Kraj Vysočina and Pardubický came next, and then it goes on westwards. Whether Praha and Středočeský go together is still to be decided.
+Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký (decided on 25 December 2026). Jihomoravský, Kraj Vysočina, Pardubický and Královéhradecký came next, and then it goes on westwards. Whether Praha and Středočeský go together is still to be decided.
 
 | Kraj            | Prepare it with                            | State                                             |
 | --------------- | ------------------------------------------ | ------------------------------------------------- |
@@ -12,12 +12,15 @@ Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký
 | Jihomoravský    | `lab init CZ ai-routes/data/gtfs/cz CZ-64` | Done, 50 routes, all approved                     |
 | Vysočina        | `lab init CZ ai-routes/data/gtfs/cz CZ-63` | Done, 21 routes, all approved                     |
 | Pardubický      | `lab init CZ ai-routes/data/gtfs/cz CZ-53` | Done, 30 routes, all approved                     |
+| Královéhradecký | `lab init CZ ai-routes/data/gtfs/cz CZ-52` | Done, 42 routes, all approved                     |
 
 A kraj's border comes from Nominatim, as `data/areas/<ISO code>.geojson`.
 
 ## Usage type
 
-**Tourist trains in the national timetable on a public line are Regular**, with the tag for how often, even where no other trains run (Svobodné Heřmanice - Kylešovice [junction], Malá Morávka - Bruntál; decided on 25 December 2026). It is a special case of Czechia. Excursion trains over works and mining lines stay Special. So does Tovačov - Kojetín (decided on 25 December 2026): its summer trains used to be in the national timetable, but are now run independently, and the timetable of the line is empty but for 13 December 2026.
+**Tourist trains in the national timetable on a public line are Regular**, with the tag for how often, even where no other trains run (Svobodné Heřmanice - Kylešovice [junction], Malá Morávka - Bruntál; decided on 25 December 2026). It is a special case of Czechia. It holds for Dolní Bousov - Kopidlno too, though AŽD owns that line (decided on 25 December 2026). Excursion trains over works and mining lines stay Special. So does Tovačov - Kojetín (decided on 25 December 2026): its summer trains used to be in the national timetable, but are now run independently, and the timetable of the line is empty but for 13 December 2026.
+
+**Žacléř - Královec is Heritage & tourist** (decided on 25 December 2026): a privately owned line with a club's tourist trains alone, outside the national timetable.
 
 **The narrow-gauge lines from Jindřichův Hradec are Heritage & tourist**, both the one to Obrataň and the one to Nová Bystřice, still to be made with Jihočeský kraj (decided on 25 December 2026). They run daily in season and the kraje pay for them, but they are for tourists, and far slower than the buses. They are not in the national timetable.
 
@@ -264,3 +267,47 @@ EGTRE, the timetable, the atlas (maps 94 and 95), museum track in OSM, the calen
 - **March 2027:** does the electrification of Rudoltice v Čechách - Lanškroun, planned until November 2027, stop the trains?
 - **April and May 2027:** the running days of the railway at Mladějov, and the excursions of PSHŽD to Borohrádek.
 - **December 2027:** the doubling of Týniště nad Orlicí - Choceň, planned until December 2030. The rebuilding of Česká Třebová, planned until 2031: are trains diverted over the goods lines again?
+
+## Královéhradecký kraj
+
+EGTRE, the timetable, the atlas (maps 92 and 94), museum track in OSM, the calendars of PSHŽD, Kolej-klub and Výtopna Jaroměř and the web were gone through on 25 December 2026.
+
+### Where lines are split
+
+- **Trutnov-Poříčí**: no train stops there, but the trains to Královec reverse there (confirmed by the admin on 25 December 2026). The lines to Starkoč and to Královec part there, and a short route from Trutnov střed is shared by both.
+- **Trutnov střed** is where the line to Teplice nad Metují leaves.
+- **Václavice**: trains between Starkoč and Náchod reverse there. **Meziměstí**: so do those between Teplice nad Metují and Broumov. The curve that would save it has no trains, only a note.
+- **Hněvčeves** and **Smiřice** are ends because of the excursion line between them.
+- **Kopidlno [junction]**, 1.4 km from the station: the lines from Nymburk and Dolní Bousov join one track there. `lab check` lists the split at Kopidlno itself as one for nothing, until the line from Nymburk is made.
+- **Mladějov v Čechách** and **Lomnice nad Popelkou** are ends because the tags change there: only seasonal trains run between them, by Libuň.
+- **Own tracks beside another line, so no split where they part:** Městec Králové - Chlumec nad Cidlinou (2.6 km, beside the line from Velký Osek), Týniště nad Orlicí - Opočno (2.4 km), Jičín - Ostroměř (1.4 km), Hněvčeves - Smiřice (2 km).
+- **Náchod, Hronov, Rychnov nad Kněžnou and Adršpach** are no ends, as no line branches there, although many trains terminate. The numbers of trains are in the notes.
+
+### Open ends
+
+Lines mostly in another kraj are left to it: Velký Osek - Chlumec nad Cidlinou and Nymburk - Kopidlno to Středočeský, the lines to Turnov and those north and west of Stará Paka to Liberecký. `lab todo` still lists 25 links and four pieces of track, all of them on these.
+
+| End                    | Point                 | The line that ends there       |
+| ---------------------- | --------------------- | ------------------------------ |
+| Chlumec nad Cidlinou   | 15.4575041,50.1634227 | from Hradec Králové            |
+| Kopidlno [junction]    | 15.2409308,50.3317520 | from Kopidlno and Dolní Bousov |
+| Dolní Bousov           | 15.1321255,50.4416858 | from Mladějov v Čechách        |
+| Dolní Bousov           | 15.1320919,50.4416470 | from Kopidlno                  |
+| Libuň                  | 15.3035825,50.4898640 | from Lomnice nad Popelkou      |
+| Lomnice nad Popelkou   | 15.3740899,50.5268382 | from Libuň                     |
+| Stará Paka             | 15.4866366,50.5160184 | from Ostroměř                  |
+| Stará Paka             | 15.4866915,50.5163423 | from Jaroměř                   |
+| Martinice v Krkonoších | 15.5404743,50.5807706 | from Kunčice nad Labem         |
+
+### No routes for
+
+- **Broumov - Otovice zastávka**: regular trains ended in December 2005, and Správa železnic wants to take the line out of use.
+- **Městec Králové - Křinec**: regular trains ended in December 2022. It lies in Středočeský kraj, and is left to it.
+- **The curve Plačická spojka** between Opatovice nad Labem-Pohřebačka and Praskačka: one excursion train was diverted over it in 2025.
+- **Sidings** to the power station at Trutnov-Poříčí, the military depot near Bolehošť, the quarry at Střeleč, the sugar factory at České Meziříčí and elsewhere, and the garden railway at Bažov, each with a note.
+- **Dětská železnice at Hradec Králové**, a miniature railway in a park. Its track is not in the map data, so it has no note.
+
+### To look at again
+
+- **May 2027:** the running days of the railway at Žacléř and of the excursions Hněvčeves - Smiřice.
+- **2029 to 2032:** the rebuilding of Náchod - Meziměstí.

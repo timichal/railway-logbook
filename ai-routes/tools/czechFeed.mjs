@@ -96,6 +96,14 @@ const BRANCHES = [
     lat: "49.8927343",
     next: ["Luková u Rudoltic v Čechách", "Lanškroun"],
   },
+  {
+    station: "Stará Paka",
+    lon: "15.4866915",
+    lat: "50.5163423",
+    next: ["Levínská Olešnice", "Mostek", "Dvůr Králové nad Labem"],
+  },
+  { station: "Libuň", lon: "15.3035348", lat: "50.4898356", next: ["Kněžnice"] },
+  { station: "Turnov", lon: "15.1385285", lat: "50.5866899", next: ["Turnov město"] },
 ];
 
 const [out, zip] = process.argv.slice(2);
