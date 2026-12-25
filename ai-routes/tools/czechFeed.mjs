@@ -25,6 +25,27 @@ const BRANCHES = [
     lat: "49.4745",
     next: ["Branky na Moravě", "Podhradní Lhota"],
   },
+  { station: "Veřovice", lon: "18.1327572", lat: "49.5372042", next: ["Ženklava"] },
+  {
+    station: "Suchdol nad Odrou",
+    lon: "17.9387448",
+    lat: "49.6426219",
+    next: ["Mankovice", "Hladké Životice místní nádraží"],
+  },
+  {
+    station: "Suchdol nad Odrou",
+    lon: "17.9394953",
+    lat: "49.6419249",
+    next: ["Šenov u Nového Jičína"],
+  },
+  { station: "Studénka", lon: "18.0664891", lat: "49.7078561", next: ["Studénka město"] },
+  {
+    station: "Chotěbuz",
+    lon: "18.5983941",
+    lat: "49.7814699",
+    next: ["Albrechtice u Českého Těšína"],
+  },
+  { station: "Český Těšín", lon: "18.6226920", lat: "49.7432765", next: ["Ropice"] },
 ];
 
 const [out, zip] = process.argv.slice(2);
@@ -96,10 +117,13 @@ let moved = 0;
 const nameOf = (time) => time && stops.get(stationOf(time)).stop_name;
 for (const list of Map.groupBy(stopTimes, (s) => s.trip_id).values())
   for (const [i, time] of list.entries()) {
-    const branch = BRANCHES.find((b) => b.station === nameOf(time));
-    if (!branch?.next.some((n) => n === nameOf(list[i - 1]) || n === nameOf(list[i + 1]))) continue;
+    const beside = [nameOf(list[i - 1]), nameOf(list[i + 1])];
+    const branch = BRANCHES.find(
+      (b) => b.station === nameOf(time) && b.next.some((n) => beside.includes(n)),
+    );
+    if (!branch) continue;
     const station = stops.get(stationOf(time));
-    const id = `${station.stop_id}:branch`;
+    const id = `${station.stop_id}:branch${BRANCHES.indexOf(branch)}`;
     stops.set(id, { ...station, stop_id: id, stop_lon: branch.lon, stop_lat: branch.lat });
     time.stop_id = id;
     moved++;
