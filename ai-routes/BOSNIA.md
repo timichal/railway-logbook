@@ -32,7 +32,7 @@ The next line of that country starts at the same point.
 | Donja Borina | 19.15336,44.43965 | from Zvornik Novi        |
 | Dobrljin     | 16.47779,45.15244 | from Novi Grad           |
 
-The Beograd - Bar line crosses Bosnia at Štrpci. It is to be made with Serbia and stays in `lab todo` until then. So does the link Zvornik Novi - Brasina, the part in Serbia. The link Zenica - Maglaj there is the way through the steelworks: every track has its route or note.
+The Beograd - Bar line crosses Bosnia at Štrpci: it is part of Vrbnica - Požega in `RS.json`. So is Donja Borina - Šabac, on from Zvornik Novi. The link Zenica - Maglaj there is the way through the steelworks: every track has its route or note.
 
 ## No routes for
 

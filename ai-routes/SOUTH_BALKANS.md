@@ -32,7 +32,7 @@ The next line of that country starts at the same point.
 | ------- | --------------------- | ------------------------ |
 | Vrbnica | 19.7811979,43.1550635 | from Bijelo Polje        |
 
-No train stops at Vrbnica, the Serbian border station, but the route ends there and not at Brodarevo, so that the border has its own short route.
+Vrbnica is the Serbian border station. One train a day from Beograd has terminated there since 13 December 2026. The trains over the border don't stop at it.
 
 ## Albania
 
