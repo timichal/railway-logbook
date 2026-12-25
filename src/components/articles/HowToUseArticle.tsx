@@ -73,7 +73,7 @@ export default function HowToUseArticle() {
         <p className="mb-4">
           Made by Michal Zlatkovský with a lot of help from the Claude Code AI tool. The code is{" "}
           <a
-            href="http://github.com/timichal/osm-trains"
+            href="https://github.com/timichal/railway-logbook"
             target="_blank"
             className="underline"
             rel="noopener"
