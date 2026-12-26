@@ -65,7 +65,12 @@ It is in `data/gtfs/de/`, made on 26 December 2026 from DELFI's file of 19 Decem
 
 ## The S-Bahn of Berlin and Hamburg
 
-**The question for the admin, before Berlin:** its S-Bahn, and Hamburg's, run on tracks of their own beside other lines for many kilometres, with stations of their own. `BRIEF.md` gives tracks beside a line no second route (Gdańsk's SKM), but has the tag "S-Bahn" for an S-Bahn's own tracks beside another route (Wien). The AI proposes: routes of their own with the tag "S-Bahn" in these two cities, whose S-Bahn is a network apart, and one route for all the tracks elsewhere, unless the ways part.
+Decided on 26 December 2026:
+
+- **In these two cities** the S-Bahn gets routes of its own, with the tag "S-Bahn", wherever it has its own tracks, also beside another line. It is a closed network on third-rail power, so its trains and the others can't normally use each other's tracks, and a ride on one is no ride on the other.
+- **Where it shares its track** with other trains, as on Hamburg's line to Stade, there is one route, without the tag.
+- **Every other S-Bahn** (München, Frankfurt, Stuttgart and so on) follows `BRIEF.md`: one route for all the tracks unless the ways part, as with Gdańsk's SKM. Wien's three routes with the tag are no precedent for more: they are 6 km in all, and lead to the S-Bahn's tunnel.
+- **Splits:** the S-Bahn and the other lines each split for their own branches alone. Where one of them splits at a station where passengers can change between the two, the other splits there too. At a [junction], or a station only one of them serves, the other runs through. A station where they can change is no reason to split by itself, if neither line branches there.
 
 ## Sachsen, east
 
