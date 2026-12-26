@@ -227,6 +227,15 @@ async function trackLeft(id: number, at: P) {
   }
   return null;
 }
+// The class most of the line's length has, as the app works it out when a route is made or moved
+async function classify(id: number) {
+  await q(
+    `update railway_routes r set line_class=coalesce((select case when sum(l) filter (where highspeed)>0.5*sum(l) then 'highspeed' when sum(l) filter (where usage='main')>0.5*sum(l) then 'main' end
+    from (select highspeed,usage,st_length(st_intersection(r.geometry,p.geometry)::geography) l from railway_parts p where st_intersects(r.geometry,p.geometry)) z),'branch') where track_id=$1`,
+    [id],
+  );
+}
+
 /** Says where the ends break BRIEF.md: a route runs to the station itself, its west end first,
  * starts on another track than the routes leaving in the same direction, on one line with their ends that crosses the tracks at 90 degrees. */
 async function checkEnds(id: number, ends: [string, P][]) {
@@ -653,11 +662,7 @@ else if (cmd === "fork") {
         j.osm_error === true,
       ],
     );
-    await q(
-      `update railway_routes r set line_class=coalesce((select case when sum(l) filter (where highspeed)>0.5*sum(l) then 'highspeed' when sum(l) filter (where usage='main')>0.5*sum(l) then 'main' end
-      from (select highspeed,usage,st_length(st_intersection(r.geometry,p.geometry)::geography) l from railway_parts p where st_intersects(r.geometry,p.geometry)) z),'branch') where track_id=$1`,
-      [track_id],
-    );
+    await classify(track_id);
     console.log("SAVED route", track_id);
     await checkEnds(track_id, [
       [j.from, x.s.at],
@@ -691,6 +696,7 @@ else if (cmd === "fork") {
     `update railway_routes set geometry=st_geomfromtext($2,4326),length_km=${lineLengthKmSql("$2")},starting_coordinate=st_setsrid(st_makepoint($3,$4),4326),ending_coordinate=st_setsrid(st_makepoint($5,$6),4326),has_backtracking=$7,start_country=$8,end_country=$9 where track_id=$1`,
     [id, w, ...x.s.at, ...x.e.at, back, ...(await countriesAt(pool, [x.s.at, x.e.at]))],
   );
+  await classify(id);
   console.log("MOVED route", id, x.s.at.join(), x.e.at.join());
   await checkEnds(id, [
     [r.f, x.s.at],

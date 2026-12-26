@@ -69,7 +69,7 @@ Decided on 26 December 2026:
 
 - **In these two cities** the S-Bahn gets routes of its own, with the tag "S-Bahn", wherever it has its own tracks, also beside another line. It is a closed network on third-rail power, so its trains and the others can't normally use each other's tracks, and a ride on one is no ride on the other.
 - **Where it shares its track** with other trains, as on Hamburg's line to Stade, there is one route, without the tag.
-- **Every other S-Bahn** (München, Frankfurt, Stuttgart and so on) follows `BRIEF.md`: one route for all the tracks unless the ways part, as with Gdańsk's SKM. Wien's three routes with the tag are no precedent for more: they are 6 km in all, and lead to the S-Bahn's tunnel.
+- **Every other S-Bahn** (München, Frankfurt, Stuttgart and so on) follows `BRIEF.md`: one route for all the tracks unless the ways part, as with Gdańsk's SKM. Wien's three routes with the tag are no precedent for more: they are 6 km in all, and lead to the S-Bahn's tunnel. Leipzig Hbf (tief) - Leipzig Nord and Leipzig-Gohlis - Leipzig Hbf (tief) have the tag for the same reason, as the ways part to the tunnel and the surface station (decided on 26 December 2026).
 - **Splits:** the S-Bahn and the other lines each split for their own branches alone. Where one of them splits at a station where passengers can change between the two, the other splits there too. At a [junction], or a station only one of them serves, the other runs through. A station where they can change is no reason to split by itself, if neither line branches there.
 
 ## Sachsen, east
@@ -134,3 +134,70 @@ Decided on 26 December 2026:
 
 - **December 2030:** a new line of 13 km between Weißwasser and Rietschen, round the open-cast mine, replaces 10 km of the old one.
 - **December 2027:** whether trains ran to Niedercunnersdorf, or between the platforms of the museum track at Löbau.
+
+## Sachsen, west
+
+100 routes, entered and approved on 26 December 2026. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **Leipzig:** Hbf, Hbf (tief), Gohlis, Nord, Essener Straße, Messe, Wahren, Plagwitz, MDR and Engelsdorf. Leipzig-Paunsdorf [junction] is where the line round the east of the city meets the ones to Engelsdorf.
+- **Leipzig-Leutzsch [junction]** is 0.8 km east of the station, where the lines to Markranstädt and Plagwitz are 80 m apart already.
+- **Leipzig-Großzschocher [junction]** is where the link to Markkleeberg-Gaschwitz leaves the line to Zeitz.
+- **Leipzig Hbf - Geithain** has its own track beside the line to Borsdorf (Sachsen) for 4.6 km, so it is one route. The same goes for Falkenstein - Zwickau Hbf beside the line from Werdau, for 3.4 km.
+- **Herlasgrün [junction]** is 0.5 km west of the station, where the line to Falkenstein has a platform of its own on the curve, about 70 m from the main line.
+- **Delitzsch [junction]** is where the curve to Delitzsch unt Bf leaves the line from Halle, 0.9 km west of Delitzsch ob Bf. The S9 runs over the curve twice a day.
+- **Werdau** has a triangle south of the station, whose corners are Werdau [north], [east] and [south junction].
+- **Chemnitz:** the tram-trains are routes as far as the tram tracks, to Chemnitz-Altchemnitz [junction] from Stollberg and to Chemnitz Süd [junction] from Aue. Niederwiesa - Hainichen has the tag as well, as only the City-Bahn runs there. The City-Bahn's 0.35 km between Chemnitz Süd [junction] and the tram network are left out.
+- **Wünschendorf (Elster) [junction]** is where the line from Greiz joins the one from Weida to Gera.
+- **Regis-Breitingen** splits Neukieritzsch - Gößnitz, as the Kohlebahn from Meuselwitz ends beside the station.
+- **Nebitzschen** splits the Döllnitzbahn, though the lines to Glossen and Kemmlitz part 0.46 km west of it.
+
+### Types decided
+
+- **The Fichtelbergbahn** (Oberwiesenthal - Cranzahl) is Regular with the tag "Daily", as the steam railways in the east. **The Döllnitzbahn** is Regular with "Weekdays" as far as Glossen, for its trains on schooldays, and Heritage & tourist to Kemmlitz, where only steam trains go (decided on 26 December 2026).
+- **Excursions:** Döbeln - Nossen, Freiberg - Großvoigtsberg, Brand-Erbisdorf - Berthelsdorf, Marienberg - Pockau-Lengefeld, Adorf - Zwotental, Glauchau-Reinholdshain - Wolkenburg and Schwarzenberg - Annaberg-Buchholz Süd all had trains in two years or more.
+- **Leipzig-Wahren - Leipzig Essener Straße** is inactive: ICE trains between Erfurt and Leipzig were diverted that way from 28 March to 16 April 2026.
+- **Gößnitz - Werdau** is closed for rebuilding, with buses. The timetable has the trains back from 1 February 2027, and DB said on 16 December 2026 that it will be 20 February.
+
+### No routes for
+
+- **Diversions without dates**, which only EGTRE names: Leipzig-Heiterblick - Leipzig-Stötteritz, Leipzig-Mockau - Rackwitz (line 6388), Leipzig-Leutzsch and Leipzig-Wahren - Leipzig Messe by Wiederitzsch, and the curve Kyhna - Zschortau.
+- **Motor trolleys and draisines:** the Wernesgrüner Schienen-Express (Schönheide Süd - Hammerbrücke), the Brückenbergbahn in Zwickau, whose trains are a trolley with trailers, and the Muldentalbahn beyond Wolkenburg.
+- **Eilenburg - Bad Düben - Pretzsch** and **Beucha - Trebsen:** freight. No special train was found in 2025 or 2026.
+- **Closed lines:** Olbernhau-Grünthal - Neuhausen (December 2023, and the towns want a cycle path), Narsdorf - Rochlitz, Brand-Erbisdorf - Langenau, Großvoigtsberg - Kloster Altzella.
+- **Park and field railways** in Leipzig (Auensee), Chemnitz (Küchwald), Plauen (Syratal), Glossen, Niederwürschnitz and Carlsfeld, and the railway museum at Chemnitz-Hilbersdorf.
+- **Yards and works sidings** were not searched for by name.
+
+### Left for the next parts
+
+- **With Sachsen-Anhalt:** Delitzsch [junction] - Halle by Kyhna, Bitterfeld, Gröbers - Halle and the fast line to Erfurt, which leaves at Gröbers, Großkorbetha and Zeitz.
+- **With Thüringen:** Gößnitz - Gera, the north curve at Lehndorf, Mehltheuer - Weida - Gera (RB13), Schönberg - Schleiz (closed in 2024) and Wünschendorf (Elster) [junction] - Gera. Zeitz - Altenburg by Meuselwitz has track in OSM all the way, but no trains in the timetable and no entry in EGTRE: look for special trains, or give it a note.
+- **With Brandenburg:** Falkenberg (Elster), where the line from Eilenburg ends on the lower level, and on to Elsterwerda-Biehla (RE11, 8 trains each way on a weekday).
+- **With Bayern:** Hof.
+
+### Open ends
+
+| End                              | Point             | The line that ends there              |
+| -------------------------------- | ----------------- | ------------------------------------- |
+| Bitterfeld                       | 12.31686,51.62260 | from Delitzsch unt Bf                 |
+| Delitzsch [junction]             | 12.33500,51.51611 | from Delitzsch unt Bf                 |
+| Delitzsch [junction]             | 12.33500,51.51611 | from Eilenburg                        |
+| Falkenberg (Elster)              | 13.24739,51.58323 | from Eilenburg                        |
+| Großkorbetha                     | 12.02229,51.26721 | from Leipzig-Leutzsch [junction]      |
+| Gröbers                          | 12.11674,51.43272 | from Leipzig Messe                    |
+| Gröbers                          | 12.11665,51.43232 | from Leipzig-Wahren                   |
+| Gößnitz                          | 12.42944,50.89330 | from Glauchau-Schönbörnchen           |
+| Gößnitz                          | 12.42927,50.89334 | from Regis-Breitingen                 |
+| Gößnitz                          | 12.42927,50.89334 | from Werdau [north junction]          |
+| Hof Hbf                          | 11.92309,50.30780 | from Mehltheuer                       |
+| Mehltheuer                       | 12.03642,50.54410 | from Hof Hbf                          |
+| Mehltheuer                       | 12.03642,50.54410 | from Plauen (Vogtl) ob Bf             |
+| Wünschendorf (Elster) [junction] | 12.07558,50.82746 | from Kürbitz                          |
+| Zeitz                            | 12.13155,51.05656 | from Leipzig-Großzschocher [junction] |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **December 2027:** whether special trains ran Eilenburg - Bad Düben - Pretzsch or Beucha - Trebsen.
