@@ -83,7 +83,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, all in Berlin:
+**Open now**, in Berlin and Mecklenburg-Vorpommern:
 
 - **Berlin Gesundbrunnen - Berlin-Lichtenberg** (by Frankfurter Allee [junction]) is Regular, "Night trains only", as the timetable runs the night train from Zürich on to Berlin-Lichtenberg. EGTRE knows no regular trains there. Can passengers stay on beyond Berlin Hbf? If not, it is Special, "Diversions".
 - **Grunewald [junction] - Berlin Jungfernheide** is Regular for the FLX30, a way worked out from its times. Is it right?
@@ -91,6 +91,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Westhafen - Berlin Hbf** is Special, "Diversions", though the S-Bahn runs there daily for four weeks from 13 February 2027. Should it stay so?
 - **Berlin Wilhelmsruher Damm - Schönwalde [junction]** is Special, "Excursions", for one trip confirmed in 2026, with no more expected soon. A route, or a note alone?
 - **Parkeisenbahn Wuhlheide** has a note alone, as a park railway. Should it stay so?
+- **Schwichtenberg - Findlingsgarten - Uhlenhorst** is two routes, as trains turn at Findlingsgarten on the way out only. Should they stay two?
 
 ## Tools
 
@@ -179,10 +180,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Sachsen, west: 100, 1 of them inactive                                             | Done, all approved                                      |
 |              | Brandenburg: 108, 6 of them inactive, 1 with incomplete track                      | Done, all approved                                      |
 |              | Berlin: 113, 1 of them inactive                                                    | Entered, waiting for approval                           |
+|              | Mecklenburg-Vorpommern: 72                                                         | Entered, waiting for approval                           |
 
 ## Next steps
 
-1. **AI:** Germany by parts (see `GERMANY.md`): Mecklenburg-Vorpommern is next (part 5, `DE-MV`), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Germany by parts (see `GERMANY.md`): Sachsen-Anhalt is next (part 6, `DE-ST`), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).

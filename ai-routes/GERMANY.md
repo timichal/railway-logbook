@@ -233,17 +233,13 @@ Decided on 26 December 2026:
 ### Left for the next parts
 
 - **With Berlin:** made on 26 December 2026, see below. The ends of the table towards Berlin were taken out.
-- **With Mecklenburg-Vorpommern:** Meyenburg - Plau am See (summer weekends), and Pasewalk - Neubrandenburg, whose 8 km in Brandenburg `lab todo` lists until then.
+- **With Mecklenburg-Vorpommern:** made on 26 December 2026, see below. Its four ends were taken out of the table.
 - **With Sachsen-Anhalt:** the fast line past Stendal.
 
 ### Open ends
 
 | End                        | Point             | The line that ends there        |
 | -------------------------- | ----------------- | ------------------------------- |
-| Meyenburg                  | 12.24726,53.31120 | from Pritzwalk                  |
-| Ludwigslust                | 11.49452,53.33467 | from Wittenberge                |
-| Neustrelitz Hbf            | 13.07454,53.35923 | from Löwenberg (Mark)           |
-| Pasewalk                   | 13.98896,53.51503 | from Angermünde                 |
 | Stendal Hbf                | 11.85490,52.59466 | from Wittenberge, from Hämerten |
 | Hämerten                   | 11.97159,52.59909 | from Stendal Hbf, from Rathenow |
 | Biederitz                  | 11.71680,52.15331 | from Brandenburg Hbf            |
@@ -303,3 +299,52 @@ Decided on 26 December 2026:
 - **19 March to 3 May 2027:** the northern ring of the S-Bahn is closed at Westhafen and Wedding, and in **summer 2027** the S-Bahn has no trains at Berlin Hbf on the Stadtbahn for up to three months. Look which curves the diverted trains use.
 - **15 October to 11 December 2027:** no trains but the S-Bahn's between Berlin-Charlottenburg and Falkensee.
 - **December 2027:** whether the Goerzbahn or the Heidekrautbahn by Wilhelmsruh has trains again, or a date for them.
+
+## Mecklenburg-Vorpommern
+
+72 routes, entered on 26 and 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 43 and 44), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **Güstrow** is no end: Güstrow [junction], west of the station, is where the lines from Bützow and Schwaan come together, and one route runs from there to Priemerburg. The Bützow line ends beside the other two there, on its own track.
+- **Schwaan [junction]** is where the lines from Bützow and Güstrow to Rostock come together, south of Schwaan.
+- **Lalendorf [junction]** is where the line from Plaaz joins the one to Waren (Müritz).
+- **Rostock [junction]** is where the lines to Plaaz and Tessin part.
+- **Stralsund [junction]** is where the lines to Greifswald and Neubrandenburg and the curve to Rügen part.
+- **Borchtitz [junction]** is where the line to Sassnitz Fährhafen leaves.
+- **Schwerin-Wüstmark [junction]** is where the line to Parchim leaves, and **Greifswald [junction]** the line to Lubmin.
+- **Karow (Meckl)** is the end of three lines with trains in summer alone. Plau am See is no split, as only one line runs through.
+- **Findlingsgarten** splits the museum railway Schwichtenberg - Uhlenhorst. Trains go in there on the way to Uhlenhorst, and come back over the direct curve. As one route, the app's search always reversed in the triangle.
+
+### Types decided
+
+- **Regular, with a tag for the season:** the Südbahn (Parchim - Karow (Meckl) - Inselstadt Malchow, Meyenburg - Karow (Meckl)), Greifswald [junction] - Lubmin Personenbahnhof and Borchtitz [junction] - Sassnitz Fährhafen.
+- **Regular narrow-gauge lines:** the Molli (Kühlungsborn West - Bad Doberan) and the Rasender Roland (Putbus - Göhren (Rügen)), which run all year between resorts.
+- **Heritage & tourist:** Reppenhagen - Klütz and Schwichtenberg - Findlingsgarten - Uhlenhorst.
+- **Special, "Excursions":** the curve Stralsund [junction] - Stralsund Rügendamm, for the trips from Berlin to Rügen that don't call at Stralsund Hbf.
+
+### No routes for
+
+- **Closed or freight lines:** Priemerburg - Krakow am See - Karow, Hagenow Stadt - Zarrentin (trains are to return in 2028 at the earliest), Blankenberg - Dabel, Neubrandenburg - Friedland, Bentwisch - Poppendorf, Kargow - Möllenhagen and Schwerin-Görries - Sacktannen.
+- **Greifswald - Ladebow:** special trains to the Fischerfest in July 2024. German Wikipedia says that they run every July, but none was found for 2025 or 2026.
+- **Rostock Seehafen Nord:** the S-Bahn ended in December 2012. The curve past Rostock Hbf has only diverted trains without dates.
+- **Hafenbahn Neustrelitz:** its railcars make excursions elsewhere, and no trains on its own track were found.
+- **Draisines:** Karow - Borkow and Waren - Schwinkendorf. The one Dargun - Salem in the atlas has no track in our data.
+- **Reppenhagen - Hof Gutow:** track of the museum railway without trains.
+- **Darßbahn (Barth - Prerow)** is planned, for 2030.
+- **Park railways** in Bad Sülze, Gingst, Rövershagen, Koserow, Alt Schwerin, Pütnitz and Wismar.
+- **Yards, ports and works sidings** were not searched for by name.
+
+### Open ends
+
+| End        | Point             | The line that ends there |
+| ---------- | ----------------- | ------------------------ |
+| Büchen     | 10.62352,53.47517 | from Hagenow Land        |
+| Lübeck Hbf | 10.67000,53.86746 | from Bad Kleinen         |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **April 2027:** when Neubrandenburg - Friedland reopens, and whether excursions run on it.
+- **July 2027:** whether trains run to Ladebow for the Fischerfest.
