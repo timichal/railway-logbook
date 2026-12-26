@@ -25,6 +25,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `ROMANIA.md`                        | Its three parts, its timetable, what to look at again                           |
 | `BULGARIA.md`                       | Its timetable, where lines are split, what to look at again                     |
 | `MOLDOVA.md`                        | Where its trains are read from, decisions, what to look at again                |
+| `GERMANY.md`                        | Its 22 parts, its timetable, what to look out for, and the same for each part   |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -118,7 +119,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Romania, `ro`         | https://jbb.ghsq.de/gtfs/ro-railway.gtfs.zip (CFR Călători and the private operators, from data.gov.ro). See `ROMANIA.md`                                                                                                                                    |
 | Bulgaria, `bg`        | https://jbb.ghsq.de/gtfs/bg-bdz.gtfs.zip (BDZ, the whole year) and https://gtfs.livetransport.eu/gtfs/bdz.zip (all operators, a month), then `bulgarianFeed.mts`. See `BULGARIA.md`                                                                          |
 | Moldova, `md`         | No feed: read from e-orar.md. See `MOLDOVA.md`                                                                                                                                                                                                               |
-| Germany, `de`         | https://www.opendata-oepnv.de, "Deutschlandweite Sollfahrplandaten (GTFS)" of DELFI (needs the admin's login, CC BY 4.0), then `germanFeed.mjs`. Every operator, but only some three months ahead. See "Germany" below                                       |
+| Germany, `de`         | https://www.opendata-oepnv.de, "Deutschlandweite Sollfahrplandaten (GTFS)" of DELFI (needs the admin's login, CC BY 4.0), then `germanFeed.mjs`. Every operator, but only some three months ahead. See `GERMANY.md`                                          |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                                                                          |
@@ -165,83 +166,17 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | South: 77, 5 of them inactive, 1 of them in `BG.json`                              | Done, all approved                                      |
 | Moldova      | 1                                                                                  | Done, all approved. See `MOLDOVA.md`                    |
 | Bulgaria     | 76                                                                                 | Done, all approved. See `BULGARIA.md`                   |
+| Germany      | Sachsen, east: 75                                                                  | East done, all approved. See `GERMANY.md`               |
 
 ## Next steps
 
-1. **AI:** Germany by parts (see "Germany" below), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Germany by parts (see `GERMANY.md`): Sachsen, west, is next, then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
    3. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.
    4. Drop the tools' tables (`explained`, `scope`, `lab_sync`, `lab_unfound`, `tt_*`), which lets the pull commands run again.
-
-### Germany
-
-The plan, proposed by the AI on 26 December 2026. Once work starts, it moves to `GERMANY.md`.
-
-**Size:** 1,935 old routes, three times Czechia's. The finished big countries came out at 1.0 to 1.3 times their old number, so expect 2,000 to 2,500. The numbers below are the old routes that start in each part, counted in `railmap_prod` for this plan alone: they show how much work a part is, never what to enter.
-
-**22 parts, in this order**, each touching a finished one. A Land with over about 130 routes is cut along its Regierungsbezirke, or its Landkreise where it has none.
-
-|     | Part                                                                 | Old routes |
-| --- | -------------------------------------------------------------------- | ---------- |
-| 1   | Sachsen, east: Dresden, Meißen, Sächsische Schweiz, Bautzen, Görlitz | 70         |
-| 2   | Sachsen, west: Leipzig, Chemnitz, Zwickau, Erzgebirge, Vogtland      | 80         |
-| 3   | Brandenburg                                                          | 115        |
-| 4   | Berlin                                                               | 69         |
-| 5   | Mecklenburg-Vorpommern                                               | 70         |
-| 6   | Sachsen-Anhalt                                                       | 83         |
-| 7   | Thüringen                                                            | 66         |
-| 8   | Bayern, north: Franken, Oberpfalz                                    | 117        |
-| 9   | Bayern, south-east: Oberbayern with München, Niederbayern            | 106        |
-| 10  | Bayern, south-west: Schwaben                                         | 41         |
-| 11  | Baden-Württemberg, south: Freiburg, Tübingen                         | 108        |
-| 12  | Baden-Württemberg, north: Stuttgart, Karlsruhe                       | 130        |
-| 13  | Rheinland-Pfalz and Saarland                                         | 126        |
-| 14  | Hessen, south: Darmstadt with Frankfurt                              | 89         |
-| 15  | Hessen, north: Gießen, Kassel                                        | 50         |
-| 16  | Nordrhein-Westfalen: Arnsberg                                        | 108        |
-| 17  | Nordrhein-Westfalen: Köln                                            | 66         |
-| 18  | Nordrhein-Westfalen: Düsseldorf                                      | 96         |
-| 19  | Nordrhein-Westfalen: Münster, Detmold                                | 85         |
-| 20  | Niedersachsen, west, with Bremen: up to about 9.5° E                 | 80         |
-| 21  | Niedersachsen, east: Hannover, Braunschweig, Göttingen, Lüneburg     | 110        |
-| 22  | Schleswig-Holstein and Hamburg                                       | 78         |
-
-- **Berlin and Brandenburg are one area** (`lab init` once), entered in two parts like Praha and Středočeský kraj, as so many lines cross between them.
-- **The Ruhr** lies in Arnsberg, Düsseldorf and Münster. Those parts follow each other closely, each leaving a table of open ends for the next.
-- **Nordrhein-Westfalen takes longest for its size:** it had 71 of Germany's 165 old heritage and special routes.
-
-**Before the first part:**
-
-1. **AI:** the borders of the parts into `data/areas/` (Nominatim has the Länder and Regierungsbezirke), and `GERMANY.md`.
-2. **AI:** EGTRE's four general pages on Germany, once for the whole country. The pages of the Länder come with their parts.
-3. **Admin:** the question below.
-
-**The timetable** is in `data/gtfs/de/`, made on 26 December 2026 from DELFI's file of 19 December, which covers 5 December 2026 to 31 March 2027:
-
-`node ai-routes/tools/germanFeed.mjs ai-routes/data/gtfs/de ai-routes/data/gtfs/<date>_fahrplaene_gesamtdeutschland_gtfs.zip`
-
-- It takes the trains alone. Buses that some Länder file as trains are left out by their operator, and the tram-trains of Saarbrücken and Nordhausen, filed as trams, are taken in. Those of Karlsruhe, Kassel and Chemnitz count as trains there.
-- Many trains are in DELFI's file twice, as two Länder deliver them (nearly all of ODEG's around Berlin). The tool leaves one out. Trains that divide on the way (München's S1, the RB20 at Stolberg) count twice where their parts run together.
-- `lab init` hasn't been tried on it yet.
-- Some museum and tourist railways are in it (Molli, Mainschleifenbahn, Kasbachtalbahn), but only with their trains until March.
-
-**No free feed of all Germany shows the summer.** So:
-
-- Lines with trains in summer alone are missing from the feed and from `lab todo`. They come from EGTRE ("Other Sparse Services" on its main page lists many) and the operators. Look at the start of each part whether its Land or Verkehrsverbund has a feed for the whole year.
-- Tags such as "Daily" rest on the winter: say so under "Unsure" where a summer difference is likely.
-- **April 2027:** get DELFI's file again, make the timetable from it, and run `lab init` and `lab todo` for every finished part.
-
-**Look out for:**
-
-- **Long closures**, more than in any country so far: Berlin - Hannover until October 2027, much of the south of Baden-Württemberg from May to December 2027, Freilassing - Rosenheim from February to July, Quedlinburg - Stiege from April. EGTRE's general page lists them under "Temporary closures". Section 7 of `BRIEF.md` decides each, and the diversions give curves and links trains for a time.
-- **Tram-trains** (Karlsruhe, Kassel, Saarbrücken, Chemnitz, Nordhausen): only where they have left the city's tram tracks, as in Austria.
-- **The atlas** leaves out Germany's minor lines, so `lab leads` and `lab todo` count for more here.
-- **The borders** to Poland, Czechia and Austria are made: 25 routes that start in Germany are in `DE.json`, and others in the neighbours' files. Start from their ends.
-
-**The question for the admin, before Berlin:** its S-Bahn, and Hamburg's, run on tracks of their own beside other lines for many kilometres, with stations of their own. `BRIEF.md` gives tracks beside a line no second route (Gdańsk's SKM), but has the tag "S-Bahn" for an S-Bahn's own tracks beside another route (Wien). The AI proposes: routes of their own with the tag "S-Bahn" in these two cities, whose S-Bahn is a network apart, and one route for all the tracks elsewhere, unless the ways part.
 
 ## Maybe later
 

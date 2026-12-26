@@ -3,7 +3,12 @@
 const M = 3035; // metres, all of Europe
 const R = new URL("../../src/", import.meta.url).href;
 const fs = await import("node:fs"),
-  { createHash } = await import("node:crypto");
+  os = await import("node:os"),
+  { createHash } = await import("node:crypto"),
+  { execFile } = await import("node:child_process"),
+  { promisify } = await import("node:util");
+const run = promisify(execFile);
+const PROCESSES = 6; // for init. Each holds the whole network, some 600 MB
 const { default: pool } = await import(R + "lib/db.ts");
 const { RailwayPathFinder } = await import(R + "scripts/lib/railwayPathFinder.ts");
 const { PartCatalog } = await import(R + "scripts/lib/partCatalog.ts");
@@ -109,7 +114,14 @@ async function one(from: P, to: P, o: Search) {
     .findPathFromCoordinates(pool, from, to)
     .catch(() => null);
 }
-/** A path; where the nearest tracks give a reversal, neighbouring tracks at each end are tried. */
+const hav = (x: P, y: P) =>
+  Math.hypot((x[0] - y[0]) * Math.cos((x[1] * Math.PI) / 180), x[1] - y[1]) * 111.2;
+const lengthKm = (c: P[]) => c.reduce((l, p, i) => (i ? l + hav(c[i - 1], p) : 0), 0);
+/** So much longer than the straight line that the search went a long way round. */
+const isLongWay = (km: number, from: P, to: P) => km > 2 * hav(from, to) + 2;
+/** A path; where the nearest tracks give a reversal, neighbouring tracks at each end are tried.
+ * A free search, between a timetable's points, tries them for a long way round as well: the
+ * nearest track at a station may lead the wrong way alone (Dresden-Neustadt - Dresden Mitte). */
 async function path(from: P, to: P, o: Search = {}) {
   const [S, E] = await Promise.all([snaps(from, 4, 40), snaps(to, 4, 40)]);
   if (!S.length || !E.length) return null;
@@ -129,6 +141,22 @@ async function path(from: P, to: P, o: Search = {}) {
       }
       if (r && !r.hasBacktracking) break;
     }
+  if (o.free && r) {
+    let km = lengthKm(r.coordinates as P[]);
+    search: for (const x of S)
+      for (const y of E) {
+        if (!r.hasBacktracking && !isLongWay(km, from, to)) break search;
+        if (x === s && y === e) continue;
+        const t = await one(x.at, y.at, o),
+          l = t ? lengthKm(t.coordinates as P[]) : 0;
+        if (t && !t.hasBacktracking && (r.hasBacktracking || l < km)) {
+          r = t;
+          s = x;
+          e = y;
+          km = l;
+        }
+      }
+  }
   return r && { r, s, e };
 }
 /** The path through optional via points, as one line. */
@@ -373,36 +401,65 @@ else if (cmd === "init") {
       n.set(k, (n.get(k) ?? 0) + 1);
     }
   }
+  /** The links within some 30 km of the area, all of them where a whole country is prepared. */
+  const near = async (l: [string, string][]) => {
+    const ends = [0, 1].flatMap((e) =>
+      ["stop_lon", "stop_lat"].map((k) => l.map((x) => +stop.get(x[e])![k])),
+    );
+    const close = await q(
+      `select i::int from unnest($1::float8[],$2::float8[],$3::float8[],$4::float8[]) with ordinality u(a,b,c,d,i)
+        where $5::text is null or st_dwithin(st_setsrid(st_makeline(st_makepoint(a,b),st_makepoint(c,d)),4326),st_simplify(st_setsrid(st_geomfromgeojson($5),4326),0.01),0.35)`,
+      [...ends, area],
+    );
+    return close.map((r) => l[r.i - 1]);
+  };
   const t0 = Date.now(),
-    catalog = await PartCatalog.load(pool),
-    work = [...pairs.values()],
     link = new Map<string, string>(),
     bad: string[][] = [],
     km = new Map<string, number>();
-  const xy = (i: string): P => [+stop.get(i)!.stop_lon, +stop.get(i)!.stop_lat],
-    hav = (x: P, y: P) =>
-      Math.hypot((x[0] - y[0]) * Math.cos((x[1] * Math.PI) / 180), x[1] - y[1]) * 111.2;
-  let next = 0;
-  await Promise.all(
-    Array.from({ length: 6 }, async () => {
-      while (next < work.length) {
-        const [x, y] = work[next++],
-          r = await path(xy(x), xy(y), { free: true, catalog }).catch(() => null);
-        if (!r) {
-          bad.push([nm(x), nm(y), "no path"]);
-          continue;
-        }
-        const c = r.r.coordinates as P[];
-        let L = 0;
-        for (let i = 1; i < c.length; i++) L += hav(c[i - 1], c[i]);
-        if (r.r.hasBacktracking) bad.push([nm(x), nm(y), `reversal, ${L.toFixed(1)} km`]);
-        else if (L > 2 * hav(xy(x), xy(y)) + 2)
-          bad.push([nm(x), nm(y), `long way round, ${L.toFixed(1)} km`]);
-        link.set([x, y].join(), coordinatesToWKT(c));
-        km.set([x, y].join(), L);
+  const xy = (i: string): P => [+stop.get(i)!.stop_lon, +stop.get(i)!.stop_lat];
+  // Far from the area no route is made, and nobody counts trains there
+  const work = await near([...pairs.values()]);
+  console.log(work.length, "of", pairs.size, "links are in or near", a[1] ?? CC);
+  // Finding the paths is most of the time, and each is on its own: shared out over processes
+  const dir = fs.mkdtempSync(os.tmpdir() + "/lab-links-"),
+    file = dir + "/links.json";
+  fs.writeFileSync(file, JSON.stringify(work.map(([x, y]) => [xy(x), xy(y)])));
+  try {
+    const parts = await Promise.all(
+      Array.from({ length: PROCESSES }, async (_, k) => {
+        await run(process.execPath, [
+          ...process.execArgv,
+          process.argv[1],
+          "links",
+          file,
+          String(k),
+        ]);
+        return JSON.parse(fs.readFileSync(`${file}.${k}`, "utf8")) as [
+          number,
+          P[] | null,
+          boolean,
+        ][];
+      }),
+    );
+    for (const [i, c, back] of parts.flat().sort((a, b) => a[0] - b[0])) {
+      const [x, y] = work[i];
+      if (!c) {
+        bad.push([nm(x), nm(y), "no path"]);
+        continue;
       }
-    }),
-  );
+      const L = lengthKm(c);
+      if (back) bad.push([nm(x), nm(y), `reversal, ${L.toFixed(1)} km`]);
+      else if (isLongWay(L, xy(x), xy(y)))
+        bad.push([nm(x), nm(y), `long way round, ${L.toFixed(1)} km`]);
+      // No way a train goes: its trains would be counted on every line of the detour
+      if (!back && L > 4 * hav(xy(x), xy(y)) + 20) continue;
+      link.set([x, y].join(), coordinatesToWKT(c));
+      km.set([x, y].join(), L);
+    }
+  } finally {
+    fs.rmSync(dir, { recursive: true });
+  }
   await q(
     `insert into tt_link select a,b,k,st_transform(st_geomfromtext(w,4326),${M}),i from unnest($1::text[],$2::text[],$3::numeric[],$4::text[],$5::boolean[]) u(a,b,k,w,i)`,
     [
@@ -444,6 +501,23 @@ else if (cmd === "init") {
     seconds: Math.round((Date.now() - t0) / 1000),
   });
   table(bad.map((b) => ({ a: b[0], b: b[1], why: b[2] })));
+} else if (cmd === "links") {
+  // For init alone: file of [from, to] pairs, k: the paths of every PROCESSES-th pair from k on
+  const pairs: [P, P][] = JSON.parse(fs.readFileSync(a[0], "utf8")),
+    catalog = await PartCatalog.load(pool),
+    found: [number, P[] | null, boolean][] = [];
+  let next = Number(a[1]);
+  await Promise.all(
+    Array.from({ length: 3 }, async () => {
+      while (next < pairs.length) {
+        const i = next;
+        next += PROCESSES;
+        const x = await path(...pairs[i], { free: true, catalog }).catch(() => null);
+        found.push([i, x && (x.r.coordinates as P[]), x?.r.hasBacktracking === true]);
+      }
+    }),
+  );
+  fs.writeFileSync(`${a[0]}.${a[1]}`, JSON.stringify(found));
 } else if (cmd === "timetable") {
   table(
     (
@@ -731,10 +805,10 @@ else if (cmd === "leads") {
     (select string_agg(name,', ') from (select name from stations where coordinates && st_expand(st_transform(st_envelope(s.g),4326),0.01) and st_dwithin(st_transform(coordinates,${M}),s.g,250) limit 6) n) stations from s order by l desc`),
   );
   console.log(
-    "Main and branch track over 30 m from every route and in no note (curves, and lines beside a route), over 100 m:",
+    "Main, branch and tourist track over 30 m from every route and in no note (curves, and lines beside a route), over 100 m. A note round a point hides all within its 800 m, so look there for curves:",
   );
   table(
-    await q(`with p as materialized (select usage,st_transform(geometry,${M}) g from railway_parts join scope using(id) where usage in ('main','branch')),
+    await q(`with p as materialized (select usage,st_transform(geometry,${M}) g from railway_parts join scope using(id) where usage in ('main','branch','tourism')),
     c as materialized (select usage,g,st_length(g)-${covered("p.g", "close", "note")} missing from p),
     k as (select *,st_clusterdbscan(g,60,1) over() k from c where missing>60),
     s as (select sum(missing) l,string_agg(distinct usage,',') us,st_collect(g) g from k group by k having sum(missing)>100)
