@@ -70,33 +70,33 @@ The Badner Bahn (Wien Oper - Baden Josefsplatz), the Stubaitalbahn (Innsbruck) a
 
 Where the next part or country goes on. The next line starts at the same point.
 
-| End                 | Point                 | The line that ends there                        |
-| ------------------- | --------------------- | ----------------------------------------------- |
-| Břeclav             | 16.89323,48.75399     | from Bernhardsthal                              |
-| Šatov               | 16.02600,48.78087     | from Unterretzbach                              |
-| České Velenice      | 14.95757,48.76936     | from Gmünd NÖ                                   |
-| Hegyeshalom         | 17.14677,47.91325     | from Nickelsdorf                                |
-| Sopron              | 16.58691,47.67766     | from Baumgarten-Schattendorf                    |
-| Sopron              | 16.58686,47.67763     | from Loipersbach-Schattendorf and Harka         |
-| Fertőszentmiklós    | 16.85998,47.59985     | from Pamhagen                                   |
-| Szentgotthárd       | 16.26345,46.95738     | from Mogersdorf                                 |
-| Tarvisio Boscoverde | 13.6071757,46.5063495 | from Thörl-Maglern                              |
-| Jesenice            | 14.0547711,46.4360166 | from Rosenbach                                  |
-| Šentilj             | 15.6569293,46.675102  | from Spielfeld-Straß                            |
-| Holmec              | 14.8413751,46.5663639 | from Bleiburg                                   |
-| Horní Dvořiště      | 14.4219087,48.6018174 | from Summerau                                   |
-| Passau Hbf          | 13.4504723,48.5737324 | from Wernstein                                  |
-| Simbach (Inn)       | 13.023009,48.2627065  | from Braunau am Inn                             |
-| Freilassing         | 12.9767236,47.8369094 | from Salzburg Liefering                         |
-| Kiefersfelden       | 12.190479,47.6098679  | from Kufstein                                   |
-| Mittenwald          | 11.2656876,47.4400047 | from Scharnitz                                  |
-| Griesen (Oberbay)   | 10.9460865,47.478221  | from Ehrwald-Zugspitzbahn                       |
-| Pfronten-Steinach   | 10.5744719,47.5661127 | from Vils Stadt                                 |
-| Lindau-Reutin       | 9.7031144,47.5524865  | from Lochau-Hörbranz                            |
-| St. Margrethen SG   | 9.6382926,47.4532918  | from Lustenau                                   |
-| Buchs SG            | 9.4790597,47.1687597  | from Feldkirch Tosters                          |
-| Brennero            | 11.5054307,47.0024431 | from Gries am Brenner                           |
-| Vierschach-Helm     | 12.3282498,46.7324143 | from Weitlanbrunn                               |
+| End                 | Point                 | The line that ends there                |
+| ------------------- | --------------------- | --------------------------------------- |
+| Břeclav             | 16.89323,48.75399     | from Bernhardsthal                      |
+| Šatov               | 16.02600,48.78087     | from Unterretzbach                      |
+| České Velenice      | 14.95757,48.76936     | from Gmünd NÖ                           |
+| Hegyeshalom         | 17.14677,47.91325     | from Nickelsdorf                        |
+| Sopron              | 16.58691,47.67766     | from Baumgarten-Schattendorf            |
+| Sopron              | 16.58686,47.67763     | from Loipersbach-Schattendorf and Harka |
+| Fertőszentmiklós    | 16.85998,47.59985     | from Pamhagen                           |
+| Szentgotthárd       | 16.26345,46.95738     | from Mogersdorf                         |
+| Tarvisio Boscoverde | 13.6071757,46.5063495 | from Thörl-Maglern                      |
+| Jesenice            | 14.0547711,46.4360166 | from Rosenbach                          |
+| Šentilj             | 15.6569293,46.675102  | from Spielfeld-Straß                    |
+| Holmec              | 14.8413751,46.5663639 | from Bleiburg                           |
+| Horní Dvořiště      | 14.4219087,48.6018174 | from Summerau                           |
+| Passau Hbf          | 13.4504723,48.5737324 | from Wernstein                          |
+| Simbach (Inn)       | 13.023009,48.2627065  | from Braunau am Inn                     |
+| Freilassing         | 12.9767236,47.8369094 | from Salzburg Liefering                 |
+| Kiefersfelden       | 12.190479,47.6098679  | from Kufstein                           |
+| Mittenwald          | 11.2656876,47.4400047 | from Scharnitz                          |
+| Griesen (Oberbay)   | 10.9460865,47.478221  | from Ehrwald-Zugspitzbahn               |
+| Pfronten-Steinach   | 10.5744719,47.5661127 | from Vils Stadt                         |
+| Lindau-Reutin       | 9.7031144,47.5524865  | from Lochau-Hörbranz                    |
+| St. Margrethen SG   | 9.6382926,47.4532918  | from Lustenau                           |
+| Buchs SG            | 9.4790597,47.1687597  | from Feldkirch Tosters                  |
+| Brennero            | 11.5054307,47.0024431 | from Gries am Brenner                   |
+| Vierschach-Helm     | 12.3282498,46.7324143 | from Weitlanbrunn                       |
 
 - **Sopron - Deutschkreutz** was split at Harka [junction] when the Hungarian line to Szombathely was made (the admin's yes, 25 December 2026).
 - St. Nikola-Struden and Mariazell are ends of lines. The museum tramway at Mariazell gets no route (decided on 24 December 2026).

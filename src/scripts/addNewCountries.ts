@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * One-off: tick Ireland and Portugal for the users who had every country ticked.
+ * One-off: tick Ireland, Moldova and Portugal for the users who had every country ticked.
  *
  * The country filter is stored as a list, so a country added to
  * SUPPORTED_COUNTRIES starts unticked for every existing account. A user who had
@@ -11,7 +11,7 @@
 import pool from "../lib/db";
 import { SUPPORTED_COUNTRIES } from "../lib/shared/constants";
 
-const NEW_COUNTRIES = ["IE", "PT"];
+const NEW_COUNTRIES = ["IE", "MD", "PT"];
 
 async function addNewCountries() {
   const all = SUPPORTED_COUNTRIES.map((country) => country.code as string);
@@ -24,7 +24,7 @@ async function addNewCountries() {
        AND NOT selected_countries @> $1::text[]`,
     [all, previous],
   );
-  console.log(`✓ Ticked ${NEW_COUNTRIES.join(" and ")} for ${result.rowCount} users`);
+  console.log(`✓ Ticked ${NEW_COUNTRIES.join(", ")} for ${result.rowCount} users`);
 }
 
 addNewCountries()

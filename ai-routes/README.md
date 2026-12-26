@@ -23,6 +23,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `CZECHIA.md`                        | Its kraje, its timetable, and for each kraj where lines are split and open ends |
 | `HUNGARY.md`                        | Its three parts, its timetable, open ends, what to look at again                |
 | `ROMANIA.md`                        | Its three parts, its timetable, what to look at again                           |
+| `MOLDOVA.md`                        | Where its trains are read from, decisions, what to look at again                |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -92,7 +93,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 - `lab best "<place>;id;id"`: tries two routes on every track there, those with the fewest crossings first.
 - `lab draw out.png "<place>;<half width km>;id,id"`: a picture of the tracks with those routes in colour, a panel for each place given. Give the file's full path, outside the repo.
 
-`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's.
+`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's, `germanFeed.mjs` Germany's.
 
 | Timetable             | Where from                                                                                                                                                                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -114,6 +115,8 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Czechia, `cz`         | https://motis.obehy.cz/get-feeds/cz-czptt-gtfs.zip (Oběhy, from the national timetable, the whole year, CC0), then `czechFeed.mjs`. See `CZECHIA.md`                                                                                                         |
 | Hungary, `hu`         | https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip (MÁV, GYSEV within Hungary and HÉV). Needs the admin's personal key, at most 10 downloads an hour. Not to be republished or passed on. See `HUNGARY.md`                                 |
 | Romania, `ro`         | https://jbb.ghsq.de/gtfs/ro-railway.gtfs.zip (CFR Călători and the private operators, from data.gov.ro). See `ROMANIA.md`                                                                                                                                    |
+| Moldova, `md`         | No feed: read from e-orar.md. See `MOLDOVA.md`                                                                                                                                                                                                               |
+| Germany, `de`         | https://www.opendata-oepnv.de, "Deutschlandweite Sollfahrplandaten (GTFS)" of DELFI (needs the admin's login, CC BY 4.0), then `germanFeed.mjs`. Every operator, but only some three months ahead. See "Germany" below                                       |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                                                                          |
@@ -156,10 +159,12 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Middle: 83                                                                         | Done, all approved                                      |
 |              | East: 77                                                                           | Done, all approved                                      |
 | Romania      | West: 87, 3 of them inactive                                                       | West done, all approved. See `ROMANIA.md`               |
+|              | East: 62                                                                           | Done, all approved                                      |
+| Moldova      | 1                                                                                  | Done, all approved. See `MOLDOVA.md`                    |
 
 ## Next steps
 
-1. **AI:** Romania's east and south, then Bulgaria, then Germany by parts (see "Germany" below), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Romania's south, then Bulgaria, then Germany by parts (see "Germany" below), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
@@ -206,17 +211,24 @@ The plan, proposed by the AI on 26 December 2026. Once work starts, it moves to 
 
 **Before the first part:**
 
-1. **Admin:** an account at https://www.opendata-oepnv.de, and the zip "Deutschlandweite Sollfahrplandaten (GTFS)" of DELFI (every Land and the long-distance trains). `mergeFeeds.mjs` makes the trains of it into `data/gtfs/de/`. Look there for tram-trains that count as trams (`--rail`).
-2. **AI:** if that has to wait, start with gtfs.de's free feeds, made from the same data, trains alone and without a login: https://download.gtfs.de/germany/rv_free/latest.zip (regional trains and S-Bahn) and https://download.gtfs.de/germany/fv_free/latest.zip (long-distance). They are CC BY 4.0, but cover the next 30 days only.
-3. **AI:** the borders of the parts into `data/areas/` (Nominatim has the Länder and Regierungsbezirke), and `GERMANY.md`.
-4. **AI:** EGTRE's four general pages on Germany, once for the whole country. The pages of the Länder come with their parts.
-5. **Admin:** the question below.
+1. **AI:** the borders of the parts into `data/areas/` (Nominatim has the Länder and Regierungsbezirke), and `GERMANY.md`.
+2. **AI:** EGTRE's four general pages on Germany, once for the whole country. The pages of the Länder come with their parts.
+3. **Admin:** the question below.
 
-**No free feed of all Germany shows the summer:** DELFI's data ends on 31 March 2027 (its own notice). So:
+**The timetable** is in `data/gtfs/de/`, made on 26 December 2026 from DELFI's file of 19 December, which covers 5 December 2026 to 31 March 2027:
+
+`node ai-routes/tools/germanFeed.mjs ai-routes/data/gtfs/de ai-routes/data/gtfs/<date>_fahrplaene_gesamtdeutschland_gtfs.zip`
+
+- It takes the trains alone. Buses that some Länder file as trains are left out by their operator, and the tram-trains of Saarbrücken and Nordhausen, filed as trams, are taken in. Those of Karlsruhe, Kassel and Chemnitz count as trains there.
+- Many trains are in DELFI's file twice, as two Länder deliver them (nearly all of ODEG's around Berlin). The tool leaves one out. Trains that divide on the way (München's S1, the RB20 at Stolberg) count twice where their parts run together.
+- `lab init` hasn't been tried on it yet.
+- Some museum and tourist railways are in it (Molli, Mainschleifenbahn, Kasbachtalbahn), but only with their trains until March.
+
+**No free feed of all Germany shows the summer.** So:
 
 - Lines with trains in summer alone are missing from the feed and from `lab todo`. They come from EGTRE ("Other Sparse Services" on its main page lists many) and the operators. Look at the start of each part whether its Land or Verkehrsverbund has a feed for the whole year.
 - Tags such as "Daily" rest on the winter: say so under "Unsure" where a summer difference is likely.
-- **April 2027:** get DELFI's data again, and run `lab init` and `lab todo` for every finished part.
+- **April 2027:** get DELFI's file again, make the timetable from it, and run `lab init` and `lab todo` for every finished part.
 
 **Look out for:**
 
@@ -234,5 +246,5 @@ The plan, proposed by the AI on 26 December 2026. Once work starts, it moves to 
 ## Before this branch is deployed
 
 - `npx tsx src/scripts/addRouteAdminColumns.ts` on the server **before** the deploy, which fails without it. Locally too, followed by `npm run applyVectorTiles`, or the normal local app won't work on this branch.
-- `npx tsx src/scripts/addNewCountries.ts` on the server after it (ticks Ireland and Portugal for people who had every country ticked).
+- `npx tsx src/scripts/addNewCountries.ts` on the server after it (ticks Ireland, Moldova and Portugal for people who had every country ticked).
 - Then delete both scripts.

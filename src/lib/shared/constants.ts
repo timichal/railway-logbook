@@ -159,7 +159,7 @@ export const getNoteTypeColor = (noteType: NoteType): string => noteTypeById[not
 export const getNoteTypeLabel = (noteType: NoteType): string => noteTypeById[noteType].label;
 
 /**
- * Supported countries for filtering
+ * Supported countries for filtering, in the order they are listed: by English name, not by code
  */
 export const SUPPORTED_COUNTRIES = [
   { code: "AL", name: "Albania" },
@@ -167,15 +167,14 @@ export const SUPPORTED_COUNTRIES = [
   { code: "BE", name: "Belgium" },
   { code: "BA", name: "Bosnia and Herzegovina" },
   { code: "BG", name: "Bulgaria" },
+  { code: "HR", name: "Croatia" },
   { code: "CZ", name: "Czechia" },
   { code: "DK", name: "Denmark" },
   { code: "EE", name: "Estonia" },
-  { code: "ES", name: "Spain" },
   { code: "FI", name: "Finland" },
   { code: "FR", name: "France" },
   { code: "DE", name: "Germany" },
   { code: "GR", name: "Greece" },
-  { code: "HR", name: "Croatia" },
   { code: "HU", name: "Hungary" },
   { code: "IE", name: "Ireland" },
   { code: "IT", name: "Italy" },
@@ -183,6 +182,7 @@ export const SUPPORTED_COUNTRIES = [
   { code: "LV", name: "Latvia" },
   { code: "LT", name: "Lithuania" },
   { code: "LU", name: "Luxembourg" },
+  { code: "MD", name: "Moldova" },
   { code: "ME", name: "Montenegro" },
   { code: "NL", name: "Netherlands" },
   { code: "MK", name: "North Macedonia" },
@@ -191,9 +191,10 @@ export const SUPPORTED_COUNTRIES = [
   { code: "PT", name: "Portugal" },
   { code: "RO", name: "Romania" },
   { code: "RS", name: "Serbia" },
-  { code: "SE", name: "Sweden" },
   { code: "SK", name: "Slovakia" },
   { code: "SI", name: "Slovenia" },
+  { code: "ES", name: "Spain" },
+  { code: "SE", name: "Sweden" },
   { code: "CH", name: "Switzerland" },
   { code: "GB", name: "United Kingdom" },
 ] as const;

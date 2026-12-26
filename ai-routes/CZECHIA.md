@@ -209,11 +209,11 @@ EGTRE, the timetable, the atlas (maps 92, 93 and 95), museum track in OSM and th
 
 ### Open ends
 
-| End               | Point                 | The line that ends there                           |
-| ----------------- | --------------------- | -------------------------------------------------- |
-| Čáslav            | 15.3947390,49.9152637 | from Světlá nad Sázavou                            |
-| Zruč nad Sázavou  | 15.1039239,49.7386197 | from Světlá nad Sázavou                            |
-| Obrataň           | 14.9534616,49.4289295 | from Horní Cerekev                                 |
+| End               | Point                 | The line that ends there                        |
+| ----------------- | --------------------- | ----------------------------------------------- |
+| Čáslav            | 15.3947390,49.9152637 | from Světlá nad Sázavou                         |
+| Zruč nad Sázavou  | 15.1039239,49.7386197 | from Světlá nad Sázavou                         |
+| Obrataň           | 14.9534616,49.4289295 | from Horní Cerekev                              |
 | Jindřichův Hradec | 15.0042071,49.1551324 | the shared track from Dolní Skrýchov [junction] |
 
 Obrataň - Tábor has only about 4 of its 24 km here, so it is left to Jihočeský kraj. It is all that `lab todo` still lists, with the long-distance link to Kolín.
