@@ -109,9 +109,7 @@ Decided on 26 December 2026:
 ### Left for the next parts
 
 - **With the west:** Freiberg - Chemnitz, Riesa - Oschatz and - Döbeln, Döbeln - Nossen (excursions in 2025 and 2026: https://eisenbahn-um-nossen.de), the rest of the Zellwaldbahn (Freiberg - Großvoigtsberg, several times in 2026), and Nossen - Riesa.
-- **With Brandenburg:** Cottbus - Weißwasser, Hosena - Ruhland, Knappenrode - Spremberg (freight), and Falkenberg - Riesa and - Glaubitz. EC and IC are diverted that way when the line by Elsterwerda is closed (two IC on 23 March 2027), so it will be Special with the tag "Diversions" and split the lines at Zeithain [junction] again.
-
-`lab todo` lists all of these until then.
+- **With Brandenburg:** made on 26 December 2026. Falkenberg - Zeithain [junction] is Special with the tag "Diversions", and Knappenrode - Spremberg is freight only.
 
 ### Open ends
 
@@ -121,12 +119,6 @@ Decided on 26 December 2026:
 | Riesa              | 13.28734,51.30953 | from Zeithain [junction] |
 | Nossen             | 13.29320,51.06097 | from Meißen Triebischtal |
 | Nossen             | 13.29321,51.06093 | from Kloster Altzella    |
-| Weißwasser         | 14.63817,51.50540 | from Horka               |
-| Hosena             | 14.01583,51.45477 | from Horka, from Kamenz  |
-| Ruhland            | 13.87008,51.45528 | from Großenhain          |
-| Elsterwerda        | 13.51647,51.45982 | from Großenhain          |
-| Elsterwerda        | 13.51635,51.45983 | from Zeithain [junction] |
-| Elsterwerda-Biehla | 13.51954,51.47215 | from Elsterwerda         |
 
 ### To look at again
 
@@ -173,7 +165,6 @@ Decided on 26 December 2026:
 
 - **With Sachsen-Anhalt:** Delitzsch [junction] - Halle by Kyhna, Bitterfeld, Gröbers - Halle and the fast line to Erfurt, which leaves at Gröbers, Großkorbetha and Zeitz.
 - **With Thüringen:** Gößnitz - Gera, the north curve at Lehndorf, Mehltheuer - Weida - Gera (RB13), Schönberg - Schleiz (closed in 2024) and Wünschendorf (Elster) [junction] - Gera. Zeitz - Altenburg by Meuselwitz has track in OSM all the way, but no trains in the timetable and no entry in EGTRE: look for special trains, or give it a note.
-- **With Brandenburg:** Falkenberg (Elster), where the line from Eilenburg ends on the lower level, and on to Elsterwerda-Biehla (RE11, 8 trains each way on a weekday).
 - **With Bayern:** Hof.
 
 ### Open ends
@@ -183,7 +174,6 @@ Decided on 26 December 2026:
 | Bitterfeld                       | 12.31686,51.62260 | from Delitzsch unt Bf                 |
 | Delitzsch [junction]             | 12.33500,51.51611 | from Delitzsch unt Bf                 |
 | Delitzsch [junction]             | 12.33500,51.51611 | from Eilenburg                        |
-| Falkenberg (Elster)              | 13.24739,51.58323 | from Eilenburg                        |
 | Großkorbetha                     | 12.02229,51.26721 | from Leipzig-Leutzsch [junction]      |
 | Gröbers                          | 12.11674,51.43272 | from Leipzig Messe                    |
 | Gröbers                          | 12.11665,51.43232 | from Leipzig-Wahren                   |
@@ -201,3 +191,85 @@ Decided on 26 December 2026:
 `lab rechecks` has the dates of the routes. Beside them:
 
 - **December 2027:** whether special trains ran Eilenburg - Bad Düben - Pretzsch or Beucha - Trebsen.
+
+## Brandenburg
+
+108 routes, entered and approved on 26 December 2026. EGTRE, the timetable, the atlas (maps 44, 45, 49, 50 and 51), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **The ring round Berlin** is split where a line used by trains joins or leaves it: Priort, Elstal, Falkenhagen and Hennigsdorf [junction] in the north-west, Golm and Potsdam Pirschheide in the west, and Genshagener Heide [west] and [east], Glasower Damm [west], [east] and [north], and Eichwalde [west] and [north junction] in the south.
+- **Selchow** is no split: the line to the airport and the old one by Schönefeld run side by side for 2.5 km from Glasower Damm [east junction], each on its own tracks, so both start there (decided on 26 December 2026).
+- **Potsdam Pirschheide** has two levels, so all four routes end where the tracks cross.
+- **Potsdam Park Sanssouci, Potsdam Charlottenhof** and the junction between them are a triangle. Most trains from Jüterbog have ended at Park Sanssouci since 13 December 2026, and a few still run to Potsdam Hbf.
+- **Potsdam Park Sanssouci [junction]** is 1.5 km west of the station, where the lines to Golm and Werder part.
+- **Beelitz Stadt [junction]** is 4 km north of the station, and **Seddin [junction]** 2 km north-east of Seddin, on the far side of its yard.
+- **Wustermark** is the split for the lines to Spandau and Priort, though they share one track for 1.4 km east of the station. There is no [junction] (decided on 26 December 2026).
+- **Flughafen BER** is a split, though only one line runs through (decided on 26 December 2026). **Senftenberg** is none: only the number of trains changes there.
+- **Hämerten** is where the fast line past Stendal leaves. That line is for Sachsen-Anhalt.
+- **Falkenberg (Elster)** has two levels, and two ways to each line in the east. Towards Elsterwerda both are routes, as different lines use them. Towards Doberlug-Kirchhain the route takes the upper level: the curve from the lower one is only another way for a few trains that start or end there, so it is in the note alone (decided on 26 December 2026).
+- **Doberlug-Kirchhain** has a triangle north and east of the station.
+- **Brieske [junction]** is where the Seenlandbahn leaves for Hosena.
+- **Strausberg** is no end: the line Berlin - Müncheberg will run through.
+- **Rathenow - Brandenburg Hbf** ends on its own platform track in Rathenow, 40 to 50 m from the main line.
+
+### Types decided
+
+- **Inactive:** six short lines and curves whose trains ended between September 2025 and June 2026, most of them diversions. Those are Neuruppin - Herzberg (Mark), Schmachtenhagen - Wensickendorf, the curves at Elstal, Doberlug-Kirchhain and Glasower Damm, and the loop at Großbeeren.
+- **Closed for rebuilding, with buses:** Stendal - Wustermark, Lübbenau - Cottbus and Angermünde - Tantow. The last has its track broken in OSM, so it is under repair, and part of its line is made up, like Tantow - Szczecin Gumieńce (decided on 26 December 2026).
+- **Biederitz - Brandenburg Hbf** has multiple trains an hour only while the trains between Hannover and Berlin run that way.
+- **Heritage & tourist:** Müncheberg - Buckow, Luckau - Lübben, Damme - Gramzow and the Pollo (Mesendorf - Lindenberg).
+- **Falkenberg - Zeithain [junction]** is Special, with the tag "Diversions".
+
+### No routes for
+
+- **Diversions without dates**, which only EGTRE names: the ring at Hennigsdorf, Golm - Werder, Michendorf - Saarmund, the curves at Wilhelmshorst, Brieselang, Ferch-Lienewitz, Werbig and Doberlug-Kirchhain, and the direct curve Großbeeren - Saarmund.
+- **Closed lines:** Joachimsthal - Templin (December 2022), Neustadt (Dosse) - Neuruppin, Werneuchen - Wriezen, Lübben - Beeskow, Luckau - Uckro, Rheinsberg - Stechlinsee, Pritzwalk - Putlitz and Finsterwalde - Crinitz.
+- **Finsterwalde - Lichterfeld (F60):** the atlas shows tourist trains, but none was found for 2026 or 2027.
+- **Draisines:** Zossen - Jänickendorf, for hire from April to October.
+- **Park railways** in Cottbus, Mildenberg, Rüdersdorf, Lauchhammer, Klein Kölzig, Germendorf and Elstal.
+- **Yards, works sidings and the mine railways of the Lausitz** were not searched for by name.
+
+### Left for the next parts
+
+- **With Berlin:** every line from the ring inwards (the table below), and all of the S-Bahn. Berlin - Fürstenwalde has the shuttle to the Tesla works, which ended on 24 July 2026, and the new station Fangschleuse. The old line Glasower Damm [east junction] - Schönefeld - Grünau lost its regional trains on 13 December 2025, so it is inactive where the S-Bahn doesn't use it. The curves at Karow, Biesdorf and Wuhlheide are used by diversions. The night train Hamburg - Praha (from 19 March 2027) goes by Berlin Ostbahnhof, Grünau and Flughafen BER on some days; on those when it calls at Südkreuz, its way to the airport isn't confirmed. It is probably the curve Glasower Damm [north junction] - Glasower Damm [east junction]. DB Navigator's map for 24 March 2027 is wrong, as it runs to Blankenfelde and back, and then by Schönefeld and Grünau. Until a report confirms it, neither the old line by Schönefeld nor the curve Genshagener Heide [west junction] - Großbeeren counts as used by it (decided on 26 December 2026).
+- **With Mecklenburg-Vorpommern:** Meyenburg - Plau am See (summer weekends), and Pasewalk - Neubrandenburg, whose 8 km in Brandenburg `lab todo` lists until then.
+- **With Sachsen-Anhalt:** the fast line past Stendal.
+
+### Open ends
+
+| End                            | Point             | The line that ends there                           |
+| ------------------------------ | ----------------- | -------------------------------------------------- |
+| Finkenkrug [junction]          | 13.03193,52.57469 | from Neustadt (Dosse), from Falkenhagen [junction] |
+| Elstal                         | 13.00047,52.54721 | from Elstal [junction], inactive                   |
+| Wustermark                     | 12.93855,52.55197 | from Rathenow, from Priort [junction]              |
+| Potsdam Charlottenhof          | 13.03620,52.39282 | from Potsdam Park Sanssouci, from Jüterbog         |
+| Seddin [junction]              | 13.00596,52.30242 | from Roßlau (Elbe), from Beelitz Stadt [junction]  |
+| Großbeeren                     | 13.28477,52.35097 | from Birkengrund                                   |
+| Glasower Damm [north junction] | 13.40982,52.35568 | from Blankenfelde, from the airport                |
+| Glasower Damm [east junction]  | 13.41948,52.35244 | from the ring, from Blankenfelde, from the airport |
+| Eichwalde [west junction]      | 13.58985,52.39044 | from the airport                                   |
+| Eichwalde [north junction]     | 13.60435,52.38797 | from Königs Wusterhausen                           |
+| Fürstenwalde (Spree)           | 14.05839,52.36714 | from Frankfurt (Oder)                              |
+| Müncheberg (Mark)              | 14.10052,52.52472 | from Werbig                                        |
+| Eberswalde Hbf                 | 13.79716,52.83412 | from Britz                                         |
+| Basdorf                        | 13.43397,52.71542 | from Groß Schönebeck                               |
+| Basdorf                        | 13.43379,52.71542 | from Wensickendorf                                 |
+| Birkenwerder                   | 13.28857,52.68865 | from Löwenberg (Mark), from Hennigsdorf [junction] |
+| Hennigsdorf                    | 13.20521,52.63888 | from Hennigsdorf [junction]                        |
+| Meyenburg                      | 12.24726,53.31120 | from Pritzwalk                                     |
+| Ludwigslust                    | 11.49452,53.33467 | from Wittenberge                                   |
+| Neustrelitz Hbf                | 13.07454,53.35923 | from Löwenberg (Mark)                              |
+| Pasewalk                       | 13.98896,53.51503 | from Angermünde                                    |
+| Stendal Hbf                    | 11.85490,52.59466 | from Wittenberge, from Hämerten                    |
+| Hämerten                       | 11.97159,52.59909 | from Stendal Hbf, from Rathenow                    |
+| Biederitz                      | 11.71680,52.15331 | from Brandenburg Hbf                               |
+| Roßlau (Elbe)                  | 12.23700,51.88384 | from Seddin [junction]                             |
+| Lutherstadt Wittenberg Hbf     | 12.66177,51.86764 | from Jüterbog                                      |
+| Lutherstadt Wittenberg Hbf     | 12.66225,51.86744 | from Falkenberg (Elster)                           |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **December 2027:** whether trains ran to the F60 at Lichterfeld, or from Rheinsberg to Stechlinsee.

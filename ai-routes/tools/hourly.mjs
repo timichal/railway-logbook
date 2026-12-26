@@ -109,7 +109,9 @@ const count = (a, b, sv) => {
     const i = t.st.findIndex((x) => a.includes(x[1]));
     if (i < 0 || !t.st.slice(i + 1).some((x) => b.includes(x[1]))) continue;
     all++;
-    const h = parseFloat(t.st[i][2]) + t.st[i][2].slice(3, 5) / 60;
+    // Hours before 10 may lack their zero ("9:05:00" in Germany's timetable)
+    const [hours, minutes] = t.st[i][2].split(":"),
+      h = +hours + minutes / 60;
     if (h >= FROM && h < TO) day++;
   }
   return [day / (TO - FROM), all];
