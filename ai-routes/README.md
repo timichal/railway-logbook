@@ -93,7 +93,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 - `lab best "<place>;id;id"`: tries two routes on every track there, those with the fewest crossings first.
 - `lab draw out.png "<place>;<half width km>;id,id"`: a picture of the tracks with those routes in colour, a panel for each place given. Give the file's full path, outside the repo.
 
-`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's, `germanFeed.mjs` Germany's.
+`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's, `germanFeed.mjs` Germany's, `romanianDays.mjs` corrects the days of Romania's.
 
 | Timetable             | Where from                                                                                                                                                                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -159,12 +159,13 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Middle: 83                                                                         | Done, all approved                                      |
 |              | East: 77                                                                           | Done, all approved                                      |
 | Romania      | West: 87, 3 of them inactive                                                       | West done, all approved. See `ROMANIA.md`               |
-|              | East: 62                                                                           | Done, all approved                                      |
+|              | East: 63                                                                           | Done, all approved                                      |
+|              | South: 77, 5 of them inactive, 1 of them in `BG.json`                              | Done, all approved                                      |
 | Moldova      | 1                                                                                  | Done, all approved. See `MOLDOVA.md`                    |
 
 ## Next steps
 
-1. **AI:** Romania's south, then Bulgaria, then Germany by parts (see "Germany" below), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Bulgaria (what Romania leaves to it is under "For Bulgaria" in `ROMANIA.md`), then Germany by parts (see "Germany" below), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).

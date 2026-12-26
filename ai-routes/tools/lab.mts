@@ -171,6 +171,34 @@ const service = (w: string) =>
   select to_char(d,'ID Dy') dow,count(distinct d) days,round(sum(n)::numeric/count(distinct d),1) trains_a_day,min(d)::text a,max(d)::text z,string_agg(distinct line,',') lines from tt_day join c on c.id=shape group by 1 order by 1`,
     [w],
   );
+/** How far a route's track goes on past its end to where the track stops, and that point. Null
+ * where a switch comes first, or over 400 m. */
+async function trackLeft(id: number, at: P) {
+  let [p] = await q(
+    `with r as (select c,case when st_distance(st_startpoint(geometry),c)<st_distance(st_endpoint(geometry),c) then geometry else st_reverse(geometry) end g
+        from railway_routes,(select st_setsrid(st_makepoint($2,$3),4326) c) z where track_id=$1),
+      b as (select c,st_lineinterpolatepoint(g,least(1,1.5/st_length(g::geography))) b from r),
+      l as (select id,geometry g,st_linelocatepoint(geometry,c) l,st_linelocatepoint(geometry,b) lb from railway_parts,b
+        where geometry && st_expand(c,0.0001) and st_distance(geometry::geography,c::geography)<0.5 and st_distance(geometry::geography,b::geography)<0.5)
+      select id,st_length(g::geography)*case when lb<l then 1-l else l end m,st_x(e) x,st_y(e) y from l,
+        lateral (select case when lb<l then st_endpoint(g) else st_startpoint(g) end e) z order by abs(l-lb)*st_length(g) desc limit 1`,
+    [id, ...at],
+  );
+  for (let m = 0; p; ) {
+    m += p.m;
+    if (m > 400) return null;
+    const next = await q(
+      `select id,st_length(geometry::geography) m,st_x(e) x,st_y(e) y from railway_parts,(select st_setsrid(st_makepoint($1,$2),4326) c) z,
+        lateral (select case when st_distance(st_startpoint(geometry),c)<1e-7 then st_endpoint(geometry) else st_startpoint(geometry) end e) w
+        where geometry && st_expand(c,1e-6) and least(st_distance(st_startpoint(geometry),c),st_distance(st_endpoint(geometry),c))<1e-7 and id<>$3`,
+      [p.x, p.y, p.id],
+    );
+    if (!next.length) return { m: Math.round(m), at: [p.x, p.y] as P };
+    if (next.length > 1) return null;
+    p = next[0];
+  }
+  return null;
+}
 /** Says where the ends break BRIEF.md: a route runs to the station itself, its west end first,
  * starts on another track than the routes leaving in the same direction, on one line with their ends that crosses the tracks at 90 degrees. */
 async function checkEnds(id: number, ends: [string, P][]) {
@@ -178,8 +206,15 @@ async function checkEnds(id: number, ends: [string, P][]) {
     console.log(
       "WARNING: the west end goes first, unless this is a short branch line: lab swap <id>",
     );
+  const buffers = new Set<string>();
   for (const [name, at] of ends) {
     if (name.includes("[")) continue;
+    const left = await trackLeft(id, at);
+    if (left && left.m <= 1) buffers.add(name);
+    else if (left)
+      console.log(
+        `NOTE: the track goes on from the end at ${name} for ${left.m} m and stops at ${left.at.join()}: end there only at a head station, with platforms entered from the front`,
+      );
     const [s] = await q(
       "select name,round(st_distance(coordinates::geography,p::geography))::int m from stations,(select st_setsrid(st_makepoint($1,$2),4326) p) z where coordinates && st_expand(p,0.05) order by coordinates::geography <-> p::geography limit 1",
       at,
@@ -209,7 +244,8 @@ async function checkEnds(id: number, ends: [string, P][]) {
     where m.track_id=$1 and m.n not like '%[%' and d between 1 and 40 and abs(d*cos(turn))>0.5`,
     [id],
   );
-  for (const s of beside)
+  // At the end of the track each keeps to its own
+  for (const s of beside.filter((x) => !buffers.has(x.name)))
     console.log(
       `WARNING: the end at ${s.name} is not straight across from ${s.f} - ${s.t} (${s.id}), but ${s.m} m along the track: move one`,
     );

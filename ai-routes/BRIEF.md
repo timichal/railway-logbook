@@ -71,6 +71,8 @@ More cases:
 
 **At a station:** the point on its track beside the station's dot, never the switch some hundred metres off.
 
+**At a head station,** the end of the track: where one walks onto the platforms from the front, past the buffers, and they start where the tracks do (București Nord, Budapest-Keleti, Tallinn; decided on 26 December 2026). Each route goes to the end of its own track there, not to a line straight across. At any other terminus the route ends beside the dot as elsewhere, though the track goes on: where the platform is reached from the side (Kistolmácsi-tó), where it stops short of the end of the track, or in a bay beside a line that goes on the other way (Skalice nad Svitavou). In doubt, the dot. `add` and `move` say where track is left past an end. OSM's platforms, footways and buildings show the way in.
+
 - A line and its continuation the other way share one point. After any split or `move`, check that something still continues from every end. Where the gauge changes and no track connects the two, they end apart (Panevėžys).
 - **A station on two levels**, with platforms where the lines cross: all routes of both levels end at the one point where their tracks cross. The exception is a station where a curve joins the levels (Kępno): from the crossing the search would pick the shorter way to the other level, so the routes of the curve's level share a point of their own, some 20 m along their track.
 - **Regular routes connect with each other first**, before Heritage and Special ones. Where not all can share a point, the regular line and its continuation do, and the excursion line ends on the next track (Dąbrowa Górnicza Strzemieszyce).
