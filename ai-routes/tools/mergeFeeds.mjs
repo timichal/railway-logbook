@@ -1,8 +1,9 @@
-// node ai-routes/tools/mergeFeeds.mjs <out folder> [--rail=<route_id>,…] <feed.zip> [<feed.zip> …]
+// node ai-routes/tools/mergeFeeds.mjs <out folder> [--rail=<route_id>,…] [--trips=<prefix>] <feed.zip> [<feed.zip> …]
 //
 // Several GTFS zips of one publisher as one unzipped feed with the trains alone, for `lab init`:
 // Austria has one for the big railways, and one for each Verkehrsverbund, mostly of buses.
 // --rail names routes to take in as trains whatever their type, such as a tram-train.
+// --trips keeps the trips whose id begins that way: Romania's feed has two timetable years.
 // Route, trip and service ids get the zip's number in front, as two feeds use the same ones.
 // Stops keep theirs, which are the same all over the country. Shapes are left out: lab doesn't
 // read them, and they are over what GitHub takes.
@@ -12,8 +13,12 @@ import readline from "node:readline";
 
 const args = process.argv.slice(2);
 const asRail = new Set(args.flatMap((a) => (a.startsWith("--rail=") ? a.slice(7).split(",") : [])));
+const tripPrefix = args.find((a) => a.startsWith("--trips="))?.slice(8) ?? "";
 const [out, ...zips] = args.filter((a) => !a.startsWith("--"));
-if (!zips.length) throw new Error("mergeFeeds.mjs <out folder> [--rail=<route_id>,…] <feed.zip> …");
+if (!zips.length)
+  throw new Error(
+    "mergeFeeds.mjs <out folder> [--rail=<route_id>,…] [--trips=<prefix>] <feed.zip> …",
+  );
 fs.mkdirSync(out, { recursive: true });
 
 const fields = (line) =>
@@ -64,7 +69,7 @@ for (const [i, zip] of zips.entries()) {
       write("agency.txt", { ...r, agency_id: own(r.agency_id) });
     }
   for await (const r of rows(zip, "trips.txt")) {
-    if (!routes.has(r.route_id)) continue;
+    if (!routes.has(r.route_id) || !r.trip_id.startsWith(tripPrefix)) continue;
     trips.add(r.trip_id);
     services.add(r.service_id);
     write("trips.txt", {

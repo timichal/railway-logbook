@@ -22,6 +22,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `SERBIA.md`                         | Its timetable, where lines are split, open ends, what to look at again          |
 | `CZECHIA.md`                        | Its kraje, its timetable, and for each kraj where lines are split and open ends |
 | `HUNGARY.md`                        | Its three parts, its timetable, open ends, what to look at again                |
+| `ROMANIA.md`                        | Its three parts, its timetable, what to look at again                           |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
@@ -112,6 +113,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Serbia, `rs`          | No feed: made from the PDFs of Srbijavoz, with BG Voz from vozovi.rs. See `SERBIA.md`                                                                                                                                                                        |
 | Czechia, `cz`         | https://motis.obehy.cz/get-feeds/cz-czptt-gtfs.zip (Oběhy, from the national timetable, the whole year, CC0), then `czechFeed.mjs`. See `CZECHIA.md`                                                                                                         |
 | Hungary, `hu`         | https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip (MÁV, GYSEV within Hungary and HÉV). Needs the admin's personal key, at most 10 downloads an hour. Not to be republished or passed on. See `HUNGARY.md`                                 |
+| Romania, `ro`         | https://jbb.ghsq.de/gtfs/ro-railway.gtfs.zip (CFR Călători and the private operators, from data.gov.ro). See `ROMANIA.md`                                                                                                                                    |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                                                                          |
@@ -153,10 +155,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Hungary      | West: 97, and Sopron - Harka [junction] made with Austria                          | West done, all approved. See `HUNGARY.md`               |
 |              | Middle: 83                                                                         | Done, all approved                                      |
 |              | East: 77                                                                           | Done, all approved                                      |
+| Romania      | West: 87, 3 of them inactive                                                       | West done, all approved. See `ROMANIA.md`               |
 
 ## Next steps
 
-1. **AI:** Romania, then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Romania's east and south, then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
