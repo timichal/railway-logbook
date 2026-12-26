@@ -64,6 +64,12 @@ async function main() {
     return;
   }
 
+  for (const { station } of res.addedVias ?? []) {
+    console.log(
+      `added via ${station.name} (${station.id}): the path turns at the junction before it`,
+    );
+  }
+
   // Gaps are measured between the stretches travelled, not the whole routes: two
   // lines crossing at a via meet there, mid-route, rather than at their endpoints.
   // Only a route travelled whole needs its endpoints looked up.

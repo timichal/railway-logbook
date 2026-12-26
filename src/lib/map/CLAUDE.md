@@ -25,6 +25,7 @@ What the map draws is decided in `src/lib/shared/map/` (see its CLAUDE.md). This
 ## Touch interactions (`interactions/userMapInteractions.ts`)
 
 - **A map click never inherits `partial`**: it selects with `partial: null`. A station wins over the route under it.
+- **Shift+click picks one end of a stretch**, and no other click handler acts on it (`picksStretch`), so a station doesn't win then. The first click keeps every route under it and the second settles which was meant, the one under both (`shared/routeStops.ts`): at a junction one click can't say. Ends snap to a station by the line or to the route's own end. By touch, the route sheet's "Part of this line" starts it with that route alone, and the next tap on it ends it. MapLibre swallows a Shift+click as an empty box zoom, so `handleShiftUp` calls that off first.
 - **Touch gets a sheet, not a hover popup**, decided per interaction by `lastPointerWasTouch`, not by screen width. A tap opens the feature's sheet with buttons instead of acting.
 - `sheetTookThisClick` is consulted first by every click handler. MapLibre's `closeOnClick` stays off.
 - `useUserMapInteractions` attaches the handlers **once per map** and reads the callbacks through `useEffectEvent`. A sheet therefore outlives callback changes, so its button asks `routeTapAction` again before acting.

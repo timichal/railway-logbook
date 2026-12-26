@@ -9,6 +9,7 @@ import { findRoutePathBetweenStations } from "@/lib/plannerActions";
 import { plural } from "@/lib/plural";
 import { useRegion } from "@/lib/regionContext";
 import type { PlannedStops } from "@/lib/selectedRoutes";
+import { addedViasNotice, withAddedVias } from "@/lib/shared/addedVias";
 import { MAX_VIA_STATIONS } from "@/lib/shared/constants";
 import { hasOrdinaryNonRegular, regionUsagePluralLabel } from "@/lib/shared/regions";
 import type { HighlightRoutesFn, PlannerRoute, Station } from "@/lib/shared/types";
@@ -59,6 +60,8 @@ export default function JourneyPlanner({
   const [foundPath, setFoundPath] = useState<PlannerRoute[]>([]);
   // Taken when the search ran: the inputs can be edited after it without a new one
   const [foundStops, setFoundStops] = useState<PlannedStops | null>(null);
+  // Says which stations the planner put in as vias itself (`AddedVia`)
+  const [addedNotice, setAddedNotice] = useState<string | null>(null);
   const [totalDistance, setTotalDistance] = useState(0);
   const [pathError, setPathError] = useState<string | null>(null);
   const [isSearchingPath, setIsSearchingPath] = useState(false);
@@ -151,12 +154,23 @@ export default function JourneyPlanner({
         setTotalDistance(0);
         onHighlightRoutes?.([], "planner");
       } else {
+        const added = result.addedVias ?? [];
         setFoundPath(result.routes);
         setFoundStops({
           from: fromStation.name,
-          via: viaStations.map((s) => s.name),
+          via: withAddedVias(viaStations, added, (s) => s).map((s) => s.name),
           to: toStation.name,
         });
+        setAddedNotice(addedViasNotice(added));
+        // Not through updateStop: the plan already goes by them, so it stands
+        if (added.length > 0) {
+          const viaRows = withAddedVias(vias, added, (station) => ({
+            ...newStop(),
+            station,
+            query: station.name,
+          }));
+          setStops([from, ...viaRows, to]);
+        }
         setTotalDistance(result.totalDistance);
         onHighlightRoutes?.(
           result.routes.map((r) => r.track_id),
@@ -182,6 +196,7 @@ export default function JourneyPlanner({
     cancelPathSearch();
     setFoundPath([]);
     setFoundStops(null);
+    setAddedNotice(null);
     setTotalDistance(0);
     setPathError(null);
     onHighlightRoutes?.([], "planner");
@@ -374,6 +389,7 @@ export default function JourneyPlanner({
             <span className="font-medium text-green-800">
               Found {plural(foundPath.length, "route")} ({totalDistance.toFixed(1)} km)
             </span>
+            {addedNotice && <p className="mt-1 text-gray-700">{addedNotice}</p>}
           </div>
 
           <div className="space-y-1 mb-3 max-h-64 overflow-y-auto bg-gray-50 border border-gray-200 rounded">

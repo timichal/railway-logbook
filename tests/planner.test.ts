@@ -11,6 +11,9 @@ import {
 } from "@/lib/planner/routeSearch";
 import { planTrims, planVisits, type RouteVisit } from "@/lib/planner/routeVisits";
 import type { StationRouteMatch } from "@/lib/planner/stations";
+import { findTurnarounds, pickTurnStation } from "@/lib/planner/turnarounds";
+import { addedViasNotice, withAddedVias } from "@/lib/shared/addedVias";
+import type { AddedVia } from "@/lib/shared/types";
 
 type Coord = [number, number];
 
@@ -404,14 +407,23 @@ describe("planTrims", () => {
     assert.deepEqual(untravelled, new Set([1]));
   });
 
-  test("a route visited twice, or with a stop not located on it, stays whole", () => {
+  test("two stretches apart on one route, or a stop not located on it, leave it whole", () => {
     const visits: RouteVisit[] = [
-      { trackId: 1, fracs: [0.5, 1] },
+      { trackId: 1, fracs: [0, 0.3] },
       { trackId: 2, fracs: [0, 1] },
-      { trackId: 1, fracs: [1, 0.2] },
+      { trackId: 1, fracs: [1, 0.6] },
       { trackId: 3, fracs: [0, undefined] },
     ];
     assert.deepEqual(planTrims(visits, tenKm), { trims: [], untravelled: new Set() });
+  });
+
+  test("a route visited twice over the same stretch is trimmed to it", () => {
+    const visits: RouteVisit[] = [
+      { trackId: 1, fracs: [0, 0.3] },
+      { trackId: 2, fracs: [0, 1] },
+      { trackId: 1, fracs: [0.4, 0.2] },
+    ];
+    assert.deepEqual(planTrims(visits, tenKm).trims, [{ trackId: 1, lo: 0, hi: 0.4 }]);
   });
 
   test("a single-route out-and-back covers the span of its stops", () => {
@@ -427,5 +439,86 @@ describe("planTrims", () => {
       trims: [],
       untravelled: new Set([1]),
     });
+  });
+});
+
+describe("findTurnarounds", () => {
+  // Two lines from the west meeting at P1, and the one that carries on east of it
+  const west: Coord = [14.0, 50.01];
+  const net = network(route(1, 7, P0, P1), route(2, 7, west, P1), route(3, 7, P1, P2));
+  const between = (from: number, to: number) => {
+    const segment = findShortestPath(net, [from], [to], fractions({ [from]: 0 }, { [to]: 0 }));
+    assert.ok(segment);
+    return findTurnarounds(segment, net);
+  };
+
+  test("finds the route a train runs on along before coming back", () => {
+    assert.deepEqual(between(1, 2), [
+      { arriving: 1, leaving: 2, onward: [{ trackId: 3, side: "start" }] },
+    ]);
+  });
+
+  test("nothing where the journey runs straight through", () => {
+    assert.deepEqual(between(1, 3), []);
+  });
+
+  test("a route branching off backwards is not a way on", () => {
+    const back = network(
+      route(1, 7, P0, P1),
+      route(2, 7, west, P1),
+      route(3, 7, [14.0, 49.99], P1),
+    );
+    const segment = findShortestPath(back, [1], [2], fractions({ 1: 0 }, { 2: 0 }));
+    assert.ok(segment);
+    assert.deepEqual(findTurnarounds(segment, back), [{ arriving: 1, leaving: 2, onward: [] }]);
+  });
+});
+
+describe("pickTurnStation", () => {
+  const A = ["Domažlice", "Staňkov [junction]"];
+  const B = ["Poběžovice", "Staňkov [junction]"];
+  const halt = { name: "Vránov", km: 1.1, distance: 5 };
+  const named = { name: "Staňkov", km: 2.3, distance: 20 };
+
+  test("the station the junction is named after, past a nearer halt", () => {
+    assert.equal(pickTurnStation(A, B, [halt, named]), named);
+    const north = "Staňkov [north junction]";
+    assert.equal(pickTurnStation(["Domažlice", north], [north, "Poběžovice"], [named]), named);
+  });
+
+  test("otherwise the nearest station on the track itself", () => {
+    const beside = { name: "Elsewhere", km: 0.8, distance: 300 };
+    const far = { name: "Nýřany", km: 9, distance: 5 };
+    assert.equal(pickTurnStation(A, B, [far, beside, halt]), halt);
+  });
+
+  test("nothing where the routes meet at a station, or at no point they both name", () => {
+    assert.equal(pickTurnStation(["Domažlice", "Staňkov"], ["Staňkov", "Plzeň"], [halt]), null);
+    assert.equal(pickTurnStation(A, ["Poběžovice", "Holýšov [junction]"], [halt]), null);
+  });
+
+  test("nothing where the station is at the junction, or too far on", () => {
+    assert.equal(pickTurnStation(A, B, [{ ...named, km: 0.1 }, halt]), null);
+    assert.equal(pickTurnStation(A, B, [{ ...halt, km: 0 }]), null);
+    assert.equal(pickTurnStation(A, B, [{ ...named, km: 10.5 }]), null);
+    assert.equal(pickTurnStation(A, B, []), null);
+  });
+});
+
+describe("added vias", () => {
+  const added = (position: number, name: string): AddedVia => ({
+    position,
+    station: { id: position, name, coordinates: P0 },
+  });
+
+  test("go in where the plan passes them", () => {
+    const rows = withAddedVias(["x", "y"], [added(0, "a"), added(2, "b")], (s) => s.name);
+    assert.deepEqual(rows, ["a", "x", "b", "y"]);
+  });
+
+  test("are named once each", () => {
+    assert.equal(addedViasNotice([]), null);
+    const notice = addedViasNotice([added(0, "Radomir"), added(1, "Shumen"), added(2, "Radomir")]);
+    assert.match(notice ?? "", /^Added via Radomir and Shumen,/);
   });
 });

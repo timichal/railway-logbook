@@ -50,6 +50,12 @@ export default function HowToUseArticle() {
           <b>My Trips</b> tab where you can edit them or organize them into multi-journey trips.
         </p>
         <p className="mb-4">
+          If you only rode part of a line, hold <b>Shift</b> and click it at the station where you
+          got on, then at the one where you got off. On a touch screen, tap it at the first station,
+          choose <b>Part of this line</b> and tap the second. Only the stretch between them is
+          added. The Journey Planner does the same by itself.
+        </p>
+        <p className="mb-4">
           Without an account, the app stores your data in your browser, with a limit of 5 journeys.
           To reach it from more than one device, create an account and sign in — both are in the
           menu behind the <b>☰</b> button. Journeys saved in your browser can then be transferred

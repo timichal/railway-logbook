@@ -27,17 +27,24 @@ import {
   type TerminalFractions,
 } from "./planner/routeSearch";
 import { planTrims, planVisits, type TrimSpec } from "./planner/routeVisits";
-import { findRoutesNearStations } from "./planner/stations";
+import {
+  findRoutesNearStations,
+  findTurnStation,
+  type StationRouteMatch,
+} from "./planner/stations";
+import { findTurnarounds } from "./planner/turnarounds";
 import { routeBoxSql } from "./routeQueries";
 import { getUsagePluralLabel, MAX_VIA_STATIONS, type UsageType } from "./shared/constants";
 import { REGIONS, type RegionId, regionOfPoint, regionUsagePluralLabel } from "./shared/regions";
-import type { PartialRouteGeometry, PlannerRoute, RouteBounds } from "./shared/types";
+import type { AddedVia, PartialRouteGeometry, PlannerRoute, RouteBounds } from "./shared/types";
 
 export interface PathResult {
   routes: PlannerRoute[];
   totalDistance: number;
   /** What the map fits to when the plan is shown (`planBounds`); absent on a refusal. */
   bounds?: RouteBounds | null;
+  /** The stations the plan was sent through besides the ones asked for, in order. */
+  addedVias?: AddedVia[];
   error?: string;
 }
 
@@ -232,10 +239,12 @@ export async function findRoutePathBetweenStations(
     // changing to another costs what `changeCosts` says.
     const segments: SearchResult[] = [];
 
-    for (let i = 0; i < stops.length - 1; i++) {
-      const from = stops[i];
-      const to = stops[i + 1];
-      const previous = segments[segments.length - 1];
+    const searchStops = (
+      from: StationRouteMatch,
+      to: StationRouteMatch,
+      previous: SearchResult | undefined,
+      isLast: boolean,
+    ): SearchResult | null => {
       // Getting on at the journey's start and off at its end costs the walk to a
       // line further off than the nearest (`accessCosts`). A via is costed by
       // `changeCosts` alone: charging the arrival there too would count a change's
@@ -243,16 +252,74 @@ export async function findRoutePathBetweenStations(
       const startCosts = previous
         ? changeCosts(previous.path[previous.path.length - 1], from.routes, from.points)
         : accessCosts(from.routes, from.distances);
-      const endCosts = i === stops.length - 2 ? accessCosts(to.routes, to.distances) : undefined;
+      const endCosts = isLast ? accessCosts(to.routes, to.distances) : undefined;
 
       // Each segment is costed from its own pair of stations, so a via station
       // partway along a route splits that route's cost between the two segments
       const fractions: TerminalFractions = { from: from.fractions, to: to.fractions };
 
-      const segment = searchSegment(network, from.routes, to.routes, fractions, {
-        startCosts,
-        endCosts,
-      });
+      return searchSegment(network, from.routes, to.routes, fractions, { startCosts, endCosts });
+    };
+
+    // Every stop travelled through, the added ones included
+    const travelledStops = [stationSequence[0]];
+    const addedVias: AddedVia[] = [];
+
+    /**
+     * Split a segment that turns round at a junction in two, at the station the
+     * train runs on to before it can come back (`turnarounds.ts`). Each half is
+     * looked at again, as a leg can turn more than once; `used` keeps it from
+     * being sent to one station twice. A plan already at the via limit is left as
+     * it is: the form fills these stations in, and the next search would be refused.
+     * `reserved` counts the stations picked further out and not yet in `addedVias`.
+     */
+    const addTurnStations = async (
+      segment: SearchResult,
+      fromId: number,
+      toId: number,
+      previous: SearchResult | undefined,
+      isLast: boolean,
+      used: Set<number>,
+      reserved = 0,
+    ): Promise<void> => {
+      for (const turnaround of findTurnarounds(segment, network)) {
+        if (viaStationIds.length + addedVias.length + reserved >= MAX_VIA_STATIONS) break;
+        const station = await findTurnStation(turnaround);
+        if (!station) continue;
+        const stationId = Number(station.id);
+        if (used.has(stationId)) continue;
+
+        const match =
+          stations.get(stationId) ??
+          (await findRoutesNearStations([stationId], options)).get(stationId)!;
+        const there = searchStops(stations.get(fromId)!, match, previous, false);
+        const back = there && searchStops(match, stations.get(toId)!, there, isLast);
+        if (!back) continue;
+
+        stations.set(stationId, match);
+        const usedNow = new Set(used).add(stationId);
+        await addTurnStations(there, fromId, stationId, previous, false, usedNow, reserved + 1);
+        addedVias.push({ position: travelledStops.length - 2, station });
+        await addTurnStations(
+          back,
+          stationId,
+          toId,
+          segments[segments.length - 1],
+          isLast,
+          usedNow,
+          reserved,
+        );
+        return;
+      }
+
+      segments.push(segment);
+      travelledStops.push(toId);
+    };
+
+    for (let i = 0; i < stops.length - 1; i++) {
+      const isLast = i === stops.length - 2;
+      const previous = segments[segments.length - 1];
+      const segment = searchStops(stops[i], stops[i + 1], previous, isLast);
       if (!segment) {
         // The plan's region, from a route its first station is on: the search is
         // over both regions' one graph and never needed to know it before now
@@ -265,10 +332,11 @@ export async function findRoutePathBetweenStations(
         };
       }
 
-      segments.push(segment);
+      const [fromId, toId] = [stationSequence[i], stationSequence[i + 1]];
+      await addTurnStations(segment, fromId, toId, previous, isLast, new Set([fromId, toId]));
     }
 
-    const visits = planVisits(segments, stationSequence, stations);
+    const visits = planVisits(segments, travelledStops, stations);
     const { trims, untravelled } = planTrims(visits, network.routeInfo);
 
     // Get route details, then cut each route down to the stretch travelled
@@ -296,7 +364,7 @@ export async function findRoutePathBetweenStations(
 
     const totalDistance = routes.reduce((sum, r) => sum + r.travelled_length_km, 0);
 
-    return { routes, totalDistance, bounds: planBounds(routes, boxes) };
+    return { routes, totalDistance, bounds: planBounds(routes, boxes), addedVias };
   } catch (error) {
     console.error("Error finding route path:", error);
     return {

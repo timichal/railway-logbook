@@ -21,10 +21,12 @@ import {
   popupLink,
   safeHref,
 } from "@/lib/map/utils/tooltipFormatting";
+import { selectionFromDetails } from "@/lib/selectedRoutes";
 import { ROUTE_CLICK_LAYER_ID } from "@/lib/shared/map/layers";
 import { routeLinkLabel } from "@/lib/shared/map/routeFeature";
 import type { RouteRide } from "@/lib/shared/map/routeRides";
 import type { RegionId } from "@/lib/shared/regions";
+import type { StretchClick } from "@/lib/shared/routeStops";
 import type { RouteDetails, SelectedRoute, Station } from "@/lib/shared/types";
 import { type ButtonVariant, btn } from "@/lib/ui/buttonStyles";
 
@@ -42,6 +44,14 @@ export interface UserMapInteractionCallbacks {
    */
   onRouteClick?: (feature: SelectedRoute) => void;
   onStationClick?: (station: Station | null) => void;
+  /**
+   * One end of a stretch of a line picked (`useStretchPick`): with a mouse by a
+   * Shift+click, by a finger with the sheet's button and then a tap at the other
+   * end. No other click handler acts on such a click.
+   */
+  onStretchClick?: (click: StretchClick, touch: boolean) => void;
+  /** Whether a stretch waits for its other end, which the next tap then picks. */
+  stretchStarted?: () => boolean;
   /** Region the map is showing — decides how a route's popup is labelled. */
   region: RegionId;
   /**
@@ -66,12 +76,25 @@ interface SheetAction {
   external?: boolean;
 }
 
+/** How far a pressed mouse may move and still be clicking, as MapLibre's `clickTolerance`. */
+const CLICK_TOLERANCE_PX = 3;
+
+/** Everything a route is clicked through: its click buffer, and the highlights on top. */
+const ROUTE_CLICK_LAYERS = [
+  ...PARTIAL_HIGHLIGHT_LAYER_IDS,
+  ...ROUTE_HIT_LAYERS,
+  ...HIGHLIGHT_LAYER_IDS,
+];
+
 /**
  * How long after a touch sheet closes a tap still counts as part of the gesture
  * that closed it. Comfortably over the platforms' ~300ms double-tap window, and
  * short enough that a deliberate second tap is not swallowed.
  */
 const SHEET_TAP_GRACE_MS = 400;
+
+/** The room left between a touch sheet and the map's edge, and a finger and its button's. */
+const SHEET_EDGE_PX = 8;
 
 /**
  * Setup all map interactions for user map
@@ -217,7 +240,7 @@ export function setupUserMapInteractions(
   };
 
   /**
-   * The touch sheet: the same body, plus a wrapping row of buttons.
+   * The touch sheet: the same body, plus a column of buttons.
    *
    * **There is no × on it, because every tap ends it.** A tap in the sheet closes
    * it through the listener below, a button having run its action on the way past;
@@ -237,7 +260,9 @@ export function setupUserMapInteractions(
    * something inside it, so it is opened at `center` (one offset solves both axes,
    * unlike the edge anchors) and then measured: the offset that moves the sheet's
    * centre onto its button's centre puts the button on the point. The body ends up
-   * above the finger, where it can be read. A sheet with no action to press keeps
+   * above the finger, where it can be read. The buttons are stacked, since one beside
+   * the first would be off a phone's screen for any tap in its right half, and near
+   * an edge the sheet moves back in as far as the button stays under the finger. A sheet with no action to press keeps
    * the ordinary anchored-with-a-tip popup.
    */
   const openTouchSheet = (
@@ -255,10 +280,11 @@ export function setupUserMapInteractions(
 
     let primaryButton: HTMLButtonElement | null = null;
     if (actions.length > 0) {
-      const row = document.createElement("div");
-      // Centred, so a one-button sheet sits squarely over the point rather than
-      // hanging off to one side of it.
-      row.className = "flex flex-wrap justify-center gap-2 mt-3";
+      const column = document.createElement("div");
+      // Centred, so the sheet sits squarely over the point rather than hanging off
+      // to one side of it. The first button is the lowest: below the point the others
+      // could be behind the sidebar's bottom sheet.
+      column.className = "flex flex-col-reverse items-center gap-2 mt-3";
       for (const action of actions) {
         const button = document.createElement("button");
         button.type = "button";
@@ -266,10 +292,10 @@ export function setupUserMapInteractions(
         button.textContent = action.label;
         if (action.external) button.insertAdjacentHTML("beforeend", iconMarkup("externalLink"));
         button.addEventListener("click", action.onClick);
-        row.appendChild(button);
+        column.appendChild(button);
         primaryButton ??= button;
       }
-      content.appendChild(row);
+      content.appendChild(column);
     }
 
     const { Popup } = mapLibre();
@@ -307,8 +333,13 @@ export function setupUserMapInteractions(
       // button's middle is what sits there.
       const sheetBox = element.getBoundingClientRect();
       const buttonBox = primaryButton.getBoundingClientRect();
+      const x = sheetBox.left + sheetBox.width / 2 - (buttonBox.left + buttonBox.width / 2);
+      const canvas = canvasContainer.getBoundingClientRect();
+      const pastLeft = Math.max(0, canvas.left + SHEET_EDGE_PX - (sheetBox.left + x));
+      const pastRight = Math.max(0, sheetBox.right + x - (canvas.right - SHEET_EDGE_PX));
+      const reach = Math.max(0, buttonBox.width / 2 - SHEET_EDGE_PX);
       popup.setOffset([
-        sheetBox.left + sheetBox.width / 2 - (buttonBox.left + buttonBox.width / 2),
+        x + Math.min(pastLeft, reach) - Math.min(pastRight, reach),
         sheetBox.top + sheetBox.height / 2 - (buttonBox.top + buttonBox.height / 2),
       ]);
     }
@@ -351,17 +382,49 @@ export function setupUserMapInteractions(
    * the only thing there to tap.
    */
   const routeFeatureAt = (point: maplibreglType.PointLike) => {
-    const feature = featuresAt(mapInstance, point, [
-      ...PARTIAL_HIGHLIGHT_LAYER_IDS,
-      ...ROUTE_HIT_LAYERS,
-      ...HIGHLIGHT_LAYER_IDS,
-    ])[0];
+    const feature = featuresAt(mapInstance, point, ROUTE_CLICK_LAYERS)[0];
     if (!feature || feature.source === "railway_routes") return feature;
     return mapInstance.querySourceFeatures("railway_routes", {
       sourceLayer: "railway_routes",
       filter: ["==", ["id"], Number(feature.id)],
     })[0];
   };
+
+  /**
+   * Whether a click picks the end of a stretch: one with Shift, or a finger's tap
+   * while a stretch waits for its other end. Recorded against the DOM event, as
+   * `sheetTookThisClick` is: the first handler ends the stretch, and the rest must
+   * still stand down.
+   */
+  let stretchEvent: Event | null = null;
+  const picksStretch = (e: maplibreglType.MapMouseEvent) => {
+    if (stretchEvent === e.originalEvent) return true;
+    const { onStretchClick, stretchStarted } = getCallbacks();
+    const picks = lastPointerWasTouch ? !!stretchStarted?.() : e.originalEvent.shiftKey;
+    if (!onStretchClick || !picks) return false;
+    stretchEvent = e.originalEvent;
+    return true;
+  };
+
+  /**
+   * MapLibre takes every Shift+press for the start of a box zoom (Shift+drag) and
+   * swallows the click it ends in, zooming in if the hand moved by a pixel. So a
+   * press that was no drag is taken off the box zoom as it is released, before
+   * MapLibre hears of it (hence the capture phase), and arrives as a click.
+   */
+  let shiftPress: { x: number; y: number } | null = null;
+  const handleShiftDown = (e: MouseEvent) => {
+    const picks = e.button === 0 && e.shiftKey && !!getCallbacks().onStretchClick;
+    shiftPress = picks ? { x: e.clientX, y: e.clientY } : null;
+  };
+  const handleShiftUp = (e: MouseEvent) => {
+    if (!shiftPress || e.button !== 0) return;
+    const moved = Math.hypot(e.clientX - shiftPress.x, e.clientY - shiftPress.y);
+    shiftPress = null;
+    if (moved < CLICK_TOLERANCE_PX) mapInstance.boxZoom.reset();
+  };
+  canvasContainer.addEventListener("mousedown", handleShiftDown);
+  window.addEventListener("mouseup", handleShiftUp, { capture: true });
 
   const handleRouteClick = async (e: maplibreglType.MapMouseEvent) => {
     const click = ++clicks;
@@ -370,6 +433,19 @@ export function setupUserMapInteractions(
     if (sheetTookThisClick(e)) return;
 
     let callbacks = getCallbacks();
+    if (picksStretch(e)) {
+      const ids = featuresAt(mapInstance, e.point, ROUTE_CLICK_LAYERS).map((f) => Number(f.id));
+      const station = featuresAt(mapInstance, e.point, ["stations"])[0];
+      callbacks.onStretchClick?.(
+        {
+          point: e.lngLat.toArray(),
+          trackIds: [...new Set(ids)].filter((id) => id > 0),
+          stationId: station?.properties?.id != null ? String(station.properties.id) : null,
+        },
+        lastPointerWasTouch,
+      );
+      return;
+    }
     const { onStationClick } = callbacks;
     const touch = lastPointerWasTouch;
 
@@ -410,20 +486,9 @@ export function setupUserMapInteractions(
     const ride = callbacks.routeRide?.(trackId);
 
     const route: SelectedRoute = {
-      track_id: trackId,
-      name: details.name ?? null,
-      from_station: details.from_station,
-      to_station: details.to_station,
-      description: details.description ?? "",
-      usage_types: "",
-      link: details.link ?? null,
+      ...selectionFromDetails(details),
       date: ride?.date ?? null,
       journey_name: ride?.journey_name ?? null,
-      // Never the route's earlier rides: inheriting how it was ridden would
-      // pre-tick "partial" on a fresh selection just because the route was ridden
-      // in part once before. A click is a new ride, whole until said otherwise.
-      partial: null,
-      length_km: details.length_km,
     };
 
     if (touch) {
@@ -447,6 +512,15 @@ export function setupUserMapInteractions(
               current.onRouteClick(route);
             }
           },
+        });
+      }
+      if (label && callbacks.onStretchClick) {
+        const click = { point: e.lngLat.toArray(), trackIds: [trackId], stationId: null };
+        actions.push({
+          label: "Part of this line",
+          variant: "outline",
+          // Asked for again at the press, as above: gone if the Route Logger was left
+          onClick: () => getCallbacks().onStretchClick?.(click, true),
         });
       }
       const { link } = details;
@@ -489,7 +563,7 @@ export function setupUserMapInteractions(
 
   // Tap handler for public notes — the touch half of the hover popup above.
   const handleNoteClick = (e: maplibreglType.MapLayerMouseEvent) => {
-    if (sheetTookThisClick(e)) return;
+    if (sheetTookThisClick(e) || picksStretch(e)) return;
     if (!lastPointerWasTouch) return;
     if (!e.features || e.features.length === 0) return;
 
@@ -514,7 +588,7 @@ export function setupUserMapInteractions(
   };
 
   const handleStationClick = (e: maplibreglType.MapLayerMouseEvent) => {
-    if (sheetTookThisClick(e)) return;
+    if (sheetTookThisClick(e) || picksStretch(e)) return;
     if (!e.features || e.features.length === 0) return;
 
     const feature = e.features[0];
@@ -550,6 +624,11 @@ export function setupUserMapInteractions(
     // Touch has the sheet's buttons for this, so there is nothing left to add —
     // and the preventDefault below would cost every route its double-tap-to-zoom.
     if (lastPointerWasTouch) return;
+    // Two ends picked in quick succession are not a double-click on a line
+    if (picksStretch(e)) {
+      e.preventDefault();
+      return;
+    }
 
     // Public notes render on top — check them first
     const note = featuresAt(mapInstance, e.point, ["public_notes"])[0];
@@ -588,6 +667,8 @@ export function setupUserMapInteractions(
     resumeDoubleClickZoom();
     canvasContainer.removeEventListener("pointerdown", handlePointer);
     canvasContainer.removeEventListener("pointermove", handlePointer);
+    canvasContainer.removeEventListener("mousedown", handleShiftDown);
+    window.removeEventListener("mouseup", handleShiftUp, { capture: true });
     for (const subscription of subscriptions) subscription.unsubscribe();
   };
 }

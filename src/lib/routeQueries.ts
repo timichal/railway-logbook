@@ -12,8 +12,10 @@ import { AI_ENTRY } from "./aiEntry";
 import { boundsSql } from "./coordinateUtils";
 import pool, { escapeLikePattern } from "./db";
 import { onLineSql, routeLinesSql } from "./lineMembership";
+import { withinMetersSql } from "./mercatorDistance";
 import { MIN_SEARCH_QUERY_LENGTH, type UsageType } from "./shared/constants";
 import { REGIONS, type RegionId, regionContainsSql } from "./shared/regions";
+import { mergeStops, type RouteStop, type RouteStops, routeEndNames } from "./shared/routeStops";
 import { SEARCH_WORD_BREAKS, searchQueryLength } from "./shared/searchQuery";
 import type {
   LineGeometry,
@@ -25,6 +27,7 @@ import type {
   RouteSummary,
   Station,
 } from "./shared/types";
+import { STATION_ROUTE_PROXIMITY_METERS } from "./stationProximity";
 
 /**
  * A query of two words or more as LIKE patterns over a name's words
@@ -414,6 +417,86 @@ export async function routeBoundsByIds(
   );
 
   return result.rows[0]?.bounds ?? null;
+}
+
+/** The most routes `routeStopsByIds` is asked about: those under one point of the map. */
+export const MAX_ROUTE_STOPS_ROUTES = 12;
+
+/** How near a route's end a station has to be to say which label is that end's, in km. */
+const END_STATION_KM = 1;
+
+/**
+ * The stops of a set of routes, in order along each: the stations by the line, as
+ * near as the map shows them for it, and its two ends (`RouteStop`).
+ */
+export async function routeStopsByIds(trackIds: number[]): Promise<RouteStops[]> {
+  if (trackIds.length === 0) return [];
+
+  const result = await pool.query<{
+    track_id: number;
+    from_station: string;
+    to_station: string;
+    length_km: number;
+    first: [number, number];
+    last: [number, number];
+    stations: RouteStop[];
+  }>(
+    `
+    SELECT
+      r.track_id, r.from_station, r.to_station, r.length_km,
+      ARRAY[ST_X(ST_StartPoint(r.geometry)), ST_Y(ST_StartPoint(r.geometry))] AS first,
+      ARRAY[ST_X(ST_EndPoint(r.geometry)), ST_Y(ST_EndPoint(r.geometry))] AS last,
+      COALESCE(near.stations, '[]'::json) AS stations
+    FROM railway_routes r
+    CROSS JOIN LATERAL (
+      SELECT json_agg(
+        json_build_object(
+          -- Text: a BIGINT id is handled as a string
+          'stationId', s.id::text,
+          'name', s.name,
+          'fraction', p.fraction,
+          'coordinates', json_build_array(ST_X(p.point), ST_Y(p.point))
+        )
+        ORDER BY p.fraction
+      ) AS stations
+      FROM stations s
+      CROSS JOIN LATERAL (
+        SELECT ST_Transform(ST_ClosestPoint(r.geometry_3857, s.coordinates_3857), 4326) AS point
+      ) c
+      -- Clamped, and located from the point itself, as in findRoutesNearStations
+      CROSS JOIN LATERAL (
+        SELECT c.point, least(1, greatest(0, ST_LineLocatePoint(r.geometry, c.point))) AS fraction
+      ) p
+      WHERE s.near_route
+        -- At the route's own latitude, not the station's, so the index on stations is usable
+        AND ${withinMetersSql("s.coordinates_3857", "r.geometry_3857", "$2", "ST_Y(r.starting_coordinate)")}
+    ) near
+    WHERE r.track_id = ANY($1::int[]) AND r.is_public
+    `,
+    [trackIds, STATION_ROUTE_PROXIMITY_METERS],
+  );
+
+  return result.rows.map((row) => {
+    const margin = row.length_km > 0 ? Math.min(END_STATION_KM / row.length_km, 0.5) : 0.5;
+    const namesWhere = (test: (fraction: number) => boolean) =>
+      row.stations.filter((s) => test(s.fraction)).map((s) => s.name);
+    const [firstName, lastName] = routeEndNames(row.from_station, row.to_station, {
+      first: namesWhere((fraction) => fraction <= margin),
+      last: namesWhere((fraction) => fraction >= 1 - margin),
+    });
+    return {
+      track_id: row.track_id,
+      length_km: row.length_km,
+      stops: mergeStops(
+        [
+          { stationId: null, name: firstName, fraction: 0, coordinates: row.first },
+          { stationId: null, name: lastName, fraction: 1, coordinates: row.last },
+        ],
+        row.stations,
+        row.length_km,
+      ),
+    };
+  });
 }
 
 /**

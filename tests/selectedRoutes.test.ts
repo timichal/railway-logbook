@@ -64,6 +64,16 @@ describe("suggestJourneyName", () => {
     assert.equal(suggestJourneyName([], routes), "A to D");
   });
 
+  test("a stretch picked on the map ends where it was ridden to", () => {
+    const stretch = route(2, "R [junction]", "Pernik", {
+      partial: true,
+      stretch_ends: ["R [junction]", "Radomir"],
+    });
+    const routes = [route(1, "Kyustendil", "R [junction]"), stretch];
+    assert.equal(suggestJourneyName([], routes), "Kyustendil to Radomir");
+    assert.equal(suggestJourneyName([], [stretch]), "R [junction] to Radomir");
+  });
+
   test("a loop or a branching selection gets no suggestion", () => {
     const loop = [route(1, "A", "B"), route(2, "B", "C"), route(3, "C", "A")];
     assert.equal(suggestJourneyName([], loop), null);

@@ -117,8 +117,12 @@ export function planVisits(
  * plan is only untravelled when every stop sits on one point.
  *
  * A route left with under MIN_UNTRAVELLED_KM of untravelled track gets no trim,
- * and neither does one visited twice or one whose stop could not be located on
- * it: those stay whole.
+ * and neither does one whose stop could not be located on it: those stay whole.
+ *
+ * A route visited twice is cut to the span of both visits where they overlap or
+ * meet: a round trip that turns at the same station both ways
+ * (`turnarounds.ts`) covers the one stretch. Two stretches apart from each other
+ * have no single one to store, so that route stays whole rather than guessed at.
  */
 export function planTrims(
   visits: RouteVisit[],
@@ -126,18 +130,29 @@ export function planTrims(
 ): { trims: TrimSpec[]; untravelled: Set<number> } {
   const untravelled = new Set<number>();
 
-  // A route visited twice (possible across via segments) has no single covered
-  // stretch, so leave it whole rather than guess.
-  const visitCounts = new Map<number, number>();
-  for (const { trackId } of visits) {
-    visitCounts.set(trackId, (visitCounts.get(trackId) ?? 0) + 1);
+  const byRoute = new Map<number, RouteVisit[]>();
+  for (const visit of visits) {
+    byRoute.set(visit.trackId, [...(byRoute.get(visit.trackId) ?? []), visit]);
   }
 
   const specs: TrimSpec[] = [];
-  for (const { trackId, fracs } of visits) {
-    if (visitCounts.get(trackId) !== 1) continue;
-    if (!fracs.every((frac): frac is number => frac !== undefined)) continue;
-    specs.push({ trackId, lo: Math.min(...fracs), hi: Math.max(...fracs) });
+  for (const [trackId, stays] of byRoute) {
+    const spans: { lo: number; hi: number }[] = [];
+    for (const { fracs } of stays) {
+      if (!fracs.every((frac): frac is number => frac !== undefined)) break;
+      spans.push({ lo: Math.min(...fracs), hi: Math.max(...fracs) });
+    }
+    if (spans.length < stays.length) continue;
+
+    spans.sort((a, b) => a.lo - b.lo);
+    const { lo } = spans[0];
+    let { hi } = spans[0];
+    let unbroken = true;
+    for (const span of spans) {
+      if (span.lo > hi) unbroken = false;
+      hi = Math.max(hi, span.hi);
+    }
+    if (unbroken) specs.push({ trackId, lo, hi });
   }
 
   // Set aside the ones that cover nothing, and drop those that leave nothing out

@@ -54,7 +54,7 @@ Where the last excursion was last year, it depends: three lines in Lubuskie beca
 
 **Where one line splits, everything beside it splits too**, at a station or a [junction], also a line that only runs past, and also where what branches off has only excursion trains or is a narrow-gauge line whose station has a name of its own, or is closed (Kępno [east junction], Zamków [junction] - Kutno [junction], Kędzierzyn-Koźle [east junction], Rzeszów Zachodni, Kalisz Pomorski, Gryfice, the museum circle at Ventspils).
 
-**One route then covers the shared stretch**, and its note gives the level for the trains of all the lines on it. At the far station the line going on starts where that shared route ends (Kutno). Where a high-speed line runs beside a regular one, the shared route lies on the high-speed line's tracks (Myszków Mrzygłód - Zawiercie).
+**One route then covers the shared stretch**, and its note gives the level for the trains of all the lines on it. At the far station the line going on starts where that shared route ends (Kutno). Where only one line goes on from there, with the same type and tags, it is one route with the shared stretch, from the [junction] (Stolnik [junction] - Karlovo; decided on 26 December 2026). Where a high-speed line runs beside a regular one, the shared route lies on the high-speed line's tracks (Myszków Mrzygłód - Zawiercie).
 
 More cases:
 

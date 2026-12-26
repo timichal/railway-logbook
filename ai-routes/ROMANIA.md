@@ -21,6 +21,7 @@ Made in three parts, drawn by the AI on 26 December 2026. Leftover track is in `
   `node ai-routes/tools/romanianDays.mjs ai-routes/data/gtfs/ro <timetable.xml>… --write`
 
   Take the files by their download links, as the site's robots.txt rules out its search interface. The west and the east were counted before this was found: the levels in their notes hold, but the weekday and weekend counts in their AI notes don't.
+
 - **Fast trains** pass stations that the feed doesn't list. The XML files name every point of a train's way, so count by them where a line has expresses.
 - **It covers 13 December 2026 to 11 December 2027.** The file is of 25 December 2026.
 - **Transferoviar's trains** were suspended on 5 December 2026 over debts, and most run again since 16 December. Ploiești - Măneciu, Slănic and Târgoviște stay without some until 31 December. Regio Călători's came back on 14 November.
@@ -86,7 +87,6 @@ Made in three parts, drawn by the AI on 26 December 2026. Leftover track is in `
 - **`lab check` still lists** as split for nothing: Chiajna and Giurgiu Nord (what branches off is inactive), Constanța and Drobeta Turnu Severin (see above).
 - **Closed lines** with a note: Costești - Roșiori Nord, Roșiori Nord - Turnu Măgurele, Alexandria - Zimnicea, Băbeni - Alunu, Slobozia Veche - Țăndărei, Urziceni - Făurei, Medgidia - Negru Vodă, Strehaia - Motru, Ion Luca Caragiale - Moreni and the ring line round București. Golenți - Poiana Mare is no track on our map.
 - The atlas (maps 110 and 111) was gone through. No heritage railway was found. OSM's own tags for preserved and narrow-gauge track were not gone through, as there is no local extract of Romania.
-- **For Bulgaria:** Ruse Razpredelitelna - Ruse, and the line from Vidin to Sofia, which leaves the one to Golenți 1 km from Vidin.
 
 ## To look at again
 

@@ -15,6 +15,7 @@ import type { RouteRide } from "@shared/map/routeRides";
 import type { ProgressByCountry, UserProgress } from "@shared/progress";
 import type { RegionId } from "@shared/regions";
 import type {
+  AddedVia,
   CoveredStretch,
   Journey,
   LineGeometry,
@@ -182,6 +183,8 @@ export interface PlannerResult {
   totalDistance: number;
   /** What the map fits to — the travelled stretch on a partial route. Null with `error`. */
   bounds: RouteBounds | null;
+  /** Stations the server sent the plan through unasked. Absent with `error`. */
+  addedVias?: AddedVia[];
   error?: string;
 }
 

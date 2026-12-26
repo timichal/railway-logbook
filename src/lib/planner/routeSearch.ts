@@ -72,7 +72,7 @@ function getRouteCostMultiplier(info: NetworkRoute): number {
  * inside a junction complex were reachable but always exited back the way they
  * came in.
  */
-function resolveEntry(
+export function resolveEntry(
   info: NetworkRoute,
   arrivalCoord: [number, number],
 ): { exitSide: EndpointSide; gapMeters: number } | null {
@@ -110,7 +110,7 @@ function getEntryBearing(info: NetworkRoute, side: EndpointSide): number {
  * Check whether leaving routeA at sideA and entering routeB at entrySideB doubles
  * back: true when the bearing difference at that junction exceeds 140°.
  */
-function isBacktrackingAt(
+export function isBacktrackingAt(
   infoA: NetworkRoute,
   sideA: EndpointSide,
   infoB: NetworkRoute,
@@ -123,27 +123,25 @@ function isBacktrackingAt(
 }
 
 /**
- * Check if a found path has any backtracking transitions between consecutive
- * routes. Each junction is checked at the endpoints the search reports it
- * travelled (`sides`), not at the routes' closest endpoint pairing — inside a
- * junction complex the two can differ, and a guessed junction that happens not
- * to double back would skip the `avoidBacktracking` re-search. A side is null
+ * Whether a found path doubles back between its `i`-th route and the next. The
+ * junction is checked at the endpoints the search reports it travelled (`sides`),
+ * not at the routes' closest endpoint pairing — inside a junction complex the two
+ * can differ, and a guessed junction that happens not to double back would skip
+ * the `avoidBacktracking` re-search. A side is null
  * only on a single-route path, which has no junction to check.
  */
-function hasRoutePathBacktracking(
+export function doublesBackAt(
   { path, sides }: Pick<SearchResult, "path" | "sides">,
+  i: number,
   routeInfo: Map<number, NetworkRoute>,
 ): boolean {
-  for (let i = 0; i < path.length - 1; i++) {
-    const infoA = routeInfo.get(path[i]);
-    const infoB = routeInfo.get(path[i + 1]);
-    const exitSideA = sides[i];
-    const exitSideB = sides[i + 1];
-    if (!infoA || !infoB || !exitSideA || !exitSideB) continue;
+  const infoA = routeInfo.get(path[i]);
+  const infoB = routeInfo.get(path[i + 1]);
+  const exitSideA = sides[i];
+  const exitSideB = sides[i + 1];
+  if (!infoA || !infoB || !exitSideA || !exitSideB) return false;
 
-    if (isBacktrackingAt(infoA, exitSideA, infoB, oppositeSide(exitSideB))) return true;
-  }
-  return false;
+  return isBacktrackingAt(infoA, exitSideA, infoB, oppositeSide(exitSideB));
 }
 
 // ============================================================================
@@ -429,7 +427,8 @@ export function searchSegment(
   costs: Pick<SearchOptions, "startCosts" | "endCosts"> = {},
 ): SearchResult | null {
   const best = findShortestPath(network, fromRoutes, toRoutes, fractions, costs);
-  if (!best || !hasRoutePathBacktracking(best, network.routeInfo)) return best;
+  if (!best) return null;
+  if (!best.path.some((_, i) => doublesBackAt(best, i, network.routeInfo))) return best;
 
   const alternative = findShortestPath(network, fromRoutes, toRoutes, fractions, {
     avoidBacktracking: true,

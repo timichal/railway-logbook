@@ -39,6 +39,7 @@
  * answer are the other region's. And when the session ends: the provider sits above
  * the auth guard, and the next account must not open the last one's plan.
  */
+import { addedViasNotice, withAddedVias } from "@shared/addedVias";
 import { hasOrdinaryNonRegular } from "@shared/regions";
 import type { PlannerRoute, RouteBounds, Station } from "@shared/types";
 import {
@@ -76,6 +77,8 @@ export interface PlannerResult {
   routes: PlannerRoute[];
   totalDistance: number;
   bounds: RouteBounds | null;
+  /** Says which stations the planner put in as vias itself (`AddedVia`). */
+  addedNotice: string | null;
 }
 
 export type PlannerEnd = "from" | "to" | "via";
@@ -288,11 +291,25 @@ export function PlannerProvider({ children }: { children: ReactNode }): ReactNod
           return;
         }
 
+        const added = answer.addedVias ?? [];
         const found = {
           routes: answer.routes,
           totalDistance: answer.totalDistance,
           bounds: answer.bounds,
+          addedNotice: addedViasNotice(added),
         };
+        // Not through editForm: the plan already goes by them, so it stands
+        if (added.length > 0) {
+          const next = {
+            ...formRef.current,
+            vias: withAddedVias<Station | null>(vias, added, (station) => station),
+          };
+          formRef.current = next;
+          setForm(next);
+          // A slot chosen since is an index into the rows as they were
+          activeRef.current = null;
+          setActiveSlot(null);
+        }
         setResult(found);
         highlightResult(found);
       } catch (caught) {

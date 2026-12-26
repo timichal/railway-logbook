@@ -57,6 +57,16 @@ export type GeoJSONFeatureCollection = {
   features: GeoJSONFeature[];
 };
 
+/**
+ * A station the Journey Planner sent a plan through without being asked: the plan
+ * turned round at a junction, and the train has to run on to a station first.
+ */
+export interface AddedVia {
+  /** Its place among the plan's vias, counted with the added ones in. */
+  position: number;
+  station: Station;
+}
+
 // Station from database
 export type Station = {
   id: string | number;
@@ -416,7 +426,7 @@ export interface SelectedRoute {
   length_km: number;
   /**
    * Stretch ridden on a partial ride — set by the Journey Planner for a route it
-   * joins mid-way. Its fractions are carried through to user_logged_parts on
+   * joins mid-way, or picked on the web map (`shared/routeStops.ts`). Its fractions are carried through to user_logged_parts on
    * logging, and its geometry is what the selection highlight draws, so only the
    * part being logged lights up. Null on a whole ride.
    */
@@ -426,4 +436,6 @@ export interface SelectedRoute {
    * read only while `partial` is ticked: unticking claims the whole route.
    */
   travelled_length_km?: number | null;
+  /** Where a stretch picked on the map starts and ends, by name, for the journey's. */
+  stretch_ends?: [string, string];
 }

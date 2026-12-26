@@ -9,6 +9,7 @@
 import { fetchJson, listParam, postJson, queryString } from "./fetchJson";
 import type { ProgressByCountry, UserProgress } from "./shared/progress";
 import type { RegionId } from "./shared/regions";
+import type { RouteStops } from "./shared/routeStops";
 import type {
   CoveredRange,
   CoveredStretch,
@@ -101,7 +102,13 @@ export function getRoutesBounds(trackIds: number[], region: RegionId): Promise<R
   return postJson(`/api/public/routes/bounds?${queryString({ region })}`, { trackIds });
 }
 
-/** The ridden stretches for ranges the caller holds itself (the localStorage journeys). */
+/** The stations and ends of the routes under a point, for picking part of a line. */
+export function getRouteStops(trackIds: number[]): Promise<RouteStops[]> {
+  if (trackIds.length === 0) return Promise.resolve([]);
+  return postJson("/api/public/route-stops", { trackIds });
+}
+
+/** The ridden stretches for ranges the caller holds itself: the localStorage journeys, a stretch picked on the map. */
 export function getCoveredStretchesFor(ranges: CoveredRange[]): Promise<CoveredStretch[]> {
   if (ranges.length === 0) return Promise.resolve([]);
   return postJson("/api/public/stretches", { ranges });

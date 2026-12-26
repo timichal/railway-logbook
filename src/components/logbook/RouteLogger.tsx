@@ -316,6 +316,14 @@ function SelectedRoutesList({
       {routes.length === 0 ? (
         <div className="text-sm text-gray-500 text-center py-8 bg-gray-50 rounded border border-gray-200">
           Click routes on the map to add them here
+          {/* A finger has no Shift, and no hover either */}
+          <p className="mt-1 hidden px-3 text-xs [@media(hover:hover)]:block">
+            To add only part of one, Shift+click it at both ends of the stretch
+          </p>
+          <p className="mt-1 px-3 text-xs [@media(hover:hover)]:hidden">
+            To add only part of one, tap it at one end of the stretch, choose Part of this line and
+            tap the other end
+          </p>
         </div>
       ) : (
         <>
@@ -331,8 +339,8 @@ function SelectedRoutesList({
                   <div className="flex-1 min-w-0">
                     <div className="font-medium truncate">{name ?? endpoints}</div>
                     {name && <div className="text-gray-500 truncate">{endpoints}</div>}
-                    {/* A partial ride comes from the planner, with the stretch it
-                        measured */}
+                    {/* A partial ride comes with its stretch, from the planner or
+                        picked on the map */}
                     <div className="mt-1 text-gray-600">
                       {loggedLengthKm(route).toFixed(1)} km
                       {route.partial && route.travelled_length_km != null && (

@@ -260,6 +260,11 @@ export default function PlanJourneyScreen(): ReactNode {
                 {result.routes.length} {result.routes.length === 1 ? "route" : "routes"} ·{" "}
                 {formatKm(result.totalDistance)} km
               </Text>
+              {result.addedNotice ? (
+                <Text className="text-sm text-gray-700 dark:text-gray-300">
+                  {result.addedNotice}
+                </Text>
+              ) : null}
               <View className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700">
                 {result.routes.map((route, index) => (
                   <PlannedRouteRow

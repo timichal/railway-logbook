@@ -5,8 +5,16 @@
 
 import pool from "../db";
 import { withinMetersSql } from "../mercatorDistance";
+import type { Station } from "../shared/types";
 import type { PlannerOptions } from "./routeGraph";
 import { plannerRouteSql } from "./routeGraphCache";
+import {
+  MAX_TURN_KM,
+  NAMED_STATION_METERS,
+  pickTurnStation,
+  type Turnaround,
+  type TurnCandidate,
+} from "./turnarounds";
 
 /** Progressive tolerance levels (meters) for matching routes to a station */
 const STATION_TOLERANCES = [100, 500, 1000, 2000, 5000];
@@ -140,4 +148,61 @@ export async function findRoutesNearStations(
   }
 
   return matches;
+}
+
+/**
+ * The station a plan turning round at a junction has to run on to, or null where it
+ * needn't (`pickTurnStation`). Only the first MAX_TURN_KM of each onward route is
+ * looked along, so a long line costs no more than a short one.
+ */
+export async function findTurnStation({
+  arriving,
+  leaving,
+  onward,
+}: Turnaround): Promise<Station | null> {
+  if (onward.length === 0) return null;
+
+  const [labels, stations] = await Promise.all([
+    pool.query<{ track_id: number; from_station: string; to_station: string }>(
+      "SELECT track_id, from_station, to_station FROM railway_routes WHERE track_id = ANY($1)",
+      [[arriving, leaving]],
+    ),
+    // A BIGINT id comes back from pg as a string
+    pool.query<TurnCandidate & { id: string; lon: number; lat: number }>(
+      `
+      WITH onward AS MATERIALIZED (
+        SELECT
+          r.length_km * least(1, $3 / r.length_km) AS km,
+          -- From the turning point on, whichever way the route is stored
+          CASE WHEN o.side = 'start'
+            THEN ST_LineSubstring(r.geometry, 0, least(1, $3 / r.length_km))
+            ELSE ST_Reverse(ST_LineSubstring(r.geometry, 1 - least(1, $3 / r.length_km), 1))
+          END AS line
+        FROM unnest($1::int[], $2::text[]) AS o(track_id, side)
+        JOIN railway_routes r ON r.track_id = o.track_id
+        WHERE r.length_km > 0
+      ),
+      projected AS MATERIALIZED (
+        SELECT km, line, ST_Transform(line, 3857) AS line_3857 FROM onward
+      )
+      SELECT
+        s.id,
+        s.name,
+        ST_X(s.coordinates) AS lon,
+        ST_Y(s.coordinates) AS lat,
+        ST_Distance(o.line::geography, s.coordinates::geography) AS distance,
+        o.km * ST_LineLocatePoint(o.line_3857, s.coordinates_3857) AS km
+      FROM projected o
+      JOIN stations s
+        ON s.near_route
+       AND ${withinMetersSql("s.coordinates_3857", "o.line_3857", "$4", "ST_Y(ST_StartPoint(o.line))")}
+      `,
+      [onward.map((o) => o.trackId), onward.map((o) => o.side), MAX_TURN_KM, NAMED_STATION_METERS],
+    ),
+  ]);
+
+  const labelsOf = (trackId: number) =>
+    labels.rows.flatMap((r) => (r.track_id === trackId ? [r.from_station, r.to_station] : []));
+  const station = pickTurnStation(labelsOf(arriving), labelsOf(leaving), stations.rows);
+  return station && { id: station.id, name: station.name, coordinates: [station.lon, station.lat] };
 }

@@ -1,4 +1,4 @@
-import type { SelectedRoute } from "@/lib/shared/types";
+import type { RouteDetails, SelectedRoute } from "@/lib/shared/types";
 
 /**
  * Where the mobile sheet's summary bar scrolls to in the Route Logger: the new
@@ -21,8 +21,30 @@ export interface PlannedLeg {
 }
 
 /**
- * How much of a selected route the journey will log: the stretch the Journey Planner
- * measured on a partial ride, otherwise the whole line.
+ * A route picked on the map, ridden whole. Never like its earlier rides: inheriting
+ * how it was ridden would mark a fresh selection partial just because the route was
+ * ridden in part once before.
+ */
+export function selectionFromDetails(details: RouteDetails): SelectedRoute {
+  return {
+    track_id: details.track_id,
+    name: details.name ?? null,
+    from_station: details.from_station,
+    to_station: details.to_station,
+    description: details.description ?? "",
+    usage_types: "",
+    link: details.link ?? null,
+    date: null,
+    journey_name: null,
+    partial: null,
+    length_km: details.length_km,
+  };
+}
+
+/**
+ * How much of a selected route the journey will log: the stretch measured on a
+ * partial ride (by the Journey Planner, or as picked on the map), otherwise the
+ * whole line.
  */
 export function loggedLengthKm(route: SelectedRoute): number {
   return route.partial && route.travelled_length_km != null
@@ -47,9 +69,14 @@ function nameFromStops(stops: string[]): string | null {
   return via.length > 0 ? `${base} via ${via.join(", ")}` : base;
 }
 
+/** Where the ride over a route starts and ends: its stretch's ends, or the route's own. */
+function rideEnds(route: SelectedRoute): [string, string] {
+  return (route.partial && route.stretch_ends) || [route.from_station, route.to_station];
+}
+
 /**
  * The two ends of the selection, when its routes form one chain: the station names
- * that end an odd number of routes. The end on the first route picked goes first,
+ * that end an odd number of rides. The end on the first route picked goes first,
  * since that is usually where the clicking started. A loop or a branching selection
  * has no two ends.
  */
@@ -57,14 +84,14 @@ function selectionEnds(routes: SelectedRoute[]): string[] | null {
   if (routes.length === 0) return null;
   const counts = new Map<string, number>();
   for (const route of routes) {
-    for (const name of [route.from_station, route.to_station]) {
+    for (const name of rideEnds(route)) {
       counts.set(name, (counts.get(name) ?? 0) + 1);
     }
   }
   const ends = [...counts].filter(([, count]) => count % 2 === 1).map(([name]) => name);
   if (ends.length !== 2) return null;
-  const first = routes[0];
-  const onFirst = (name: string) => name === first.from_station || name === first.to_station;
+  const first = rideEnds(routes[0]);
+  const onFirst = (name: string) => first.includes(name);
   return !onFirst(ends[0]) && onFirst(ends[1]) ? [ends[1], ends[0]] : ends;
 }
 

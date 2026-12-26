@@ -169,7 +169,7 @@ a larger set.
 ## Journey planner
 
 `POST /planner` — `{ fromStationId, toStationId, viaStationIds?, includeSpecial?, includeClosed? }` →
-`{ routes, totalDistance, bounds, error? }`. No token: route data is public and the
+`{ routes, totalDistance, bounds, addedVias?, error? }`. No token: route data is public and the
 planner writes nothing.
 
 The search rides Regular routes only, unless `includeSpecial` (boolean, default
@@ -201,6 +201,12 @@ the one endpoint that takes no token.
 The same station twice in a row — `fromStationId === toStationId` with no vias,
 or two equal neighbours anywhere in from → vias → to — is also a **400**: a leg
 from a station to itself covers nothing. A loop (A via B back to A) is fine.
+
+`addedVias` (`[{ position, station }]`, absent with an `error`) are stations the plan was
+sent through without being asked: it turned round at a junction, where no train can,
+so it runs on to a station and back. `position` is the station's place among the vias,
+the added ones counted in. The routes already go by them: the client only puts them
+in its form (`withAddedVias`) and says so. None are added past the via limit.
 
 The search stays on the server for good: it needs Postgres and the in-memory
 route graph. First and last routes come back trimmed to the stretch actually

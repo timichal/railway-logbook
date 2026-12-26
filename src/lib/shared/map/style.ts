@@ -262,7 +262,7 @@ export const WIDTHS = {
   // Wider read as a worm crawling along the line.
   // `blur` only antialiases the edge: a wide blur turned the band into a fuzzy
   // glow that, with the route wiggling through it, read as a worm.
-  scenicLine: { z4: 4, z7: 7, z12: 13, blur: 0.5 },
+  scenicLine: { z4: 4, z7: 4, z12: 8, blur: 0.5 },
   // Special-usage routes are drawn a little fatter than branch (multiplier on
   // the branch width at each stop). A dashed line lays down less ink than a
   // solid one of the same width, so matching branch exactly reads as thinner

@@ -15,6 +15,7 @@ import { journeyEditChanged, useJourneyEditRoutes } from "@/lib/journeyEdit";
 import * as localStore from "@/lib/localStorage";
 import { fitCamera } from "@/lib/map/fitCamera";
 import { useRouteHighlighting } from "@/lib/map/hooks/useRouteHighlighting";
+import { useStretchPick } from "@/lib/map/hooks/useStretchPick";
 import { useUserMap } from "@/lib/map/hooks/useUserMap";
 import { useUserMapInteractions } from "@/lib/map/hooks/useUserMapInteractions";
 import { getRoutesBounds } from "@/lib/publicReads";
@@ -314,11 +315,30 @@ export default function RailwayMap({
     shownHighlight.partials,
   );
 
+  // Part of a line, picked with two Shift+clicks. It takes the place of the route
+  // already selected, whole or in part, so a stretch is corrected by picking again.
+  const handleStretchPicked = useCallback(
+    (route: SelectedRoute) => {
+      updateLoggerRoutes((routes) =>
+        routes.some((r) => r.track_id === route.track_id)
+          ? routes.map((r) => (r.track_id === route.track_id ? route : r))
+          : [...routes, route],
+      );
+    },
+    [updateLoggerRoutes],
+  );
+  const { handleStretchClick, stretchStarted, cancelStretch } = useStretchPick(map, mapLoaded, {
+    active: activeTab === "routes",
+    region: region.id,
+    onPick: handleStretchPicked,
+  });
+
   // Route click handler: toggles the route in the Route Logger's routes, the new
   // journey's or the edited one's
   const handleRouteClick = useCallback(
     (route: SelectedRoute) => {
       if (activeTab !== "routes") return;
+      cancelStretch();
 
       // No journey-cap check here: selecting a route is reading the map, not
       // logging, and the cap is enforced where it is actually reached — the
@@ -331,7 +351,7 @@ export default function RailwayMap({
           : [...routes, route],
       );
     },
-    [activeTab, updateLoggerRoutes],
+    [activeTab, updateLoggerRoutes, cancelStretch],
   );
 
   // What a tap on a route is about to do, worded for the touch sheet's button.
@@ -457,6 +477,8 @@ export default function RailwayMap({
     onRouteClick: handleRouteClick,
     onStationClick:
       activeTab === "routes" && journeyStationClickHandler ? journeyStationClickHandler : undefined,
+    onStretchClick: activeTab === "routes" ? handleStretchClick : undefined,
+    stretchStarted,
     region: region.id,
     routeTapAction,
     routeRide,
