@@ -113,12 +113,12 @@ Decided on 26 December 2026:
 
 ### Open ends
 
-| End                | Point             | The line that ends there |
-| ------------------ | ----------------- | ------------------------ |
-| Freiberg (Sachs)   | 13.34457,50.90865 | from Freital-Hainsberg   |
-| Riesa              | 13.28734,51.30953 | from Zeithain [junction] |
-| Nossen             | 13.29320,51.06097 | from Meißen Triebischtal |
-| Nossen             | 13.29321,51.06093 | from Kloster Altzella    |
+| End              | Point             | The line that ends there |
+| ---------------- | ----------------- | ------------------------ |
+| Freiberg (Sachs) | 13.34457,50.90865 | from Freital-Hainsberg   |
+| Riesa            | 13.28734,51.30953 | from Zeithain [junction] |
+| Nossen           | 13.29320,51.06097 | from Meißen Triebischtal |
+| Nossen           | 13.29321,51.06093 | from Kloster Altzella    |
 
 ### To look at again
 
@@ -232,44 +232,74 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Berlin:** every line from the ring inwards (the table below), and all of the S-Bahn. Berlin - Fürstenwalde has the shuttle to the Tesla works, which ended on 24 July 2026, and the new station Fangschleuse. The old line Glasower Damm [east junction] - Schönefeld - Grünau lost its regional trains on 13 December 2025, so it is inactive where the S-Bahn doesn't use it. The curves at Karow, Biesdorf and Wuhlheide are used by diversions. The night train Hamburg - Praha (from 19 March 2027) goes by Berlin Ostbahnhof, Grünau and Flughafen BER on some days; on those when it calls at Südkreuz, its way to the airport isn't confirmed. It is probably the curve Glasower Damm [north junction] - Glasower Damm [east junction]. DB Navigator's map for 24 March 2027 is wrong, as it runs to Blankenfelde and back, and then by Schönefeld and Grünau. Until a report confirms it, neither the old line by Schönefeld nor the curve Genshagener Heide [west junction] - Großbeeren counts as used by it (decided on 26 December 2026).
+- **With Berlin:** made on 26 December 2026, see below. The ends of the table towards Berlin were taken out.
 - **With Mecklenburg-Vorpommern:** Meyenburg - Plau am See (summer weekends), and Pasewalk - Neubrandenburg, whose 8 km in Brandenburg `lab todo` lists until then.
 - **With Sachsen-Anhalt:** the fast line past Stendal.
 
 ### Open ends
 
-| End                            | Point             | The line that ends there                           |
-| ------------------------------ | ----------------- | -------------------------------------------------- |
-| Finkenkrug [junction]          | 13.03193,52.57469 | from Neustadt (Dosse), from Falkenhagen [junction] |
-| Elstal                         | 13.00047,52.54721 | from Elstal [junction], inactive                   |
-| Wustermark                     | 12.93855,52.55197 | from Rathenow, from Priort [junction]              |
-| Potsdam Charlottenhof          | 13.03620,52.39282 | from Potsdam Park Sanssouci, from Jüterbog         |
-| Seddin [junction]              | 13.00596,52.30242 | from Roßlau (Elbe), from Beelitz Stadt [junction]  |
-| Großbeeren                     | 13.28477,52.35097 | from Birkengrund                                   |
-| Glasower Damm [north junction] | 13.40982,52.35568 | from Blankenfelde, from the airport                |
-| Glasower Damm [east junction]  | 13.41948,52.35244 | from the ring, from Blankenfelde, from the airport |
-| Eichwalde [west junction]      | 13.58985,52.39044 | from the airport                                   |
-| Eichwalde [north junction]     | 13.60435,52.38797 | from Königs Wusterhausen                           |
-| Fürstenwalde (Spree)           | 14.05839,52.36714 | from Frankfurt (Oder)                              |
-| Müncheberg (Mark)              | 14.10052,52.52472 | from Werbig                                        |
-| Eberswalde Hbf                 | 13.79716,52.83412 | from Britz                                         |
-| Basdorf                        | 13.43397,52.71542 | from Groß Schönebeck                               |
-| Basdorf                        | 13.43379,52.71542 | from Wensickendorf                                 |
-| Birkenwerder                   | 13.28857,52.68865 | from Löwenberg (Mark), from Hennigsdorf [junction] |
-| Hennigsdorf                    | 13.20521,52.63888 | from Hennigsdorf [junction]                        |
-| Meyenburg                      | 12.24726,53.31120 | from Pritzwalk                                     |
-| Ludwigslust                    | 11.49452,53.33467 | from Wittenberge                                   |
-| Neustrelitz Hbf                | 13.07454,53.35923 | from Löwenberg (Mark)                              |
-| Pasewalk                       | 13.98896,53.51503 | from Angermünde                                    |
-| Stendal Hbf                    | 11.85490,52.59466 | from Wittenberge, from Hämerten                    |
-| Hämerten                       | 11.97159,52.59909 | from Stendal Hbf, from Rathenow                    |
-| Biederitz                      | 11.71680,52.15331 | from Brandenburg Hbf                               |
-| Roßlau (Elbe)                  | 12.23700,51.88384 | from Seddin [junction]                             |
-| Lutherstadt Wittenberg Hbf     | 12.66177,51.86764 | from Jüterbog                                      |
-| Lutherstadt Wittenberg Hbf     | 12.66225,51.86744 | from Falkenberg (Elster)                           |
+| End                        | Point             | The line that ends there        |
+| -------------------------- | ----------------- | ------------------------------- |
+| Meyenburg                  | 12.24726,53.31120 | from Pritzwalk                  |
+| Ludwigslust                | 11.49452,53.33467 | from Wittenberge                |
+| Neustrelitz Hbf            | 13.07454,53.35923 | from Löwenberg (Mark)           |
+| Pasewalk                   | 13.98896,53.51503 | from Angermünde                 |
+| Stendal Hbf                | 11.85490,52.59466 | from Wittenberge, from Hämerten |
+| Hämerten                   | 11.97159,52.59909 | from Stendal Hbf, from Rathenow |
+| Biederitz                  | 11.71680,52.15331 | from Brandenburg Hbf            |
+| Roßlau (Elbe)              | 12.23700,51.88384 | from Seddin [junction]          |
+| Lutherstadt Wittenberg Hbf | 12.66177,51.86764 | from Jüterbog                   |
+| Lutherstadt Wittenberg Hbf | 12.66225,51.86744 | from Falkenberg (Elster)        |
 
 ### To look at again
 
 `lab rechecks` has the dates of the routes. Beside them:
 
 - **December 2027:** whether trains ran to the F60 at Lichterfeld, or from Rheinsberg to Stechlinsee.
+
+## Berlin
+
+113 routes, entered on 26 December 2026, waiting for approval: 57 of the S-Bahn, 56 of the other lines. EGTRE, the timetable, the atlas (map 51), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **Berlin Hbf** is one end for both levels, at the point where their tracks cross.
+- **Berlin Ostkreuz - Berlin-Lichtenberg** is two routes beside the S-Bahn's, as the trains from the low level and from the high level take ways of their own.
+- **Grünauer Kreuz** has Grünau [north], [central], [south] and [west junction], and Adlershof [junction] on the line to Berlin-Schöneweide. The S-Bahn's Grünau [junction] is where its line to the airport leaves.
+- **Karow** has a triangle: Karow [west] and [east junction] on the ring, and Blankenburg [south junction] on the line to Berlin Gesundbrunnen. The S-Bahn's own is Blankenburg [north junction].
+- **Biesdorfer Kreuz and Wuhlheide:** Springpfuhl [junction], Wuhlheide [junction] and Wuhlheide [east junction]. The long curves without trains have notes alone.
+- **Grunewald [junction]** is where the way by the western ring to Berlin Jungfernheide leaves, and **Griebnitzsee [junction]** where the lines from Potsdam and Seddin meet.
+- **Frankfurter Allee [junction]** is where the northern ring parts to Berlin Ostkreuz and Berlin-Lichtenberg.
+- **Fangschleuse [junction]** splits the line to Fürstenwalde where the branch to the Tesla works left.
+- **Schönwalde [junction]** splits Basdorf - Karow where the old main line of the Heidekrautbahn joins.
+- **Hennigsdorf:** the S-Bahn ends 175 m from the other line, as its track isn't drawn further. Elsewhere the ends of the two lie at most some 35 m apart.
+
+### Types decided
+
+- **Inactive:** Fangschleuse [junction] - Fangschleuse Tesla Süd, whose shuttle ended on 24 July 2026. OSM has dropped the track, so the line follows OSM as of 1 July 2026, from Overpass with a `[date:]`.
+- **OSM error:** Wuhlheide [junction] - Wuhlheide [east junction]. The trains run through the works at Köpenick on a track with no switch drawn.
+- **Special, "Diversions":** the old line by Schönefeld, Grünau [west junction] to Adlershof [junction] and Grünau [north junction], the curve Berlin Ostkreuz - Frankfurter Allee [junction], Berlin-Lichtenberg - Wuhlheide [east junction], and the S-Bahn's curve Westhafen - Berlin Hbf. All have diverted trains with dates in the timetable to March 2027.
+- **Special, "Excursions":** Berlin Wilhelmsruher Damm - Schönwalde [junction], the old main line of the Heidekrautbahn.
+- **Night trains only:** Berlin Gesundbrunnen - Berlin-Lichtenberg by Frankfurter Allee [junction].
+
+### No routes for
+
+- **Park railways** in the Wuhlheide and the Britzer Garten.
+- **Lines without passenger trains:** Neukölln - Mittenwalde, the Bötzowbahn, the industrial line at Tegel, and the line round the south of the ring by Tempelhof.
+- **Goerzbahn (Lichterfelde West - Schönow):** the atlas shows heritage trains, but nothing has run since July 2018.
+- **Deutsches Technikmuseum:** no train runs in its grounds.
+- **Siemensbahn and the Stammbahn by Zehlendorf** are out of use.
+- **Museum trains of the Dampflokfreunde and the Historische S-Bahn** run on ordinary lines.
+
+### Left for the next parts
+
+- **With Sachsen-Anhalt:** the fast line to Hannover, whose tracks at Berlin-Staaken and Elstal have notes until then.
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **April 2027:** whether a report confirms the way of the night train Hamburg - Praha (from 19 March 2027). It goes by Berlin Ostbahnhof, Grünau and Flughafen BER on some days. On those when it calls at Südkreuz it probably takes the curve Glasower Damm [north junction] - Glasower Damm [east junction]. DB Navigator's map for 24 March 2027 is wrong, as it runs to Blankenfelde and back, and then by Schönefeld and Grünau. Until then neither the old line by Schönefeld nor the curve Genshagener Heide [west junction] - Großbeeren counts as used by it (decided on 26 December 2026).
+- **19 March to 3 May 2027:** the northern ring of the S-Bahn is closed at Westhafen and Wedding, and in **summer 2027** the S-Bahn has no trains at Berlin Hbf on the Stadtbahn for up to three months. Look which curves the diverted trains use.
+- **15 October to 11 December 2027:** no trains but the S-Bahn's between Berlin-Charlottenburg and Falkensee.
+- **December 2027:** whether the Goerzbahn or the Heidekrautbahn by Wilhelmsruh has trains again, or a date for them.

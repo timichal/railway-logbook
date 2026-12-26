@@ -71,17 +71,26 @@ An AI route is invalid with the reason "AI entry" and grey on the admin map. The
 
 Track that got no route has a pale blue note on the admin map, "Usage (AI)", saying why. Hover to read it, right-click for its sources. They are read-only as well, and "AI Notes" in the map's layers hides them.
 
+**Parts may wait unapproved** (decided on 26 December 2026). Carry on with the next part without waiting for the approval or for answers, and join it to the ends of the unapproved routes. If the admin later moves such an end, move the unapproved routes that meet there too. Before `npm run pullMapData`, tell the admin which parts still wait: it recalculates only approved routes, and one whose track changed in the meantime may need a re-pick.
+
 Feedback that applies beyond one route goes into `BRIEF.md`, into the rule it changes.
 
 ## Your call
 
-The questions only the admin can answer. "Your call?" or "what's left for me?" in a session means this list: answer with it alone, after checking it against the database.
+The questions only the admin can answer. "Your call?" or "what's left for me?" in a session means this list, for every part that waits, after checking it against the database. Below it, give what stayed uncertain in the unapproved routes, by part and one line each: the "Unsure" lines of their AI notes, and what the country's file says of them. Leave out what a question already covers.
 
 - **On it:** a route or a gap where the AI had to choose and the admin may know better. What a source can settle is not a question for the admin: look it up first. One line each: the route by From - To, what was chosen, and the question.
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
-- The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. An answer that applies elsewhere goes into `BRIEF.md`.
+- The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now:** nothing.
+**Open now**, all in Berlin:
+
+- **Berlin Gesundbrunnen - Berlin-Lichtenberg** (by Frankfurter Allee [junction]) is Regular, "Night trains only", as the timetable runs the night train from Zürich on to Berlin-Lichtenberg. EGTRE knows no regular trains there. Can passengers stay on beyond Berlin Hbf? If not, it is Special, "Diversions".
+- **Grunewald [junction] - Berlin Jungfernheide** is Regular for the FLX30, a way worked out from its times. Is it right?
+- **Glasower Damm [east junction] - Grünau [west junction]**, the old line by Schönefeld, is Special, "Diversions", for the diverted trains of January and February 2027, and not inactive as Brandenburg's part had said. Should it stay so?
+- **Westhafen - Berlin Hbf** is Special, "Diversions", though the S-Bahn runs there daily for four weeks from 13 February 2027. Should it stay so?
+- **Berlin Wilhelmsruher Damm - Schönwalde [junction]** is Special, "Excursions", for one trip confirmed in 2026, with no more expected soon. A route, or a note alone?
+- **Parkeisenbahn Wuhlheide** has a note alone, as a park railway. Should it stay so?
 
 ## Tools
 
@@ -169,10 +178,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Germany      | Sachsen, east: 75                                                                  | East done, all approved. See `GERMANY.md`               |
 |              | Sachsen, west: 100, 1 of them inactive                                             | Done, all approved                                      |
 |              | Brandenburg: 108, 6 of them inactive, 1 with incomplete track                      | Done, all approved                                      |
+|              | Berlin: 113, 1 of them inactive                                                    | Entered, waiting for approval                           |
 
 ## Next steps
 
-1. **AI:** Germany by parts (see `GERMANY.md`): Berlin is next, then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Germany by parts (see `GERMANY.md`): Mecklenburg-Vorpommern is next (part 5, `DE-MV`), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
