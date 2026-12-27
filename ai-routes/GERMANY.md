@@ -65,12 +65,13 @@ It is in `data/gtfs/de/`, made on 26 December 2026 from DELFI's file of 19 Decem
 
 ## The S-Bahn of Berlin and Hamburg
 
-Decided on 26 December 2026:
+Decided on 27 December 2026, in place of the rule of the day before, which gave the S-Bahn routes of its own beside every other line: nobody should have to ride the same stretch twice.
 
-- **In these two cities** the S-Bahn gets routes of its own, with the tag "S-Bahn", wherever it has its own tracks, also beside another line. It is a closed network on third-rail power, so its trains and the others can't normally use each other's tracks, and a ride on one is no ride on the other.
-- **Where it shares its track** with other trains, as on Hamburg's line to Stade, there is one route, without the tag.
-- **Every other S-Bahn** (München, Frankfurt, Stuttgart and so on) follows `BRIEF.md`: one route for all the tracks unless the ways part, as with Gdańsk's SKM. Wien's three routes with the tag are no precedent for more: they are 6 km in all, and lead to the S-Bahn's tunnel. Leipzig Hbf (tief) - Leipzig Nord and Leipzig-Gohlis - Leipzig Hbf (tief) have the tag for the same reason, as the ways part to the tunnel and the surface station (decided on 26 December 2026).
-- **Splits:** the S-Bahn and the other lines each split for their own branches alone. Where one of them splits at a station where passengers can change between the two, the other splits there too. At a [junction], or a station only one of them serves, the other runs through. A station where they can change is no reason to split by itself, if neither line branches there.
+- **It follows `BRIEF.md`** like every other S-Bahn: one route for all the tracks, unless the ways part. The note says "Also used by the S-Bahn", or between which stations it runs. The third rail and the separate tracks make no difference.
+- **Where the ways part**, the S-Bahn has a route of its own, with the tag "S-Bahn", which the note doesn't repeat. A few other trains on it, such as diverted ones, are named in the note (Berlin Gesundbrunnen - Schönhauser Allee). A route shared with regular other trains has no tag.
+- **Ways part** where they are clearly away from each other for about a kilometre or more. From Griebnitzsee to Berlin-Wannsee up to 80 m was enough, and between Grunewald and Berlin-Charlottenburg up to 150 m, where the other trains also pass by the station Westkreuz. So was Priesterweg, up to 170 m with a park between them. Fredersdorf (155 m) is one way, as the tracks are over 100 m apart for less than a kilometre (decided on 27 December 2026).
+- **Splits:** as in `BRIEF.md`, at the station nearest to where the S-Bahn leaves the other line, also where only the S-Bahn stops there.
+- **Which tracks:** a shared route may lie on the S-Bahn's or on the other ones, whichever joins the routes at its ends better. Where one follows on the other, their ends lie straight across from each other. The tracks without the route have a note where they are over 30 m away.
 
 ## Sachsen, east
 
@@ -81,7 +82,7 @@ Decided on 26 December 2026:
 - **Leipzig - Dresden:** Zeithain [junction], where the line to Elsterwerda leaves, Weißig [junction] and Böhla [junction], between which the fast line cuts across to the line from Berlin, and Radebeul [junction], where the trains from Berlin reach the line through Coswig.
 - **Großenhain [junction]** is where the link to Großenhain Cottbuser Bahnhof leaves the line from Berlin.
 - **Arnsdorf** has three: west, north and the station itself, as the trains to Kamenz can pass it by the curve.
-- **Horka** has the station on the line Cottbus - Görlitz, above the line Hoyerswerda - Węgliniec, which has no platforms there. Horka [north junction] is where the track to Rothenburg leaves, [south junction] where the curve from Hoyerswerda comes in, and Horka [junction] where that curve begins.
+- **Horka** has the station on the line Cottbus - Görlitz, above the line Hoyerswerda - Węgliniec, which has no platforms there. Horka [north junction] is where the track to Rothenburg leaves, [south junction] where the curve from Hoyerswerda comes in, and Horka [west junction] where that curve begins.
 - **Kromlau [junction]** is where the Waldeisenbahn Muskau parts for Kromlau and for the Schwerer Berg.
 - **Weißwasser** and **Freital-Hainsberg** are ends because a narrow-gauge railway starts there.
 - **Radebeul [junction] - Radebeul-Naundorf** is a link that only diverted trains use.
@@ -198,13 +199,13 @@ Decided on 26 December 2026:
 - **Potsdam Park Sanssouci, Potsdam Charlottenhof** and the junction between them are a triangle. Most trains from Jüterbog have ended at Park Sanssouci since 13 December 2026, and a few still run to Potsdam Hbf.
 - **Potsdam Park Sanssouci [junction]** is 1.5 km west of the station, where the lines to Golm and Werder part.
 - **Beelitz Stadt [junction]** is 4 km north of the station, and **Seddin [junction]** 2 km north-east of Seddin, on the far side of its yard.
-- **Wustermark** is the split for the lines to Spandau and Priort, though they share one track for 1.4 km east of the station. There is no [junction] (decided on 26 December 2026).
+- **Wustermark** is the split for the lines to Spandau and Priort, though their trains share one track for 1.4 km east of the station. There is no [junction] (decided on 26 December 2026).
 - **Flughafen BER** is a split, though only one line runs through (decided on 26 December 2026). **Senftenberg** is none: only the number of trains changes there.
 - **Hämerten** is where the fast line past Stendal leaves. That line was made with Sachsen-Anhalt.
 - **Falkenberg (Elster)** has two levels, and two ways to each line in the east. Towards Elsterwerda both are routes, as different lines use them. Towards Doberlug-Kirchhain the route takes the upper level: the curve from the lower one is only another way for a few trains that start or end there, so it is in the note alone (decided on 26 December 2026).
 - **Doberlug-Kirchhain** has a triangle north and east of the station.
 - **Brieske [junction]** is where the Seenlandbahn leaves for Hosena.
-- **Strausberg** is no end: the line Berlin - Müncheberg will run through.
+- **Strausberg** is a split, as the S-Bahn to Strausberg Nord leaves there.
 - **Rathenow - Brandenburg Hbf** ends on its own platform track in Rathenow, 40 to 50 m from the main line.
 
 ### Types decided
@@ -238,33 +239,41 @@ Decided on 26 December 2026:
 
 ## Berlin
 
-113 routes, entered on 26 December 2026, waiting for approval: 57 of the S-Bahn, 56 of the other lines. EGTRE, the timetable, the atlas (map 51), museum and narrow-gauge track in OSM and the web were gone through.
+104 routes, all approved. Entered on 26 December 2026 as 113, and reworked on 27 December, when the S-Bahn lost its routes beside other lines. EGTRE, the timetable, the atlas (map 51), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
 - **Berlin Hbf** is one end for both levels, at the point where their tracks cross.
-- **Berlin Ostkreuz - Berlin-Lichtenberg** is two routes beside the S-Bahn's, as the trains from the low level and from the high level take ways of their own.
-- **Grünauer Kreuz** has Grünau [north], [central], [south] and [west junction], and Adlershof [junction] on the line to Berlin-Schöneweide. The S-Bahn's Grünau [junction] is where its line to the airport leaves.
-- **Karow** has a triangle: Karow [west] and [east junction] on the ring, and Blankenburg [south junction] on the line to Berlin Gesundbrunnen. The S-Bahn's own is Blankenburg [north junction].
-- **Biesdorfer Kreuz and Wuhlheide:** Springpfuhl [junction], Wuhlheide [junction] and Wuhlheide [east junction]. The long curves without trains have notes alone.
-- **Grunewald [junction]** is where the way by the western ring to Berlin Jungfernheide leaves, and **Griebnitzsee [junction]** where the lines from Potsdam and Seddin meet.
-- **Frankfurter Allee [junction]** is where the northern ring parts to Berlin Ostkreuz and Berlin-Lichtenberg.
-- **Fangschleuse [junction]** splits the line to Fürstenwalde where the branch to the Tesla works left.
-- **Schönwalde [junction]** splits Basdorf - Karow where the old main line of the Heidekrautbahn joins.
-- **Hennigsdorf:** the S-Bahn ends 175 m from the other line, as its track isn't drawn further. Elsewhere the ends of the two lie at most some 35 m apart.
+- **Berlin Ostkreuz - Berlin-Lichtenberg** is two routes, as the trains from the low level, the S-Bahn among them, and those from the high level take ways of their own.
+- **Grünauer Kreuz** has Grünau [north], [south] and [west junction], and Adlershof [junction] on the line to Berlin-Schöneweide. The lines from there and from Wuhlheide meet at a switch some 200 m past Grünau, and are split at the station instead (decided on 27 December 2026). The S-Bahn to the airport starts at Adlershof [junction] too, some 500 m before its tracks leave.
+- **Karow** has a triangle: Karow [west] and [east junction] on the ring, and Blankenburg [junction] on the line to Berlin Gesundbrunnen.
+- **Biesdorfer Kreuz and Wuhlheide:** Friedrichsfelde Ost, Springpfuhl, Wuhlheide [west junction] and Wuhlheide [east junction]. The long curves without trains have notes alone.
+- **Griebnitzsee [junction]** is where the lines from Potsdam and Seddin meet. The S-Bahn has a route of its own from Griebnitzsee station to Berlin-Wannsee, up to some 80 m from the other trains (decided on 27 December 2026).
+- **Westkreuz** has two levels, so the S-Bahn's routes end where its tracks cross. The other trains don't pass the station: their lines from Grunewald and Heerstraße both run through to Berlin-Charlottenburg, each on tracks of its own. They are side by side for the last 1.7 km, which is too short for a split. The FLX30 takes the tracks south-east of the yard, up to 350 m from the S-Bahn, on a route of its own, Grunewald - Messe Nord/ZOB. There its track comes beside the ring, which is split for it, and one route goes on to Berlin Jungfernheide (decided on 27 December 2026).
+- **Long-distance line 10 between Grunewald and Berlin Hbf:** the shapes in the timetable data lead by the FLX30's way, which is wrong from 13 December 2026, as the trains go on to Berlin Ostbahnhof and so use the Stadtbahn.
+- **Heerstraße** is where the direct line from Berlin-Spandau and the S-Bahn by Olympiastadion meet. They run side by side for 1.7 km at Berlin-Spandau as well, without a split, as at any main station.
+- **Westhafen and Wedding** are the corners of the triangle with Berlin Hbf.
+- **Outer ring in the north:** Bergfelde, where the S-Bahn from Hohen Neuendorf joins. **In the south:** Waßmannsdorf [junction] and Schönefeld (bei Berlin), between which the S-Bahn runs beside the old line (the station Waßmannsdorf is on the S-Bahn's curve, before the two meet), and Flughafen BER [west junction], from which it runs beside the other trains for 2.9 km.
+- **Lichterfelde Süd** is where the S-Bahn to Teltow Stadt leaves. From there the route follows the high-speed line, with a note on the S-Bahn beside it.
+- **Priesterweg:** only the S-Bahn runs by it. It leaves the other trains at **Südende** on the line from Lichterfelde Süd and at **Attilastraße** on the one from Blankenfelde, and has three routes of its own that meet at Priesterweg. The other trains pass up to 170 m further east, on two routes that both run through to Berlin Südkreuz (decided on 27 December 2026).
+- **Warschauer Straße - Treptower Park** and **Halensee - Berlin-Charlottenburg** are routes, as sides of a triangle, though they pass close to Berlin Ostkreuz and Westkreuz.
+- **Berlin Südkreuz - Anhalter Bahnhof** is a route beside Berlin Südkreuz - Berlin Hbf, as the two tunnels part after some 2 km.
+- **Frankfurter Allee** is where the ring parts to Berlin Ostkreuz and Berlin-Lichtenberg.
+- **Wustermark - Berlin-Spandau** follows the high-speed line, though it is closed until December 2027 and the regional trains use the tracks beside it, which have a note (decided on 27 December 2026). They part by up to 140 m at Elstal and 320 m east of Berlin-Staaken. Rathenow - Wustermark ends on the same point of it. It stays split at Elstal for the closed curve there.
+- **Hennigsdorf:** the S-Bahn ends 175 m from the other line, as its track isn't drawn further. Elsewhere the ends of the S-Bahn's routes and the others' lie at most some 70 m apart.
 
 ### Types decided
 
-- **Inactive:** Fangschleuse [junction] - Fangschleuse Tesla Süd, whose shuttle ended on 24 July 2026. OSM has dropped the track, so the line follows OSM as of 1 July 2026, from Overpass with a `[date:]`.
-- **OSM error:** Wuhlheide [junction] - Wuhlheide [east junction]. The trains run through the works at Köpenick on a track with no switch drawn.
-- **Special, "Diversions":** the old line by Schönefeld, Grünau [west junction] to Adlershof [junction] and Grünau [north junction], the curve Berlin Ostkreuz - Frankfurter Allee [junction], Berlin-Lichtenberg - Wuhlheide [east junction], and the S-Bahn's curve Westhafen - Berlin Hbf. All have diverted trains with dates in the timetable to March 2027.
-- **Special, "Excursions":** Berlin Wilhelmsruher Damm - Schönwalde [junction], the old main line of the Heidekrautbahn.
-- **Night trains only:** Berlin Gesundbrunnen - Berlin-Lichtenberg by Frankfurter Allee [junction].
+- **Wuhlheide [west junction] - Wuhlheide [east junction]** lies on the S-Bahn's tracks, and so does the start of Wuhlheide [east junction] - Fürstenwalde (Spree), so that the two meet. The diversion line ends straight across from them, at its switch. The other trains run through the works at Köpenick on a track with no switch drawn in OSM, which was an OSM error while they had a route of their own.
+- **Special, "Diversions":** the old line by Schönefeld on both sides of the stretch that the S-Bahn uses, Grünau [west junction] to Adlershof [junction] and Grünau [north junction], and Friedrichsfelde Ost - Wuhlheide [east junction]. All have diverted trains with dates in the timetable to March 2027. The old line by Schönefeld stays Special while it has them (decided on 27 December 2026).
+- **Night trains only:** Frankfurter Allee - Berlin-Lichtenberg, for the night train from Zürich. DB's journey planner has it ending at Berlin-Lichtenberg and shows it on this line (confirmed by the admin on 27 December 2026).
 
 ### No routes for
 
-- **Park railways** in the Wuhlheide and the Britzer Garten.
+- **Park railways** in the Wuhlheide and the Britzer Garten, which have a note alone (Wuhlheide decided on 27 December 2026).
 - **Lines without passenger trains:** Neukölln - Mittenwalde, the Bötzowbahn, the industrial line at Tegel, and the line round the south of the ring by Tempelhof.
+- **Fangschleuse - Fangschleuse Tesla Süd:** the shuttle ended on 24 July 2026, which would make it inactive, but its track is gone. So the line to Fürstenwalde isn't split there (decided on 27 December 2026).
+- **Heidekrautbahn by Berlin-Wilhelmsruh:** one excursion on 20 September 2026, none known in 2024 or 2025, and no more expected until the line is rebuilt. So Basdorf - Karow isn't split at Schönwalde (decided on 27 December 2026).
 - **Goerzbahn (Lichterfelde West - Schönow):** the atlas shows heritage trains, but nothing has run since July 2018.
 - **Deutsches Technikmuseum:** no train runs in its grounds.
 - **Siemensbahn and the Stammbahn by Zehlendorf** are out of use.
@@ -272,7 +281,7 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Sachsen-Anhalt:** nothing after all. East of Hämerten the fast line to Hannover runs beside the other one, so its tracks at Berlin-Staaken and Elstal keep their notes.
+- **With Sachsen-Anhalt:** nothing after all. East of Hämerten the fast line to Hannover runs beside the other one, and there is one route for both.
 
 ### To look at again
 
