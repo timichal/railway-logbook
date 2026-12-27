@@ -435,16 +435,16 @@ Decided on 26 December 2026:
 
 ### Open ends
 
-| End                         | Point             | The line that ends there               |
-| --------------------------- | ----------------- | -------------------------------------- |
-| Dörfles-Esbach              | 10.99762,50.28263 | from Sonneberg (Thür) Hbf              |
-| Dörfles-Esbach [junction]   | 11.01055,50.29333 | from Erfurt Hbf                        |
-| Eichenberg                  | 9.92184,51.37454  | from Eichenberg [east junction]        |
-| Eichenberg [north junction] | 9.92934,51.38260  | from Eichenberg [east junction]        |
-| Herzberg (Harz)             | 10.32991,51.64381 | from Nordhausen                        |
-| Hochstadt-Marktzeuln        | 11.17216,50.15316 | from Hockeroda                         |
-| Mellrichstadt Bf            | 10.30672,50.42445 | from Ritschenhausen                    |
-| Ronshausen [junction]       | 9.83821,50.94774  | from Eisenach Hbf                      |
+| End                         | Point             | The line that ends there        |
+| --------------------------- | ----------------- | ------------------------------- |
+| Dörfles-Esbach              | 10.99762,50.28263 | from Sonneberg (Thür) Hbf       |
+| Dörfles-Esbach [junction]   | 11.01055,50.29333 | from Erfurt Hbf                 |
+| Eichenberg                  | 9.92184,51.37454  | from Eichenberg [east junction] |
+| Eichenberg [north junction] | 9.92934,51.38260  | from Eichenberg [east junction] |
+| Herzberg (Harz)             | 10.32991,51.64381 | from Nordhausen                 |
+| Hochstadt-Marktzeuln        | 11.17216,50.15316 | from Hockeroda                  |
+| Mellrichstadt Bf            | 10.30672,50.42445 | from Ritschenhausen             |
+| Ronshausen [junction]       | 9.83821,50.94774  | from Eisenach Hbf               |
 
 ### To look at again
 
@@ -496,16 +496,16 @@ Decided on 26 December 2026:
 
 ### Open ends
 
-| End                    | Point             | The line that ends there                    |
-| ---------------------- | ----------------- | ------------------------------------------- |
-| Babenhausen (Hess)     | 8.95734,49.95780  | from Aschaffenburg Hbf                      |
-| Crailsheim             | 10.06457,49.13827 | from Ansbach                                |
-| Flieden                | 9.57685,50.42120  | from Burgsinn                               |
-| Fulda                  | 9.68430,50.55471  | from Burgsinn [east junction]               |
-| Hanau Hbf              | 8.92878,50.12074  | from Kahl (Main)                            |
-| Lauda                  | 9.70942,49.56562  | from Würzburg-Heidingsfeld [junction]       |
-| Lauda                  | 9.70931,49.56557  | from Miltenberg                             |
-| Seckach                | 9.33883,49.44113  | from Miltenberg [junction]                  |
+| End                | Point             | The line that ends there              |
+| ------------------ | ----------------- | ------------------------------------- |
+| Babenhausen (Hess) | 8.95734,49.95780  | from Aschaffenburg Hbf                |
+| Crailsheim         | 10.06457,49.13827 | from Ansbach                          |
+| Flieden            | 9.57685,50.42120  | from Burgsinn                         |
+| Fulda              | 9.68430,50.55471  | from Burgsinn [east junction]         |
+| Hanau Hbf          | 8.92878,50.12074  | from Kahl (Main)                      |
+| Lauda              | 9.70942,49.56562  | from Würzburg-Heidingsfeld [junction] |
+| Lauda              | 9.70931,49.56557  | from Miltenberg                       |
+| Seckach            | 9.33883,49.44113  | from Miltenberg [junction]            |
 
 ### To look at again
 
@@ -587,17 +587,14 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Baden-Württemberg, south:** the lines beyond Friedrichshafen Stadt, Kißlegg and Ulm Hbf.
+- **With Baden-Württemberg, south:** made on 27 December 2026, see below. Its three ends were taken out of the table.
 - **With Baden-Württemberg, north:** the lines beyond Goldshöfe, and Ulm Hbf - Aalen, which runs through Bayern at Thalfingen and Elchingen.
 
 ### Open ends
 
-| End                   | Point             | The line that ends there   |
-| --------------------- | ----------------- | -------------------------- |
-| Friedrichshafen Stadt | 9.47369,47.65312  | from Lindau-Aeschach       |
-| Goldshöfe             | 10.12867,48.89435 | from Nördlingen            |
-| Kißlegg               | 9.88176,47.79353  | from Hergatz and Memmingen |
-| Ulm Hbf               | 9.98283,48.39943  | from Neu-Ulm               |
+| End       | Point             | The line that ends there |
+| --------- | ----------------- | ------------------------ |
+| Goldshöfe | 10.12867,48.89435 | from Nördlingen          |
 
 ### To look at again
 
@@ -605,3 +602,77 @@ Decided on 26 December 2026:
 - **May 2027:** whether Friedrichshafen Stadt - Lindau-Aeschach closes from 14 May to 9 July.
 - **September 2027:** whether special trains run on the Staudenbahn again. A second year makes it Special.
 - **November 2027:** whether the round trips on the Localbahn run on 21 November.
+
+## Baden-Württemberg, south
+
+115 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 58 and 59), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **Appenweier:** a triangle of [north junction], [south junction] and [west junction]. The station lies inside it. At [north junction] the lines from Kehl and Bad Griesbach end on their own tracks, up to 29 m from the main line's point.
+- **Schliengen - Eimeldingen** is two routes: the old line along the Rhine and the one through the Katzenberg tunnel.
+- **Hintschingen [junction] and Hattingen [junction]** are the switches where the lines to Blumberg-Zollhaus and to Singen leave the others.
+- **Laupheim West:** a triangle of [north junction], [south junction] and [east junction], as the trains by Laupheim Stadt use both curves.
+- **Roßberg [junction]** is the switch where the line to Bad Wurzach leaves the one to Kißlegg.
+- **Balingen Süd** is where the line to Schömberg leaves, though its trains start at Balingen.
+- **Inzigkofen [junction]** is where the lines from Tuttlingen and Balingen meet, 5 km from Sigmaringen.
+- **Hechingen:** the trains to Gammertingen use Hechingen, and a few Hechingen Landesbahn, 60 m away. The line from Eyach ends at Hechingen Landesbahn, as it reaches Hechingen only by a reversal.
+- **Not split where each line has its own track to the station:** Rottweil (the lines from Villingen and Tuttlingen, 3.9 km side by side) and Schelklingen (Münsingen and Ehingen, 1 km).
+- **Ulm Hauptbahnhof:** the line from Stuttgart goes on to Neu-Ulm at one point. Those from Friedrichshafen and Schelklingen have their own tracks.
+- **Horb:** the line from Rottweil ends where the one to Eutingen will go on, and the one to Eyach on the next track.
+
+### Types decided
+
+- **Under repair, with incomplete track:** the Hochrheinbahn Basel Badischer Bahnhof - Erzingen (Baden) and the Wutachtalbahn Lauchringen - Weizen, five routes. Buses run until December 2027, and OSM has the track as under construction. The lines follow OSM's points of it.
+- **OSM error:** Gammertingen - Sigmaringen, where OSM still has the bridge at Hermentingen as under construction. The trains were due back on 21 November 2026.
+- **Regular, "Summer Sundays":** the lines of the state's Freizeitexpresse, as they lead to towns: Eyach - Hechingen, Balingen Süd - Schömberg, Stockach - Mengen (Biberbahn), Altshausen - Pfullendorf (Räuberbahn) and Roßberg [junction] - Bad Wurzach (Moorbahn).
+- **Heritage & tourist:** Haltingen KTB - Kandern, Weizen - Blumberg-Zollhaus, Singen (Hohentwiel) - Arlen-Rielasingen - Ramsen, Warthausen - Ochsenhausen, Amstetten - Oppingen, Amstetten - Gerstetten, and the peat railway Haidgauer Torfwerk - Zeiler Torfwerk at Bad Wurzach.
+- **Aulendorf - Kißlegg** is Regular, "Daily", with buses until about the end of March 2027.
+
+### No routes for
+
+- **The freight line round Freiburg:** no diverted passenger trains were found. In October 2026 the ICE trains went by Singen instead.
+- **Sigmaringendorf - Bingen - Sigmaringen Hanfertal:** freight. Its last school trains ran in May 1991.
+- **Schömberg - Rottweil:** only the first few hundred metres are left.
+- **The port railways** of Kehl and Weil am Rhein, and works sidings: freight only.
+- **Park, mine, field and garden railways:** Europa-Park, Ravensburger Spieleland, Schauinsland, Rechtenstein, Renchen, Kürnbach and others have notes. No running days were found for Rechtenstein, Renchen or Schauinsland.
+- **Steam trains** of the Eisenbahnfreunde Zollernbahn, the 3Seenbahn and the Rebenbummler run on lines with regular trains.
+
+### Left for the next parts
+
+- **With Baden-Württemberg, north:** the lines beyond Achern, Horb, Freudenstadt Hauptbahnhof, Herrenberg, Metzingen and Amstetten, Ulm Hauptbahnhof - Aalen, the whole high-speed line Ulm - Wendlingen with Merklingen, and Böblingen - Dettenhausen.
+- **With Switzerland:** Basel Badischer Bahnhof - Riehen and - Basel SBB, Trasadingen and Thayngen - Schaffhausen, Schaffhausen - Rafz with Jestetten and Lottstetten in Germany, and the lines beyond Koblenz, Kreuzlingen and Kreuzlingen Hafen.
+- **Ramsen - Etzwilen**, in Switzerland: the heritage trains go on there. OSM has 57 m of it near Etzwilen as abandoned (way 240857618), so it will need a line drawn across.
+- **With France:** the lines beyond Krimmeri Meinau and Bantzenheim.
+
+### Open ends
+
+| End                       | Point            | The line that ends there                |
+| ------------------------- | ---------------- | --------------------------------------- |
+| Achern                    | 8.06535,48.63392 | from Appenweier [north junction]        |
+| Amstetten (Württemberg)   | 9.87283,48.57841 | from Ulm Hauptbahnhof                   |
+| Bantzenheim               | 7.50397,47.81102 | from Neuenburg (Baden)                  |
+| Basel Badischer Bahnhof   | 7.60820,47.56777 | from Grenzach                           |
+| Basel Badischer Bahnhof   | 7.60740,47.56749 | from Weil am Rhein                      |
+| Freudenstadt Hauptbahnhof | 8.42873,48.46027 | from Hausach                            |
+| Herrenberg                | 8.86206,48.59352 | from Tübingen Hbf, on its own bay track |
+| Horb                      | 8.68901,48.44163 | from Rottweil                           |
+| Koblenz                   | 8.22723,47.60031 | from Waldshut                           |
+| Kreuzlingen               | 9.16915,47.65270 | from Konstanz                           |
+| Kreuzlingen Hafen         | 9.18212,47.64927 | from Konstanz                           |
+| Krimmeri Meinau           | 7.75258,48.56354 | from Kehl                               |
+| Metzingen (Württemberg)   | 9.29010,48.53967 | from Tübingen Hbf                       |
+| Ramsen                    | 8.82132,47.70779 | from Arlen-Rielasingen                  |
+| Riehen                    | 7.65204,47.58328 | from Lörrach-Stetten                    |
+| Thayngen                  | 8.70447,47.74554 | from Bietingen                          |
+| Trasadingen               | 8.43738,47.66563 | from Erzingen (Baden)                   |
+| Ulm Hauptbahnhof          | 9.98283,48.39943 | from Amstetten and Neu-Ulm              |
+
+### To look at again
+
+- **January 2027:** why the timetable data has far fewer trains on Biberach (Riß) - Ulm and Tuttlingen - Sigmaringen from 1 March 2027, and on Rottweil - Horb from about 20 March. No works were found.
+- **February 2027:** whether OSM has the bridge at Hermentingen again.
+- **April 2027:** whether trains run again on Aulendorf - Kißlegg, and the season's dates of the Räuberbahn, the Sauschwänzlebahn, Etzwilen, the Alb-Bähnle and the peat railway.
+- **May 2027:** the season's dates of the other summer lines, the closure Friedrichshafen Stadt - Ulm from 14 May to 9 July, and the works between Karlsruhe and Offenburg.
+- **July to December 2027:** works on the Schwarzwaldbahn, Hausach - Freudenstadt, Tübingen - Sigmaringen, Sigmaringen - Tuttlingen, Friedrichshafen - Radolfzell, Tuttlingen - Immendingen and Hattingen - Singen, some with closures. The AI notes give the dates.
+- **December 2027:** whether trains run again on the Hochrheinbahn and the Wutachtalbahn. Both then need a re-pick on OSM's new track.
