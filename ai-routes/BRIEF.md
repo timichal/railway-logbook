@@ -59,6 +59,7 @@ Where the last excursion was last year, it depends: three lines in Lubuskie beca
 More cases:
 
 - **Triangles:** each side is a route, and the sides meet at the corners (Śniadowo [junction]).
+- **Trains that change from one line to another beside it**, as from a high-speed line to the one by the station: the curve they take has a route of its own, from switch to switch, and both lines split there (Hämerten [west junction] - Hämerten [central junction]; decided on 27 December 2026).
 - **Borders:** a cross-border line gets a short route of its own between the last station on each side, typically 2 to 12 km, even when the same trains run through. A line that only cuts across a corner of another country, with domestic trains alone and no other line leaving there, stays whole (Vrbnica - Požega across Bosnia at Štrpci; decided on 25 December 2026).
 - **A capital's main station** splits a line through it, though no other line leaves there (Warszawa Centralna). So may the main station of another very large node (Košice).
 - **A city's main station where no train runs through** may split a line too (Rijeka).

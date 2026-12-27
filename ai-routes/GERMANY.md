@@ -201,7 +201,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Beelitz Stadt [junction]** is 4 km north of the station, and **Seddin [junction]** 2 km north-east of Seddin, on the far side of its yard.
 - **Wustermark** is the split for the lines to Spandau and Priort, though their trains share one track for 1.4 km east of the station. There is no [junction] (decided on 26 December 2026).
 - **Flughafen BER** is a split, though only one line runs through (decided on 26 December 2026). **Senftenberg** is none: only the number of trains changes there.
-- **Hämerten** is where the fast line past Stendal leaves. That line was made with Sachsen-Anhalt.
+- **Hämerten [east junction]** is where the fast line past Stendal leaves. That line was made with Sachsen-Anhalt, see there.
 - **Falkenberg (Elster)** has two levels, and two ways to each line in the east. Towards Elsterwerda both are routes, as different lines use them. Towards Doberlug-Kirchhain the route takes the upper level: the curve from the lower one is only another way for a few trains that start or end there, so it is in the note alone (decided on 26 December 2026).
 - **Doberlug-Kirchhain** has a triangle north and east of the station.
 - **Brieske [junction]** is where the Seenlandbahn leaves for Hosena.
@@ -281,7 +281,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Left for the next parts
 
-- **With Sachsen-Anhalt:** nothing after all. East of Hämerten the fast line to Hannover runs beside the other one, and there is one route for both.
+- **With Sachsen-Anhalt:** nothing after all. East of Hämerten [east junction] the fast line to Hannover runs beside the other one, and there is one route for both.
 
 ### To look at again
 
@@ -345,27 +345,27 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Sachsen-Anhalt
 
-79 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 48 and 49), museum and narrow-gauge track in OSM and the web were gone through.
+83 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 48 and 49), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
 - **Halle:** Halle (Saale) Hbf and Halle-Ammendorf. Angersdorf [junction], 0.8 km east of the station, is where the S-Bahn to Halle-Nietleben leaves. The S-Bahn's own track by Halle-Südstadt has a note alone, as it runs beside the line to Lutherstadt Eisleben.
 - **Halle-Planena [junction]** is where the fast lines from Halle and from Gröbers come together, 2.4 km south-west of Halle-Ammendorf. One route runs from there to Erfurt Hbf.
 - **Magdeburg:** Magdeburg Hbf, Magdeburg-Neustadt, Magdeburg-Rothensee [junction], where the line to Haldensleben leaves, and Magdeburg SKET Industriepark, 1 km south of which the lines to Halberstadt and Schönebeck part.
-- **The fast line past Stendal** leaves at Möringen (Altmark) and ends at Hämerten, about 180 m north of the station. East and west of there it runs beside the other line, on one route.
+- **The fast line past Stendal** leaves at Möringen (Altmark) and comes back at **Hämerten [east junction]**, 1.2 km east of the station. East and west of there it runs beside the other line, on one route that lies on the high-speed line's tracks. The long-distance trains that stop at Stendal change between the two over a curve, which has a route of its own from **Hämerten [west junction]** on the line by Stendal to **Hämerten [central junction]** on the fast one (decided on 27 December 2026).
 - **Blankenheim [junction]**, 1.4 km east of the station, is where the lines to Lutherstadt Eisleben and Klostermansfeld part, and **Giersleben [junction]**, 1 km north-east of the station, those to Aschersleben and Sandersleben.
 - **Bernburg** has two: Bernburg-Waldau and Baalberge.
 - **Wegeleben** is the split for the lines to Aschersleben and Quedlinburg.
-- **Meinsdorf** is where the line to Lutherstadt Wittenberg starts. Roßlau (Elbe) - Seddin [junction], approved with Brandenburg, runs through it: see "Your call" in `README.md`.
+- **Meinsdorf** is where the line to Lutherstadt Wittenberg starts. Roßlau (Elbe) - Seddin [junction], approved with Brandenburg, was split there (decided on 27 December 2026).
 - **Saaleck [junction]** is where the lines to Großheringen and Camburg (Saale) part, 1.5 km from Großheringen.
 - **Wernigerode Hbf and Quedlinburg** are ends because the narrow-gauge lines start there.
 - **Wangen (Unstrut)** is where the regular trains terminate, and only excursions go on.
 
 ### Types decided
 
-- **Harzer Schmalspurbahnen:** Regular with the tag "Daily", as decided for the steam railways that run all year. That takes in the Brocken, though only its summit is served beyond Schierke.
+- **Harzer Schmalspurbahnen:** Regular with the tag "Daily", as decided for the steam railways that run all year. That takes in the Brocken, though only its summit is served beyond Schierke, with no split there (decided on 27 December 2026).
 - **Alexisbad - Harzgerode** is inactive: closed since 25 April 2025 because of its track, with buses and no date for the return.
-- **Heritage & tourist:** Wippra - Klostermansfeld (the Wipperliese), Dessau Hbf - Wörlitz, Benndorf - Hettstedt Kupferkammerhütte and the Kleinbahn at Magdeburgerforth. All but the last run mainly in summer.
+- **Heritage & tourist:** Wippra - Klostermansfeld (the Wipperliese, as its trains are tourist traffic and not part of the regional system; decided on 27 December 2026), Dessau Hbf - Wörlitz, Benndorf - Hettstedt Kupferkammerhütte and the Kleinbahn at Magdeburgerforth. All but the last run mainly in summer.
 - **Special, "Excursions":** Roßleben - Wangen (Unstrut), with some 30 days in 2026, and Rübeland (Harz) - Blankenburg (Harz), whose trains reverse at Michaelstein.
 - **Closed for rebuilding, with buses:** the line Oebisfelde - Stendal east of Mieste and the fast line past Stendal until 11 December 2027, and Blankenheim [junction] - Angersdorf [junction] until 29 January 2027.
 - **Weddel (Braunschweig) - Magdeburg Hbf** has multiple trains an hour only while the trains between Hannover and Berlin run that way.
@@ -424,7 +424,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 - **Rennsteig - Ilmenau** is Regular, "Weekends".
 - **Cursdorf - Lichtenhain an der Bergbahn** is Regular. The funicular below it gets nothing.
-- **Nordhausen Nord - Ilfeld Neanderklinik** is Regular, "Daily" and "Tram-train".
+- **Nordhausen Nord - Ilfeld Neanderklinik** is Regular, "Daily" and "Tram-train". The line stays split at Ilfeld Neanderklinik, where the tram-trains terminate, as the service beyond is too different (decided on 27 December 2026).
 - **Special, "Excursions":** Themar - Rennsteig (December 2025 and May 2026) and Petriroda - Gotha (every November).
 
 ### No routes for

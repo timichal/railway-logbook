@@ -83,19 +83,15 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, in Sachsen-Anhalt, Thüringen, the three parts of Bayern, the two of Baden-Württemberg, Rheinland-Pfalz and Saarland, and the two of Hessen:
+**Open now**, in Thüringen, the three parts of Bayern, the two of Baden-Württemberg, Rheinland-Pfalz and Saarland, and the two of Hessen:
 
-- **Roßlau (Elbe) - Seddin [junction]**, approved with Brandenburg, runs through Meinsdorf, where the new line to Lutherstadt Wittenberg starts. Split it there? If not, a ride Roßlau - Wittenberg takes a part of it.
-- **Brocken - Drei Annen Hohne** is Regular, "Daily", like the rest of the Harz railways, though beyond Schierke it leads only to a summit. Should Brocken - Schierke be Heritage & tourist?
-- **Wippra - Klostermansfeld** is Heritage & tourist, as it runs in summer alone and as an outing. Should it be Regular, as it leads to a village?
-- **Oebisfelde - Möringen (Altmark)** counts the RB35 as running to Mieste, as the timetable has it as a train, while DB's page and EGTRE have the line as closed. Which is right?
 - **Regis-Breitingen - Gößnitz**, approved with Sachsen, runs through Lehndorf (Kr Altenburg), where the curve from Gera joins. Split it there?
 - **Themar - Rennsteig** is Special, "Excursions", for trains on three days in December 2025 and May 2026. A route, or a note alone?
 - **Fürth Hbf - Nürnberg Rangierbahnhof [junction]**, and from there to Nürnberg-Dutzendteich and Nürnberg Rothenburger Straße, are Special, "Excursions", for round trips on one day in 2025 and one in 2026. For them alone, the main lines are split at Nürnberg-Dutzendteich and Nürnberg Rothenburger Straße. Routes, or notes alone?
 - **Bodenwöhr Nord - Nittenau** is Special, "Excursions", for a Christmas market train that last ran for certain in 2025. Schwandorf - Cham (Oberpf) is split at Bodenwöhr Nord for it. A route, or a note alone?
 - **Moosach - Johanneskirchen** is Special, "Excursions", for the steam trains round München in early December. The line to the airport is split at Johanneskirchen for it. A route, or a note alone?
 - **Passau Hbf - Passau-Lindau**, the Granitbahn, shares its first 0.8 km with Passau Hbf - Wernstein, approved with Austria. Split the two where they part? If not, both routes count that stretch.
-- **Passau [junction] - Freyung**, the Ilztalbahn, is Regular, "Summer weekends", as it leads to a town. Should it be Heritage & tourist? The same question as Wippra - Klostermansfeld.
+- **Passau [junction] - Freyung**, the Ilztalbahn, is Regular, "Summer weekends", as it leads to a town. Should it be Heritage & tourist? Wippra - Klostermansfeld is, as its trains are not part of the regional system.
 - **Augsburg Hbf - Augsburg West**, entered twice (round the city, and the short link), is Special, "Excursions", for the Localbahn's railcar trips on two days in 2025 and one in 2026. Routes, or notes alone?
 - **Amstetten (Württ) Lokalbahn - Gerstetten** is Heritage & tourist, as a museum society runs all its trains, old railcars on summer Sundays. Should it be Regular, like the Räuberbahn and the other Sunday lines that lead to towns?
 - **Haidgauer Torfwerk - Zeiler Torfwerk**, the peat railway at Bad Wurzach, is Heritage & tourist. It is about 1 km long in OSM and runs on two days a month in summer. A route, or a note alone?
@@ -202,7 +198,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Brandenburg: 108, 6 of them inactive, 1 with incomplete track                      | Done, all approved                                      |
 |              | Berlin: 104                                                                        | Done, all approved                                      |
 |              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved                                      |
-|              | Sachsen-Anhalt: 79, 1 of them inactive                                             | Entered, waiting for approval                           |
+|              | Sachsen-Anhalt: 83, 1 of them inactive                                             | Done, all approved                                      |
 |              | Thüringen: 79                                                                      | Entered, waiting for approval                           |
 |              | Bayern, north: 142, 1 of them inactive                                             | Entered, waiting for approval                           |
 |              | Bayern, south-east: 119, 1 in `CZ.json`                                            | Entered, waiting for approval                           |
