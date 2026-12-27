@@ -491,7 +491,6 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Bayern, south-east:** Eichstätt Bahnhof - Ingolstadt Nord and the branch to Eichstätt Stadt, Ingolstadt Nord - Ingolstadt Hbf, and the lines beyond Radldorf (Niederbay) and Neufahrn (Niederbay).
 - **With Bayern, south-west:** Donauwörth - Nördlingen and - Augsburg.
 - **With Baden-Württemberg:** the lines beyond Crailsheim, Lauda and Seckach.
 - **With Hessen:** the lines beyond Fulda, Flieden, Hanau Hbf and Babenhausen (Hess). Flieden - Burgsinn and Burgsinn [east junction] - Fulda run side by side for 3.9 km, to be looked at with Fulda.
@@ -503,17 +502,12 @@ Decided on 26 December 2026:
 | Babenhausen (Hess)     | 8.95734,49.95780  | from Aschaffenburg Hbf                      |
 | Crailsheim             | 10.06457,49.13827 | from Ansbach                                |
 | Donauwörth             | 10.77152,48.71403 | from Treuchtlingen                          |
-| Eichstätt Bahnhof      | 11.16361,48.86985 | from Treuchtlingen                          |
 | Flieden                | 9.57685,50.42120  | from Burgsinn                               |
 | Fulda                  | 9.68430,50.55471  | from Burgsinn [east junction]               |
 | Hanau Hbf              | 8.92878,50.12074  | from Kahl (Main)                            |
-| Ingolstadt Hbf         | 11.43757,48.74442 | from Regensburg-Prüfening                   |
-| Ingolstadt Nord        | 11.43229,48.77354 | from Fischbach (b Nürnberg) [junction]      |
 | Lauda                  | 9.70942,49.56562  | from Würzburg-Heidingsfeld [junction]       |
 | Lauda                  | 9.70931,49.56557  | from Miltenberg                             |
-| Neufahrn (Niederbay)   | 12.19033,48.72993 | from Obertraubling                          |
 | Nördlingen             | 10.49804,48.85049 | from Wassertrüdingen                        |
-| Radldorf (Niederbay)   | 12.44312,48.87472 | from Obertraubling                          |
 | Seckach                | 9.33883,49.44113  | from Miltenberg [junction]                  |
 
 ### To look at again
@@ -522,3 +516,60 @@ Decided on 26 December 2026:
 - **May 2027:** whether the diversion by Bamberg [junction] - Hallstadt (b Bamberg) has ended.
 - **November 2027:** whether excursion trains run to Nittenau and round Nürnberg again.
 - **Eggmühl - Langquaid:** whether the Bockerl runs again once the line is renovated.
+
+## Bayern, south-east
+
+119 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 60 and 61), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **München:** the S-Bahn and the other trains share one route wherever their tracks run side by side (Mering - München-Pasing, Geltendorf - München-Pasing, Berg am Laim - Grafing Bahnhof). Lines are split at München-Pasing, Laim, Donnersbergerbrücke, Heimeranplatz, München Ost, Leuchtenbergring and Berg am Laim.
+- **Westkreuz, Giesing, München-Solln and Deisenhofen** are where the southern branches part.
+- **Neufahrn (b Freising):** a triangle, with its [north junction] towards Freising and its [east junction] towards the airport. The line isn't split at Freising, where only the S1 ends.
+- **München Flughafen Besucherpark [junction]** is the switch where the two lines to the airport meet.
+- **Tutzing [junction]** is where the line to Kochel leaves, 2 km from Tutzing. The line isn't split at Tutzing, where only the S6 ends.
+- **Ingolstadt Seehof [junction]** is where the lines from Donauwörth and Augsburg join. Ingolstadt Seehof [junction] - Ingolstadt Hbf runs beside the line from Dachau for over 1 km.
+- **Rosenheim:** a triangle, Rosenheim [south junction] and [east junction]. The side between them has the Railjets from Salzburg to Innsbruck, which don't stop in Germany.
+- **Hufschlag, Hörpolding, Tüßling, Neumarkt-St Veit, Gotteszell and Zwiesel (Bay)** are where branches leave.
+- **Passau [junction]** is west of Passau Hbf, where the lines from Plattling, Neumarkt-St Veit and Freyung join.
+- **Grainau** splits the Zugspitzbahn: Regular to the last village, Heritage & tourist beyond.
+- **Split for excursion trains alone:** Johanneskirchen and Landl [junction].
+- **Bayerisch Eisenstein** has the name of its Czech side, Železná Ruda-Alžbětín, as the Czech route ends at the same point.
+- **Bad Endorf (Oberbay) - Obing** starts at the end of its own track, which isn't joined to the main line at the platform.
+
+### Types decided
+
+- **Heritage & tourist:** Bad Endorf (Oberbay) - Obing, Prien am Chiemsee - Prien-Stock (to a lake pier), Zugspitzplatt - Grainau, Wendelstein - Brannenburg (Wendelsteinbahn) and Passau Hbf - Passau-Lindau.
+- **Passau [junction] - Freyung** is Regular, "Summer weekends": it leads to a town.
+- **Special, "Excursions":** Moosach - Johanneskirchen (steam trains round München, early December) and Landl [junction] - Rohrdorf (the Wies'n-Express).
+
+### No routes for
+
+- **The rest of the northern ring line at München**, with its curves, the link from Daglfing to Trudering and the freight tracks at Laim: diversions without dates. The steam trains of December also use the tracks at Laim, close beside the route.
+- **Eggmühl - Langquaid:** see "Bayern, north".
+- **Landshut - Neuhausen:** the last museum trains ran in 2017.
+- **Special trains now and then, none known in 2025 or 2026:** Landsberg (Lech) - Schongau, Rohrbach (Ilm) - Wolnzach, Langenbach (Oberbay) - Haag (Amper) and Vilshofen (Niederbay) - Neustift-Blindham.
+- **Freight only, or no trains:** Saal (Donau) - Kelheim, Deggendorf Hbf - Hengersberg, Wolfratshausen - Geretsried, Garching (Alz) - Hart, Waldkraiburg - Aschau am Inn, Germering-Harthaus - Krailling, Unterschleißheim - Garching-Hochbrück and Passau-Lindau - Hauzenberg.
+- **München Flughafen Terminal - Schwaigerloh:** built, not open yet.
+- **Narrow-gauge museum railways** at Kiefersfelden (suspended), Ainring, Rottau and Fürstenfeldbruck: short, or no published running days.
+
+### Left for the next parts
+
+- **With Bayern, south-west:** the lines beyond Augsburg Hbf, Bobingen and Buchloe, and Donauwörth - Augsburg.
+
+### Open ends
+
+| End          | Point             | The line that ends there           |
+| ------------ | ----------------- | ---------------------------------- |
+| Augsburg Hbf | 10.88555,48.36543 | from Augsburg-Hochzoll             |
+| Bobingen     | 10.83800,48.26657 | from Kaufering                     |
+| Buchloe      | 10.71600,48.03329 | from Kaufering                     |
+| Donauwörth   | 10.77152,48.71403 | from Ingolstadt Seehof [junction]  |
+
+### To look at again
+
+- **March 2027:** whether trains run again on Neufahrn (Niederbay) - Radldorf (Niederbay) and Straubing - Bogen, with buses until 28 February.
+- **May 2027:** the season's dates to Obing, Freyung and Prien-Stock.
+- **July 2027:** whether trains run again on Rosenheim - Freilassing and its branches to Aschau (Chiemgau) and Waging am See, closed from 8 February to 9 July.
+- **September 2027:** whether the Wies'n-Express runs to Rohrdorf.
+- **December 2027:** whether the steam trains round München run again, and whether special trains came back to the four lines above.
