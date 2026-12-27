@@ -294,7 +294,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Mecklenburg-Vorpommern
 
-72 routes, entered on 26 and 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 43 and 44), museum and narrow-gauge track in OSM and the web were gone through.
+73 routes, entered on 26 and 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 43 and 44), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -305,15 +305,17 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Stralsund [junction]** is where the lines to Greifswald and Neubrandenburg and the curve to Rügen part.
 - **Borchtitz [junction]** is where the line to Sassnitz Fährhafen leaves.
 - **Schwerin-Wüstmark [junction]** is where the line to Parchim leaves, and **Greifswald [junction]** the line to Lubmin.
-- **Karow (Meckl)** is the end of three lines with trains in summer alone. Plau am See is no split, as only one line runs through.
-- **Findlingsgarten** splits the museum railway Schwichtenberg - Uhlenhorst. Trains go in there on the way to Uhlenhorst, and come back over the direct curve. As one route, the app's search always reversed in the triangle.
+- **Karow (Meckl)** is the end of three lines with trains in summer alone.
+- **Plau am See** splits the line Meyenburg - Karow (Meckl), though both halves have the tag "Summer weekends": the trains from each side terminate there, and they are two services with patterns of their own (decided on 27 December 2026).
+- **Findlingsgarten** splits the museum railway Schwichtenberg - Uhlenhorst. Trains go in there on the way to Uhlenhorst, and come back over the direct curve. As one route, the app's search always reversed in the triangle. The two routes stay (decided on 27 December 2026).
 
 ### Types decided
 
-- **Regular, with a tag for the season:** the Südbahn (Parchim - Karow (Meckl) - Inselstadt Malchow, Meyenburg - Karow (Meckl)), Greifswald [junction] - Lubmin Personenbahnhof and Borchtitz [junction] - Sassnitz Fährhafen.
+- **Regular, with a tag for the season:** the Südbahn (Parchim - Karow (Meckl) - Inselstadt Malchow, Meyenburg - Plau am See - Karow (Meckl)) and Greifswald [junction] - Lubmin Personenbahnhof.
 - **Regular narrow-gauge lines:** the Molli (Kühlungsborn West - Bad Doberan) and the Rasender Roland (Putbus - Göhren (Rügen)), which run all year between resorts.
 - **Heritage & tourist:** Reppenhagen - Klütz and Schwichtenberg - Findlingsgarten - Uhlenhorst.
 - **Special, "Excursions":** the curve Stralsund [junction] - Stralsund Rügendamm, for the trips from Berlin to Rügen that don't call at Stralsund Hbf.
+- **Special, "Regularly in summer":** Borchtitz [junction] - Sassnitz Fährhafen, as its trains take only passengers with a ferry ticket (decided on 27 December 2026).
 
 ### No routes for
 
@@ -721,7 +723,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Heritage & tourist:** Elmstein - Lambrecht (Pfalz) (Kuckucksbähnel), Eiswoog - Ramsen West (Stumpfwaldbahn), Linz (Rhein) - Kalenborn (Kasbachtalbahn), Engeln - Brohl B.E. (Vulkan-Expreß) and Ottweiler (Saar) - Schwarzerden (Ostertalbahn).
 - **Special, "Once a year":** Bouzonville - Niedaltdorf, for the Good Friday market.
 - **Regular, only in summer:** Hinterweidenthal Ost - Bundenthal-Rumbach, and the curve Hochspeyer [north junction] - Hochspeyer [east junction].
-- **Regular, "Daily":** Ludwigshafen(Rhein) BASF Nord - Ludwigshafen (Rhein) Hauptbahnhof, whose trains are for pass holders alone.
+- **Special, "Daily":** Ludwigshafen(Rhein) BASF Nord - Ludwigshafen (Rhein) Hauptbahnhof, whose trains are for pass holders alone (decided on 27 December 2026).
 - **Inactive:** Konz Mitte - Kreuz Konz and Koblenz-Moselweiß - Koblenz-Lützel, curves that lost their trains in April 2025 and March 2026.
 - **Long closures** for less than a year (the Sieg line to July 2027, the Eifel line to November 2027): the lines keep their tags, with the dates in their notes.
 

@@ -92,7 +92,7 @@ More cases:
 
 ## 5. Usage type, decided in this order
 
-1. **2 Special**: ordinary track that public passenger trains use only now and then (diversions, pilgrimages, excursions).
+1. **2 Special**: ordinary track that public passenger trains use only now and then (diversions, pilgrimages, excursions). So is a line whose trains take only certain passengers, however often they run, such as holders of a ferry ticket or a works pass (Borchtitz [junction] - Sassnitz Fährhafen, Ludwigshafen(Rhein) BASF Nord - Ludwigshafen (Rhein) Hauptbahnhof; decided on 27 December 2026). It keeps the tag for how often, and the note says who may ride.
 2. **1 Heritage & tourist**: a line given over to tourist traffic with a regular heritage or tourist operation; museum, park, beach railways.
 3. **0 Regular**: otherwise, a way into a place people live in or stay at. Subsidised public transport all year is 0 even on a narrow-gauge line with tourist trains on top, and so is a regular train extended in summer. So are Germany's narrow-gauge lines whose steam trains run daily all year in the public timetable, breaks of a few weeks aside (Radebeul Ost - Radeburg, Zittau - Oybin; decided on 26 December 2026). So is an ordinary line to a town whose trains now run only at weekends, even if they are offered as a leisure trip (Feldbach - Bad Gleichenberg). In Czechia so is a line whose only trains are for tourists, where they are in the national timetable and run on a public line (Malá Morávka - Bruntál, see `CZECHIA.md`), but not where they run once a year: that is 2 Special (Čelákovice - Mochov).
 
