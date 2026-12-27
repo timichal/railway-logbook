@@ -430,8 +430,8 @@ Decided on 26 December 2026:
 ### Left for the next parts
 
 - **With Bayern:** the rest of the fast line to Bamberg, the lines at Coburg, Mellrichstadt - Schweinfurt, and Hochstadt-Marktzeuln - Lichtenfels.
-- **With Hessen:** Ronshausen [junction] - Bebra and - Bad Hersfeld, and Eichenberg - Kassel.
-- **With Niedersachsen:** Eichenberg - Göttingen and Herzberg (Harz).
+- **With Hessen:** made on 27 December 2026, see below, with Eichenberg - Göttingen. Its ends were taken out of the table.
+- **With Niedersachsen:** Herzberg (Harz).
 
 ### Open ends
 
@@ -439,12 +439,9 @@ Decided on 26 December 2026:
 | --------------------------- | ----------------- | ------------------------------- |
 | Dörfles-Esbach              | 10.99762,50.28263 | from Sonneberg (Thür) Hbf       |
 | Dörfles-Esbach [junction]   | 11.01055,50.29333 | from Erfurt Hbf                 |
-| Eichenberg                  | 9.92184,51.37454  | from Eichenberg [east junction] |
-| Eichenberg [north junction] | 9.92934,51.38260  | from Eichenberg [east junction] |
 | Herzberg (Harz)             | 10.32991,51.64381 | from Nordhausen                 |
 | Hochstadt-Marktzeuln        | 11.17216,50.15316 | from Hockeroda                  |
 | Mellrichstadt Bf            | 10.30672,50.42445 | from Ritschenhausen             |
-| Ronshausen [junction]       | 9.83821,50.94774  | from Eisenach Hbf               |
 
 ### To look at again
 
@@ -492,13 +489,8 @@ Decided on 26 December 2026:
 ### Left for the next parts
 
 - **With Baden-Württemberg:** made on 27 December 2026, see below. Its ends were taken out of the table.
-- **With Hessen, south:** made on 27 December 2026, see below. Flieden - Burgsinn was split at Elm [junction] for it. The lines beyond Fulda come with Hessen, north.
-
-### Open ends
-
-| End   | Point            | The line that ends there      |
-| ----- | ---------------- | ----------------------------- |
-| Fulda | 9.68430,50.55471 | from Burgsinn [east junction] |
+- **With Hessen, south:** made on 27 December 2026, see below. Flieden - Burgsinn was split at Elm [junction] for it.
+- **With Hessen, north:** made on 27 December 2026, see below. No open ends are left.
 
 ### To look at again
 
@@ -739,7 +731,7 @@ Decided on 26 December 2026:
 ### Left for the next parts
 
 - **With Hessen, south:** made on 27 December 2026, see below. Its ends were taken out of the table.
-- **With Hessen, north:** the lines beyond Eschhofen and Haiger.
+- **With Hessen, north:** made on 27 December 2026, see below. Its ends were taken out of the table.
 - **With Nordrhein-Westfalen:** Linz (Rhein) - Troisdorf and Au (Sieg) - Siegburg, the lines beyond Bonn Hbf, Euskirchen and Siegen Hbf, and the Oleftalbahn, Kall - Hellenthal, whose site couldn't be read. Kall is split for it already.
 - **The high-speed line Köln - Rhein/Main** with Montabaur: made with Hessen, south, as far as Siegburg/Bonn.
 
@@ -750,9 +742,7 @@ Decided on 26 December 2026:
 | Au (Sieg)    | 7.65663,50.77379 | from Betzdorf (Sieg)     |
 | Bonn Hbf     | 7.09654,50.73192 | from Remagen             |
 | Euskirchen   | 6.79217,50.65783 | from Kall                |
-| Haiger       | 8.22132,50.74115 | from Betzdorf (Sieg)     |
 | Linz (Rhein) | 7.27610,50.56926 | from Neuwied [junction]  |
-| Siegen Hbf   | 8.01578,50.87545 | from Betzdorf (Sieg)     |
 
 ### To look at again
 
@@ -798,17 +788,13 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Hessen, north:** Großen-Linden - Gießen with the way past Gießen to Dutenhofen, Eschhofen - Wetzlar, and the lines beyond Gießen and Fulda. Limburg (Lahn) - Eschhofen looks like a split for nothing until the line to Weilburg is made.
+- **With Hessen, north:** made on 27 December 2026, see below. The line from Friedberg (Hess) now runs on to Großen-Linden [junction].
 - **With Nordrhein-Westfalen:** the high-speed line beyond Siegburg/Bonn.
 
 ### Open ends
 
 | End           | Point            | The line that ends there                       |
 | ------------- | ---------------- | ---------------------------------------------- |
-| Eschhofen     | 8.10572,50.39376 | from Limburg (Lahn) and Niedernhausen (Taunus) |
-| Fulda         | 9.68407,50.55459 | from Flieden                                   |
-| Gießen        | 8.66270,50.57912 | from Nidda                                     |
-| Großen-Linden | 8.66197,50.52833 | from Friedberg (Hess)                          |
 | Siegburg/Bonn | 7.20318,50.79352 | from Breckenheim [junction]                    |
 
 ### To look at again
@@ -818,3 +804,54 @@ Decided on 26 December 2026:
 - **July 2027:** whether the high-speed line to Köln is open again after the works announced from 15 May to 9 July.
 - **February and March 2028:** the overhaul Hanau - Fulda (August 2027 to February 2028), whether diverted trains use Schlüchtern - Elm [junction] during it, and a date for Bad Soden (Taunus) - Frankfurt-Höchst.
 - **December 2028:** whether trains run on from Wölfersheim-Södel to Hungen.
+
+## Hessen, north
+
+43 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 47, 48, 53 and 54), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Göttingen, Warburg (Westf), Brilon Wald, Erndtebrück and Siegen Hauptbahnhof, all outside Hessen.
+
+### Where lines are split
+
+- **Großen-Linden [junction]** is the switch, 2.2 km north of the station, where the way past Gießen to Dutenhofen leaves the line to Gießen.
+- **Lahntal-Sarnau [junction]** is where the lines to Erndtebrück and Korbach part. The trains to Korbach pass Lahntal-Sarnau without a platform, so the station is no end.
+- **Kassel:** the lines from the north meet at Vellmar-Obervellmar and Vellmar-Niedervellmar, and each has one route to Kassel-Wilhelmshöhe and one to Kassel Hauptbahnhof. Vellmar-Niedervellmar - Fuldatal-Ihringshausen is one route for the high-speed line and the old line beside it.
+- **Bebra [junction]**, 3.1 km south of Bebra, and Ronshausen [junction] are the ends of the curve past Bebra.
+- **Eschwege** is a triangle: [south junction], [north junction] and Eschwege-Niederhone. The trains between Bebra and Göttingen run to Eschwege and back.
+- **Side by side for over 3 km, on tracks of their own, on the way into a main station:** Kassel-Wilhelmshöhe - Fulda with Kassel-Wilhelmshöhe - Baunatal-Guntershausen (5 km), Kassel-Wilhelmshöhe - Vellmar-Niedervellmar with Kassel-Wilhelmshöhe - Vellmar-Obervellmar (4.5 km), Fulda - Gersfeld (Rhön) with the lines from Flieden and Burgsinn (4.3 and 5 km), and Dutenhofen - Gießen with Dutenhofen - Großen-Linden [junction] (3.1 km).
+
+### Types decided
+
+- **Heritage & tourist:** Naumburg (Kassel) - Kassel-Wilhelmshöhe Hessencourrier, "A few times a year".
+- **Special, "Diversions":** Eschwege [south junction] - Eschwege [north junction], for long-distance trains at night until 4 February 2027.
+- **Tram-trains:** Vellmar-Obervellmar - Kassel Hauptbahnhof is the one route that only the RegioTram uses. It goes on from Kassel Hauptbahnhof along the city's tram tracks, which have no route.
+- **Fulda - Bebra** is closed from 5 February to 14 May 2027. Its routes keep their type, and the notes say that buses run.
+
+### No routes for
+
+- **Bebra, the direct tracks** from the line from Kassel into the eastern side of the station: the route takes the curve to the western platforms.
+- **Freight only, or no trains:** Bad Hersfeld - Breitenbach (Herzberg), Gerstungen - Heimboldshausen - Hattorf (one excursion, on 8 August 2026), Kirchhain - Nieder Ofleiden, Frankenberg (Eder) - Battenberg, Wallau (Lahn) - Breidenbach, Kerkerbach - Dehrn and Dillenburg's Dietzhölztalbahn.
+- **Lumdatalbahn**, Lollar - Mainzlar: no regular trains since 1981, to reopen about 2031.
+- **Lossetalbahn**, Kassel - Hessisch Lichtenau: a tram.
+- **Museum railways with short rides:** Eisenbahnfreunde Bebra (under 1 km from end to end), Fortuna (about 1.3 km in OSM, 2.5 km by the museum's page) and Borken (not running). The Eder-Draisine has rail carts only.
+- **Yards and works sidings** were not searched for by name.
+
+### Left for the next parts
+
+- **With Nordrhein-Westfalen:** the lines beyond Siegen Hauptbahnhof, Erndtebrück, Brilon Wald and Warburg (Westf). The link past Siegen, Siegen-Weidenau - Siegen Ost, has no regular trains.
+- **With Niedersachsen:** the lines beyond Göttingen, and the Oberweser line by Bad Karlshafen and Vernawahlshausen.
+
+### Open ends
+
+| End                 | Point             | The line that ends there                      |
+| ------------------- | ----------------- | --------------------------------------------- |
+| Brilon Wald         | 8.57675,51.35000  | from Korbach Hauptbahnhof                     |
+| Erndtebrück         | 8.25516,50.99090  | from Lahntal-Sarnau [junction]                |
+| Göttingen           | 9.92565,51.53687  | from Fuldatal-Ihringshausen, the fast line    |
+| Göttingen           | 9.92612,51.53670  | from Eichenberg [north junction]              |
+| Siegen Hauptbahnhof | 8.01578,50.87545  | from Betzdorf (Sieg) and Haiger               |
+| Warburg (Westf)     | 9.16404,51.49288  | from Vellmar-Obervellmar                      |
+
+### To look at again
+
+- **April 2027:** the running days of the Hessencourrier, and whether its association goes on.
+- **May 2027:** whether trains are back between Fulda and Bebra, whether the works between Marburg (Lahn) and Cölbe (16 to 18 May) took longer, and the number of trains on the fast line.
+- **June 2027:** whether trains are diverted past Eschwege at night again.

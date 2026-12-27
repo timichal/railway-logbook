@@ -83,7 +83,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, in Berlin, Mecklenburg-Vorpommern, Sachsen-Anhalt, Thüringen, the three parts of Bayern, the two of Baden-Württemberg, Rheinland-Pfalz and Saarland, and the south of Hessen:
+**Open now**, in Berlin, Mecklenburg-Vorpommern, Sachsen-Anhalt, Thüringen, the three parts of Bayern, the two of Baden-Württemberg, Rheinland-Pfalz and Saarland, and the two of Hessen:
 
 - **Berlin Gesundbrunnen - Berlin-Lichtenberg** (by Frankfurter Allee [junction]) is Regular, "Night trains only", as the timetable runs the night train from Zürich on to Berlin-Lichtenberg. EGTRE knows no regular trains there. Can passengers stay on beyond Berlin Hbf? If not, it is Special, "Diversions".
 - **Grunewald [junction] - Berlin Jungfernheide** is Regular for the FLX30, a way worked out from its times. Is it right?
@@ -118,6 +118,9 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Bad Soden (Taunus) - Frankfurt-Höchst** is inactive, as it is closed from 2024 to 2028 or 2030 for the Regionaltangente West. Should it be under repair instead?
 - **Bad Nauheim Nord - Münzenberg** is inactive: no regular trains since 2022, though the museum association hopes to run again in 2027. Is it right, or should it be Heritage & tourist and open?
 - **Schlüchtern - Elm [junction]** is inactive, as its last trains were diverted ones in December 2026. More diversions are likely from August 2027. Should it be Special, "Diversions", instead?
+- **Eschwege [south junction] - Eschwege [north junction]** is Special, "Diversions", for one or two long-distance trains a night from 14 December 2026 to 4 February 2027. A route, or a note alone?
+- **Baunatal-Guntershausen - Bebra** takes the curve to the western platforms of Bebra. There are also direct tracks to the eastern side. Do the trains from Kassel use the curve?
+- **Fortuna**, the field railway museum near Solms, has a note alone, though its page gives a line of 2.5 km and 11 running days in 2027. OSM has a loop of about 1.3 km. A note, or a route? The same question as Feldbahn Serrig.
 
 ## Tools
 
@@ -216,10 +219,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Baden-Württemberg, north: 146                                                      | Entered, waiting for approval                           |
 |              | Rheinland-Pfalz and Saarland: 144, 2 of them inactive, 5 in `FR` and `LU.json`     | Entered, waiting for approval                           |
 |              | Hessen, south: 113, 4 of them inactive                                             | Entered, waiting for approval                           |
+|              | Hessen, north: 43                                                                  | Entered, waiting for approval                           |
 
 ## Next steps
 
-1. **AI:** Germany by parts (see `GERMANY.md`): the north of Hessen is next (part 15, `DE-HE-north`), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Germany by parts (see `GERMANY.md`): Arnsberg in Nordrhein-Westfalen is next (part 16, `DE-NW-Arnsberg`), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
