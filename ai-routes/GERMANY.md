@@ -462,7 +462,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Bayern, north
 
-142 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 54, 55 and 56), museum and narrow-gauge track in OSM and the web were gone through.
+141 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 54, 55 and 56), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -476,21 +476,23 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Hersbruck [junction] and Pommelsbrunn [junction]** are the ends of the link between the lines on both sides of the Pegnitz. It starts 3.8 km beyond Hersbruck (rechts Pegnitz), as it runs beside the line until there.
 - **Nürnberg Hbf:** all lines run to the station, each on its own tracks. Fischbach (b Nürnberg) [junction] is where the high-speed line to Ingolstadt leaves.
 - **Nürnberg Rangierbahnhof [junction]** is at the west end of the marshalling yard, where the ways to Fürth and to Nürnberg-Sandreuth part. The way by Großmarkt has to end on its own track, or OSM's path takes the shorter one by Nürnberg Rothenburger Straße.
-- **Split for excursion trains alone:** Nürnberg-Dutzendteich, Nürnberg Rothenburger Straße and Bodenwöhr Nord.
-- **Regensburg-Prüfening:** the line from Ingolstadt ends at its own platform. From the other one OSM's path turns back.
+- **Seligenstadt (b Würzburg)** splits Rottendorf - Waigolshausen, as the Mainschleifenbahn starts there, from its own station 300 m away (decided on 27 December 2026).
+- **Split for excursion trains alone:** Nürnberg-Dutzendteich and Nürnberg Rothenburger Straße.
+- **Regensburg-Prüfening [junction]** is 0.6 km east of the station, where the lines from Nürnberg and Ingolstadt come side by side, 3.1 km from Regensburg Hbf. Their platforms at Regensburg-Prüfening are 70 m apart (decided on 27 December 2026).
 
 ### Types decided
 
 - **Heritage & tourist:** Ebermannstadt - Behringersmühle, Seligenstadt Mainschleifenbahn - Volkach-Astheim, Fladungen - Mellrichstadt Bf, Steinwiesen - Nordhalben and Nördlingen - Wassertrüdingen.
 - **Wassertrüdingen - Gunzenhausen** is Regular, as its trains came back on 14 December 2024. The steam trains from Nördlingen are in its note.
 - **Special, "Diversions":** Bamberg [junction] - Hallstadt (b Bamberg), and the links Langenprozelten - Gemünden (Main) [junction] and Burgsinn [east junction] - [south junction]. Burgsinn - Burgsinn [east junction] is inactive, as its diversion ended in December 2026.
-- **Special, "Excursions":** the three ways round the south of Nürnberg (31 May 2025 and 22 August 2026) and Bodenwöhr Nord - Nittenau (early December).
+- **Special, "Excursions":** the three ways round the south of Nürnberg (31 May 2025 and 22 August 2026).
 
 ### No routes for
 
 - **The northern ring line at Nürnberg**, Fürth - Nürnberg Nordost: excursion trains in 2025 only. The museum railway's event of September 2026 was a tour of its depot.
 - **The other curves of the ring line**, and the curve at Mainaschaff that avoids Aschaffenburg Hbf: EGTRE has them for diversions, without dates.
 - **An ICE a day from Erlangen to Donauwörth** doesn't stop at Nürnberg Hbf from 6 February to 31 March 2027. Its time fits a way through the station, so it is no proof of a diversion.
+- **Bodenwöhr Nord - Nittenau:** railcars ran for the Christmas markets in December 2023, 2024 and 2025. None are known for 2026, so it has a note alone (decided on 27 December 2026).
 - **Eggmühl - Langquaid:** the Bockerl, a train on market Sundays, is suspended while the line is being renovated.
 - **Nördlingen - Dombühl:** the last museum trains ran on 23 October 2016.
 - **Freight only, or no trains:** Strullendorf - Schlüsselfeld, Amberg - Schnaittenbach, Pressath - Grafenwöhr, Maxhütte-Haidhof - Burglengenfeld, Neumarkt (Oberpf) - Greißelbach, Untersteinach - Stadtsteinach, Erlangen-Bruck - Frauenaurach and Lohr Bahnhof - Lohr Stadt.
@@ -507,16 +509,16 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 - **March and April 2027:** the season's dates of the museum railways to Nordhalben and Fladungen, and whether more diversions by Gemünden and Burgsinn are planned.
 - **May 2027:** whether the diversion by Bamberg [junction] - Hallstadt (b Bamberg) has ended.
-- **November 2027:** whether excursion trains run to Nittenau and round Nürnberg again.
+- **November 2027:** whether excursion trains run round Nürnberg again, and whether any run to Nittenau in December.
 - **Eggmühl - Langquaid:** whether the Bockerl runs again once the line is renovated.
 
 ## Bayern, south-east
 
-119 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 60 and 61), museum and narrow-gauge track in OSM and the web were gone through.
+118 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 60 and 61), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
-- **München:** the S-Bahn and the other trains share one route wherever their tracks run side by side (Mering - München-Pasing, Geltendorf - München-Pasing, Berg am Laim - Grafing Bahnhof). Lines are split at München-Pasing, Laim, Donnersbergerbrücke, Heimeranplatz, München Ost, Leuchtenbergring and Berg am Laim.
+- **München:** the S-Bahn and the other trains share one route wherever their tracks run side by side (Mering - München-Pasing, Geltendorf - München-Pasing, Berg am Laim - Grafing Bahnhof). Lines are split at München-Pasing, Laim, Donnersbergerbrücke, Heimeranplatz, München Ost and Berg am Laim, but not at Leuchtenbergring, 1 km from München Ost: the lines to Johanneskirchen and Berg am Laim each have their own tracks from München Ost (decided on 27 December 2026).
 - **Westkreuz, Giesing, München-Solln and Deisenhofen** are where the southern branches part.
 - **Neufahrn (b Freising):** a triangle, with its [north junction] towards Freising and its [east junction] towards the airport. The line isn't split at Freising, where only the S1 ends.
 - **München Flughafen Besucherpark [junction]** is the switch where the two lines to the airport meet.
@@ -527,14 +529,15 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Passau [junction]** is west of Passau Hbf, where the lines from Plattling, Neumarkt-St Veit and Freyung join.
 - **Grainau** splits the Zugspitzbahn: Regular to the last village, Heritage & tourist beyond.
 - **Split for excursion trains alone:** Johanneskirchen and Landl [junction].
-- **Bayerisch Eisenstein** has the name of its Czech side, Železná Ruda-Alžbětín, as the Czech route ends at the same point.
-- **Bad Endorf (Oberbay) - Obing** starts at the end of its own track, which isn't joined to the main line at the platform.
+- **Bayerisch Eisenstein:** the route from Zwiesel (Bay) ends at the German station, some 120 m from the end of the Czech route at Železná Ruda-Alžbětín. There are no through trains, and passengers walk across the border (decided on 27 December 2026).
+- **Bad Endorf (Oberbay) - Obing** starts at the end of its own track, which isn't joined to the main line at the platform. The main line is split straight across from there.
+- **Passau Hbf - Passau-Lindau and - Wernstein** run side by side for 0.9 km, each on a track of its own.
 
 ### Types decided
 
 - **Heritage & tourist:** Bad Endorf (Oberbay) - Obing, Prien am Chiemsee - Prien-Stock (to a lake pier), Zugspitzplatt - Grainau, Wendelstein - Brannenburg (Wendelsteinbahn) and Passau Hbf - Passau-Lindau.
-- **Passau [junction] - Freyung** is Regular, "Summer weekends": it leads to a town.
-- **Special, "Excursions":** Moosach - Johanneskirchen (steam trains round München, early December) and Landl [junction] - Rohrdorf (the Wies'n-Express).
+- **Passau [junction] - Freyung** is Regular, "Summer weekends": it leads to a town (decided on 27 December 2026).
+- **Special, "Excursions":** Moosach - Johanneskirchen (steam trains round München, early December) and Landl [junction] - Rohrdorf (the Wies'n-Express; decided on 27 December 2026).
 
 ### No routes for
 
@@ -556,7 +559,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Bayern, south-west
 
-35 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 59 and 60), museum and narrow-gauge track in OSM and the web were gone through.
+35 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 59 and 60), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -564,12 +567,12 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Not split where each line has its own track to the station:** Augsburg-Oberhausen (the lines from Donauwörth and Ulm, 3.6 km side by side), Donauwörth (Ingolstadt and Augsburg, 3.1 km), Memmingen (Senden and Mindelheim), Kempten (Allgäu) Hbf (Memmingen and Biessenhofen) and Biessenhofen (Füssen).
 - **Neuoffingen [junction] - Augsburg Hbf** takes the tracks on the west side at Augsburg. Some trains take the flyover instead.
 - **Not split at Kaufbeuren, Krumbach (Schwaben), Marktoberdorf or Dinkelscherben**, where some trains end but nothing branches off.
-- **Lindau:** a triangle of Lindau-Insel, Lindau-Aeschach and Lindau-Reutin, split at the stations.
+- **Lindau:** a triangle of Lindau-Insel, Lindau-Aeschach and Lindau-Reutin, split at the stations. At Lindau-Insel the route to Lindau-Reutin ends on the easternmost track.
 - **Augsburg West** is the Augsburger Localbahn's goods station, where its excursion trains reverse. Two routes named Augsburg Hbf - Augsburg West end there: the ring round the city, 14 km, and the short link, 2.5 km. They run on tracks of their own beside the main lines, so nothing else is split for them.
 
 ### Types decided
 
-- **Special, "Excursions":** the two routes Augsburg Hbf - Augsburg West, for the railcar trips of October 2025 and November 2026.
+- **Special, "Excursions":** the two routes Augsburg Hbf - Augsburg West, for the railcar trips of October 2025 and November 2026 (decided on 27 December 2026).
 - **Kempten (Allgäu) Hbf - Pfronten-Steinach** is Regular, "Daily", with buses until about 4 April 2027. The timetable data has no trains there, so its frequency comes from a hiking map of the Alpenverein.
 - **Friedrichshafen Stadt - Lindau-Aeschach** says in its note that buses run from 14 May to 9 July 2027.
 

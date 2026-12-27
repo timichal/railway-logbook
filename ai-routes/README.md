@@ -83,14 +83,8 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, in the three parts of Bayern, the two of Baden-Württemberg, Rheinland-Pfalz and Saarland, and the two of Hessen:
+**Open now**, in the two parts of Baden-Württemberg, Rheinland-Pfalz and Saarland, and the two of Hessen:
 
-- **Fürth Hbf - Nürnberg Rangierbahnhof [junction]**, and from there to Nürnberg-Dutzendteich and Nürnberg Rothenburger Straße, are Special, "Excursions", for round trips on one day in 2025 and one in 2026. For them alone, the main lines are split at Nürnberg-Dutzendteich and Nürnberg Rothenburger Straße. Routes, or notes alone?
-- **Bodenwöhr Nord - Nittenau** is Special, "Excursions", for a Christmas market train that last ran for certain in 2025. Schwandorf - Cham (Oberpf) is split at Bodenwöhr Nord for it. A route, or a note alone?
-- **Moosach - Johanneskirchen** is Special, "Excursions", for the steam trains round München in early December. The line to the airport is split at Johanneskirchen for it. A route, or a note alone?
-- **Passau Hbf - Passau-Lindau**, the Granitbahn, shares its first 0.8 km with Passau Hbf - Wernstein, approved with Austria. Split the two where they part? If not, both routes count that stretch.
-- **Passau [junction] - Freyung**, the Ilztalbahn, is Regular, "Summer weekends", as it leads to a town. Should it be Heritage & tourist? Wippra - Klostermansfeld is, as its trains are not part of the regional system.
-- **Augsburg Hbf - Augsburg West**, entered twice (round the city, and the short link), is Special, "Excursions", for the Localbahn's railcar trips on two days in 2025 and one in 2026. Routes, or notes alone?
 - **Amstetten (Württ) Lokalbahn - Gerstetten** is Heritage & tourist, as a museum society runs all its trains, old railcars on summer Sundays. Should it be Regular, like the Räuberbahn and the other Sunday lines that lead to towns?
 - **Haidgauer Torfwerk - Zeiler Torfwerk**, the peat railway at Bad Wurzach, is Heritage & tourist. It is about 1 km long in OSM and runs on two days a month in summer. A route, or a note alone?
 - **Lauchringen - Weizen** has the tag "Weekdays", as before the closure, with a few trains on summer Sundays in the note. Are two tags better?
@@ -198,9 +192,9 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved                                      |
 |              | Sachsen-Anhalt: 83, 1 of them inactive                                             | Done, all approved                                      |
 |              | Thüringen: 80                                                                      | Done, all approved                                      |
-|              | Bayern, north: 142, 1 of them inactive                                             | Entered, waiting for approval                           |
-|              | Bayern, south-east: 119, 1 in `CZ.json`                                            | Entered, waiting for approval                           |
-|              | Bayern, south-west: 35                                                             | Entered, waiting for approval                           |
+|              | Bayern, north: 141, 1 of them inactive                                             | Done, all approved                                      |
+|              | Bayern, south-east: 118                                                            | Done, all approved                                      |
+|              | Bayern, south-west: 35                                                             | Done, all approved                                      |
 |              | Baden-Württemberg, south: 115, 5 with incomplete track, 8 in `CH` and `FR.json`    | Entered, waiting for approval                           |
 |              | Baden-Württemberg, north: 146                                                      | Entered, waiting for approval                           |
 |              | Rheinland-Pfalz and Saarland: 144, 2 of them inactive, 5 in `FR` and `LU.json`     | Entered, waiting for approval                           |
@@ -210,7 +204,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 ## Next steps
 
 1. **AI:** Germany by parts (see `GERMANY.md`): Arnsberg in Nordrhein-Westfalen is next (part 16, `DE-NW-Arnsberg`), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
-   - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Measured on 27 December 2026, metres along the track: Biberach (Baden) (56, to Oberharmersbach-Riersbach), Lindau-Insel (35), Bad Endorf (Oberbay) (33, to Obing), Gelnhausen (27, to Stockheim), Lauchringen (12, to Weizen), Goldshöfe (6), Kassel-Wilhelmshöhe, Hockenheim [junction] and Frankfurt (Main) Galluswarte (3 to 5), Dieburg and Hanau Hbf (3). Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
+   - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Measured on 27 December 2026, metres along the track: Biberach (Baden) (56, to Oberharmersbach-Riersbach), Gelnhausen (27, to Stockheim), Lauchringen (12, to Weizen), Kassel-Wilhelmshöhe, Hockenheim [junction] and Frankfurt (Main) Galluswarte (3 to 5), Dieburg (3). Bayern's were moved the same day. At Goldshöfe and Hanau Hbf the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).

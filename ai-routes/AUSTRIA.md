@@ -85,7 +85,7 @@ Where the next part or country goes on. The next line starts at the same point.
 | Šentilj             | 15.6569293,46.675102  | from Spielfeld-Straß                    |
 | Holmec              | 14.8413751,46.5663639 | from Bleiburg                           |
 | Horní Dvořiště      | 14.4219087,48.6018174 | from Summerau                           |
-| Passau Hbf          | 13.4504723,48.5737324 | from Wernstein                          |
+| Passau Hbf          | 13.4504803,48.5736524 | from Wernstein                          |
 | Simbach (Inn)       | 13.023009,48.2627065  | from Braunau am Inn                     |
 | Freilassing         | 12.9767236,47.8369094 | from Salzburg Liefering                 |
 | Kiefersfelden       | 12.190479,47.6098679  | from Kufstein                           |
