@@ -491,7 +491,7 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Baden-Württemberg:** the lines beyond Crailsheim, Lauda and Seckach.
+- **With Baden-Württemberg:** made on 27 December 2026, see below. Its ends were taken out of the table.
 - **With Hessen:** the lines beyond Fulda, Flieden, Hanau Hbf and Babenhausen (Hess). Flieden - Burgsinn and Burgsinn [east junction] - Fulda run side by side for 3.9 km, to be looked at with Fulda.
 
 ### Open ends
@@ -499,13 +499,9 @@ Decided on 26 December 2026:
 | End                | Point             | The line that ends there              |
 | ------------------ | ----------------- | ------------------------------------- |
 | Babenhausen (Hess) | 8.95734,49.95780  | from Aschaffenburg Hbf                |
-| Crailsheim         | 10.06457,49.13827 | from Ansbach                          |
 | Flieden            | 9.57685,50.42120  | from Burgsinn                         |
 | Fulda              | 9.68430,50.55471  | from Burgsinn [east junction]         |
 | Hanau Hbf          | 8.92878,50.12074  | from Kahl (Main)                      |
-| Lauda              | 9.70942,49.56562  | from Würzburg-Heidingsfeld [junction] |
-| Lauda              | 9.70931,49.56557  | from Miltenberg                       |
-| Seckach            | 9.33883,49.44113  | from Miltenberg [junction]            |
 
 ### To look at again
 
@@ -588,13 +584,7 @@ Decided on 26 December 2026:
 ### Left for the next parts
 
 - **With Baden-Württemberg, south:** made on 27 December 2026, see below. Its three ends were taken out of the table.
-- **With Baden-Württemberg, north:** the lines beyond Goldshöfe, and Ulm Hbf - Aalen, which runs through Bayern at Thalfingen and Elchingen.
-
-### Open ends
-
-| End       | Point             | The line that ends there |
-| --------- | ----------------- | ------------------------ |
-| Goldshöfe | 10.12867,48.89435 | from Nördlingen          |
+- **With Baden-Württemberg, north:** made on 27 December 2026, see below.
 
 ### To look at again
 
@@ -640,7 +630,7 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Baden-Württemberg, north:** the lines beyond Achern, Horb, Freudenstadt Hauptbahnhof, Herrenberg, Metzingen and Amstetten, Ulm Hauptbahnhof - Aalen, the whole high-speed line Ulm - Wendlingen with Merklingen, and Böblingen - Dettenhausen.
+- **With Baden-Württemberg, north:** made on 27 December 2026, see below. Its ends were taken out of the table.
 - **With Switzerland:** Basel Badischer Bahnhof - Riehen and - Basel SBB, Trasadingen and Thayngen - Schaffhausen, Schaffhausen - Rafz with Jestetten and Lottstetten in Germany, and the lines beyond Koblenz, Kreuzlingen and Kreuzlingen Hafen.
 - **Ramsen - Etzwilen**, in Switzerland: the heritage trains go on there. OSM has 57 m of it near Etzwilen as abandoned (way 240857618), so it will need a line drawn across.
 - **With France:** the lines beyond Krimmeri Meinau and Bantzenheim.
@@ -649,24 +639,17 @@ Decided on 26 December 2026:
 
 | End                       | Point            | The line that ends there                |
 | ------------------------- | ---------------- | --------------------------------------- |
-| Achern                    | 8.06535,48.63392 | from Appenweier [north junction]        |
-| Amstetten (Württemberg)   | 9.87283,48.57841 | from Ulm Hauptbahnhof                   |
 | Bantzenheim               | 7.50397,47.81102 | from Neuenburg (Baden)                  |
 | Basel Badischer Bahnhof   | 7.60820,47.56777 | from Grenzach                           |
 | Basel Badischer Bahnhof   | 7.60740,47.56749 | from Weil am Rhein                      |
-| Freudenstadt Hauptbahnhof | 8.42873,48.46027 | from Hausach                            |
-| Herrenberg                | 8.86206,48.59352 | from Tübingen Hbf, on its own bay track |
-| Horb                      | 8.68901,48.44163 | from Rottweil                           |
 | Koblenz                   | 8.22723,47.60031 | from Waldshut                           |
 | Kreuzlingen               | 9.16915,47.65270 | from Konstanz                           |
 | Kreuzlingen Hafen         | 9.18212,47.64927 | from Konstanz                           |
 | Krimmeri Meinau           | 7.75258,48.56354 | from Kehl                               |
-| Metzingen (Württemberg)   | 9.29010,48.53967 | from Tübingen Hbf                       |
 | Ramsen                    | 8.82132,47.70779 | from Arlen-Rielasingen                  |
 | Riehen                    | 7.65204,47.58328 | from Lörrach-Stetten                    |
 | Thayngen                  | 8.70447,47.74554 | from Bietingen                          |
 | Trasadingen               | 8.43738,47.66563 | from Erzingen (Baden)                   |
-| Ulm Hauptbahnhof          | 9.98283,48.39943 | from Amstetten and Neu-Ulm              |
 
 ### To look at again
 
@@ -676,3 +659,60 @@ Decided on 26 December 2026:
 - **May 2027:** the season's dates of the other summer lines, the closure Friedrichshafen Stadt - Ulm from 14 May to 9 July, and the works between Karlsruhe and Offenburg.
 - **July to December 2027:** works on the Schwarzwaldbahn, Hausach - Freudenstadt, Tübingen - Sigmaringen, Sigmaringen - Tuttlingen, Friedrichshafen - Radolfzell, Tuttlingen - Immendingen and Hattingen - Singen, some with closures. The AI notes give the dates.
 - **December 2027:** whether trains run again on the Hochrheinbahn and the Wutachtalbahn. Both then need a re-pick on OSM's new track.
+
+## Baden-Württemberg, north
+
+146 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 53, 54, 58, 59 and 61), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **Rastatt - Karlsruhe** is three ways: through the tunnel opened in December 2026 (Rastatt [south junction] - Forchheim (b Karlsruhe) [junction]), by Durmersheim and by Ettlingen West.
+- **Triangles, each side a route:** Wiesental, Bruchsal with Rollenberg [junction], Mühlacker, Eutingen im Gäu, and Mannheim-Friedrichsfeld.
+- **Bruchsal - Bretten** takes the shorter of the two curves at Bruchsal, as most of the trains leave from platform 6. The longer one has a note.
+- **Mannheim-Käfertal** splits the line Mannheim-Waldhof - Mannheim Hbf by Käfertal, as the one by Luzenberg has the same two ends and is shorter.
+- **Ettlingen Erbprinz** is where the link from Ettlingen West joins the Albtalbahn. End it on the south-western track: from the other one, the path goes round the turning loop at Ettlingen Albgaubad.
+- **Eppingen [junction]**, 2.5 km beyond Eppingen, is where the lines to Heilbronn and Steinsfurt part.
+- **Stuttgart:** the S-Bahn has routes of its own, tagged "S-Bahn", where it leaves the other lines for the tunnel: Stuttgart Nordbahnhof, Bad Cannstatt and Österfeld - Stuttgart Hauptbahnhof (tief). Elsewhere its tracks count as the routes beside them. The Gäubahn has its own tracks into Stuttgart Hauptbahnhof.
+- **Wendlingen (Neckar)** is where the high-speed line from Ulm ends for now, with the lines to Plochingen, Nürtingen and Oberlenningen.
+- **Tram-trains** have routes only where they have left the tram tracks of Karlsruhe: from Karlsruhe Albtalbahnhof, and from Welschneureuter Straße to Linkenheim [junction].
+
+### Types decided
+
+- **Heritage & tourist:** Rudersberg-Oberndorf - Welzheim (Schwäbische Waldbahn), Weissach - Heimerdingen (GES), Neckarbischofsheim Nord - Hüffenhardt (Krebsbachtalbahn), Neresheim - Katzenstein (Härtsfeld-Museumsbahn) and Klepsau [end of track] - Dörzbach (Jagsttalbahn).
+- **Regular, "Summer Sundays":** Maulbronn West - Maulbronn Stadt/Kloster, with the curve at Mühlacker.
+- **Regular, "Sundays":** Ettlingen West - Ettlingen Erbprinz, for the leisure trains Bruchsal - Bad Herrenalb, which run all year.
+- **Buses in 2027** on many lines, all for less than a year: they stay "Daily", with the dates in their notes.
+
+### No routes for
+
+- **The former OEG** (line 5 of the rnv) round Mannheim, Edingen, Heidelberg and Weinheim, and its branch to Heddesheim: a tram. The same goes for the Stadtbahn of Stuttgart and the tram tracks at Karlsruhe-Mühlburg and Hochstetten.
+- **Curves used only by diverted trains, on days not known:** Stuttgart-Zuffenhausen - Zazenhausen, Kornwestheim yard, Stuttgart Nord and Nürnberger Straße - Untertürkheim.
+- **Closed or freight lines:** Bühl (Baden) - Söllingen, Rastatt - Wintersdorf, Ludwigsburg - Markgröningen, Gaildorf West - Untergröningen and Weinheim - Viernheim.
+- **Draisines:** the Überwaldbahn and the Kochertal.
+- **Museum track under 1 km:** Technoseum and Historische Eisenbahn Mannheim, and the field railways at Wiesloch, Dossenheim and Neckarbischofsheim. The mine railway at Wasseralfingen has a note too.
+- **Steam trains** of the UEF, the GES (Nürtingen - Neuffen) and the Dampfnostalgie Karlsruhe run on lines with regular trains.
+
+### Left for the next parts
+
+- **With Rheinland-Pfalz:** the lines beyond Ludwigshafen (Rhein) Mitte, Wörth (Rhein) and Germersheim.
+- **With Hessen, south:** the lines beyond Biblis, Bensheim and Groß-Umstadt Wiebelsbach.
+
+### Open ends
+
+| End                        | Point            | The line that ends there |
+| -------------------------- | ---------------- | ------------------------ |
+| Bensheim                   | 8.61684,49.68079 | from Weinheim            |
+| Biblis                     | 8.45046,49.68894 | from Mannheim-Waldhof    |
+| Germersheim                | 8.36471,49.22591 | from Graben-Neudorf      |
+| Groß-Umstadt Wiebelsbach   | 8.94093,49.83314 | from Eberbach            |
+| Ludwigshafen (Rhein) Mitte | 8.45289,49.47928 | from Mannheim Hbf        |
+| Wörth (Rhein)              | 8.27311,49.04565 | from Karlsruhe Hbf       |
+
+### To look at again
+
+- **January 2027:** Sindelfingen - Böblingen, with buses from 11 to 31 January.
+- **April 2027:** whether trains run again to Hüffenhardt, closed since the heat of June 2026, and the days of the trains to Maulbronn Stadt/Kloster.
+- **May 2027:** whether trains are back on Karlsruhe - Pforzheim - Mühlacker, Pforzheim - Bad Wildbad and Eppingen - Gemmingen.
+- **July 2027:** the same for Karlsruhe - Rastatt and the Murgtalbahn, the Frankenbahn and the Murrbahn.
+- **December 2027:** the same for Bretten - Eppingen, Goldshöfe - Crailsheim, the Neckartal, Heidelberg - Mannheim and Ulm - Aalen.
+- **2029 to 2032:** Filderstadt - Neuhausen (2029), Stuttgart 21 (not before 2031), and the end of the Gäubahn's trains to Stuttgart Hauptbahnhof (spring 2032).
