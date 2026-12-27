@@ -143,7 +143,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Werdau** has a triangle south of the station, whose corners are Werdau [north], [east] and [south junction].
 - **Chemnitz:** the tram-trains are routes as far as the tram tracks, to Chemnitz-Altchemnitz [junction] from Stollberg and to Chemnitz Süd [junction] from Aue. Niederwiesa - Hainichen has the tag as well, as only the City-Bahn runs there. The City-Bahn's 0.35 km between Chemnitz Süd [junction] and the tram network are left out.
 - **Wünschendorf (Elster) [junction]** is where the line from Greiz joins the one from Weida to Gera.
-- **Regis-Breitingen** splits Neukieritzsch - Gößnitz, as the Kohlebahn from Meuselwitz ends beside the station.
+- **Regis-Breitingen** splits the line Neukieritzsch - Gößnitz, as the Kohlebahn from Meuselwitz ends beside the station.
 - **Nebitzschen** splits the Döllnitzbahn, though the lines to Glossen and Kemmlitz part 0.46 km west of it.
 
 ### Types decided
@@ -173,7 +173,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 | End                              | Point             | The line that ends there              |
 | -------------------------------- | ----------------- | ------------------------------------- |
 | Gößnitz                          | 12.42944,50.89330 | from Glauchau-Schönbörnchen           |
-| Gößnitz                          | 12.42927,50.89334 | from Regis-Breitingen                 |
+| Gößnitz                          | 12.42927,50.89334 | from Lehndorf (Kr Altenburg)          |
 | Gößnitz                          | 12.42927,50.89334 | from Werdau [north junction]          |
 | Hof Hbf                          | 11.92309,50.30780 | from Mehltheuer                       |
 | Mehltheuer                       | 12.03642,50.54410 | from Hof Hbf                          |
@@ -404,7 +404,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Thüringen
 
-79 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 48, 49, 54 and 55), museum and narrow-gauge track in OSM and the web were gone through.
+80 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 48, 49, 54 and 55), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -412,7 +412,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Gotha:** a triangle of Gotha, Gotha [north junction] and Gotha [east junction]. The curve past the station has had regular trains since 14 December 2025.
 - **Eichenberg:** a triangle of the station, Eichenberg [east junction] towards Leinefelde and Eichenberg [north junction] towards Friedland (Han).
 - **Gera:** Gera-Zwötzen [junction] is where the lines to Gößnitz and Weida part, and Wünschendorf (Elster) [junction] is north of its station.
-- **Lehndorf (Kr Altenburg) [junction]** is where the line from Gera divides for Gößnitz and Altenburg. Regis-Breitingen - Gößnitz, approved with Sachsen, runs through Lehndorf (Kr Altenburg): see "Your call" in `README.md`.
+- **Lehndorf (Kr Altenburg) [junction]** is where the line from Gera divides for Gößnitz and Altenburg. Regis-Breitingen - Gößnitz, approved with Sachsen, was split at Lehndorf (Kr Altenburg), where the curve towards Altenburg joins it (decided on 27 December 2026).
 - **Dörfles-Esbach [junction]** is where the link to Coburg leaves the fast line Erfurt - Bamberg.
 - **Meiningen:** the split is at Untermaßfeld, with Ritschenhausen and Grimmenthal as the other two corners.
 - **Themar and Gotha** are ends of excursion lines.
@@ -425,7 +425,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Rennsteig - Ilmenau** is Regular, "Weekends".
 - **Cursdorf - Lichtenhain an der Bergbahn** is Regular. The funicular below it gets nothing.
 - **Nordhausen Nord - Ilfeld Neanderklinik** is Regular, "Daily" and "Tram-train". The line stays split at Ilfeld Neanderklinik, where the tram-trains terminate, as the service beyond is too different (decided on 27 December 2026).
-- **Special, "Excursions":** Themar - Rennsteig (December 2025 and May 2026) and Petriroda - Gotha (every November).
+- **Special, "Excursions":** Themar - Rennsteig (December 2025 and May 2026; decided on 27 December 2026) and Petriroda - Gotha (every November).
 
 ### No routes for
 

@@ -83,10 +83,8 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, in Thüringen, the three parts of Bayern, the two of Baden-Württemberg, Rheinland-Pfalz and Saarland, and the two of Hessen:
+**Open now**, in the three parts of Bayern, the two of Baden-Württemberg, Rheinland-Pfalz and Saarland, and the two of Hessen:
 
-- **Regis-Breitingen - Gößnitz**, approved with Sachsen, runs through Lehndorf (Kr Altenburg), where the curve from Gera joins. Split it there?
-- **Themar - Rennsteig** is Special, "Excursions", for trains on three days in December 2025 and May 2026. A route, or a note alone?
 - **Fürth Hbf - Nürnberg Rangierbahnhof [junction]**, and from there to Nürnberg-Dutzendteich and Nürnberg Rothenburger Straße, are Special, "Excursions", for round trips on one day in 2025 and one in 2026. For them alone, the main lines are split at Nürnberg-Dutzendteich and Nürnberg Rothenburger Straße. Routes, or notes alone?
 - **Bodenwöhr Nord - Nittenau** is Special, "Excursions", for a Christmas market train that last ran for certain in 2025. Schwandorf - Cham (Oberpf) is split at Bodenwöhr Nord for it. A route, or a note alone?
 - **Moosach - Johanneskirchen** is Special, "Excursions", for the steam trains round München in early December. The line to the airport is split at Johanneskirchen for it. A route, or a note alone?
@@ -199,7 +197,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Berlin: 104                                                                        | Done, all approved                                      |
 |              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved                                      |
 |              | Sachsen-Anhalt: 83, 1 of them inactive                                             | Done, all approved                                      |
-|              | Thüringen: 79                                                                      | Entered, waiting for approval                           |
+|              | Thüringen: 80                                                                      | Done, all approved                                      |
 |              | Bayern, north: 142, 1 of them inactive                                             | Entered, waiting for approval                           |
 |              | Bayern, south-east: 119, 1 in `CZ.json`                                            | Entered, waiting for approval                           |
 |              | Bayern, south-west: 35                                                             | Entered, waiting for approval                           |
