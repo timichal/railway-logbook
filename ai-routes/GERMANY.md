@@ -491,7 +491,6 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Bayern, south-west:** Donauwörth - Nördlingen and - Augsburg.
 - **With Baden-Württemberg:** the lines beyond Crailsheim, Lauda and Seckach.
 - **With Hessen:** the lines beyond Fulda, Flieden, Hanau Hbf and Babenhausen (Hess). Flieden - Burgsinn and Burgsinn [east junction] - Fulda run side by side for 3.9 km, to be looked at with Fulda.
 
@@ -501,13 +500,11 @@ Decided on 26 December 2026:
 | ---------------------- | ----------------- | ------------------------------------------- |
 | Babenhausen (Hess)     | 8.95734,49.95780  | from Aschaffenburg Hbf                      |
 | Crailsheim             | 10.06457,49.13827 | from Ansbach                                |
-| Donauwörth             | 10.77152,48.71403 | from Treuchtlingen                          |
 | Flieden                | 9.57685,50.42120  | from Burgsinn                               |
 | Fulda                  | 9.68430,50.55471  | from Burgsinn [east junction]               |
 | Hanau Hbf              | 8.92878,50.12074  | from Kahl (Main)                            |
 | Lauda                  | 9.70942,49.56562  | from Würzburg-Heidingsfeld [junction]       |
 | Lauda                  | 9.70931,49.56557  | from Miltenberg                             |
-| Nördlingen             | 10.49804,48.85049 | from Wassertrüdingen                        |
 | Seckach                | 9.33883,49.44113  | from Miltenberg [junction]                  |
 
 ### To look at again
@@ -548,28 +545,63 @@ Decided on 26 December 2026:
 - **The rest of the northern ring line at München**, with its curves, the link from Daglfing to Trudering and the freight tracks at Laim: diversions without dates. The steam trains of December also use the tracks at Laim, close beside the route.
 - **Eggmühl - Langquaid:** see "Bayern, north".
 - **Landshut - Neuhausen:** the last museum trains ran in 2017.
-- **Special trains now and then, none known in 2025 or 2026:** Landsberg (Lech) - Schongau, Rohrbach (Ilm) - Wolnzach, Langenbach (Oberbay) - Haag (Amper) and Vilshofen (Niederbay) - Neustift-Blindham.
+- **Special trains now and then, none known in 2025 or 2026:** Landsberg (Lech) - Schongau (railcar trips are announced for 19 September 2027), Rohrbach (Ilm) - Wolnzach, Langenbach (Oberbay) - Haag (Amper) and Vilshofen (Niederbay) - Neustift-Blindham.
 - **Freight only, or no trains:** Saal (Donau) - Kelheim, Deggendorf Hbf - Hengersberg, Wolfratshausen - Geretsried, Garching (Alz) - Hart, Waldkraiburg - Aschau am Inn, Germering-Harthaus - Krailling, Unterschleißheim - Garching-Hochbrück and Passau-Lindau - Hauzenberg.
 - **München Flughafen Terminal - Schwaigerloh:** built, not open yet.
 - **Narrow-gauge museum railways** at Kiefersfelden (suspended), Ainring, Rottau and Fürstenfeldbruck: short, or no published running days.
-
-### Left for the next parts
-
-- **With Bayern, south-west:** the lines beyond Augsburg Hbf, Bobingen and Buchloe, and Donauwörth - Augsburg.
-
-### Open ends
-
-| End          | Point             | The line that ends there           |
-| ------------ | ----------------- | ---------------------------------- |
-| Augsburg Hbf | 10.88555,48.36543 | from Augsburg-Hochzoll             |
-| Bobingen     | 10.83800,48.26657 | from Kaufering                     |
-| Buchloe      | 10.71600,48.03329 | from Kaufering                     |
-| Donauwörth   | 10.77152,48.71403 | from Ingolstadt Seehof [junction]  |
 
 ### To look at again
 
 - **March 2027:** whether trains run again on Neufahrn (Niederbay) - Radldorf (Niederbay) and Straubing - Bogen, with buses until 28 February.
 - **May 2027:** the season's dates to Obing, Freyung and Prien-Stock.
 - **July 2027:** whether trains run again on Rosenheim - Freilassing and its branches to Aschau (Chiemgau) and Waging am See, closed from 8 February to 9 July.
-- **September 2027:** whether the Wies'n-Express runs to Rohrdorf.
+- **September 2027:** whether the Wies'n-Express runs to Rohrdorf, and the railcars on Landsberg (Lech) - Schongau on 19 September.
 - **December 2027:** whether the steam trains round München run again, and whether special trains came back to the four lines above.
+
+## Bayern, south-west
+
+35 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 59 and 60), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **Neuoffingen [junction]** is the switch where the line to Donauwörth leaves the one from Ulm to Augsburg, 1.9 km from Offingen.
+- **Not split where each line has its own track to the station:** Augsburg-Oberhausen (the lines from Donauwörth and Ulm, 3.6 km side by side), Donauwörth (Ingolstadt and Augsburg, 3.1 km), Memmingen (Senden and Mindelheim), Kempten (Allgäu) Hbf (Memmingen and Biessenhofen) and Biessenhofen (Füssen).
+- **Neuoffingen [junction] - Augsburg Hbf** takes the tracks on the west side at Augsburg. Some trains take the flyover instead.
+- **Not split at Kaufbeuren, Krumbach (Schwaben), Marktoberdorf or Dinkelscherben**, where some trains end but nothing branches off.
+- **Lindau:** a triangle of Lindau-Insel, Lindau-Aeschach and Lindau-Reutin, split at the stations.
+- **Augsburg West** is the Augsburger Localbahn's goods station, where its excursion trains reverse. Two routes named Augsburg Hbf - Augsburg West end there: the ring round the city, 14 km, and the short link, 2.5 km. They run on tracks of their own beside the main lines, so nothing else is split for them.
+
+### Types decided
+
+- **Special, "Excursions":** the two routes Augsburg Hbf - Augsburg West, for the railcar trips of October 2025 and November 2026.
+- **Kempten (Allgäu) Hbf - Pfronten-Steinach** is Regular, "Daily", with buses until about 4 April 2027. The timetable data has no trains there, so its frequency comes from a hiking map of the Alpenverein.
+- **Friedrichshafen Stadt - Lindau-Aeschach** says in its note that buses run from 14 May to 9 July 2027.
+
+### No routes for
+
+- **Gessertshausen - Markt Wald - Türkheim (Bayern)**, the Staudenbahn: special trains to Fischach on one day in 2026, none known in 2024 or 2025. Regular trains are planned to Langenneufnach from December 2028.
+- **Nördlingen - Dombühl:** see "Bayern, north".
+- **Bahnpark Augsburg:** shuttle trains from Augsburg Hbf on some event days, a short ride into a museum yard.
+- **The rest of the Augsburger Localbahn, and works sidings:** freight only.
+- **The Bayerisches Eisenbahnmuseum's trains from Nördlingen** run on lines with regular trains.
+
+### Left for the next parts
+
+- **With Baden-Württemberg, south:** the lines beyond Friedrichshafen Stadt, Kißlegg and Ulm Hbf.
+- **With Baden-Württemberg, north:** the lines beyond Goldshöfe, and Ulm Hbf - Aalen, which runs through Bayern at Thalfingen and Elchingen.
+
+### Open ends
+
+| End                   | Point             | The line that ends there   |
+| --------------------- | ----------------- | -------------------------- |
+| Friedrichshafen Stadt | 9.47369,47.65312  | from Lindau-Aeschach       |
+| Goldshöfe             | 10.12867,48.89435 | from Nördlingen            |
+| Kißlegg               | 9.88176,47.79353  | from Hergatz and Memmingen |
+| Ulm Hbf               | 9.98283,48.39943  | from Neu-Ulm               |
+
+### To look at again
+
+- **April 2027:** whether trains run again between Kempten (Allgäu) Hbf and Pfronten-Steinach, and how often.
+- **May 2027:** whether Friedrichshafen Stadt - Lindau-Aeschach closes from 14 May to 9 July.
+- **September 2027:** whether special trains run on the Staudenbahn again. A second year makes it Special.
+- **November 2027:** whether the round trips on the Localbahn run on 21 November.
