@@ -694,7 +694,6 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Rheinland-Pfalz:** the lines beyond Ludwigshafen (Rhein) Mitte, Wörth (Rhein) and Germersheim.
 - **With Hessen, south:** the lines beyond Biblis, Bensheim and Groß-Umstadt Wiebelsbach.
 
 ### Open ends
@@ -703,10 +702,7 @@ Decided on 26 December 2026:
 | -------------------------- | ---------------- | ------------------------ |
 | Bensheim                   | 8.61684,49.68079 | from Weinheim            |
 | Biblis                     | 8.45046,49.68894 | from Mannheim-Waldhof    |
-| Germersheim                | 8.36471,49.22591 | from Graben-Neudorf      |
 | Groß-Umstadt Wiebelsbach   | 8.94093,49.83314 | from Eberbach            |
-| Ludwigshafen (Rhein) Mitte | 8.45289,49.47928 | from Mannheim Hbf        |
-| Wörth (Rhein)              | 8.27311,49.04565 | from Karlsruhe Hbf       |
 
 ### To look at again
 
@@ -716,3 +712,69 @@ Decided on 26 December 2026:
 - **July 2027:** the same for Karlsruhe - Rastatt and the Murgtalbahn, the Frankenbahn and the Murrbahn.
 - **December 2027:** the same for Bretten - Eppingen, Goldshöfe - Crailsheim, the Neckartal, Heidelberg - Mannheim and Ulm - Aalen.
 - **2029 to 2032:** Filderstadt - Neuhausen (2029), Stuttgart 21 (not before 2031), and the end of the Gäubahn's trains to Stuttgart Hauptbahnhof (spring 2032).
+
+## Rheinland-Pfalz and Saarland
+
+144 routes, 2 of them inactive, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 46, 47, 52, 53 and 57), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **Triangles, each side a route:** Ludwigshafen (Mundenheim, Mitte, Hbf and the [north junction]), Hochspeyer, Wemmetsweiler, Konz with Kreuz Konz and Karthaus, Mainz Nord and Koblenz-Kesselheim.
+- **Ockenheim [junction]** is where the lines from Gensingen-Horrweiler to Bingen(Rhein) Stadt and Gau-Algesheim part, after 4 km side by side.
+- **Limburgerhof [junction]:** the lines from Schifferstadt and Böhl-Iggelheim join there, on neighbouring tracks.
+- **Koblenz:** Koblenz-Horchheim [junction] and Koblenz-Pfaffendorf [junction] are the two ends of the way from Koblenz Hbf to the right bank. Neuwied [junction], 1.5 km beyond Neuwied, is where the lines to Koblenz-Lützel and Koblenz-Ehrenbreitstein part. Neuwied itself is no split.
+- **Staffel - Limburg (Lahn)** is 5.3 km long for 2 km in a straight line, as the line goes round in a wide curve.
+- **Walpershofen Mitte** is where the Saarbahn's tram-trains leave the railway from Lebach. Saarbrücken-Brebach is where they join the line to Sarreguemines.
+
+### Types decided
+
+- **Heritage & tourist:** Elmstein - Lambrecht (Pfalz) (Kuckucksbähnel), Eiswoog - Ramsen West (Stumpfwaldbahn), Linz (Rhein) - Kalenborn (Kasbachtalbahn), Engeln - Brohl B.E. (Vulkan-Expreß) and Ottweiler (Saar) - Schwarzerden (Ostertalbahn).
+- **Special, "Once a year":** Bouzonville - Niedaltdorf, for the Good Friday market.
+- **Regular, only in summer:** Hinterweidenthal Ost - Bundenthal-Rumbach, and the curve Hochspeyer [north junction] - Hochspeyer [east junction].
+- **Regular, "Daily":** Ludwigshafen(Rhein) BASF Nord - Ludwigshafen (Rhein) Hauptbahnhof, whose trains are for pass holders alone.
+- **Inactive:** Konz Mitte - Kreuz Konz and Koblenz-Moselweiß - Koblenz-Lützel, curves that lost their trains in April 2025 and March 2026.
+- **Long closures** for less than a year (the Sieg line to July 2027, the Eifel line to November 2027): the lines keep their tags, with the dates in their notes.
+
+### No routes for
+
+- **Zellertalbahn** Monsheim - Langmeil: closed since 2017, with works planned from March to September 2027, and no date for the trains.
+- **Ramsen - Eiswoog**, the standard-gauge line: closed since 2025 for a damaged bridge. Its track isn't in OSM's map, so it can't be an inactive route. The note of Ramsen - Grünstadt says so.
+- **Brexbachtalbahn** Engers - Siershahn: the society's site says that no trips run, as only Grenzau - Siershahn is open, and for goods trains alone.
+- **Losheim's museum railway:** no trains since September 2022.
+- **Lines without passenger trains:** the Aartalbahn, Siershahn - Altenkirchen, Montabaur - Wallmerod, Scheuerfeld - Weitefeld, Dillingen - Lebach-Jabach, Saarbrücken - Großrosseln and Bitburg-Erdorf - Bitburg. The Hunsrückquerbahn, Langenlonsheim - Büchenbeuren, has goods trains again since 2025.
+- **Ways used only by diverted trains, on days not known:** Koblenz-Pfaffendorf - Niederlahnstein, the single line Koblenz-Lützel - Urmitz Rheinbrücke, and the second line past the yard at Trier-Ehrang.
+- **Draisines:** the Glantal (Altenglan - Staudernheim) and Westheim - Bornheim (Pfalz).
+- **Rhein-Haardtbahn**, Bad Dürkheim - Ludwigshafen-Oggersheim: a tram.
+- **Field railways:** Serrig (a loop of 1.2 km, summer Sundays), Losheim am See (Bruchwaldbahn), Guldental and Lingenfeld. The DB Museum at Koblenz-Lützel has only short rides in the yard.
+
+### Left for the next parts
+
+- **With Hessen, south:** Niederlahnstein - Wiesbaden on the right bank, Mainz Nord [junction] - Wiesbaden, Mainz Römisches Theater - Mainz-Bischofsheim, and Worms - Hofheim (Ried) - Biblis.
+- **With Hessen, north:** the lines beyond Limburg (Lahn) and Haiger.
+- **With Nordrhein-Westfalen:** Linz (Rhein) - Troisdorf and Au (Sieg) - Siegburg, the lines beyond Bonn Hbf, Euskirchen and Siegen Hbf, and the Oleftalbahn, Kall - Hellenthal, whose site couldn't be read. Kall is split for it already.
+- **The high-speed line Köln - Rhein/Main** with Montabaur: with Hessen and Nordrhein-Westfalen.
+
+### Open ends
+
+| End                     | Point            | The line that ends there          |
+| ----------------------- | ---------------- | --------------------------------- |
+| Au (Sieg)               | 7.65663,50.77379 | from Betzdorf (Sieg)              |
+| Bonn Hbf                | 7.09654,50.73192 | from Remagen                      |
+| Euskirchen              | 6.79217,50.65783 | from Kall                         |
+| Haiger                  | 8.22132,50.74115 | from Betzdorf (Sieg)              |
+| Limburg (Lahn)          | 8.06238,50.38421 | from Niederlahnstein              |
+| Linz (Rhein)            | 7.27610,50.56926 | from Neuwied [junction]           |
+| Mainz Nord [junction]   | 8.25173,50.02153 | from Mainz-Mombach and Mainz Hbf  |
+| Mainz Römisches Theater | 8.27824,49.99326 | from Mainz Hbf                    |
+| Niederlahnstein         | 7.59953,50.31637 | from Koblenz-Horchheim [junction] |
+| Siegen Hbf              | 8.01578,50.87545 | from Betzdorf (Sieg)              |
+| Worms Hbf               | 8.35661,49.63518 | from Mainz Römisches Theater      |
+
+### To look at again
+
+- **March 2027:** whether buses run on Neustadt-Böbig - Bad Dürkheim (a press report has it closed from March to September), the Good Friday trains to Bouzonville on 26 March, and the Kasbachtalbahn's days.
+- **April 2027:** the days of the trains on the curve at Hochspeyer and on the Vulkan-Expreß.
+- **May 2027:** whether trains run to Bundenthal-Rumbach, and how far, and whether the Ostertalbahn still runs. The district ends its lease on 31 December 2026.
+- **July 2027:** whether trains are back on the Sieg line, Au (Sieg) - Siegen.
+- **December 2027:** whether trains are back between Gerolstein and Euskirchen, and to Eiswoog, and whether the new timetable uses the two inactive curves.
+- **January 2028:** the days of the Kuckucksbähnel.
