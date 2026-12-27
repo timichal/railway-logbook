@@ -291,6 +291,8 @@ export const WIDTHS = {
    * border settles back to being context.
    */
   countryBorder: { z4: 1.6, z10: 2.6 },
+  /** State borders, on the admin map alone: under a country's at every zoom. */
+  stateBorder: { z4: 1, z10: 2.2 },
 } as const;
 
 // ============================================================================
@@ -431,6 +433,7 @@ export const OPACITIES = {
   // drawn above the fade at full contrast, and the small transparency is what
   // keeps them reading as the frame around the data rather than as data.
   countryBorder: 0.9,
+  stateBorder: 0.85,
   adminNotes: 0.9,
   routeEndpoint: 0.8,
 } as const;

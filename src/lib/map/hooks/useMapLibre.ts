@@ -114,6 +114,8 @@ interface UseMapLibreOptions {
   region?: RegionId;
   center?: [number, number];
   zoom?: number;
+  /** Draw the state borders too, as the admin map does. Read once, at construction. */
+  stateBorders?: boolean;
   /**
    * The map's own sources and layers, as factories called once, at construction.
    *
@@ -159,6 +161,7 @@ export function useMapLibre(
     region = DEFAULT_REGION,
     center = REGIONS[region].center,
     zoom = REGIONS[region].zoom,
+    stateBorders = false,
     sources: buildSources,
     layers: buildLayers,
     onLoad,
@@ -210,7 +213,7 @@ export function useMapLibre(
       // Country borders (and, in dark mode, place names) sit between the fade and
       // our data: the bits of basemap the routes are read against (basemapLayers).
       const backgroundLayers: maplibregl.LayerSpecification[] = basemap
-        ? basemapLayers(basemap, theme)
+        ? basemapLayers(basemap, theme, { stateBorders })
         : [createOSMBackgroundGroundLayer(theme), createOSMBackgroundLayer(theme)].filter(
             (layer) => layer !== null,
           );

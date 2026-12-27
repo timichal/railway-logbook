@@ -67,6 +67,14 @@ describe("basemap stack", () => {
     ]);
   });
 
+  test("state borders only where asked for, under the country ones", () => {
+    const { layers, labels } = transformBasemapLayers(styleLayers(), "dark");
+    const ids = basemapLayers({ sources: {}, layers, labels }, "dark", { stateBorders: true }).map(
+      (layer) => layer.id,
+    );
+    assert.deepEqual(ids.slice(3, 6), ["basemap_fade", "state_borders", "country_borders"]);
+  });
+
   test("dark: every lifted place layer is restyled in full, its dot dimmed", () => {
     const { labels } = transformBasemapLayers(styleLayers(), "dark");
     for (const layer of labels) {

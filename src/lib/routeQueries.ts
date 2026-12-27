@@ -395,6 +395,9 @@ export async function routeSummariesInRegion(region: RegionId): Promise<RouteSum
  * trip may hold a ride in Czechia and one in Japan — and a box spanning both would
  * fit the Europe view zoomed out to the whole continent. `null` takes every route,
  * for a set that cannot straddle the two (a planner result).
+ *
+ * A route that isn't public is left out: a hidden one is drawn nowhere, so there is
+ * nothing to fit to, and where an AI entry runs is not for anyone to ask.
  */
 export async function routeBoundsByIds(
   trackIds: number[],
@@ -409,7 +412,7 @@ export async function routeBoundsByIds(
     FROM (
       SELECT ST_Extent(geometry) AS box
       FROM railway_routes
-      WHERE track_id = ANY($1::int[]) ${inRegion}
+      WHERE track_id = ANY($1::int[]) AND is_public ${inRegion}
     ) e
     WHERE box IS NOT NULL
   `,
@@ -501,8 +504,8 @@ export async function routeStopsByIds(trackIds: number[]): Promise<RouteStops[]>
 
 /**
  * The bounding box of the route aliased `alias`, as a `RouteBounds` column, NULL
- * where it has no geometry — or, given `region`, where it is not in that region
- * (as `routeBoundsByIds` leaves it out). For a read that already lists the routes
+ * where it has no geometry or isn't public — or, given `region`, where it is not in
+ * that region (as `routeBoundsByIds` leaves both out). For a read that already lists the routes
  * a fit is made from (opening a journey or trip, a plan), which then unions the
  * boxes (`unionBounds`) rather than asking for them in a query of its own.
  *
@@ -512,9 +515,8 @@ export async function routeStopsByIds(trackIds: number[]): Promise<RouteStops[]>
  */
 export function routeBoxSql(alias: "rr" | "r", region: RegionId | null = null): string {
   const box = `(SELECT ${boundsSql("b")} FROM (SELECT Box2D(${alias}.geometry) AS b OFFSET 0) x WHERE b IS NOT NULL)`;
-  return region
-    ? `CASE WHEN ${regionContainsSql(region, `${alias}.starting_coordinate`)} THEN ${box} END`
-    : box;
+  const inRegion = region ? `AND ${regionContainsSql(region, `${alias}.starting_coordinate`)}` : "";
+  return `CASE WHEN ${alias}.is_public ${inRegion} THEN ${box} END`;
 }
 
 /**

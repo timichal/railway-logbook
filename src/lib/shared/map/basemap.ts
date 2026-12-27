@@ -265,6 +265,40 @@ export function createCountryBordersLayer(theme: ResolvedTheme = "light"): LineL
   };
 }
 
+/**
+ * State borders (Bundesländer, voivodeships, prefectures…), for the admin map, where
+ * routes are approved a state at a time. The basemap's own are a faint dotted grey
+ * that the fade all but removes.
+ *
+ * The country borders' grey, dashed and thinner, so the two stay apart where they
+ * meet. `admin_level` 4 is the first division in most countries but not in all: in
+ * Czechia and Hungary it is a group of regions, whose own borders are level 6.
+ */
+export function createStateBordersLayer(theme: ResolvedTheme = "light"): LineLayerSpecification {
+  return {
+    id: "state_borders",
+    type: "line",
+    source: "openmaptiles",
+    "source-layer": "boundary",
+    filter: ["all", ["==", ["get", "admin_level"], 4], ["!=", ["get", "maritime"], 1]],
+    layout: { "line-join": "round" },
+    paint: {
+      "line-color": theme === "dark" ? COLORS.countryBorderDark : COLORS.countryBorder,
+      "line-opacity": OPACITIES.stateBorder,
+      "line-dasharray": [4, 2],
+      "line-width": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        4,
+        WIDTHS.stateBorder.z4,
+        10,
+        WIDTHS.stateBorder.z10,
+      ],
+    },
+  };
+}
+
 /** OpenMapTiles place classes that name an area rather than a point. */
 const AREA_PLACE_CLASSES = ["continent", "country", "state", "province"];
 
@@ -381,11 +415,17 @@ export function transformBasemapLayers(
  * basemap, the fade over it, the country borders above the fade, and the
  * labels the fade must not reach (dark mode's place names, see
  * `transformBasemapLayers`) above those. Everything of ours goes on top.
+ * `stateBorders` adds the state borders under the country ones (the admin map).
  */
-export function basemapLayers(basemap: BasemapStyle, theme: ResolvedTheme): LayerSpecification[] {
+export function basemapLayers(
+  basemap: BasemapStyle,
+  theme: ResolvedTheme,
+  { stateBorders = false }: { stateBorders?: boolean } = {},
+): LayerSpecification[] {
   return [
     ...basemap.layers,
     createBasemapFadeLayer(theme),
+    ...(stateBorders ? [createStateBordersLayer(theme)] : []),
     createCountryBordersLayer(theme),
     ...basemap.labels,
   ];

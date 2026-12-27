@@ -444,13 +444,13 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Open ends
 
-| End                         | Point             | The line that ends there        |
-| --------------------------- | ----------------- | ------------------------------- |
-| Dörfles-Esbach              | 10.99762,50.28263 | from Sonneberg (Thür) Hbf       |
-| Dörfles-Esbach [junction]   | 11.01055,50.29333 | from Erfurt Hbf                 |
-| Herzberg (Harz)             | 10.32991,51.64381 | from Nordhausen                 |
-| Hochstadt-Marktzeuln        | 11.17216,50.15316 | from Hockeroda                  |
-| Mellrichstadt Bf            | 10.30672,50.42445 | from Ritschenhausen             |
+| End                       | Point             | The line that ends there  |
+| ------------------------- | ----------------- | ------------------------- |
+| Dörfles-Esbach            | 10.99762,50.28263 | from Sonneberg (Thür) Hbf |
+| Dörfles-Esbach [junction] | 11.01055,50.29333 | from Erfurt Hbf           |
+| Herzberg (Harz)           | 10.32991,51.64381 | from Nordhausen           |
+| Hochstadt-Marktzeuln      | 11.17216,50.15316 | from Hockeroda            |
+| Mellrichstadt Bf          | 10.30672,50.42445 | from Ritschenhausen       |
 
 ### To look at again
 
@@ -635,19 +635,19 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Open ends
 
-| End                       | Point            | The line that ends there                |
-| ------------------------- | ---------------- | --------------------------------------- |
-| Bantzenheim               | 7.50397,47.81102 | from Neuenburg (Baden)                  |
-| Basel Badischer Bahnhof   | 7.60820,47.56777 | from Grenzach                           |
-| Basel Badischer Bahnhof   | 7.60740,47.56749 | from Weil am Rhein                      |
-| Koblenz                   | 8.22723,47.60031 | from Waldshut                           |
-| Kreuzlingen               | 9.16915,47.65270 | from Konstanz                           |
-| Kreuzlingen Hafen         | 9.18212,47.64927 | from Konstanz                           |
-| Krimmeri Meinau           | 7.75258,48.56354 | from Kehl                               |
-| Ramsen                    | 8.82132,47.70779 | from Arlen-Rielasingen                  |
-| Riehen                    | 7.65204,47.58328 | from Lörrach-Stetten                    |
-| Thayngen                  | 8.70447,47.74554 | from Bietingen                          |
-| Trasadingen               | 8.43738,47.66563 | from Erzingen (Baden)                   |
+| End                     | Point            | The line that ends there |
+| ----------------------- | ---------------- | ------------------------ |
+| Bantzenheim             | 7.50397,47.81102 | from Neuenburg (Baden)   |
+| Basel Badischer Bahnhof | 7.60820,47.56777 | from Grenzach            |
+| Basel Badischer Bahnhof | 7.60740,47.56749 | from Weil am Rhein       |
+| Koblenz                 | 8.22723,47.60031 | from Waldshut            |
+| Kreuzlingen             | 9.16915,47.65270 | from Konstanz            |
+| Kreuzlingen Hafen       | 9.18212,47.64927 | from Konstanz            |
+| Krimmeri Meinau         | 7.75258,48.56354 | from Kehl                |
+| Ramsen                  | 8.82132,47.70779 | from Arlen-Rielasingen   |
+| Riehen                  | 7.65204,47.58328 | from Lörrach-Stetten     |
+| Thayngen                | 8.70447,47.74554 | from Bietingen           |
+| Trasadingen             | 8.43738,47.66563 | from Erzingen (Baden)    |
 
 ### To look at again
 
@@ -802,9 +802,9 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Open ends
 
-| End           | Point            | The line that ends there                       |
-| ------------- | ---------------- | ---------------------------------------------- |
-| Siegburg/Bonn | 7.20318,50.79352 | from Breckenheim [junction]                    |
+| End           | Point            | The line that ends there    |
+| ------------- | ---------------- | --------------------------- |
+| Siegburg/Bonn | 7.20318,50.79352 | from Breckenheim [junction] |
 
 ### To look at again
 
@@ -850,14 +850,14 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Open ends
 
-| End                 | Point             | The line that ends there                      |
-| ------------------- | ----------------- | --------------------------------------------- |
-| Brilon Wald         | 8.57675,51.35000  | from Korbach Hauptbahnhof                     |
-| Erndtebrück         | 8.25516,50.99090  | from Lahntal-Sarnau [junction]                |
-| Göttingen           | 9.92565,51.53687  | from Fuldatal-Ihringshausen, the fast line    |
-| Göttingen           | 9.92612,51.53670  | from Eichenberg [north junction]              |
-| Siegen Hauptbahnhof | 8.01578,50.87545  | from Betzdorf (Sieg) and Haiger               |
-| Warburg (Westf)     | 9.16404,51.49288  | from Vellmar-Obervellmar                      |
+| End                 | Point            | The line that ends there                   |
+| ------------------- | ---------------- | ------------------------------------------ |
+| Brilon Wald         | 8.57675,51.35000 | from Korbach Hauptbahnhof                  |
+| Erndtebrück         | 8.25516,50.99090 | from Lahntal-Sarnau [junction]             |
+| Göttingen           | 9.92565,51.53687 | from Fuldatal-Ihringshausen, the fast line |
+| Göttingen           | 9.92612,51.53670 | from Eichenberg [north junction]           |
+| Siegen Hauptbahnhof | 8.01578,50.87545 | from Betzdorf (Sieg) and Haiger            |
+| Warburg (Westf)     | 9.16404,51.49288 | from Vellmar-Obervellmar                   |
 
 ### To look at again
 

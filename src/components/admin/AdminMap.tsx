@@ -224,6 +224,7 @@ export default function AdminMap({
     mapContainer,
     {
       region: regionId,
+      stateBorders: true,
       sources: () => ({
         railway_parts: createRailwayPartsSource(),
         railway_routes: createRailwayRoutesSource({
