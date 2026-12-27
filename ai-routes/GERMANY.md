@@ -492,16 +492,13 @@ Decided on 26 December 2026:
 ### Left for the next parts
 
 - **With Baden-Württemberg:** made on 27 December 2026, see below. Its ends were taken out of the table.
-- **With Hessen:** the lines beyond Fulda, Flieden, Hanau Hbf and Babenhausen (Hess). Flieden - Burgsinn and Burgsinn [east junction] - Fulda run side by side for 3.9 km, to be looked at with Fulda.
+- **With Hessen, south:** made on 27 December 2026, see below. Flieden - Burgsinn was split at Elm [junction] for it. The lines beyond Fulda come with Hessen, north.
 
 ### Open ends
 
-| End                | Point             | The line that ends there              |
-| ------------------ | ----------------- | ------------------------------------- |
-| Babenhausen (Hess) | 8.95734,49.95780  | from Aschaffenburg Hbf                |
-| Flieden            | 9.57685,50.42120  | from Burgsinn                         |
-| Fulda              | 9.68430,50.55471  | from Burgsinn [east junction]         |
-| Hanau Hbf          | 8.92878,50.12074  | from Kahl (Main)                      |
+| End   | Point            | The line that ends there      |
+| ----- | ---------------- | ----------------------------- |
+| Fulda | 9.68430,50.55471 | from Burgsinn [east junction] |
 
 ### To look at again
 
@@ -694,15 +691,7 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Hessen, south:** the lines beyond Biblis, Bensheim and Groß-Umstadt Wiebelsbach.
-
-### Open ends
-
-| End                        | Point            | The line that ends there |
-| -------------------------- | ---------------- | ------------------------ |
-| Bensheim                   | 8.61684,49.68079 | from Weinheim            |
-| Biblis                     | 8.45046,49.68894 | from Mannheim-Waldhof    |
-| Groß-Umstadt Wiebelsbach   | 8.94093,49.83314 | from Eberbach            |
+- **With Hessen, south:** made on 27 December 2026, see below. Its ends were taken out of the table, and Biblis - Mannheim-Waldhof was split at Bürstadt.
 
 ### To look at again
 
@@ -749,26 +738,21 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Hessen, south:** Niederlahnstein - Wiesbaden on the right bank, Mainz Nord [junction] - Wiesbaden, Mainz Römisches Theater - Mainz-Bischofsheim, and Worms - Hofheim (Ried) - Biblis.
-- **With Hessen, north:** the lines beyond Limburg (Lahn) and Haiger.
+- **With Hessen, south:** made on 27 December 2026, see below. Its ends were taken out of the table.
+- **With Hessen, north:** the lines beyond Eschhofen and Haiger.
 - **With Nordrhein-Westfalen:** Linz (Rhein) - Troisdorf and Au (Sieg) - Siegburg, the lines beyond Bonn Hbf, Euskirchen and Siegen Hbf, and the Oleftalbahn, Kall - Hellenthal, whose site couldn't be read. Kall is split for it already.
-- **The high-speed line Köln - Rhein/Main** with Montabaur: with Hessen and Nordrhein-Westfalen.
+- **The high-speed line Köln - Rhein/Main** with Montabaur: made with Hessen, south, as far as Siegburg/Bonn.
 
 ### Open ends
 
-| End                     | Point            | The line that ends there          |
-| ----------------------- | ---------------- | --------------------------------- |
-| Au (Sieg)               | 7.65663,50.77379 | from Betzdorf (Sieg)              |
-| Bonn Hbf                | 7.09654,50.73192 | from Remagen                      |
-| Euskirchen              | 6.79217,50.65783 | from Kall                         |
-| Haiger                  | 8.22132,50.74115 | from Betzdorf (Sieg)              |
-| Limburg (Lahn)          | 8.06238,50.38421 | from Niederlahnstein              |
-| Linz (Rhein)            | 7.27610,50.56926 | from Neuwied [junction]           |
-| Mainz Nord [junction]   | 8.25173,50.02153 | from Mainz-Mombach and Mainz Hbf  |
-| Mainz Römisches Theater | 8.27824,49.99326 | from Mainz Hbf                    |
-| Niederlahnstein         | 7.59953,50.31637 | from Koblenz-Horchheim [junction] |
-| Siegen Hbf              | 8.01578,50.87545 | from Betzdorf (Sieg)              |
-| Worms Hbf               | 8.35661,49.63518 | from Mainz Römisches Theater      |
+| End          | Point            | The line that ends there |
+| ------------ | ---------------- | ------------------------ |
+| Au (Sieg)    | 7.65663,50.77379 | from Betzdorf (Sieg)     |
+| Bonn Hbf     | 7.09654,50.73192 | from Remagen             |
+| Euskirchen   | 6.79217,50.65783 | from Kall                |
+| Haiger       | 8.22132,50.74115 | from Betzdorf (Sieg)     |
+| Linz (Rhein) | 7.27610,50.56926 | from Neuwied [junction]  |
+| Siegen Hbf   | 8.01578,50.87545 | from Betzdorf (Sieg)     |
 
 ### To look at again
 
@@ -778,3 +762,59 @@ Decided on 26 December 2026:
 - **July 2027:** whether trains are back on the Sieg line, Au (Sieg) - Siegen.
 - **December 2027:** whether trains are back between Gerolstein and Euskirchen, and to Eiswoog, and whether the new timetable uses the two inactive curves.
 - **January 2028:** the days of the Kuckucksbähnel.
+
+## Hessen, south
+
+113 routes, 4 of them inactive, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
+
+### Where lines are split
+
+- **Frankfurt (Main) Hauptbahnhof** has two ends: the surface station, and "Frankfurt (Main) Hauptbahnhof (tief)" for the S-Bahn tunnel. The S-Bahn's own ways to the tunnel, from Galluswarte, Niederrad and Griesheim, are routes beside those of the other trains.
+- **Frankfurt Mainzer Landstraße [junction]** is where the line from Höchst and the direct line from Rödelheim meet before the main station.
+- **The two bridges over the Main:** the routes by Niederrad take the Niederräder Brücke, and those by Stresemannallee and Louisa the Main-Neckar-Brücke. A few long-distance trains change between them, and the timetable doesn't tell which.
+- **Frankfurt am Main Flughafen:** the long-distance station and the regional station are two ends, each with its own line to Stadion. Raunheim [south junction] and [north junction] are the two ends of the link from the Mainz line to the high-speed line.
+- **Mainz-Kostheim [junction]** is where the lines from Mainz-Kastel, Mainz Nord, Hochheim (Main) and Mainz-Bischofsheim meet.
+- **Wiesbaden Kinzenberg [junction]** is where the high-speed line to Breckenheim [junction] leaves the Ländchesbahn.
+- **Elm [junction]** is where the old line from Schlüchtern, now inactive, meets Flieden - Burgsinn.
+- **Bürstadt:** the Riedbahn and the Nibelungenbahn cross on two levels, and all four routes end at the crossing point.
+- **Side by side for over 3 km, on tracks of their own:** Burgsinn [east junction] - Fulda with Flieden - Fulda (6.1 km) and with Elm [junction] - Burgsinn (3.9 km).
+
+### Types decided
+
+- **Heritage & tourist:** Wiesbaden-Dotzheim - Wiesbaden Ost (Aartalbahn), Bad Schwalbach Moorbadehaus - Moorgruben (Kurbahn) and Frankfurt Kaiserdamm - Frankfurt Rebstöcker Wald (Feldbahnmuseum), each "A few times a year".
+- **Special, "Excursions":** Frankfurt-Griesheim [junction] - Frankfurt Osthafen, the harbour line.
+- **Regular, "Night trains only":** Frankfurt (Main) Galluswarte - Frankfurt-Niederrad and - Frankfurt-Louisa, one for each direction of the night train between Hamburg and Zürich.
+- **Regular, "Weekdays", with a few trains:** Wiesbaden Kinzenberg [junction] - Breckenheim [junction], Kelsterbach - Frankfurt am Main Stadion, and Frankfurt-Rödelheim - Frankfurt Mainzer Landstraße [junction].
+- **Inactive:** Bad Soden (Taunus) - Frankfurt-Höchst (closed since March 2024 for the Regionaltangente West, drawn from OSM's track under construction), Schlüchtern - Elm [junction] (no trains since the diversions ended on 12 December 2026), Wächtersbach Kleinbahnhof - Bad Orb (its last trains ran on 1 November 2026) and Bad Nauheim Nord - Münzenberg (no regular trains since 2022).
+
+### No routes for
+
+- **Aartalbahn** beyond Wiesbaden-Dotzheim: no trains since 2009. Reopening of the southern part is discussed, for 2028 or 2029.
+- **Wölfersheim-Södel - Hungen**, the rest of the Horlofftalbahn: no trains since 2003, planned to reopen in December 2028.
+- **Butzbach Ost - Griedel** and Griedel - Pohlgöns, Reinheim - Groß Bieberau, and Darmstadt Ost - Bessunger Forsthaus: freight or out of use.
+- **Ways used only by diverted trains, on days not known:** Großkrotzenburg - Hanau Nord, Frankfurt-Niederrad - Frankfurt-Höchst, Frankfurt am Main Stadion - Neu Isenburg, the two curves at Groß Gerau, and Weiterstadt - Darmstadt-Kranichstein past Darmstadt Hauptbahnhof.
+- **Darmstadt-Kranichstein's museum shuttles** from Darmstadt Hauptbahnhof, on 6, 8 and 9 May 2027: they run mostly over lines that have routes, and the museum's note names them.
+- **Trams, metros and people movers:** the U-Bahn in Frankfurt, the former OEG at Viernheim, the two at the airport and at the Squaire, and the Nerobergbahn in Wiesbaden.
+
+### Left for the next parts
+
+- **With Hessen, north:** Großen-Linden - Gießen with the way past Gießen to Dutenhofen, Eschhofen - Wetzlar, and the lines beyond Gießen and Fulda. Limburg (Lahn) - Eschhofen looks like a split for nothing until the line to Weilburg is made.
+- **With Nordrhein-Westfalen:** the high-speed line beyond Siegburg/Bonn.
+
+### Open ends
+
+| End           | Point            | The line that ends there                       |
+| ------------- | ---------------- | ---------------------------------------------- |
+| Eschhofen     | 8.10572,50.39376 | from Limburg (Lahn) and Niedernhausen (Taunus) |
+| Fulda         | 9.68407,50.55459 | from Flieden                                   |
+| Gießen        | 8.66270,50.57912 | from Nidda                                     |
+| Großen-Linden | 8.66197,50.52833 | from Friedberg (Hess)                          |
+| Siegburg/Bonn | 7.20318,50.79352 | from Breckenheim [junction]                    |
+
+### To look at again
+
+- **March 2027:** the harbour line's days, still provisional.
+- **April and May 2027:** the days of the Kurbahn and of the Aartalbahn, whether trains are back between Hungen and Nidda, and whether anybody runs Bad Nauheim Nord - Münzenberg or the Bad Orb railway.
+- **July 2027:** whether the high-speed line to Köln is open again after the works announced from 15 May to 9 July.
+- **February and March 2028:** the overhaul Hanau - Fulda (August 2027 to February 2028), whether diverted trains use Schlüchtern - Elm [junction] during it, and a date for Bad Soden (Taunus) - Frankfurt-Höchst.
+- **December 2028:** whether trains run on from Wölfersheim-Södel to Hungen.
