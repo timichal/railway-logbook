@@ -451,3 +451,74 @@ Decided on 26 December 2026:
 - **April 2027:** whether trains run between Crossen an der Elster and Zeitz again. The timetable has none from 8 March to its end, and no announcement was found.
 - **April 2027:** what became of the Wismut's railway after the trip of 6 March.
 - **December 2027:** whether excursion trains ran to Themar and Ohrdruf again, and whether Roßleben - Artern has a date.
+
+## Bayern, north
+
+142 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 54, 55 and 56), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **Neuenmarkt-Wirsberg:** a triangle of the station, Neuenmarkt-Wirsberg [east junction] towards Münchberg and [south junction] towards Bayreuth.
+- **Coburg:** Niederfüllbach [junction] and Dörfles-Esbach [junction] are where the links to Coburg leave the fast line. At Niederfüllbach [junction] the switch lies on one track, and the fast line ends straight across.
+- **Bamberg [junction]** is where the line to Schweinfurt divides for Bamberg and Hallstadt.
+- **Gemünden (Main) and Burgsinn:** the lines from Aschaffenburg, Flieden, Würzburg and the fast line are tied together by links. Their ends are Nantenbach [junction], Rohrbach [junction], Gemünden (Main) [junction], Burgsinn [south junction] and Burgsinn [east junction]. The fast line has no platforms at Burgsinn and isn't split at the station.
+- **Gemünden (Main) - Waigolshausen and - Würzburg Hbf** run side by side for 3 km, each on its own tracks, and part north of Wernfeld without a split.
+- **Miltenberg [junction] and Bad Kissingen [junction]:** the two lines share over 1 km of track into the station. Trains reverse at Bad Kissingen.
+- **Weiden (Oberpf) [junction] and Cham (Oberpf) [junction]** are south and east of their stations.
+- **Hersbruck [junction] and Pommelsbrunn [junction]** are the ends of the link between the lines on both sides of the Pegnitz. It starts 3.8 km beyond Hersbruck (rechts Pegnitz), as it runs beside the line until there.
+- **Nürnberg Hbf:** all lines run to the station, each on its own tracks. Fischbach (b Nürnberg) [junction] is where the high-speed line to Ingolstadt leaves.
+- **Nürnberg Rangierbahnhof [junction]** is at the west end of the marshalling yard, where the ways to Fürth and to Nürnberg-Sandreuth part. The way by Großmarkt has to end on its own track, or OSM's path takes the shorter one by Nürnberg Rothenburger Straße.
+- **Split for excursion trains alone:** Nürnberg-Dutzendteich, Nürnberg Rothenburger Straße and Bodenwöhr Nord.
+- **Regensburg-Prüfening:** the line from Ingolstadt ends at its own platform. From the other one OSM's path turns back.
+
+### Types decided
+
+- **Heritage & tourist:** Ebermannstadt - Behringersmühle, Seligenstadt Mainschleifenbahn - Volkach-Astheim, Fladungen - Mellrichstadt Bf, Steinwiesen - Nordhalben and Nördlingen - Wassertrüdingen.
+- **Wassertrüdingen - Gunzenhausen** is Regular, as its trains came back on 14 December 2024. The steam trains from Nördlingen are in its note.
+- **Special, "Diversions":** Bamberg [junction] - Hallstadt (b Bamberg), and the links Langenprozelten - Gemünden (Main) [junction] and Burgsinn [east junction] - [south junction]. Burgsinn - Burgsinn [east junction] is inactive, as its diversion ended in December 2026.
+- **Special, "Excursions":** the three ways round the south of Nürnberg (31 May 2025 and 22 August 2026) and Bodenwöhr Nord - Nittenau (early December).
+
+### No routes for
+
+- **The northern ring line at Nürnberg**, Fürth - Nürnberg Nordost: excursion trains in 2025 only. The museum railway's event of September 2026 was a tour of its depot.
+- **The other curves of the ring line**, and the curve at Mainaschaff that avoids Aschaffenburg Hbf: EGTRE has them for diversions, without dates.
+- **An ICE a day from Erlangen to Donauwörth** doesn't stop at Nürnberg Hbf from 6 February to 31 March 2027. Its time fits a way through the station, so it is no proof of a diversion.
+- **Eggmühl - Langquaid:** the Bockerl, a train on market Sundays, is suspended while the line is being renovated.
+- **Nördlingen - Dombühl:** the last museum trains ran on 23 October 2016.
+- **Freight only, or no trains:** Strullendorf - Schlüsselfeld, Amberg - Schnaittenbach, Pressath - Grafenwöhr, Maxhütte-Haidhof - Burglengenfeld, Neumarkt (Oberpf) - Greißelbach, Untersteinach - Stadtsteinach, Erlangen-Bruck - Frauenaurach and Lohr Bahnhof - Lohr Stadt.
+- **Park and museum railways** at Schloss Thurn, the zoo of Nürnberg, Nürnberg-Reichelsdorf and Neuenmarkt.
+- **Yards and works sidings** were not searched for by name.
+
+### Left for the next parts
+
+- **With Bayern, south-east:** Eichstätt Bahnhof - Ingolstadt Nord and the branch to Eichstätt Stadt, Ingolstadt Nord - Ingolstadt Hbf, and the lines beyond Radldorf (Niederbay) and Neufahrn (Niederbay).
+- **With Bayern, south-west:** Donauwörth - Nördlingen and - Augsburg.
+- **With Baden-Württemberg:** the lines beyond Crailsheim, Lauda and Seckach.
+- **With Hessen:** the lines beyond Fulda, Flieden, Hanau Hbf and Babenhausen (Hess). Flieden - Burgsinn and Burgsinn [east junction] - Fulda run side by side for 3.9 km, to be looked at with Fulda.
+
+### Open ends
+
+| End                    | Point             | The line that ends there                    |
+| ---------------------- | ----------------- | ------------------------------------------- |
+| Babenhausen (Hess)     | 8.95734,49.95780  | from Aschaffenburg Hbf                      |
+| Crailsheim             | 10.06457,49.13827 | from Ansbach                                |
+| Donauwörth             | 10.77152,48.71403 | from Treuchtlingen                          |
+| Eichstätt Bahnhof      | 11.16361,48.86985 | from Treuchtlingen                          |
+| Flieden                | 9.57685,50.42120  | from Burgsinn                               |
+| Fulda                  | 9.68430,50.55471  | from Burgsinn [east junction]               |
+| Hanau Hbf              | 8.92878,50.12074  | from Kahl (Main)                            |
+| Ingolstadt Hbf         | 11.43757,48.74442 | from Regensburg-Prüfening                   |
+| Ingolstadt Nord        | 11.43229,48.77354 | from Fischbach (b Nürnberg) [junction]      |
+| Lauda                  | 9.70942,49.56562  | from Würzburg-Heidingsfeld [junction]       |
+| Lauda                  | 9.70931,49.56557  | from Miltenberg                             |
+| Neufahrn (Niederbay)   | 12.19033,48.72993 | from Obertraubling                          |
+| Nördlingen             | 10.49804,48.85049 | from Wassertrüdingen                        |
+| Radldorf (Niederbay)   | 12.44312,48.87472 | from Obertraubling                          |
+| Seckach                | 9.33883,49.44113  | from Miltenberg [junction]                  |
+
+### To look at again
+
+- **March and April 2027:** the season's dates of the museum railways to Nordhalben and Fladungen, and whether more diversions by Gemünden and Burgsinn are planned.
+- **May 2027:** whether the diversion by Bamberg [junction] - Hallstadt (b Bamberg) has ended.
+- **November 2027:** whether excursion trains run to Nittenau and round Nürnberg again.
+- **Eggmühl - Langquaid:** whether the Bockerl runs again once the line is renovated.
