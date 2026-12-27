@@ -164,7 +164,7 @@ Decided on 26 December 2026:
 ### Left for the next parts
 
 - **With Sachsen-Anhalt:** made on 27 December 2026, see below. The ends that only its lines met were taken out of the table.
-- **With Thüringen:** Gößnitz - Gera, the north curve at Lehndorf, Mehltheuer - Weida - Gera (RB13), Schönberg - Schleiz (closed in 2024) and Wünschendorf (Elster) [junction] - Gera. Zeitz - Altenburg by Meuselwitz has track in OSM all the way, but no trains in the timetable and no entry in EGTRE: look for special trains, or give it a note.
+- **With Thüringen:** made on 27 December 2026. Schönberg - Schleiz, closed in 2024, and Zeitz - Altenburg by Meuselwitz have notes alone.
 - **With Bayern:** Hof.
 
 ### Open ends
@@ -346,7 +346,7 @@ Decided on 26 December 2026:
 - **Bernburg** has two: Bernburg-Waldau and Baalberge.
 - **Wegeleben** is the split for the lines to Aschersleben and Quedlinburg.
 - **Meinsdorf** is where the line to Lutherstadt Wittenberg starts. Roßlau (Elbe) - Seddin [junction], approved with Brandenburg, runs through it: see "Your call" in `README.md`.
-- **Saaleck [junction]** is where the lines to Großheringen and Camburg (Saale) part, 1.1 km from Großheringen.
+- **Saaleck [junction]** is where the lines to Großheringen and Camburg (Saale) part, 1.5 km from Großheringen.
 - **Wernigerode Hbf and Quedlinburg** are ends because the narrow-gauge lines start there.
 - **Wangen (Unstrut)** is where the regular trains terminate, and only excursions go on.
 
@@ -364,7 +364,6 @@ Decided on 26 December 2026:
 - **Lines whose passenger trains ended:** Staßfurt - Egeln - Blumenberg, Biederitz - Loburg - Altengrabow, Köthen - Aken, Merseburg - Buna - Angersdorf and - Bad Lauchstädt (special trains in December 2023), Stendal - Niedergörne, Naumburg (Saale) Ost - Teuchern, Berga-Kelbra - Stolberg (Harz), Rübeland - Königshütte, Großkorbetha - Deuben and Oranienbaum - Ferropolis. No special trains were found on them for 2025 or 2026.
 - **Haldensleben - Weferlingen:** special trains to the Christmas market at Altenhausen on 29 and 30 November 2025 only.
 - **Pratau - Bad Schmiedeberg - Eilenburg:** special trains from 2016 to 2019, and none since, because of the track.
-- **Roßleben - Artern:** no trains for now because of works. It is for Thüringen.
 - **Halle Heidebahnhof - Halle-Dölau:** the atlas shows a museum railway, but a society offered only rides on a works trolley, last in 2017.
 - **Diversions without dates**, which only EGTRE names: the curves past Magdeburg Hbf, Halle Hbf, Köthen and Roßlau.
 - **The turning loop at Stiege**, about 0.5 km: trains run round it every day until 4 April 2027.
@@ -373,19 +372,13 @@ Decided on 26 December 2026:
 
 ### Left for the next parts
 
-- **With Thüringen:** Sangerhausen - Nordhausen and - Artern, Roßleben - Artern, Zeitz - Gera (no trains from about 15 March 2027), Eisfelder Talmühle - Nordhausen Nord, and the lines to Großheringen and Camburg (Saale).
+- **With Thüringen:** made on 27 December 2026. Roßleben - Artern has a note alone.
 - **With Niedersachsen:** the lines beyond the four ends in the table.
 
 ### Open ends
 
 | End                   | Point             | The line that ends there                   |
 | --------------------- | ----------------- | ------------------------------------------ |
-| Eisfelder Talmühle    | 10.81303,51.62084 | from Drei Annen Hohne, from Stiege         |
-| Erfurt Hbf            | 11.03823,50.97210 | from Halle-Planena [junction]              |
-| Roßleben              | 11.43620,51.29786 | from Wangen (Unstrut)                      |
-| Saaleck [junction]    | 11.67368,51.10854 | from Naumburg (Saale) Hbf                  |
-| Sangerhausen          | 11.29436,51.47990 | from Blankenheim [junction]                |
-| Zeitz                 | 12.13156,51.05672 | from Weißenfels                            |
 | Fallersleben          | 10.71744,52.42348 | from Oebisfelde, on the fast line's tracks |
 | Uelzen                | 10.55352,52.96944 | from Stendal Hbf                           |
 | Vienenburg            | 10.56243,51.95519 | from Wernigerode Hbf                       |
@@ -397,3 +390,64 @@ Decided on 26 December 2026:
 
 - **April 2027:** how the Selketalbahn runs once Quedlinburg - Güntersberge is closed (until October 2029), and the works planned between Wernigerode and Brocken.
 - **December 2027:** whether special trains ran to Loburg, Aken, Bad Lauchstädt or Altenhausen, or on the line by Bad Schmiedeberg.
+
+## Thüringen
+
+79 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 48, 49, 54 and 55), museum and narrow-gauge track in OSM and the web were gone through.
+
+### Where lines are split
+
+- **Großheringen:** a triangle of Großheringen, Großheringen [junction], 1.5 km south, and Saaleck [junction].
+- **Gotha:** a triangle of Gotha, Gotha [north junction] and Gotha [east junction]. The curve past the station has had regular trains since 14 December 2025.
+- **Eichenberg:** a triangle of the station, Eichenberg [east junction] towards Leinefelde and Eichenberg [north junction] towards Friedland (Han).
+- **Gera:** Gera-Zwötzen [junction] is where the lines to Gößnitz and Weida part, and Wünschendorf (Elster) [junction] is north of its station.
+- **Lehndorf (Kr Altenburg) [junction]** is where the line from Gera divides for Gößnitz and Altenburg. Regis-Breitingen - Gößnitz, approved with Sachsen, runs through Lehndorf (Kr Altenburg): see "Your call" in `README.md`.
+- **Dörfles-Esbach [junction]** is where the link to Coburg leaves the fast line Erfurt - Bamberg.
+- **Meiningen:** the split is at Untermaßfeld, with Ritschenhausen and Grimmenthal as the other two corners.
+- **Themar and Gotha** are ends of excursion lines.
+- **Where trains reverse:** Rennsteig, Rauenstein (Thür), Lauscha (Thür), Ernstthal am Rennsteig, Wurzbach (Thür) and Weimar Berkaer Bahnhof. In the last, OSM's path turned back between Weimar and Kranichfeld.
+- **Erfurt Hbf:** the lines to Kühnhausen and Sömmerda, to Weimar and Halle, and to Neudietendorf and Bamberg run side by side for 4 to 5 km, each on its own tracks.
+- **Sömmerda:** the lines cross, and the routes end where their tracks do.
+
+### Types decided
+
+- **Rennsteig - Ilmenau** is Regular, "Weekends".
+- **Cursdorf - Lichtenhain an der Bergbahn** is Regular. The funicular below it gets nothing.
+- **Nordhausen Nord - Ilfeld Neanderklinik** is Regular, "Daily" and "Tram-train".
+- **Special, "Excursions":** Themar - Rennsteig (December 2025 and May 2026) and Petriroda - Gotha (every November).
+
+### No routes for
+
+- **Closed lines and lines without trains:** Großheringen - Buttstädt, Straußfurt - Sömmerda, Roßleben - Artern (works, no date), Probstzella - Ernstthal am Rennsteig, Triptis - Unterlemnitz, Schönberg - Schleiz, Zeitz - Altenburg by Meuselwitz, Suhl - Schleusingen, Werdau - Wünschendorf (Elster) - Weida, and the Kanonenbahn by Lengenfeld unterm Stein, which has draisines.
+- **Petriroda - Ohrdruf:** excursion trains on 9 and 10 May 2026 only.
+- **The Wismut's railway** at Ronneburg: freight. A trip for its staff ran on 12 September 2026, one for a tour group was offered for 30 August 2025, and one is announced for 6 March 2027, before part of the line closes.
+- **Freight only:** Bad Salzungen - Vacha, Gerstungen - Heringen (Werra), Bernterode - Deuna, Hohenebra - Ebeleben and Unterlemnitz - Ebersdorf-Friesau.
+- **The line past Zeitz station**, which EGTRE has for the diversions of February and March 2026: in the map it is only yard track beside the main line.
+- **The Thüringerwaldbahn** (Gotha - Bad Tabarz) is a tram.
+- **Park and field railways** at Crispendorf, Gera, Lichtenhain, Ilmenau, Kamsdorf and Blankenberg.
+- **Yards and works sidings** were not searched for by name.
+
+### Left for the next parts
+
+- **With Bayern:** the rest of the fast line to Bamberg, the lines at Coburg, Mellrichstadt - Schweinfurt, and Hochstadt-Marktzeuln - Lichtenfels.
+- **With Hessen:** Ronshausen [junction] - Bebra and - Bad Hersfeld, and Eichenberg - Kassel.
+- **With Niedersachsen:** Eichenberg - Göttingen and Herzberg (Harz).
+
+### Open ends
+
+| End                         | Point             | The line that ends there               |
+| --------------------------- | ----------------- | -------------------------------------- |
+| Dörfles-Esbach              | 10.99762,50.28263 | from Sonneberg (Thür) Hbf              |
+| Dörfles-Esbach [junction]   | 11.01055,50.29333 | from Erfurt Hbf                        |
+| Eichenberg                  | 9.92184,51.37454  | from Eichenberg [east junction]        |
+| Eichenberg [north junction] | 9.92934,51.38260  | from Eichenberg [east junction]        |
+| Herzberg (Harz)             | 10.32991,51.64381 | from Nordhausen                        |
+| Hochstadt-Marktzeuln        | 11.17216,50.15316 | from Hockeroda                         |
+| Mellrichstadt Bf            | 10.30672,50.42445 | from Ritschenhausen                    |
+| Ronshausen [junction]       | 9.83821,50.94774  | from Eisenach Hbf                      |
+
+### To look at again
+
+- **April 2027:** whether trains run between Crossen an der Elster and Zeitz again. The timetable has none from 8 March to its end, and no announcement was found.
+- **April 2027:** what became of the Wismut's railway after the trip of 6 March.
+- **December 2027:** whether excursion trains ran to Themar and Ohrdruf again, and whether Roßleben - Artern has a date.
