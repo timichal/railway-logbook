@@ -130,11 +130,11 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Sachsen, west
 
-100 routes, entered and approved on 26 December 2026. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through.
+98 routes, entered and approved on 26 December 2026. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
-- **Leipzig:** Hbf, Hbf (tief), Gohlis, Nord, Essener Straße, Messe, Wahren, Plagwitz, MDR and Engelsdorf. Leipzig-Paunsdorf [junction] is where the line round the east of the city meets the ones to Engelsdorf.
+- **Leipzig:** Hbf (one station for both levels, decided on 28 December 2026: of the S-Bahn's ways only the tunnel to Leipzig MDR is a route), Gohlis, Nord, Essener Straße, Messe, Wahren, Plagwitz, MDR and Engelsdorf. Leipzig-Paunsdorf [junction] is where the line round the east of the city meets the ones to Engelsdorf.
 - **Leipzig-Leutzsch [junction]** is 0.8 km east of the station, where the lines to Markranstädt and Plagwitz are 80 m apart already.
 - **Leipzig-Großzschocher [junction]** is where the link to Markkleeberg-Gaschwitz leaves the line to Zeitz.
 - **Leipzig Hbf - Geithain** has its own track beside the line to Borsdorf (Sachsen) for 4.6 km, so it is one route. The same goes for Falkenstein - Zwickau Hbf beside the line from Werdau, for 3.4 km.
@@ -666,7 +666,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Baden-Württemberg, north
 
-142 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 53, 54, 58, 59 and 61), museum and narrow-gauge track in OSM and the web were gone through.
+140 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 53, 54, 58, 59 and 61), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -677,7 +677,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Mannheim-Käfertal** splits the line Mannheim-Waldhof - Mannheim Hbf by Käfertal, as the one by Luzenberg has the same two ends and is shorter.
 - **Ettlingen Erbprinz** is where the link from Ettlingen West joins the Albtalbahn. End it on the south-western track: from the other one, the path goes round the turning loop at Ettlingen Albgaubad.
 - **Eppingen [junction]**, 2.5 km beyond Eppingen, is where the lines to Heilbronn and Steinsfurt part.
-- **Stuttgart:** the S-Bahn has routes of its own, tagged "S-Bahn", where it leaves the other lines for the tunnel: Stuttgart Nordbahnhof, Bad Cannstatt and Österfeld - Stuttgart Hauptbahnhof (tief). Elsewhere its tracks count as the routes beside them. The Gäubahn has its own tracks into Stuttgart Hauptbahnhof.
+- **Stuttgart:** Stuttgart Hauptbahnhof is one station for both levels. The S-Bahn's tunnel from Österfeld is a route of its own, tagged "S-Bahn", with the same ends as the Gäubahn. It runs some 280 m past the underground platforms, to end beside the tracks of the surface station. Elsewhere the S-Bahn's tracks count as the routes beside them, also from Nordbahnhof and Bad Cannstatt to the tunnel, where they have a note (decided on 28 December 2026). The Gäubahn has its own tracks into Stuttgart Hauptbahnhof.
 - **Wendlingen (Neckar)** is where the high-speed line from Ulm ends for now, with the lines to Plochingen, Nürtingen and Oberlenningen.
 - **Tram-trains** have routes only where they have left the tram tracks of Karlsruhe: from Karlsruhe Albtalbahnhof, and from Welschneureuter Straße to Linkenheim [junction].
 
@@ -776,14 +776,15 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Hessen, south
 
-116 routes, 4 of them inactive, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
+114 routes, 2 of them inactive, entered on 27 December 2026, all approved. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
 
 ### Where lines are split
 
-- **Bad Nauheim and Wächtersbach** split the lines Großen-Linden [junction] - Friedberg (Hess) and Gelnhausen - Schlüchtern, as the inactive lines to Münzenberg and Bad Orb start beside the stations.
-- **Frankfurt (Main) Hauptbahnhof** has two ends: the surface station, and "Frankfurt (Main) Hauptbahnhof (tief)" for the S-Bahn tunnel. The S-Bahn's own ways to the tunnel, from Galluswarte, Niederrad and Griesheim, are routes beside those of the other trains.
+- **Wächtersbach** splits the line Gelnhausen - Schlüchtern, as the inactive line to Bad Orb starts beside the station.
+- **Frankfurt (Main) Hauptbahnhof** is one station for both levels, and no name has "(tief)". The S-Bahn's tracks from Galluswarte and Niederrad to the tunnel run within 40 m of the other trains', so they have a note alone. Its ways from Griesheim and to Ostendstraße are routes of their own, on the tunnel's tracks (decided on 28 December 2026).
 - **Frankfurt Mainzer Landstraße [junction]** is where the line from Höchst and the direct line from Rödelheim meet before the main station.
-- **The two bridges over the Main:** the routes by Niederrad take the Niederräder Brücke, and those by Stresemannallee and Louisa the Main-Neckar-Brücke. A few long-distance trains change between them, and the timetable doesn't tell which.
+- **The two bridges over the Main:** the routes by Niederrad take the Niederräder Brücke, and those by Stresemannallee and Louisa the Main-Neckar-Brücke. The timetable doesn't tell which way a train takes.
+- **Frankfurt Forsthaus [junction]**, on the line from Stadion to Frankfurt (Main) Süd, is where the curves to Louisa and Niederrad leave. Long-distance trains that go on towards Hanau come into the main station by Louisa and leave it by Niederrad (DB InfraGO's plan for the Frankfurt node, May 2026), and every other RB58 between the main station and Süd runs by Niederrad. The curve from Niederrad joins 0.3 km further west, and has no junction of its own.
 - **Frankfurt am Main Flughafen:** the long-distance station and the regional station are two ends, each with its own line to Stadion. Raunheim [south junction] and [north junction] are the two ends of the link from the Mainz line to the high-speed line.
 - **Mainz-Kostheim [junction]** is where the lines from Mainz-Kastel, Mainz Nord, Hochheim (Main) and Mainz-Bischofsheim meet.
 - **Wiesbaden Kinzenberg [junction]** is where the high-speed line to Breckenheim [junction] leaves the Ländchesbahn.
@@ -797,10 +798,12 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **Special, "Excursions":** Frankfurt-Griesheim [junction] - Frankfurt Osthafen, the harbour line.
 - **Regular, "Night trains only":** Frankfurt (Main) Galluswarte - Frankfurt-Niederrad and - Frankfurt-Louisa, one for each direction of the night train between Hamburg and Zürich.
 - **Regular, "Weekdays", with a few trains:** Wiesbaden Kinzenberg [junction] - Breckenheim [junction], Kelsterbach - Frankfurt am Main Stadion, and Frankfurt-Rödelheim - Frankfurt Mainzer Landstraße [junction].
-- **Inactive:** Bad Soden (Taunus) - Frankfurt-Höchst (closed since March 2024 for the Regionaltangente West, drawn from OSM's track under construction), Schlüchtern - Elm [junction] (no trains since the diversions ended on 12 December 2026), Wächtersbach Kleinbahnhof - Bad Orb (its last trains ran on 1 November 2026) and Bad Nauheim Nord - Münzenberg (no regular trains since 2022).
+- **Inactive:** Schlüchtern - Elm [junction] (no trains since the diversions ended on 12 December 2026; it stays so unless a diversion turns up, decided on 28 December 2026) and Wächtersbach Kleinbahnhof - Bad Orb (its last trains ran on 1 November 2026).
 
 ### No routes for
 
+- **Bad Soden (Taunus) - Frankfurt-Höchst:** closed since March 2024 for the Regionaltangente West, which opens at the end of 2030 at the earliest (decided on 28 December 2026).
+- **Bad Nauheim Nord - Münzenberg:** no regular trains since 2022 (decided on 28 December 2026).
 - **Aartalbahn** beyond Wiesbaden-Dotzheim: no trains since 2009. Reopening of the southern part is discussed, for 2028 or 2029.
 - **Wölfersheim-Södel - Hungen**, the rest of the Horlofftalbahn: no trains since 2003, planned to reopen in December 2028.
 - **Butzbach Ost - Griedel** and Griedel - Pohlgöns, Reinheim - Groß Bieberau, and Darmstadt Ost - Bessunger Forsthaus: freight or out of use.
@@ -810,7 +813,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Left for the next parts
 
-- **With Hessen, north:** made on 27 December 2026, see below. The line from Friedberg (Hess) runs on to Großen-Linden [junction], and is split at Bad Nauheim.
+- **With Hessen, north:** made on 27 December 2026, see below. The line from Friedberg (Hess) runs on to Großen-Linden [junction].
 - **With Nordrhein-Westfalen:** the high-speed line beyond Siegburg/Bonn.
 
 ### Open ends
@@ -824,12 +827,13 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 - **March 2027:** the harbour line's days, still provisional.
 - **April and May 2027:** the days of the Kurbahn and of the Aartalbahn, whether trains are back between Hungen and Nidda, and whether anybody runs Bad Nauheim Nord - Münzenberg or the Bad Orb railway.
 - **July 2027:** whether the high-speed line to Köln is open again after the works announced from 15 May to 9 July.
-- **February and March 2028:** the overhaul Hanau - Fulda (August 2027 to February 2028), whether diverted trains use Schlüchtern - Elm [junction] during it, and a date for Bad Soden (Taunus) - Frankfurt-Höchst.
+- **December 2027:** whether diverted trains have used Schlüchtern - Elm [junction]. None are planned during the overhaul Hanau - Fulda, as Schlüchtern lies in the closed section.
+- **February and March 2028:** the overhaul Hanau - Fulda (August 2027 to February 2028), which also closes Fulda - Flieden - Burgsinn from 15 October 2027, and a date for Bad Soden (Taunus) - Frankfurt-Höchst.
 - **December 2028:** whether trains run on from Wölfersheim-Södel to Hungen.
 
 ## Hessen, north
 
-43 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 47, 48, 53 and 54), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Göttingen, Warburg (Westf), Brilon Wald, Erndtebrück and Siegen Hauptbahnhof, all outside Hessen.
+43 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 47, 48, 53 and 54), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Göttingen, Warburg (Westf), Brilon Wald, Erndtebrück and Siegen Hauptbahnhof, all outside Hessen.
 
 ### Where lines are split
 
@@ -849,11 +853,11 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### No routes for
 
-- **Bebra, the direct tracks** from the line from Kassel into the eastern side of the station: the route takes the curve to the western platforms.
+- **Bebra, the direct tracks** from the line from Kassel into the eastern side of the station: the route takes the curve to the western platforms, where the trains to Fulda stop (decided on 28 December 2026). Many trains towards Kassel leave from the eastern ones.
 - **Freight only, or no trains:** Bad Hersfeld - Breitenbach (Herzberg), Gerstungen - Heimboldshausen - Hattorf (one excursion, on 8 August 2026), Kirchhain - Nieder Ofleiden, Frankenberg (Eder) - Battenberg, Wallau (Lahn) - Breidenbach, Kerkerbach - Dehrn and Dillenburg's Dietzhölztalbahn.
 - **Lumdatalbahn**, Lollar - Mainzlar: no regular trains since 1981, to reopen about 2031.
 - **Lossetalbahn**, Kassel - Hessisch Lichtenau: a tram.
-- **Museum railways with short rides:** Eisenbahnfreunde Bebra (under 1 km from end to end), Fortuna (about 1.3 km in OSM, 2.5 km by the museum's page) and Borken (not running). The Eder-Draisine has rail carts only.
+- **Museum railways with short rides:** Eisenbahnfreunde Bebra (under 1 km from end to end), Fortuna (about 1.3 km in OSM, 2.5 km by the museum's page) and Borken (not running). Fortuna stays a note (decided on 28 December 2026). The Eder-Draisine has rail carts only.
 - **Yards and works sidings** were not searched for by name.
 
 ### Left for the next parts

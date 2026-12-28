@@ -28,6 +28,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `GERMANY.md`                        | Its 22 parts, its timetable, what to look out for, and the same for each part   |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `LINE_NUMBERS_IDEA.md`              | Another: the numbers of passenger lines (RB56, Ex1) on routes                   |
+| `LINE_NAMES_IDEA.md`                | Another: the names of railway lines (Lahntalbahn) on routes                     |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
 | `data/routes/admin-notes.json`      | The admin's own notes on the map: Usage, internal, Works and Todo               |
@@ -84,15 +85,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, in the two parts of Hessen (Baden-Württemberg, and Rheinland-Pfalz and Saarland, were answered on 28 December 2026):
-
-- **Frankfurt Kaiserdamm - Frankfurt Rebstöcker Wald**, the line of the Feldbahnmuseum, is Heritage & tourist. It is 1.15 km long and has 11 running days in 2027. A route, or a note alone? The same question for the Kurbahn, Bad Schwalbach Moorbadehaus - Moorgruben (1.2 km, some summer Sundays).
-- **Bad Soden (Taunus) - Frankfurt-Höchst** is inactive, as it is closed from 2024 to 2028 or 2030 for the Regionaltangente West. Should it be under repair instead?
-- **Bad Nauheim Nord - Münzenberg** is inactive: no regular trains since 2022, though the museum association hopes to run again in 2027. Is it right, or should it be Heritage & tourist and open?
-- **Schlüchtern - Elm [junction]** is inactive, as its last trains were diverted ones in December 2026. More diversions are likely from August 2027. Should it be Special, "Diversions", instead?
-- **Eschwege [south junction] - Eschwege [north junction]** is Special, "Diversions", for one or two long-distance trains a night from 14 December 2026 to 4 February 2027. A route, or a note alone?
-- **Baunatal-Guntershausen - Bebra** takes the curve to the western platforms of Bebra. There are also direct tracks to the eastern side. Do the trains from Kassel use the curve?
-- **Fortuna**, the field railway museum near Solms, has a note alone, though its page gives a line of 2.5 km and 11 running days in 2027. OSM has a loop of about 1.3 km. A note, or a route? Feldbahn Serrig, a loop of 1.2 km, stays a note (decided on 28 December 2026).
+**Open now:** nothing. The questions on the two parts of Hessen were answered on 28 December 2026.
 
 ## Tools
 
@@ -178,7 +171,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Moldova      | 1                                                                                  | Done, all approved. See `MOLDOVA.md`                    |
 | Bulgaria     | 76                                                                                 | Done, all approved. See `BULGARIA.md`                   |
 | Germany      | Sachsen, east: 75                                                                  | East done, all approved. See `GERMANY.md`               |
-|              | Sachsen, west: 100, 1 of them inactive                                             | Done, all approved                                      |
+|              | Sachsen, west: 98, 1 of them inactive                                              | Done, all approved                                      |
 |              | Brandenburg: 108, 6 of them inactive, 1 with incomplete track                      | Done, all approved                                      |
 |              | Berlin: 104                                                                        | Done, all approved                                      |
 |              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved                                      |
@@ -188,10 +181,10 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Bayern, south-east: 118                                                            | Done, all approved                                      |
 |              | Bayern, south-west: 35                                                             | Done, all approved                                      |
 |              | Baden-Württemberg, south: 115, 5 with incomplete track, 8 in `CH` and `FR.json`    | Done, all approved                                      |
-|              | Baden-Württemberg, north: 142                                                      | Done, all approved                                      |
+|              | Baden-Württemberg, north: 140                                                      | Done, all approved                                      |
 |              | Rheinland-Pfalz and Saarland: 143, 2 of them inactive, 5 in `FR` and `LU.json`     | Done, all approved                                      |
-|              | Hessen, south: 116, 4 of them inactive                                             | Entered, waiting for approval                           |
-|              | Hessen, north: 43                                                                  | Entered, waiting for approval                           |
+|              | Hessen, south: 114, 2 of them inactive                                             | Done, all approved                                      |
+|              | Hessen, north: 43                                                                  | Done, all approved                                      |
 
 ## Next steps
 
@@ -208,6 +201,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 
 - **Logging a ride by finding the train** in the timetables, by its departure time: `TIMETABLE_IDEA.md`. Its first step, an archive of the feeds, is worth deciding early, as past timetables can't be fetched later.
 - **Line numbers on routes** (RB56, Ex1), made from the timetables: `LINE_NUMBERS_IDEA.md`. Best done once Europe's routes are finished.
+- **Names of railway lines** (Lahntalbahn), in an optional field, on every route whose line has one. Now only some notes give them, most of all in Hessen: `LINE_NAMES_IDEA.md`.
 
 ## Before this branch is deployed
 
