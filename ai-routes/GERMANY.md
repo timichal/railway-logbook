@@ -109,17 +109,12 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Left for the next parts
 
-- **With the west:** Freiberg - Chemnitz, Riesa - Oschatz and - Döbeln, Döbeln - Nossen (excursions in 2025 and 2026: https://eisenbahn-um-nossen.de), the rest of the Zellwaldbahn (Freiberg - Großvoigtsberg, several times in 2026), and Nossen - Riesa.
+- **With the west:** made, see below: Freiberg - Chemnitz, Riesa - Oschatz and - Döbeln, Döbeln - Nossen (excursions in 2025 and 2026: https://eisenbahn-um-nossen.de), the rest of the Zellwaldbahn (Freiberg - Großvoigtsberg, several times in 2026), and Nossen - Riesa.
 - **With Brandenburg:** made on 26 December 2026. Falkenberg - Zeithain [junction] is Special with the tag "Diversions", and Knappenrode - Spremberg is freight only.
 
 ### Open ends
 
-| End              | Point             | The line that ends there |
-| ---------------- | ----------------- | ------------------------ |
-| Freiberg (Sachs) | 13.34457,50.90865 | from Freital-Hainsberg   |
-| Riesa            | 13.28734,51.30953 | from Zeithain [junction] |
-| Nossen           | 13.29320,51.06097 | from Meißen Triebischtal |
-| Nossen           | 13.29321,51.06093 | from Kloster Altzella    |
+None. Its ends were joined by Sachsen, west.
 
 ### To look at again
 
@@ -166,20 +161,11 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 - **With Sachsen-Anhalt:** made on 27 December 2026, see below. The ends that only its lines met were taken out of the table.
 - **With Thüringen:** made on 27 December 2026. Schönberg - Schleiz, closed in 2024, and Zeitz - Altenburg by Meuselwitz have notes alone.
-- **With Bayern:** Hof.
+- **With Bayern:** Hof, made with Bayern, north, see below.
 
 ### Open ends
 
-| End                              | Point             | The line that ends there              |
-| -------------------------------- | ----------------- | ------------------------------------- |
-| Gößnitz                          | 12.42944,50.89330 | from Glauchau-Schönbörnchen           |
-| Gößnitz                          | 12.42927,50.89334 | from Lehndorf (Kr Altenburg)          |
-| Gößnitz                          | 12.42927,50.89334 | from Werdau [north junction]          |
-| Hof Hbf                          | 11.92309,50.30780 | from Mehltheuer                       |
-| Mehltheuer                       | 12.03642,50.54410 | from Hof Hbf                          |
-| Mehltheuer                       | 12.03642,50.54410 | from Plauen (Vogtl) ob Bf             |
-| Wünschendorf (Elster) [junction] | 12.07558,50.82746 | from Kürbitz                          |
-| Zeitz                            | 12.13155,51.05656 | from Leipzig-Großzschocher [junction] |
+None. They were joined by Sachsen-Anhalt, Thüringen and Bayern, north.
 
 ### To look at again
 
@@ -331,10 +317,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Open ends
 
-| End        | Point             | The line that ends there |
-| ---------- | ----------------- | ------------------------ |
-| Büchen     | 10.62352,53.47517 | from Hagenow Land        |
-| Lübeck Hbf | 10.67000,53.86746 | from Bad Kleinen         |
+None. Büchen and Lübeck Hbf were joined by Schleswig-Holstein and Hamburg.
 
 ### To look at again
 
@@ -384,16 +367,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 ### Left for the next parts
 
 - **With Thüringen:** made on 27 December 2026. Roßleben - Artern has a note alone.
-- **With Niedersachsen:** the lines beyond the four ends in the table.
-
-### Open ends
-
-| End                   | Point             | The line that ends there                   |
-| --------------------- | ----------------- | ------------------------------------------ |
-| Fallersleben          | 10.71744,52.42348 | from Oebisfelde, on the fast line's tracks |
-| Uelzen                | 10.55352,52.96944 | from Stendal Hbf                           |
-| Vienenburg            | 10.56243,51.95519 | from Wernigerode Hbf                       |
-| Weddel (Braunschweig) | 10.62354,52.26911 | from Magdeburg Hbf                         |
+- **With Niedersachsen:** made with Niedersachsen, east, on 28 December 2026, see below. All four open ends are joined. Uelzen - Stendal Hbf was split at Wieren, where the line to Braunschweig leaves: it is Wieren - Stendal Hbf now, and waits for a new approval.
 
 ### To look at again
 
@@ -440,19 +414,13 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Left for the next parts
 
-- **With Bayern:** the rest of the fast line to Bamberg, the lines at Coburg, Mellrichstadt - Schweinfurt, and Hochstadt-Marktzeuln - Lichtenfels.
+- **With Bayern:** made with Bayern, north, see below: the rest of the fast line to Bamberg, the lines at Coburg, Mellrichstadt - Schweinfurt, and Hochstadt-Marktzeuln - Lichtenfels.
 - **With Hessen:** made on 27 December 2026, see below, with Eichenberg - Göttingen. Its ends were taken out of the table.
-- **With Niedersachsen:** Herzberg (Harz).
+- **With Niedersachsen:** made with Niedersachsen, east, on 28 December 2026, see below. Herzberg (Harz) is joined.
 
 ### Open ends
 
-| End                       | Point             | The line that ends there  |
-| ------------------------- | ----------------- | ------------------------- |
-| Dörfles-Esbach            | 10.99762,50.28263 | from Sonneberg (Thür) Hbf |
-| Dörfles-Esbach [junction] | 11.01055,50.29333 | from Erfurt Hbf           |
-| Herzberg (Harz)           | 10.32991,51.64381 | from Nordhausen           |
-| Hochstadt-Marktzeuln      | 11.17216,50.15316 | from Hockeroda            |
-| Mellrichstadt Bf          | 10.30672,50.42445 | from Ritschenhausen       |
+None. They were joined by Bayern, north.
 
 ### To look at again
 
@@ -753,17 +721,12 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 - **With Hessen, south:** made on 27 December 2026, see below. Its ends were taken out of the table.
 - **With Hessen, north:** made on 27 December 2026, see below. Its ends were taken out of the table.
-- **With Nordrhein-Westfalen:** Linz (Rhein) - Troisdorf and Au (Sieg) - Siegburg, the lines beyond Bonn Hbf, Euskirchen and Siegen Hbf, and the Oleftalbahn, Kall - Hellenthal, whose site couldn't be read. Kall is split for it already.
+- **With Nordrhein-Westfalen:** made with Arnsberg and Köln on 28 December 2026, see below. Its ends were taken out of the table. The Oleftalbahn, Kall - Hellenthal, got no route, so Kall is split for nothing now.
 - **The high-speed line Köln - Rhein/Main** with Montabaur: made with Hessen, south, as far as Siegburg/Bonn.
 
 ### Open ends
 
-| End          | Point            | The line that ends there |
-| ------------ | ---------------- | ------------------------ |
-| Au (Sieg)    | 7.65663,50.77379 | from Betzdorf (Sieg)     |
-| Bonn Hbf     | 7.09654,50.73192 | from Remagen             |
-| Euskirchen   | 6.79217,50.65783 | from Kall                |
-| Linz (Rhein) | 7.27610,50.56926 | from Neuwied [junction]  |
+None. They were joined by Nordrhein-Westfalen, Köln.
 
 ### To look at again
 
@@ -814,13 +777,11 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 ### Left for the next parts
 
 - **With Hessen, north:** made on 27 December 2026, see below. The line from Friedberg (Hess) runs on to Großen-Linden [junction].
-- **With Nordrhein-Westfalen:** the high-speed line beyond Siegburg/Bonn.
+- **With Nordrhein-Westfalen:** made with Köln on 28 December 2026, see below: the high-speed line beyond Siegburg/Bonn.
 
 ### Open ends
 
-| End           | Point            | The line that ends there    |
-| ------------- | ---------------- | --------------------------- |
-| Siegburg/Bonn | 7.20318,50.79352 | from Breckenheim [junction] |
+None. Siegburg/Bonn was joined by Nordrhein-Westfalen, Köln.
 
 ### To look at again
 
@@ -862,22 +823,449 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Left for the next parts
 
-- **With Nordrhein-Westfalen:** the lines beyond Siegen Hauptbahnhof, Erndtebrück, Brilon Wald and Warburg (Westf). The link past Siegen, Siegen-Weidenau - Siegen Ost, has no regular trains.
-- **With Niedersachsen:** the lines beyond Göttingen, and the Oberweser line by Bad Karlshafen and Vernawahlshausen.
-
-### Open ends
-
-| End                 | Point            | The line that ends there                   |
-| ------------------- | ---------------- | ------------------------------------------ |
-| Brilon Wald         | 8.57675,51.35000 | from Korbach Hauptbahnhof                  |
-| Erndtebrück         | 8.25516,50.99090 | from Lahntal-Sarnau [junction]             |
-| Göttingen           | 9.92565,51.53687 | from Fuldatal-Ihringshausen, the fast line |
-| Göttingen           | 9.92612,51.53670 | from Eichenberg [north junction]           |
-| Siegen Hauptbahnhof | 8.01578,50.87545 | from Betzdorf (Sieg) and Haiger            |
-| Warburg (Westf)     | 9.16404,51.49288 | from Vellmar-Obervellmar                   |
+- **With Nordrhein-Westfalen:** made with Arnsberg on 28 December 2026, see below. Its ends were taken out of the table. The line from Warburg to Altenbeken came with Münster and Detmold.
+- **With Niedersachsen:** made with Niedersachsen, east, on 28 December 2026, see below. Both ends at Göttingen are joined. The line by Bad Karlshafen came with Münster and Detmold, as far as Vernawahlshausen.
 
 ### To look at again
 
 - **April 2027:** the running days of the Hessencourrier, and whether its association goes on.
 - **May 2027:** whether trains are back between Fulda and Bebra, whether the works between Marburg (Lahn) and Cölbe (16 to 18 May) took longer, and the number of trains on the fast line.
 - **June 2027:** whether trains are diverted past Eschwege at night again.
+
+## Nordrhein-Westfalen, Arnsberg
+
+93 routes, 3 of them inactive, entered on 28 December 2026, not approved yet. EGTRE, the timetable, the atlas (maps 46, 47, 48 and 53), museum and narrow-gauge track in OSM, sauerlandbahnen.info (the history of every line in the south of the part) and the web were gone through. Lines were entered as far as Essen, Gelsenkirchen, Gladbeck-Zweckel, Recklinghausen, Dülmen, Münster, Rheda-Wiedenbrück, Paderborn, Wuppertal-Oberbarmen and Gummersbach-Dieringhausen, all outside the Regierungsbezirk.
+
+### Where lines are split
+
+- **Bochum-Langendreer** is a triangle, with a [west junction], an [east junction] and a [south junction]. The S-Bahn passes it on a line of its own, Bochum Hauptbahnhof - Dortmund-Dorstfeld, by Bochum-Langendreer West, which has no junction there.
+- **Dortmund-Dorstfeld:** the two S-Bahn lines cross on two levels, and all routes end at the crossing point. Dülmen is the same, with the lines from Lünen and to Münster.
+- **Dortmund-Huckarde [junction]** is where the lines to Dortmund-Mengede and Castrop-Rauxel Süd part, after 2.9 km side by side.
+- **Herne** has four points: the station, and a [west], [south] and [east junction]. The triangle west of the station joins the lines to Recklinghausen Süd and Bochum, and the line from Castrop-Rauxel Süd joins at the [east junction].
+- **Hagen-Kabel [junction]** is where the lines to Schwerte (Ruhr) and Iserlohn-Letmathe part, after 6 km side by side. The curve from Hagen-Vorhalle ends there too, though it joins 2 km further on.
+- **Schwerte:** [north junction] and [east junction] are the ends of the curve that the trains between Dortmund and Winterberg take.
+- **Nuttlar [junction]** is where the branch to Winterberg leaves, 1.8 km from Bestwig.
+- **Warburg [junction]**, 3.4 km from Warburg (Westf), is where the lines from Brilon Wald and Altenbeken come together. The route from Altenbeken starts there, on the track of Warburg [junction] - Warburg (Westf). Warburg (Westf) itself is an end because the RE17 terminates there.
+- **Schwelm - Hagen Hbf** is two routes, by Ennepetal and by Gevelsberg Hbf (the S-Bahn), with ends on tracks of their own. So are the lines between Witten and Dortmund (by Bochum-Langendreer and by Witten-Annen Nord) and between Bochum and Essen (the S-Bahn goes by Essen-Steele Ost).
+- **Lippstadt and Beckum-Neubeckum** split the main lines for the excursions of the WLE, which start beside the stations.
+- **Aue-Wingeshausen and Listerscheid** are where the trains end while the line beyond is closed.
+- **Side by side for over 3 km, on tracks of their own, on the way into a main station:** Hagen-Vorhalle - Hagen Hbf with Dortmund Signal-Iduna-Park - Hagen Hbf (3.6 km), and the two lines from Essen into Bochum Hauptbahnhof (3.3 km).
+
+### Types decided
+
+- **Heritage & tourist:** Bochum-Dahlhausen Eisenbahnmuseum - Bochum-Dahlhausen and Hattingen (Ruhr) - Wengern Ost (Ruhrtalbahn; its museum trains share the S-Bahn's line in between), Hüinghausen - Köbbinghauser Hammer (Sauerländer Kleinbahn) and Dortmund Ellinghauser Straße - Dortmund Rheinische Straße (Nahverkehrsmuseum), each "Regularly in summer", and Hamm (Westf) Süd RLG - Lippborg-Heintrop (Museumseisenbahn Hamm), "A few times a year".
+- **Dortmund's museum line** runs historic trams, with a generator wagon for their power, on a former works railway that is a railway in OSM and by law. So it has a route, and not the note that trams get.
+- **Special, "Excursions":** Beckum-Neubeckum - Lippstadt ("Once a year": trips in December as far as Wadersloh) and Lippstadt - Warstein (trips in January 2025 and January 2026), goods lines of the WLE.
+- **Inactive:** Aue-Wingeshausen - Bad Berleburg (bridges, until 2029), Olpe - Listerscheid (bridges, until mid-2027 at the earliest) and Unna - Fröndenberg (embankment, until 2028).
+- **Long closures** of less than a year keep their type, with the dates in their notes: Listerscheid - Finnentrop until 28 February 2027, the lines round Recklinghausen from 5 February to 14 May 2027, and the Obere Ruhrtalbahn between Arnsberg-Neheim-Hüsten and Meschede from 1 February to 21 March 2027.
+
+### No routes for
+
+- **Muttenthalbahn** in Witten: a museum railway of 600 mm gauge, under 1 km.
+- **Meinerzhagen - Krummenerl:** no trains since the flood of July 2021 but for an excursion in 2023.
+- **Röhrtalbahn**, Neheim-Hüsten - Sundern: the plan to bring passenger trains back was dropped in July 2026.
+- **Belecke - Rüthen** (Möhnetalbahn), **Hagen-Haspe - Ennepetal-Altenvoerde**, **Neheim-Hüsten - Arnsberg Süd**, **Siegen-Weidenau - Dreis-Tiefenbach** and **Dortmund's harbour railway:** goods lines, with an excursion in one year at most.
+- **Brilon Stadt - Alme - Büren** and the line to the cement works at Geseke: works tracks at most.
+- **Draisines:** the Schleifkottenbahn, Halver-Oberbrügge - Halver.
+- **Ways used only by diverted trains, on days not known:** Hamm - Lünen-Horstmar - Recklinghausen Ost, Dortmund-Mengede - Dortmund-Deusen - Dortmund-Kirchderne and - Dortmund-Scharnhorst, Herne - Gelsenkirchen Zoo by Crange, the curve Herne - Bochum-Riemke, Bochum-Riemke - Bochum-Langendreer by Bochum Nord, and the goods lines beside the main lines between Gelsenkirchen, Bochum and Dortmund.
+- **Siegen-Weidenau - Siegen Ost**, the curve past Siegen Hauptbahnhof: diverted trains, and perhaps the Urlaubs-Express between Hamburg and Tirol on a few winter nights. No source gives its way, so it has a note alone.
+- **Goods tracks that the timetable draws trains on:** round Hamm (Westf) Hbf (trains between Dortmund and Münster that pass Hamm), Bönen - Nordbögge, Dortmund-Deusen, Bochum Nord, the north side of Hagen-Kabel and at Dortmund-Dorstfeld. The timetable guesses the way there: OSM has most of them for goods trains only, or the running times are too short for it.
+- **Wengern Ost - Hagen-Vorhalle:** the museum trains to Hagen ended in July 2019.
+- **The curve Hamm goods yard - Welver**, past Hamm (Westf) Hbf: the timetable has no train on it. All trains between Dortmund and Soest run by Unna.
+- **Light rail and people movers:** the Stadtbahn in Dortmund, the U35 from Bochum to Herne, and Dortmund's H-Bahn.
+- **Park railways:** Westfalenpark in Dortmund, Maximilianpark in Hamm, Fort Fun at Bestwig and others of under 2 km.
+- **Yards and works sidings** were not searched for by name.
+
+### Left for the next parts
+
+- **With Köln (17):** made on 28 December 2026, see below. The route from Lüdenscheid-Brügge (Westf.) now runs on from Gummersbach-Dieringhausen to Köln Frankfurter Straße.
+- **With Düsseldorf (18):** made on 28 December 2026, see below. The excursions and museum lines that were left for it are there too, as routes or under "No routes for".
+- **With Münster and Detmold (19):** made on 28 December 2026, see below. The open ends are all joined, the one at Gelsenkirchen Hauptbahnhof with Düsseldorf's routes.
+- **Recklinghausen Ost:** the goods line from Hamm has a note as far as the junction with the line that the S9 takes to Gladbeck West.
+
+### Open ends
+
+None.
+
+### To look at again
+
+- **March 2027:** whether trains run again between Listerscheid and Finnentrop.
+- **April 2027:** the dates of the Ruhrtalbahn and of the museum trams in Dortmund, and in May those of the Sauerländer Kleinbahn. Whether the Obere Ruhrtalbahn is closed again: the bridges at Meschede and Neheim-Hüsten are being replaced until 30 July, and the one at Fröndenberg from August to the end of 2027.
+- **May to July 2027:** whether trains run again round Recklinghausen (closed until 14 May) and between Hagen, Unna and Hamm (closed from 14 May to 9 July), and whether they reach Olpe.
+- **July to December 2027:** the closure of Duisburg - Essen - Dortmund (15 July to 15 October) and of the S-Bahn between Hagen and Düsseldorf (15 October to 10 December). The diversions may use the goods lines that have notes alone.
+- **December 2027:** the date for Unna - Fröndenberg.
+- **January 2028:** the days of the Museumseisenbahn Hamm, and whether excursions went on to Warstein.
+- **December 2028:** the date for Bad Berleburg.
+
+## Nordrhein-Westfalen, Köln
+
+64 routes, 3 of them in `BE.json` and `NL.json`, entered on 28 December 2026, not approved yet. The line to Gummersbach is not among them: it is one route with Arnsberg's, Köln Frankfurter Straße - Lüdenscheid-Brügge (Westf.). EGTRE, the timetable, the atlas (maps 42, 46, 47, 52 and 53), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hergenrath in Belgium, Eygelshoven Markt and Bocholtz in the Netherlands, and Rheydt, Grevenbroich, Neuss, Düsseldorf-Oberbilk, Solingen and Wuppertal-Rauenthal, all outside the Regierungsbezirk.
+
+### Where lines are split
+
+- **Köln Hauptbahnhof** is no end: Köln Hansaring - Köln Messe/Deutz runs through it (a question for the admin in `README.md`). The lines from the west and north meet at Köln Hansaring, those from the right bank at Köln Messe/Deutz.
+- **Köln Messe/Deutz** has two levels, and all routes end where they cross. Two routes go on to Köln-Buchforst, one from each level. The one from the lower platforms, 11 and 12, is for the long-distance trains that pass Köln Hauptbahnhof.
+- **Köln-Vingst [junction]** is where the line to the airport and Gummersbach leaves the one to Troisdorf, 5 km from Köln Messe/Deutz. The trains by the airport come back to it at Porz-Wahn, so the lines are split there and at Köln Frankfurter Straße.
+- **Köln-Bonntor [junction]** and **Köln-Poll [junction]** are the ends of the Südbrücke, where the ways from Köln Süd and Hürth-Kalscheuren, and to Gremberg and Kalk Nord, come together.
+- **Köln-Worringen [junction]** is where the S-Bahn's way by Köln-Chorweiler leaves the line, which it joins again at Köln-Longerich.
+- **S-Bahn tracks beside a line** have no routes of their own (Köln - Düren, Köln - Troisdorf, Köln - Düsseldorf). "S-Bahn" is a tag only on the way by Chorweiler.
+- **Stolberg (Rheinl) Hbf - Langerwehe** is two routes, by Eschweiler Hauptbahnhof and by Eschweiler Talbahnhof (the euregiobahn).
+- **Gummersbach-Dieringhausen** is no end, as nothing with trains branches off there.
+- **Alsdorf-Kellersberg** is where the branch to Alsdorf-Businesspark leaves the ring Herzogenrath - Stolberg.
+
+### Types decided
+
+- **Special, "Diversions":** the ways round Köln Hauptbahnhof, which is closed from 8 to 19 January 2027: the curves Köln-Ehrenfeld - Köln West, Köln-Ehrenfeld - Köln-Nippes and Köln West - Köln-Nippes, and Köln Süd - Köln-Bonntor [junction] and Köln-Poll [junction] - Köln Steinstraße by Gremberg.
+- **Regular, "Limited service", "Night trains only":** Hürth-Kalscheuren - Köln-Bonntor [junction] - Köln-Poll [junction] - Köln-Buchforst, for the European Sleeper Brussels - Milan. Only EGTRE names this way, with "reportedly".
+- **Heritage & tourist:** the rack railway Königswinter Drachenfelsbahn - Drachenfels ("Daily"), Schierwaldenrath - Gillrath (Selfkantbahn, "Regularly in summer"), Bocholtz - Vetschau (Miljoenenlijn, "Limited service") and Wuppertal-Rauenthal [junction] - Radevormwald-Remlingrade (Wuppertalbahn, "A few times a year").
+- **Long closures** of less than a year keep their type, with the dates in their notes: Hennef Im Siegbogen - Au (Sieg) until 9 July 2027, and Euskirchen - Bonn Hauptbahnhof in February 2027.
+
+### No routes for
+
+- **Light rail:** the Stadtbahn of Köln and Bonn, also where it runs on former railways: lines 16 and 18 between Köln and Bonn (Köln-Bonner Eisenbahnen), line 7 to Frechen, line 1 to Bensberg and line 66 to Siegburg and Bad Honnef.
+- **Oleftalbahn** Kall - Hellenthal: no trains since the flood of July 2021 destroyed it. Its track isn't in OSM's map as a railway in use, but for a siding at Schleiden.
+- **Wiehltalbahn** Osberghausen - Wiehl - Waldbröl: closed since 2 March 2026, with the last museum trains in 2023. The **Wissertalbahn** to Morsbach is closed as well.
+- **The museum at Dieringhausen:** its trips of 2026 ran on lines with regular trains, so they need no route.
+- **Stolberg Altstadt - Breinig - Walheim:** one day of special trains to Breinig in July 2025. Regular trains are planned from 12 December 2027. The Vennbahn's museum trains beyond ended in 2001.
+- **Wuppertalbahn** beyond Remlingrade: no trains yet. The association plans to go on to Dahlerau.
+- **Troisdorf - Niederkassel-Lülsdorf**, a goods line: one museum trip is planned for March 2027.
+- **Goods lines:** Aachen West - Montzen, Opladen - Hilden, Opladen - Köln-Mülheim by Köln-Dünnwald and on by Kalk Nord, which take diverted trains on days not known, the HGK's Köln-Niehl - Frechen and Brühl-Vochem - Wesseling, and the lines of the Chempark.
+- **Curves and links between lines** have notes of their own: a second curve Köln West - Köln Hansaring, Köln-Kalk Nord - Köln-Vingst, the links at Köln-Mülheim, Köln-Poll, Köln-Müngersdorf, Hürth-Kalscheuren, Düren and Troisdorf, and those of the goods lines at Brühl-Vochem, Wesseling, Köln-Godorf and Stolberg.
+- **The eastern curve at Horrem**, which the trains between Bedburg (Erft) and Köln take: both curves have platforms at the station, so the line from Grevenbroich has one route, by the western curve.
+- **RWE's coal lines** (Nord-Süd-Bahn and Hambachbahn), and the test centre at Wegberg-Wildenrath.
+- **Dalheim - Roermond** (Eiserner Rhein) and **Bonn-Beuel - Hangelar:** no trains.
+- **Park and field railways:** the Rheinpark in Köln, and the open air museum at Lindlar (600 mm gauge, under 1 km).
+- **Yards and works sidings** were not searched for by name.
+
+### Left for the next parts
+
+- **With Düsseldorf (18):** made on 28 December 2026, see below. The route from Köln-Worringen [junction] now runs on past Neuss Süd to Neuss Hauptbahnhof.
+- **With Belgium:** the high-speed line from Hergenrath, and the goods line to Montzen.
+- **With the Netherlands:** the lines beyond Eygelshoven Markt and Bocholtz.
+
+### Open ends
+
+| End               | Point            | The line that ends there | For part    |
+| ----------------- | ---------------- | ------------------------ | ----------- |
+| Hergenrath        | 6.04325,50.70903 | from Aachen Hauptbahnhof | Belgium     |
+| Eygelshoven Markt | 6.05780,50.89606 | from Herzogenrath        | Netherlands |
+| Bocholtz          | 6.00555,50.81705 | from Vetschau, heritage  | Netherlands |
+
+### To look at again
+
+- **February 2027:** whether more diversions round Köln Hauptbahnhof are planned. If not, the five Special routes become inactive. Whether the European Sleeper runs over the Südbrücke.
+- **March 2027:** whether trains are back between Euskirchen and Bonn, and whether the museum trip to Niederkassel ran.
+- **Spring 2027:** the running days of the Wuppertalbahn, whose trains start at Wuppertal-Oehde until January 2029.
+- **July 2027:** whether trains are back between Hennef and Au (Sieg).
+- **December 2027:** whether trains run to Breinig.
+- **January 2029:** whether the Wuppertalbahn runs to Wuppertal-Oberbarmen again.
+
+## Nordrhein-Westfalen, Düsseldorf
+
+66 routes, 1 of them inactive, 2 of them in `NL.json`, entered on 28 December 2026, not approved yet. EGTRE, the timetable, the atlas (maps 37, 42, 46, 47, 52 and 53), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Venlo and Zevenaar in the Netherlands, and Bocholt, Bottrop and Gelsenkirchen, all outside the Regierungsbezirk.
+
+### Where lines are split
+
+- **Main stations:** Düsseldorf, Duisburg, Essen, Oberhausen and Krefeld are ends, as lines part there. Wuppertal Hauptbahnhof and Mülheim (Ruhr) Hauptbahnhof are none (a question for the admin in `README.md`).
+- **Düsseldorf-Derendorf** is where the S6 to Essen by Ratingen leaves the line to Duisburg. It is an S-Bahn station, 0.8 km from the point where the tracks part, so the line Düsseldorf Hauptbahnhof - Duisburg is split there and at Düsseldorf-Unterrath, where the branch to the airport terminal leaves.
+- **Duisburg and Oberhausen** are joined by two ways: straight, and by Mülheim-Styrum, where the ways from Duisburg and Oberhausen to Essen come together.
+- **Wuppertal-Dornap [junction]** is where the S28 to Mettmann leaves the line Wuppertal-Vohwinkel - Essen-Steele.
+- **Wuppertal-Rauenthal [junction]** splits Wuppertal-Oberbarmen - Remscheid for the Wuppertalbahn. **Remscheid-Lüttringhausen** splits it again, as the trains from Remscheid end there from 9 January 2027 to 5 January 2029.
+- **Neuss-Weißenberg [junction]** is where the ways from Krefeld to Neuss Hauptbahnhof and to Neuss Am Kaiser part. All trains to and from Köln now end at Neuss Hauptbahnhof: Köln's route from Köln-Worringen [junction] was moved there from Neuss Süd, by the long curve of the S11. The straight way of the RE6 and RE7 between the two stations has a note.
+- **Rheinhausen, Duisburg-Hochfeld Süd and Duisburg-Hochfeld [junction]:** the first is where the lines from Moers and Krefeld meet. The other two split Rheinhausen - Duisburg for the excursion trains alone.
+- **Moers-Meerbeck [junction]** splits Xanten - Rheinhausen, also for the excursion trains alone: the way over the Haus-Knipp-Brücke leaves there.
+- **Oberhausen West [junction]** is where the goods lines from Moers-Meerbeck and Duisburg-Hochfeld come together, before Oberhausen Hauptbahnhof.
+- **Wesel** splits the museum line Wesel Rheinpromenade - Wesel Hohe Mark, whose trains run on through the station, as three other lines end there.
+- **Essen-Kupferdreh** splits nothing: the Hespertalbahn's station is 0.3 km from that of the S-Bahn, on a track of its own.
+- **Kaldenkirchen and Emmerich** split the lines to the Netherlands, after the rule on borders.
+- **Side by side for over 3 km, on tracks of their own, into a main station:** Bochum Hauptbahnhof - Essen Hauptbahnhof with Essen-Steele - Essen Hauptbahnhof (3.1 km).
+
+### Types decided
+
+- **Special, "Excursions":** the goods lines that the Montan-Express took in 2025 and 2026: Duisburg-Hochfeld Süd - Duisburg-Hochfeld [junction] - Oberhausen West [junction] - Oberhausen Hauptbahnhof, Moers-Meerbeck [junction] - Oberhausen West [junction], Duisburg-Hochfeld [junction] - Mülheim-Speldorf Hafen [junction] and Duisburg-Hochfeld [junction] - Wülfrath-Flandersbach [junction] (Ratinger Weststrecke and Angertalbahn). The Walsumbahn, Voerde-Emmelsum [junction] - Oberhausen Hauptbahnhof, had the RIM's trips.
+- **Heritage & tourist:** Haus Scheppen - Essen-Kupferdreh (Hespertalbahn, "Regularly in summer"), Wesel Rheinpromenade - Wesel - Wesel Hohe Mark (Historischer Schienenverkehr Wesel, "A few times a year") and St. Tönis - Hülser Berg (Schluff).
+- **Inactive:** the Schluff, whose operation ended on 13 December 2026. The city hopes for a return in 2027.
+- **Long closures with buses** keep their type, with the dates in their notes: Wuppertal-Oberbarmen - Remscheid-Lüttringhausen (9 January 2027 to 5 January 2029), the S6 between Düsseldorf and Essen and the lines round Neuss, Krefeld and Moers (5 February to 14 May 2027), and Oberhausen and Essen - Gelsenkirchen (until 22 January 2027).
+
+### No routes for
+
+- **Schwebebahn** in Wuppertal and the airport's **SkyTrain** in Düsseldorf, as for all metros.
+- **Light rail and trams:** Düsseldorf with the lines to Neuss, Ratingen, Meerbusch, Krefeld and Duisburg, and those of Duisburg, Essen, Mülheim (Ruhr) and Krefeld. OSM has most of the Stadtbahn as light rail, so it has notes, one per place.
+- **Goods lines that take only diverted trains, on days not known:** the Ruhr's northern line Oberhausen-Osterfeld Süd - Bottrop Süd - Gelsenkirchen-Schalke with its curves, Düsseldorf-Rath - Düsseldorf-Eller, Opladen - Hilden, the line past Düsseldorf Hauptbahnhof to the east, Meerbusch-Osterath - Neuss Süd, the lines past Krefeld-Oppum and Mönchengladbach, and Oberhausen West - Essen-Dellwig Ost.
+- **Rheinkamp - Kamp-Lintfort Süd:** weekend trains in the summer of 2020 alone. Regular trains are planned for 2028.
+- **Duisburg-Wedau - Duisburg-Entenfang:** no trains since December 2019.
+- **Moers - Neukirchen-Vluyn** and **Moers - Orsoy - Rheinberg (Rheinland)**, goods lines of the NIAG.
+- **The Montan-Express's trip to the port of Duisburg-Hochfeld** (6 June 2026), and **the trip from Hamm to the Landschaftspark** over thyssenkrupp's works railway (11 October 2026): one year only.
+- **Other excursions over lines with regular trains:** OnWheels' railbuses from Dorsten to Ruhrort and to Hattingen, in 2026.
+- **Draisines:** Kleve - Kranenburg - Groesbeek, Wuppertal-Loh and the Wuppertrail at Beyenburg.
+- **Bergische Museumsbahnen** at Wuppertal-Kohlfurth, a museum tramway.
+- **Park and field railways:** the Grugabahn in Essen, a loop in the Grugapark, Rommerskirchen-Oekoven, Schermbeck-Gahlen, and the monorails at Kalkar and Brüggen.
+- **RWE's coal line** (Nord-Süd-Bahn), the works railways of thyssenkrupp and Krupp Mannesmann, and the ports.
+- **Yards and works sidings** were not searched for by name.
+
+### Left for the next parts
+
+- **With Münster and Detmold (19):** made on 28 December 2026, see below. The ends at Bottrop Hauptbahnhof are joined, and the track from Bocholt to Mussum has a note.
+- **With the Netherlands:** the lines beyond Venlo and Zevenaar.
+
+### Open ends
+
+| End      | Point            | The line that ends there | For part    |
+| -------- | ---------------- | ------------------------ | ----------- |
+| Venlo    | 6.17124,51.36496 | from Kaldenkirchen       | Netherlands |
+| Zevenaar | 6.07197,51.92318 | from Emmerich            | Netherlands |
+
+### To look at again
+
+- **January 2027:** whether trains run again between Oberhausen or Essen and Gelsenkirchen (closed until 22 January).
+- **Spring 2027:** the running days of the Hespertalbahn, and whether the Schluff comes back.
+- **May 2027:** whether trains run again on the S6, and between Neuss, Krefeld, Moers and Xanten (closed until 14 May). The electric trains of the S28 are due in June.
+- **March, September and December 2027:** Emmerich - Oberhausen is closed on some days (16 to 30 March, 5 to 9 September and 4 to 6 December).
+- **July to December 2027:** the closure of Duisburg - Essen - Dortmund (15 July to 15 October) and of the S-Bahn between Hagen and Düsseldorf (15 October to 10 December). The diversions may use the goods lines that have notes alone.
+- **December 2027:** which goods lines had excursions in 2027, and the days of the trains at Wesel in 2028.
+- **2028:** whether trains run to Kamp-Lintfort.
+- **January 2029:** whether trains run again between Wuppertal-Oberbarmen and Remscheid-Lüttringhausen.
+
+## Nordrhein-Westfalen, Münster and Detmold
+
+70 routes, 1 of them in `NL.json`, entered on 28 December 2026, not approved yet. EGTRE, the timetable, the atlas (maps 37, 46, 47 and 48), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Glanerbrug in the Netherlands, and Salzbergen, Hesepe, Osnabrück, Bohmte, Nienburg (Weser), Haste, Hameln, Kreiensen and Vernawahlshausen. With this part Nordrhein-Westfalen is whole: a check of all its track found nothing but yards, works tracks and the line Osnabrück - Bremen without a route or a note.
+
+### Where lines are split
+
+- **Münster (Westf) Hauptbahnhof** is an end. **Münster Zentrum Nord**, 3 km further on, splits the lines to Rheine and Gronau, which part there.
+- **Dülmen:** the lines cross on two levels, and all routes end at the crossing point.
+- **Osnabrück Hauptbahnhof** has two levels, and the routes end where the lines cross. The one from Bielefeld-Brackwede ends on its own track 35 m away. [South junction] and [north junction] at **Osnabrück-Eversburg** are where the lines to Rheine and to Mettingen leave the one to Hesepe. The one from [south junction] ends at **Osnabrück Altstadt** since Niedersachsen, west, for a curve that starts there. **Osnabrück-Fledder [junction]** is where the curve from the line to Bremen joins the one to Bünde.
+- **Gelsenkirchen Buer-Nord, Marl Lippe [junction] and Gladbeck West** are where the lines of the S9 and RE42 part.
+- **The triangle at Löhne** has its corners at Löhne, Kirchlengern and Hiddenhausen-Schweicheln, a station right beside the point where the tracks part.
+- **Langeland [junction] and Himmighausen [junction]** are where the lines to Höxter-Ottbergen and Lage leave Altenbeken - Hameln.
+- **For an excursion or museum line alone** six lines are split: at Dorsten, Osnabrück-Eversburg [north junction], Lengerich, Gütersloh Hauptbahnhof, Hövelhof and Bad Holzhausen (splits for museum lines are right, confirmed on 28 December 2026).
+- **Side by side for over 3 km, on tracks of their own, into a main station:** Hasbergen - Osnabrück with Osnabrück - Bielefeld-Brackwede (4.5 km), and at Münster Coesfeld - Münster (3.9 km) and Lünen - Münster (3 km) with Dülmen - Münster.
+
+### Types decided
+
+- **Heritage & tourist:** Hille - Minden-Oberstadt (Museumseisenbahn Minden, "Regularly in summer"), Bohmte Ost - Bad Holzhausen (Wittlager Kreisbahn), Rahden Museumsbahn - Lavelsloh-Diepenau, Extertal-Bösingfeld - Barntrup (Landeseisenbahn Lippe) and Lengerich-Hohne - Bad Laer (Teuto-Express), each "A few times a year".
+- **Special, "Excursions", "Once a year":** Dorsten - Dorsten Hafen, Ibbenbüren Aasee - Brochterbeck - Dörenthe Kanalhafen, Gütersloh Nord - Hövelhof (TWE), Mettingen - Osnabrück-Eversburg [north junction] and Ennigerloh - Beckum-Neubeckum (WLE).
+- **Beckum-Neubeckum - Lippstadt**, made with Arnsberg, got the tag "Once a year" as well: trains ran as far as Wadersloh every December from 2022 to 2026.
+- **Long closures** of less than a year keep their type, with the dates in their notes: the lines between Gelsenkirchen, Recklinghausen and Münster from 5 February to 14 May 2027, Telgte - Münster from 19 March to 15 October, Rheine - Osnabrück from 9 July to 15 October, and Münster - Rheine and Münster - Gronau from 15 October to 10 December.
+
+### No routes for
+
+- **WLE, Münster - Sendenhorst - Beckum-Neubeckum:** the last excursion ran in December 2024. Regular trains are to come back between Münster and Sendenhorst, from 2028 at the earliest.
+- **TWE, Bad Laer - Versmold - Harsewinkel - Gütersloh Nord:** the last excursions between Versmold and Gütersloh ran in September 2023, and those of 2026 were cancelled. One is planned for 4 September 2027. Regular trains between Harsewinkel, Gütersloh and Verl are planned from the end of 2029. **Brochterbeck - Tecklenburg - Lengerich** waits for the same trips.
+- **Rheine - Recke - Mettingen** (Tecklenburger Nordbahn) and **Rheine - Spelle:** goods lines. The atlas shows heritage trains as far as Recke, but they end at Mettingen.
+- **Barntrup - Dörentrup - Lemgo-Lüttfeld** (Begatalbahn): no museum trains since October 2022.
+- **Minden-Oberstadt - Minden** and **Minden - Nammen - Kleinenbremen:** no museum trains in 2026.
+- **Lavelsloh-Diepenau - Uchte:** closed. The section to Bohnhorst is to reopen soon.
+- **Alme - Büren** (Almetalbahn): museum trains until 2014.
+- **Bocholt - Mussum:** the track to the industrial park in the west, being repaired for goods trains. The association there (VEFS) runs no trains.
+- **Draisines:** Rinteln - Extertal-Bösingfeld, Rahden - Ströhen and St. Arnold.
+- **Ways used only by diverted trains, on days not known:** the goods lines round Münster, the curve at Altenbeken, Recklinghausen Süd - Recklinghausen Ost, the curve Gelsenkirchen-Bismarck - Bottrop Süd, and the goods tracks beside the line Hamm - Minden, which have notes where they are over 30 m from the route.
+- **OnWheels' trip from Hamm** over the goods line to Recklinghausen Ost, on 18 July 2026: cancelled.
+- **Museum railways of under 1 km:** the Dampfkleinbahn Mühlenstroth at Gütersloh (a circle of 0.7 km, with public running days), and tracks at Enger, Metelen and Bocholt.
+- **Park and field railways:** Feldhausen, Schloß Holte-Stukenbrock, Dülmen, and the Uhlenhooker Feldbahn at Rheine.
+- **Light rail:** Bielefeld's Stadtbahn, and Gelsenkirchen-Horst.
+- **Yards and works sidings** were not searched for by name.
+
+### Left for the next parts
+
+- **With Niedersachsen, west (20):** made on 28 December 2026, see below. All its open ends are joined, and Osnabrück - Bremen is a line of that part, its corner of Nordrhein-Westfalen included.
+- **With Niedersachsen, east (21):** made on 28 December 2026, see below. Its ends were taken out of the table.
+- **With the Netherlands:** the line beyond Glanerbrug to Enschede.
+
+### Open ends
+
+| End        | Point            | The line that ends there | For part    |
+| ---------- | ---------------- | ------------------------ | ----------- |
+| Glanerbrug | 6.97411,52.21867 | from Gronau              | Netherlands |
+
+### To look at again
+
+- **January 2027 and 2028:** the calendars of the museum railways and of the excursions.
+- **May 2027:** whether trains run again between Gelsenkirchen, Recklinghausen and Münster (closed until 14 May), and whether the railbuses from Rahden run on to Bohnhorst.
+- **July 2027:** Bielefeld - Löhne is closed from 2 to 9 July.
+- **September 2027:** whether the TWE's excursion ran. If it did, look at Bad Laer - Versmold - Gütersloh Nord again.
+- **October 2027:** whether trains run again between Telgte and Münster, and between Rheine and Osnabrück (closed until 15 October).
+- **December 2027:** the same for Münster - Rheine and Münster - Gronau (closed until 10 December).
+- **December 2027:** whether the railbus ran to Dorsten harbour, and the trains to Verl and Wadersloh. The date for Münster - Sendenhorst.
+- **End of 2029:** Harsewinkel - Gütersloh - Verl.
+
+## Niedersachsen, west, with Bremen
+
+90 routes, 3 of them in `NL.json`, entered on 28 December 2026, not approved yet. EGTRE, the timetable, the atlas (maps 42, 43, 47 and 48), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Oldenzaal, Coevorden and Bad Nieuweschans in the Netherlands, and Hamburg-Heimfeld, Buchholz (Nordheide), Soltau (Han), Wunstorf, Weetzen and Elze (Hannover).
+
+### Where lines are split
+
+- **Osnabrück:** the curve from the line to Rheine to the line to Bremen leaves at **Osnabrück Altstadt**, and joins at **Osnabrück-Schinkel [junction]**, where the curve from Fledder joins as well. The two curves leave the main line on opposite sides, 100 m apart, so the junction lies halfway, with each curve ending 16 m beside the main line, straight across. So the route from Osnabrück-Eversburg [south junction], made with Münster and Detmold, now ends at Osnabrück Altstadt, and Osnabrück Altstadt - Osnabrück Hauptbahnhof is a route of its own.
+- **Bremen:** all lines end at Bremen Hauptbahnhof. **Dreye [junction]** and **Sagehorn [junction]** are the ends of the line that avoids it. **Bremen-Burg** is where the line to Bremen-Vegesack parts. The passenger trains run on the tracks east of the goods yard, and the goods tracks have notes. The lines to Dreye [junction] and Langwedel run side by side for 3.4 km, each on tracks of its own into the main station.
+- **Hude, Delmenhorst, Sande, Bremerhaven-Wulsdorf, Buxtehude, Verden (Aller) and Langwedel** are the stations where lines part. **Ihrhove [junction]** is where the line to the Netherlands leaves.
+- **Meppen - Salzbergen** has no split at Lingen, as no line leaves there.
+- **Hesepe:** the lines to Oldenburg and to Delmenhorst start at the station, 0.6 km before they part.
+- **Hamburg-Heimfeld [junction]** is where the S-Bahn leaves the long-distance line. **Weetzen** and **Wunstorf** are the ends of the lines from Haste, Hameln and Nienburg.
+- **For a museum or excursion line alone** these are splits: Hasbergen (to Georgsmarienhütte), Bohmte (to Bad Holzhausen), Diepholz (to Sulingen), Syke, Eystrup, Westerstede-Ocholt, Norden, Meppen, Osterholz-Scharmbeck, Bremervörde and Hesedorf (splits for museum lines are right, confirmed on 28 December 2026). The route from Lengerich, made with Münster and Detmold, now ends at Hasbergen.
+
+### Types decided
+
+- **Regular:** the island railways of Borkum, Langeoog and Wangerooge, which the ferries' passengers take. Dreye [junction] - Sagehorn [junction] is Regular too, for a train or two a day between Hamburg and the Ruhr that pass Bremen Hauptbahnhof by.
+- **Heritage & tourist:** the horse railway of Spiekeroog, the Moorexpress between Osterholz-Scharmbeck and Stade, the museum lines, and seven bog railways: Haus im Moor, Freistatt, Ströhen, Uchter Moor, Tister Bauernmoor, Ahlenmoor and Kehdinger Moor.
+- **Special, "Diversions":** Osnabrück Altstadt - Osnabrück-Schinkel [junction], for trains between Amsterdam and Berlin on known dates of 2027.
+- **Special, "Excursions", "Once a year":** Hasbergen - Georgsmarienhütte and Diepholz - Sulingen.
+- **Long closures:** the works between Bremen and Bremerhaven from 17 September to 10 December 2027, which are in the "Recheck:" lines of the routes there. Osnabrück - Bielefeld-Brackwede has buses between Wellendorf and Osnabrück from 2 January to 14 May 2027.
+
+### No routes for
+
+- **Bremerhaven-Speckenbüttel - Bad Bederkesa:** no museum trains since September 2023, expected back in summer 2028.
+- **Rinteln - Stadthagen West:** museum trains until April 2024, none planned.
+- **Bremen-Kirchhuchting - Leeste:** being rebuilt for the tram. The museum trains to Thedinghausen (Pingelheini) start at Leeste until then.
+- **Neddenaverbergen - Stemmen:** no museum trains since the track was damaged in 2023.
+- **Cloppenburg - Garrel, Bersenbrück - Ankum, Lathen - Werlte, Emmerthal - Bodenwerder and Löningen - Essen (Oldenburg):** goods lines where excursions or museum trains ran in earlier years, or turn back before.
+- **Abelitz - Aurich, Zeven Süd - Tostedt, Rotenburg (Wümme) - Bremervörde, Sulingen - Barenburg, Nordenham - Blexen, Bohmte - Schwegermoor and Bad Bentheim - Ochtrup-Brechte:** goods lines.
+- **Sulingen - Ströhen, Nienburg (Weser) - Liebenau and Uchte - Rahden:** closed.
+- **Draisines:** Wilstedt - Zeven Süd and Westerstede-Ocholt - Westerstede.
+- **Curves with only goods or diverted trains, on days not known:** Osnabrück (Stahlwerk and Münster curves), Bremen, Oldenburg and Cuxhaven, each with a note.
+- **The branch Wangerooge - Westen:** goods trains, and trains for groups on request.
+- **Seelter Foonkieker** at Ramsloh: only for groups by appointment.
+- **Rides inside a museum or of about 1 km:** the Emsland Moormuseum (a circle of 2.2 km), the Feldbahn Grauerort at Stade (1.2 km), Barnstorf, the Torfwerk Hahnenmoor at Herzlake, Wiesmoor and Bad Laer.
+- **Yards, ports, works tracks and peat railways** have notes by place, and were not searched for by name.
+
+### Left for the next parts
+
+- **With Niedersachsen, east (21):** made on 28 December 2026, see below, with both lines from Buchholz (Nordheide). Its ends were taken out of the table.
+- **With Schleswig-Holstein and Hamburg (22):** made on 28 December 2026, see below. Hamburg-Heimfeld [junction] was taken out of the table.
+- **With the Netherlands:** the lines beyond Oldenzaal, Coevorden and Bad Nieuweschans.
+
+### Open ends
+
+| End              | Point            | The line that ends there | For part    |
+| ---------------- | ---------------- | ------------------------ | ----------- |
+| Oldenzaal        | 6.93402,52.30626 | from Bad Bentheim        | Netherlands |
+| Coevorden        | 6.73571,52.66301 | from Laarwald            | Netherlands |
+| Bad Nieuweschans | 7.20053,53.18475 | from Bunde (Ostfriesl)   | Netherlands |
+
+### To look at again
+
+- **March to June 2027:** the running days of the museum and bog railways, which weren't out for most of them. Whether trains run between Norden and Dornum on Sundays again, from Meppen, and to Thedinghausen.
+- **May 2027:** whether the long-distance trains past Bremen Hauptbahnhof are back after the works between Gelsenkirchen and Münster, and the trains between Wellendorf and Osnabrück (closed until 14 May).
+- **July 2027:** whether trains still use the curve at Osnabrück Altstadt.
+- **August 2027:** whether trains run from Diepholz to Sulingen for the Reload Festival.
+- **June 2027:** the timetable of Bremen's S-Bahn (RS1, RS2 and RS6) for the second half of the year, not out yet because of the works.
+- **September to December 2027:** how the trains run during the works between Bremen and Bremerhaven.
+- **October 2027:** whether trains run again between Rheine and Osnabrück.
+- **2028:** the tram works at Leeste, and the museum trains to Bad Bederkesa. Regular trains between Bremervörde and Stade are planned for the end of the year.
+
+## Niedersachsen, east
+
+85 routes, 1 of them inactive, entered on 28 December 2026, not approved yet. EGTRE, the timetable, the atlas (maps 43, 44, 48 and 49), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hamburg-Harburg and Büchen, both outside Niedersachsen. With this part Niedersachsen is complete.
+
+### Where lines are split
+
+- **Hannover:** all lines through the main station end at Hannover Hauptbahnhof. **Langenhagen Pferdemarkt** is where the lines to the airport, Soltau and Celle part, and **Hannover Bismarckstraße** those to Weetzen and Göttingen. The lines from Wunstorf and Langenhagen run side by side for the last 4.3 km. The S-Bahn has no route of its own here, as it runs beside the other lines all the way.
+- **Hannover - Göttingen:** the fast line and the regular one share one route from Hannover Bismarckstraße to **Rethen (Leine)** and from **Nörten-Hardenberg** to Göttingen. **Sorsum [junction]** is where the fast line's curve to Hildesheim leaves, which joins at **Emmerke [east junction]**. **Emmerke [west junction]** is where the lines from Barnten and Nordstemmen come together. Beside these, Barnten, Nordstemmen, Elze (Hannover), Kreiensen, Einbeck-Salzderhelden and Northeim (Hannover) are splits.
+- **Lehrte:** **[west junction]** is where the S-Bahn to Celle leaves on its curve past the station, and **[north junction]** where it meets the line from the station.
+- **Braunschweig:** **Groß Gleidingen [junction]**, where the lines from Lehrte and Hildesheim meet, **Braunschweig-Leiferde [junction]**, **Wolfenbüttel [junction]**, **Salzgitter-Immendorf [junction]** and Weddel (Braunschweig).
+- **Harz:** **Neuekrug-Hahausen [junction]** is where the lines from Seesen to Goslar and to Salzgitter-Ringelheim part. Oker, Vienenburg and Goslar are the others.
+- **Uelzen:** the regional trains to Wieren take the western curve and the long-distance ones the eastern, 0.6 km long, which has a note. **Wieren** is where the lines to Braunschweig and Stendal part. For it the approved route Uelzen - Stendal Hbf, of Sachsen-Anhalt, was split and is Wieren - Stendal Hbf now.
+- **Lüneburg:** the lines to Büchen and Dannenberg Ost leave there. The western station, where the trains to Dannenberg start, is within Lüneburg, and its link to the main line has a note.
+- **Maschen and Buchholz (Nordheide)** are the ends of the line by Jesteburg.
+- **For a museum or excursion line alone** these are splits: Derneburg (Han), Salzgitter-Bad, Wendessen [junction] and Winsen (Luhe) (splits for museum lines are right, confirmed on 28 December 2026).
+
+### Types decided
+
+- **Regular, "Weekends":** Buchholz (Nordheide) - Maschen by Jesteburg, which the trains from Hamburg to Soltau take on Saturdays and Sundays, one way only.
+- **Regular, long closures:** Lehrte - Fallersleben (5 February to 9 July 2027) and Lüneburg - Büchen (5 February to 14 May 2027) have buses in that time.
+- **The works between Lehrte and Berlin** send the long-distance trains by Braunschweig and Magdeburg until 11 December 2027. The notes of the routes from Lehrte to Weddel say so.
+- **Heritage & tourist:** Lüneburg - Bleckede, Wendessen [junction] - Wittmar, Salzgitter-Bad - Klein Mahner, the narrow-gauge Böhmetalbahn (Altenboitzen - Vorwalsrode), the bog railway Großes Moor - Westerbeck and the mining railway Ottiliae-Schacht - Clausthal-Zellerfeld.
+- **Inactive:** Bornum (Harz) - Derneburg (Han) (Nettetalbahn), whose museum trains are cancelled because of works, with no date for their return.
+- **Special, "Excursions":** Winsen (Luhe) - Niedermarschacht, Toppenstedt - Winsen (Luhe) and Soltau (Han) - Lüneburg, goods lines on which the Heide-Express runs. On the last one no train runs in 2027. Its regular trains are due in December 2028.
+
+### No routes for
+
+- **The goods line round Hannover** by Hannover-Linden and Misburg, with its curves, the goods tracks at Maschen, and the links at Northeim, Göttingen, Hildesheim and Braunschweig: diverted trains only, some of them on single known dates, which are in the notes.
+- **Goods lines where museum trains ran in earlier years:** Celle - Hankensbüttel - Wittingen, Celle - Bergen - Soltau, Beckedorf - Munster, Toppenstedt - Hützel, Walsrode - Bomlitz, Klein Mahner - Börßum and Dannenberg - Lüchow.
+- **Goods lines and works railways:** those of the Verkehrsbetriebe Peine-Salzgitter, Helmstedt - Weferlingen, Helmstedt - Buschhaus, Wunstorf - Bokeloh and Braunschweig - Harvesse.
+- **Almetalbahn (Almstedt-Segeste):** museum track of 0.8 km.
+- **Hannoversches Straßenbahn-Museum** at Wehmingen: a tram line within the museum, open on Sundays from April to October.
+- **Innerstetalbahn, Siebertalbahn and Gartetalbahn:** closed, the track gone but for short pieces.
+- **Draisines:** Bleckede - Alt Garge, Uelzen - Dannenberg, Wittingen and Neuenkirchen.
+- **Rides inside a mine or a park:** Rammelsberg, Lautenthal, Barsinghausen, the Heide-Park and the Serengeti-Park.
+- **Hannover's and Braunschweig's light rail and trams.**
+- **Yards, ports and works sidings** have notes by place, and were not searched for by name.
+
+### Left for the next parts
+
+- **With Schleswig-Holstein and Hamburg (22):** made on 28 December 2026, see below. The ends of the lines from Maschen and Buchholz (Nordheide) at Hamburg-Harburg were moved to where the S-Bahn crosses below the main line. Works in Hamburg make some regional trains from Lüneburg and Buchholz terminate there.
+
+### Open ends
+
+None.
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **April 2027:** whether the fast trains between Göttingen and Braunschweig are back on the curve by Hildesheim. The timetable has none from 5 March to its end, and no reason was found.
+- **December 2027:** how the trains run by Braunschweig, Stendal and Wolfsburg once the works end. The RE30 and RE50 are to run only as far as Fallersleben from 16 October to 11 December.
+- **December 2028:** the regular trains between Soltau and Lüneburg.
+- **2029 to 2031:** the renewals of Hannover - Hamburg (2029), Uelzen - Stendal (2030) and Lehrte - Groß Gleidingen (2031), and the new curve between Salzgitter-Bad and Hohenrode (2029).
+
+## Schleswig-Holstein and Hamburg
+
+76 routes, 1 of them with incomplete track, 2 in `DK.json`, entered on 28 December 2026, not approved yet. EGTRE, the timetable, the atlas (maps 42 to 45), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Padborg and Tønder in Denmark. With this part all of Germany is entered.
+
+### Where lines are split
+
+- **Hamburg-Harburg:** the S-Bahn runs in a tunnel across below the main line, so all routes end where they cross. **Hamburg-Heimfeld [junction]** and **Hamburg-Harburg [junction]** are where the S-Bahn leaves the main line and joins it again.
+- **Hamburg:** **Elbbrücken** is where the S-Bahn parts for Hammerbrook and the diverted trains for **Tiefstack**, **Berliner Tor** where the lines to Hasselbrook and Tiefstack part, and **Hasselbrook** where the S-Bahn leaves for Ohlsdorf. In the west, the triangle of **Holstenstraße**, **Diebsteich** and **Hamburg-Altona** has a route on each side, and **Stellingen** is where the S-Bahn parts for Langenfelde. **Eidelstedt** is where the line to Ulzburg Süd leaves.
+- **S-Bahn routes of its own:** Heimfeld - Harburg - [junction], Hammerbrook, Ohlsdorf with its branches, the tunnel by Jungfernstieg, Langenfelde, and Wedel - Blankenese - Hamburg-Altona, split at Blankenese as the trains reverse there. Elsewhere it shares the route of the other trains.
+- **Husum [junction]** is where the line to Bad St. Peter-Ording leaves, 4 km south of Husum. **Tönning** splits it, as the trains reverse there.
+- **Heide (Holstein):** the line to Büsum runs beside the one to Husum for 3.2 km on a track of its own, passes below it and meets it only at the edge of the station. It ends there without a [junction], as lines are few here.
+- **Osterrönfeld [junction]** is where the lines from Kiel and Neumünster to Rendsburg come together. Rendsburg is no split, and neither is Niebüll - Tønder split anywhere but at the border, at Süderlügum.
+- **Kiel:** **Kiel-Hassee CITTI-Park** is where the lines to Rendsburg and Eckernförde part, and **Kiel-Gaarden [junction]** those to Bad Schwartau and Probsteierhagen.
+- **Flensburg:** the lines from Schleswig, Flensburg and Padborg form a triangle: **Flensburg-Weiche [junction]** in the south, **Flensburg-Friedensweg [junction]** in the north, and Flensburg.
+- **Schlei:** the bridge at Lindaunis is being replaced, so the line Flensburg - Kiel has a gap of 0.3 km, between **Boren-Lindaunis Schleibrücke Nord** and **Rieseby Schleibrücke Süd**.
+- **Lübeck:** **Bad Schwartau [junction]** is where the line to Lübeck-Travemünde Strand leaves, and Bad Schwartau where those to Kiel and Neustadt (Holstein) part. The lines from Bad Oldesloe, Büchen and Bad Kleinen run side by side for over 3 km into the main station, each on a track of its own.
+- **Neumünster Süd, Ulzburg Süd, Henstedt-Ulzburg, Elmshorn, Bad Oldesloe and Jübek** are the other stations where lines part.
+- **Niebüll neg** is the end of the line from Dagebüll Mole. Niebüll neg - Niebüll is a route of its own of 0.8 km, on which a few trains reverse.
+- **For a museum line alone:** Süderbrarup, to Kappeln.
+
+### Types decided
+
+- **Regular, for a diversion:** Elbbrücken - Tiefstack, for long-distance trains that pass Hamburg Hauptbahnhof by until 15 October 2027.
+- **Regular, with buses for a time in 2027:** Büchen - Lübeck, the lines round Henstedt-Ulzburg (30 March to 30 August), Kiel - Plön (26 July to 11 December), Flensburg - Kiel by Eckernförde (19 February to 30 November), and Flensburg - Flensburg-Friedensweg [junction] with the trains to Padborg (all year). The dates are in the notes and under "Recheck:".
+- **Heritage & tourist:** Süderbrarup - Kappeln, Lütjenburg - Flehm (reopened in July 2026), Hamburg-Bergedorf Süd - Krümmel, and the bog railway Himmelmoor - Torfwerk Himmelmoor.
+- **Under repair, with incomplete track:** Schönberg (Holst) - Schönberger Strand, whose museum trains stopped in November 2026 for works. OSM has the track as under construction. Regular trains from Kiel are due in December 2027, and the line becomes one route with Kiel-Gaarden [junction] - Probsteierhagen then.
+
+### No routes for
+
+- **Neustadt (Holstein) - Puttgarden:** closed since August 2022, the track gone. A new line to the tunnel to Denmark opens in 2032 at the earliest.
+- **The goods line round Hamburg** by Lokstedt, Barmbek and Horn, with its curves, the goods tracks beside the main lines at Eidelstedt, Harburg, Wilhelmsburg and Rothenburgsort, and the curves at Kiel: goods trains, and diverted ones on days not known.
+- **Hamburg's port railway:** one trip for passengers was announced for its 160 years in 2026, and none was found for other years. Museum trains of the Historische Hafenbahn weren't found either.
+- **Goods lines:** Wilster and St. Michaelisdonn - Brunsbüttel, Tornesch - Uetersen, Itzehoe - Lägerdorf, Hamburg-Billbrook - Glinde, Lübeck-St. Jürgen - Schlutup, Neuwittenbek - Kiel-Schusterkrug, Kiel-Oppendorf - Ostuferhafen, Fahrenkrug - Wahlstedt, and the port lines of Lübeck and Kiel.
+- **Rendsburg - Rendsburg-Seemühlen:** goods line. Regular trains are planned from December 2029.
+- **Flehm - Bad Malente-Gremsmühlen:** no track in our data. The museum society hopes to run there in 2027.
+- **The Halligbahnen** (Dagebüll - Oland - Langeneß, Lüttmoorsiel - Nordstrandischmoor): only for the people who live there, and for goods.
+- **Draisines:** Ratzeburg - Hollenbek, St. Michaelisdonn - Marne, Leck - Unaften, Neumünster - Ascheberg (Bokhorst) and Glückstadt.
+- **Buchhorster Waldbahn** at Lauenburg (1.1 km): on request, and in 2025 on one day.
+- **Park and field railways of about 1 km or less:** Bad Bramstedt, Lübeck (Vorwerker Kleinbahn), Tolk, Sierksdorf (Hansa-Park), Floggensee, Schwarzenbek, Dellstedt and Kappeln (Grauhöft).
+- **Hamburg's U-Bahn,** which meets the line from Ulzburg Süd at Norderstedt Mitte.
+- **Yards, ports and works sidings** have notes by place, and were not searched for by name.
+
+### Left for the next parts
+
+- **With Denmark:** the lines beyond Padborg and Tønder.
+
+### Open ends
+
+| End     | Point            | The line that ends there              | For part |
+| ------- | ---------------- | ------------------------------------- | -------- |
+| Padborg | 9.35878,54.82353 | from Flensburg-Friedensweg [junction] | Denmark  |
+| Tønder  | 8.86035,54.93328 | from Süderlügum                       | Denmark  |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **April 2027:** whether the long-distance trains Hamburg - København run as usual again. Buses replace them on many days until 18 March, and none run from 20 to 29 March 2027.
+- **Summer 2027:** the new stop Bosbüll between Niebüll and Süderlügum, and how many trains run between Niebüll neg and Niebüll.
+- **December 2027:** the new bridge over the Schlei, after which the two routes on both sides of it become one. Regular trains to Schönberger Strand.
+- **2028:** the closures of Hamburg - Pinneberg (26 May to 23 June) and Hamburg - Lübeck (23 June to 9 December). From December, the S-Bahn to Kaltenkirchen.
+- **December 2029:** the new station Hamburg-Altona at Diebsteich, which moves the ends of the lines there.

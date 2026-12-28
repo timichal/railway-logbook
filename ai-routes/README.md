@@ -29,6 +29,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `LINE_NUMBERS_IDEA.md`              | Another: the numbers of passenger lines (RB56, Ex1) on routes                   |
 | `LINE_NAMES_IDEA.md`                | Another: the names of railway lines (Lahntalbahn) on routes                     |
+| `DIVERSIONS_IDEA.md`                | Another: routes for lines that only diverted trains use                         |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
 | `data/routes/admin-notes.json`      | The admin's own notes on the map: Usage, internal, Works and Todo               |
@@ -75,6 +76,14 @@ Track that got no route has a pale blue note on the admin map, "Usage (AI)", say
 
 **Parts may wait unapproved** (decided on 26 December 2026). Carry on with the next part without waiting for the approval or for answers, and join it to the ends of the unapproved routes. If the admin later moves such an end, move the unapproved routes that meet there too. An approved route may be moved as well, but never stays approved: make it an entry again (`is_valid=false, error_message='AI entry'`), then `lab move` it, and tell the admin which routes to approve again (decided on 28 December 2026). Before `npm run pullMapData`, tell the admin which parts still wait: it recalculates only approved routes, and one whose track changed in the meantime may need a re-pick.
 
+**A part, from start to finish.** "Let's continue with Germany" means one part, the next one in the country's file, done like this (as parts 16 to 22 of Germany were, on 28 December 2026):
+
+1. Read `BRIEF.md`, `NOTES_STYLE.md` and `DECIDING_USAGE.md` in full, and in the country's file what stands before the first part, then the sections of the parts that touch this one, above all "Left for the next parts" and "Open ends".
+2. `lab init` for the part, then every step of section 8 of `BRIEF.md`, in its order. Join the open ends that other parts left. A line that leaves the part goes on to its first proper split. Export now and then, not only at the end.
+3. Settle every finding of the checks before the report. What was left standing "on purpose" is worth a second look: in Germany some of it broke a rule.
+4. Write the part's section in the country's file, like those before it, with its open ends and which part each is for. Take the ends that were joined out of the other parts' tables. Then the row in "Status", "Next steps", and the questions under "Your call".
+5. `lab export`, and leave the commit to the admin.
+
 Feedback that applies beyond one route goes into `BRIEF.md`, into the rule it changes.
 
 ## Your call
@@ -85,7 +94,49 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now:** nothing. The questions on the two parts of Hessen were answered on 28 December 2026.
+**Open now**, in Nordrhein-Westfalen, Arnsberg:
+
+- **Dortmund Ellinghauser Straße - Dortmund Rheinische Straße** is Heritage & tourist. Historic trams run on it, but on a former works railway, which is no tram line in OSM. A route, or a note alone?
+- **Beckum-Neubeckum - Lippstadt** and **Lippstadt - Warstein** are Special, "Excursions", for a trip as far as Wadersloh every December, and trips to Warstein in January 2025 and January 2026. Hamm - Rheda-Wiedenbrück and Soest - Paderborn are split at Beckum-Neubeckum and Lippstadt for them alone. Routes, or notes alone?
+
+In Nordrhein-Westfalen, Köln:
+
+- **Hürth-Kalscheuren - Köln-Bonntor [junction] - Köln-Poll [junction] - Köln-Buchforst** (three routes) are Regular, "Night trains only", for the European Sleeper Brussels - Milan. Only EGTRE says that it goes this way, with "reportedly". Do you know its way? If it runs through Köln Hauptbahnhof as other trains do, the three become "Diversions" or notes.
+- **Kall - Euskirchen** and **Kall - Trier Hafenstraße**, both approved, were split at Kall for the Oleftalbahn, which got no route. Join them into one?
+- **Köln Hansaring - Köln Messe/Deutz** runs through Köln Hauptbahnhof, where no line branches off. Split it there, as at Trier Hbf, or leave it whole?
+
+In Nordrhein-Westfalen, Düsseldorf:
+
+- **Wuppertal-Vohwinkel - Wuppertal-Oberbarmen** runs through Wuppertal Hauptbahnhof, and **Mülheim (Ruhr)-Styrum - Essen-Frohnhausen** through Mülheim (Ruhr) Hauptbahnhof, where no line branches off. Split them there, or leave them whole?
+- **Duisburg-Hochfeld and Moers-Meerbeck:** Rheinhausen - Duisburg and Xanten - Rheinhausen are split at Duisburg-Hochfeld Süd and Moers-Meerbeck [junction] for the seven Special routes of the Montan-Express and the Walsumbahn, with trips on one or two days a year. Routes, or notes alone?
+- **Neuss Hauptbahnhof - Köln-Worringen [junction]** goes by the long curve of the S11. The RE6 and RE7 take the straight way, which has a note. The other way round?
+- **St. Tönis - Hülser Berg** (Schluff) is inactive since its last trains in December 2026. A society wants to bring it back in 2027. Leave it so?
+
+In Nordrhein-Westfalen, Münster and Detmold:
+
+- **Six excursion routes** have trips on one or two days a year: Dorsten - Dorsten Hafen, Ibbenbüren Aasee - Brochterbeck, Dörenthe Kanalhafen - Brochterbeck, Mettingen - Osnabrück-Eversburg [north junction], Gütersloh Nord - Hövelhof and Ennigerloh - Beckum-Neubeckum. For them alone the lines are split at Dorsten, Osnabrück-Eversburg [north junction], Gütersloh Hbf and Hövelhof. Routes, or notes alone?
+
+In Niedersachsen, west, with Bremen:
+
+- **Hasbergen - Georgsmarienhütte** and **Diepholz - Sulingen** are Special, "Excursions", for trips on one or two days a year. Lengerich - Osnabrück and Bohmte - Syke are split at Hasbergen and Diepholz for them alone. Routes, or notes alone?
+- **Osnabrück Altstadt - Osnabrück-Schinkel [junction]** is Special, "Diversions", for the trains Amsterdam - Berlin that are diverted until 9 July 2027, and splits the line at Osnabrück Altstadt. Keep it when they stop?
+- **Dreye [junction] - Sagehorn [junction]**, past Bremen Hauptbahnhof, is Regular for one or two long-distance trains a day. Right?
+- **Spiekeroog Rettungsschuppen - Spiekeroog Bahnhof**, a museum railway drawn by horses, is Heritage & tourist. A route, or a note alone?
+- **Bog railways:** seven are Heritage & tourist. At Haus im Moor, Essern and Aschhorn it isn't known how far the trips go. Do you know them? The Emsland Moormuseum has a note alone, as its trains only run round the grounds (2.2 km).
+- **Leeste (b Bremen) - Thedinghausen** (Pingelheini) is Heritage & tourist. The society hasn't decided whether it runs in 2027. Leave it so?
+
+In Niedersachsen, east:
+
+- **Wieren - Stendal Hbf** was Uelzen - Stendal Hbf, approved with Sachsen-Anhalt. It was split at Wieren, where the line to Braunschweig leaves, and is an entry again. Approve it again?
+- **Soltau (Han) - Lüneburg** is Special, "Excursions", though no train runs in 2027 because of works. Regular trains are due in December 2028. Leave it so, or make it inactive until then?
+- **Bornum (Harz) - Derneburg (Han)** (Nettetalbahn) is inactive: its trips are cancelled because of works, with no date for the return. Right?
+- **Lüneburg - Dannenberg Ost** starts at the western station, beside the main one. The link north of it, for trains to Hamburg that start there, has a note alone. Right, or a route?
+
+In Schleswig-Holstein and Hamburg:
+
+- **Niebüll neg - Niebüll** is a route of its own, 0.8 km with a reversal on the way, for the few trains from Dagebüll Mole that go on to the main station. A route, or a note alone?
+- **Himmelmoor - Torfwerk Himmelmoor**, a bog railway, is Heritage & tourist. It isn't known which of its loops the trips take. Do you know it?
+- **Lütjenburg - Flehm** is Heritage & tourist, "A few times a year", from its first season. Have you seen how often it runs?
 
 ## Tools
 
@@ -99,7 +150,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 - `lab best "<place>;id;id"`: tries two routes on every track there, those with the fewest crossings first.
 - `lab draw out.png "<place>;<half width km>;id,id"`: a picture of the tracks with those routes in colour, a panel for each place given. Give the file's full path, outside the repo.
 
-`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's, `germanFeed.mjs` Germany's, `romanianDays.mjs` corrects the days of Romania's, `bulgarianFeed.mts` makes Bulgaria's.
+`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `approvalTest.mts` finds the entries that the approval would refuse, `linkGaps.mts` the timetabled links without a route or a note, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's, `germanFeed.mjs` Germany's, `romanianDays.mjs` corrects the days of Romania's, `bulgarianFeed.mts` makes Bulgaria's.
 
 | Timetable             | Where from                                                                                                                                                                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -175,7 +226,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Brandenburg: 108, 6 of them inactive, 1 with incomplete track                      | Done, all approved                                      |
 |              | Berlin: 104                                                                        | Done, all approved                                      |
 |              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved                                      |
-|              | Sachsen-Anhalt: 83, 1 of them inactive                                             | Done, all approved                                      |
+|              | Sachsen-Anhalt: 83, 1 of them inactive                                             | Done, all approved but Wieren - Stendal Hbf (split)     |
 |              | Thüringen: 80                                                                      | Done, all approved                                      |
 |              | Bayern, north: 141, 1 of them inactive                                             | Done, all approved                                      |
 |              | Bayern, south-east: 118                                                            | Done, all approved                                      |
@@ -185,17 +236,25 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Rheinland-Pfalz and Saarland: 143, 2 of them inactive, 5 in `FR` and `LU.json`     | Done, all approved                                      |
 |              | Hessen, south: 114, 2 of them inactive                                             | Done, all approved                                      |
 |              | Hessen, north: 43                                                                  | Done, all approved                                      |
+|              | Nordrhein-Westfalen, Arnsberg: 93, 3 of them inactive                              | Entered, waiting for approval                           |
+|              | Nordrhein-Westfalen, Köln: 64, 3 in `BE` and `NL.json`                             | Entered, waiting for approval                           |
+|              | Nordrhein-Westfalen, Düsseldorf: 66, 1 of them inactive, 2 in `NL.json`            | Entered, waiting for approval                           |
+|              | Nordrhein-Westfalen, Münster and Detmold: 70, 1 in `NL.json`                       | Entered, waiting for approval                           |
+|              | Niedersachsen, west, with Bremen: 90, 3 in `NL.json`                               | Entered, waiting for approval                           |
+|              | Niedersachsen, east: 85, 1 of them inactive                                        | Entered, waiting for approval                           |
+|              | Schleswig-Holstein and Hamburg: 76, 1 with incomplete track, 2 in `DK.json`        | Entered, waiting for approval                           |
 
 ## Next steps
 
-1. **AI:** Germany by parts (see `GERMANY.md`): Arnsberg in Nordrhein-Westfalen is next (part 16, `DE-NW-Arnsberg`), then the next countries (see "After Germany" below), outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** all of Germany is entered, and its last seven parts wait for approval. Denmark is next (see "After Germany" below), with the open ends at Padborg and Tønder in the section on Schleswig-Holstein and Hamburg in `GERMANY.md`, and a file of its own, `DENMARK.md`. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
    - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Those measured on 27 December 2026 are moved, but for Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
-   1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
-   2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
-   3. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.
-   4. Drop the tools' tables (`explained`, `scope`, `lab_sync`, `lab_unfound`, `tt_*`), which lets the pull commands run again.
+   1. Check all approved routes against `BRIEF.md` as it stands by then, before anything is deployed (the admin's idea, 28 December 2026). The rules grew along the way, so the early countries were made by fewer of them. `lab check --all` and `auditRoutes` measure a part of it. The rest is reading: whether the same case was decided the same way everywhere (excursion lines, S-Bahn tracks, main stations, diversions), types, tags and notes, and the seams between parts and countries. The check only reads and gives the admin a list: approved routes are the admin's to change. Best after the ideas under "Maybe later" that add or change routes (`DIVERSIONS_IDEA.md`), so that it covers them too.
+   2. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
+   3. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
+   4. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.
+   5. Drop the tools' tables (`explained`, `scope`, `lab_sync`, `lab_unfound`, `tt_*`), which lets the pull commands run again.
 
 ## After Germany
 
@@ -218,6 +277,7 @@ How many routes each had in the old production database, as the admin gave them.
 - **Logging a ride by finding the train** in the timetables, by its departure time: `TIMETABLE_IDEA.md`. Its first step, an archive of the feeds, is worth deciding early, as past timetables can't be fetched later.
 - **Line numbers on routes** (RB56, Ex1), made from the timetables: `LINE_NUMBERS_IDEA.md`. Best done once Europe's routes are finished.
 - **Names of railway lines** (Lahntalbahn), in an optional field, on every route whose line has one. Now only some notes give them, most of all in Hessen: `LINE_NAMES_IDEA.md`.
+- **Routes for lines that only diverted trains use**, however rarely, so that people can mark them. Now they get notes unless dates are known. The admin wants it, once Europe is mapped: `DIVERSIONS_IDEA.md`.
 
 ## Before this branch is deployed
 
