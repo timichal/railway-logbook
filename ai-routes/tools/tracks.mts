@@ -122,6 +122,110 @@ export async function showMeetings(pool: Pool, jobs: string[]) {
   }
 }
 
+/** The nearest point of a line, and how far it is. Points in metres. */
+function nearest([x, y]: P, line: P[]): { m: number; at: P } {
+  let best: { m: number; at: P } = { m: Number.POSITIVE_INFINITY, at: line[0] };
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1],
+      dx = line[i][0] - ax,
+      dy = line[i][1] - ay;
+    const u = Math.max(
+      0,
+      Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1e-9)),
+    );
+    const at: P = [ax + u * dx, ay + u * dy],
+      m = Math.hypot(x - at[0], y - at[1]);
+    if (m < best.m) best = { m, at };
+  }
+  return best;
+}
+
+/** Along the track from the origin, straight on at every switch, a point every 20 m. */
+function follow(parts: P[][], heading: P, metres: number): P[] {
+  const out: P[] = [];
+  let at: P = [0, 0],
+    way = heading,
+    left = metres;
+  while (left > 0) {
+    let next: { turn: number; line: P[] } | null = null;
+    for (const line of parts) {
+      const n = nearest(at, line);
+      if (n.m > 0.5) continue;
+      const i = line.findIndex(
+        (_, k) => k > 0 && nearest(at, [line[k - 1], line[k]]).m <= n.m + 1e-6,
+      );
+      for (const rest of [line.slice(i), line.slice(0, i).reverse()]) {
+        const ahead = rest.filter((p) => Math.hypot(p[0] - at[0], p[1] - at[1]) > 0.5);
+        if (!ahead.length) continue;
+        const [dx, dy] = [ahead[0][0] - at[0], ahead[0][1] - at[1]];
+        const turn = Math.acos(
+          Math.max(
+            -1,
+            Math.min(1, (dx * way[0] + dy * way[1]) / (Math.hypot(dx, dy) * Math.hypot(...way))),
+          ),
+        );
+        if (turn < 0.5 && (!next || turn < next.turn)) next = { turn, line: ahead };
+      }
+    }
+    if (!next) break;
+    for (const p of next.line) {
+      const d = Math.hypot(p[0] - at[0], p[1] - at[1]),
+        steps = Math.max(1, Math.ceil(d / 20));
+      for (let k = 1; k <= steps; k++)
+        if (d * (k / steps) <= left)
+          out.push([at[0] + ((p[0] - at[0]) * k) / steps, at[1] + ((p[1] - at[1]) * k) / steps]);
+      way = [p[0] - at[0], p[1] - at[1]];
+      at = p;
+      left -= d;
+    }
+  }
+  return out;
+}
+
+/**
+ * Ends side by side at a [junction] whose tracks run clearly closer together further on:
+ * the junction belongs there, just before the lines spread. `where` picks the ends, on
+ * a (the lone one) and b (the route that goes on beside its track).
+ */
+export async function wideJunctions(pool: Pool, where: string, params: unknown[] = []) {
+  // Per end, against the route it runs closest to
+  const found = new Map<string, { m: number; says: string }>();
+  for (const j of await rows(
+    pool,
+    `with e as (select track_id id,from_station||' - '||to_station r,(is_valid or error_message is distinct from 'AI entry') ok,n,p,g,st_azimuth(p::geography,st_lineinterpolatepoint(g,least(1,100/st_length(g::geography)))::geography) az
+        from railway_routes,lateral (values (from_station,starting_coordinate::geometry,geometry::geometry),(to_station,ending_coordinate::geometry,st_reverse(geometry))) v(n,p,g)
+        where not closed and start_country is distinct from 'JP' and n like '%junction]')
+      select a.n,a.id,a.r,b.id id2,b.r b,st_x(a.p) x,st_y(a.p) y,a.az::float8 az,st_asgeojson(b.g)::json g,
+        (select json_agg(st_asgeojson(q.geometry)::json) from railway_parts q where q.geometry && st_expand(a.p,0.03)) parts
+      from e a join e b on a.n=b.n and a.id<>b.id and st_dwithin(a.p,b.p,0.01) and cos(a.az-b.az)<0
+      where st_distance(a.p::geography,b.p::geography) between 12 and 500 and ${where}
+        and not exists (select 1 from e c where c.n=a.n and c.id<>a.id and st_dwithin(a.p,c.p,0.00002) and cos(a.az-c.az)<0) order by a.n,a.id,b.id`,
+    params,
+  )) {
+    const k = 111320 * Math.cos((j.y * Math.PI) / 180);
+    const metres = ([x, y]: P): P => [(x - j.x) * k, (y - j.y) * 111200];
+    const degrees = ([x, y]: P): P => [j.x + x / k, j.y + y / 111200];
+    const beside = (j.g.coordinates as P[]).map(metres);
+    const track = follow(
+      (j.parts ?? []).map((p: { coordinates: P[] }) => p.coordinates.map(metres)),
+      [-Math.sin(j.az), -Math.cos(j.az)],
+      1500,
+    );
+    const now = nearest([0, 0], beside).m;
+    const gaps = track.map((p) => ({ p, ...nearest(p, beside) }));
+    // Where they stop closing in: no more than 3 m closer over the next 300 m (15 points)
+    const to = gaps.find((g, i) => gaps.slice(i, i + 16).every((h) => h.m > g.m - 3));
+    if (!to || now - to.m < 8) continue;
+    const end = `${j.id} ${j.n}`;
+    if (to.m >= (found.get(end)?.m ?? Number.POSITIVE_INFINITY)) continue;
+    found.set(end, {
+      m: to.m,
+      says: `${j.n}: ${j.r} (${j.id}) ends ${now.toFixed(0)} m from the track of ${j.b} (${j.id2}), and ${Math.hypot(...to.p).toFixed(0)} m further on they are ${to.m.toFixed(0)} m apart. Move it to ${text(degrees(to.p))}, and those that meet at the other end to ${text(degrees(to.at))}`,
+    });
+  }
+  return [...found.values()].map((f) => f.says);
+}
+
 /** How often line b changes sides of line a, and how many metres they share. Points in metres. */
 function crossings(a: P[], b: P[]) {
   let times = 0,

@@ -19,7 +19,9 @@ const { AI_ENTRY } = await import(R + "lib/aiEntry.ts");
 const { exportRoutes, loadRoutes, mirrorTrackNotes } = await import("./sync.mts");
 const { aiNote, checkNotes } = await import("./notes.mjs");
 const { showOsmErrors } = await import("./osm.mts");
-const { draw, showBest, showMeetings, showSwitches, showTracks } = await import("./tracks.mts");
+const { draw, showBest, showMeetings, showSwitches, showTracks, wideJunctions } = await import(
+  "./tracks.mts"
+);
 type P = [number, number];
 const [cmd, ...a] = process.argv.slice(2);
 const q = async (s: string, p: unknown[] = []) => (await pool.query(s, p)).rows as any[];
@@ -286,6 +288,8 @@ async function checkEnds(id: number, ends: [string, P][]) {
     console.log(
       `WARNING: the end at ${s.name} is not straight across from ${s.f} - ${s.t} (${s.id}), but ${s.m} m along the track: move one`,
     );
+  for (const w of await wideJunctions(pool, "$1 in (a.id,b.id)", [id]))
+    console.log("WARNING: " + w);
 }
 async function show(w: string, s: any, e: any, back: boolean) {
   const [z] = await q(
@@ -557,7 +561,9 @@ else if (cmd === "fork") {
   }
   const [f] = await q(
     `with x as (select st_transform(st_geomfromtext($1,4326),${M}) x), y as (select st_transform(st_geomfromtext($2,4326),${M}) y), p as (select (st_dumppoints(st_segmentize(x,25))).geom p from x), k as (select p,st_linelocatepoint(x,p) l from p,x,y where st_dwithin(p,y,35)), far as (select min(st_linelocatepoint(x,p)) m from p,x,y where not st_dwithin(p,y,35) and st_linelocatepoint(x,p)>0.002),
-    z as (select p from k,far where m is null or l<m order by l desc limit 1) select round(st_x(st_transform(p,4326))::numeric,6) lon,round(st_y(st_transform(p,4326))::numeric,6) lat,round(st_distance(p,st_startpoint(x)))::int m_from_common,(select s.name||', '||round(st_distance(st_transform(s.coordinates,${M}),p))||' m' from stations s order by st_transform(s.coordinates,${M}) <-> p limit 1) nearest_station from z,x`,
+    -- Together up to 35 m, but the junction goes back to where they start to spread
+    near as (select p,l,gap,min(gap) over (order by along range between 300 preceding and current row) before from (select k.p,k.l,st_distance(k.p,y) gap,k.l*st_length(x) along from k,far,x,y where m is null or k.l<m) g),
+    z as (select p from near where before>gap-3 order by l desc limit 1) select round(st_x(st_transform(p,4326))::numeric,6) lon,round(st_y(st_transform(p,4326))::numeric,6) lat,round(st_distance(p,st_startpoint(x)))::int m_from_common,(select s.name||', '||round(st_distance(st_transform(s.coordinates,${M}),p))||' m' from stations s order by st_transform(s.coordinates,${M}) <-> p limit 1) nearest_station from z,x`,
     [coordinatesToWKT(x.r.coordinates), coordinatesToWKT(y.r.coordinates)],
   );
   console.log(f ?? "the lines part right at the common point");
@@ -869,6 +875,11 @@ else if (cmd === "leads") {
         where st_length(st_intersection(a.g,st_intersection(st_buffer(b.p,400),st_buffer(c.g,35))))>250 and ${mine} order by b.n,a.id`,
     ),
   );
+  console.log(
+    "Ends side by side at a [junction], though the tracks run closer together further on: move them there, just before the lines spread:",
+  );
+  for (const w of await wideJunctions(pool, a.includes("--all") ? "true" : "not (a.ok and b.ok)"))
+    console.log("  " + w);
   console.log("Lines come in from opposite sides, and no two of them meet at one point:");
   table(
     await q(

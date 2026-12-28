@@ -29,6 +29,8 @@ What a traveller wants to know. One to three short sentences, in this order. Lea
 5. **What is worth knowing**, only with a source: a line opened or reopened since about 2015, and after how long ("Reopened on 11 June 2023 after 29 years"), steam trains, what is unusual about it.
 6. **Season, works, closure, with dates:** "Runs May to October, Thursday to Sunday". "Replaced by buses until 24 March 2027". Works that the trains run through stay out of the note: "Being rebuilt until 2028" reads as if no trains ran.
 
+Who runs it is "Run by the Kandertalbahn", never "It is run by" or "They are run by". What the line is, after how often, is "This is the old line along the Rhine", never "It is the old line" (both decided on 28 December 2026).
+
 Say "as of 2026" for anything likely to change. A route with nothing to add beyond its tags gets only the frequency.
 
 An excursion route doesn't say "No regular trains", which is plain from its being one. When they ended, or are to come back, is worth saying: "The last regular trains ran in summer 2018". Say when the excursions ran: "TurKol excursion trains ran in 2023 and 2026", never "seen in" or "found in", which is about the search and not the trains.

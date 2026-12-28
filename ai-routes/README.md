@@ -27,6 +27,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `MOLDOVA.md`                        | Where its trains are read from, decisions, what to look at again                |
 | `GERMANY.md`                        | Its 22 parts, its timetable, what to look out for, and the same for each part   |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
+| `LINE_NUMBERS_IDEA.md`              | Another: the numbers of passenger lines (RB56, Ex1) on routes                   |
 | `data/routes/<CC>.json`             | Every route of a country, one a line, with its notes and whether it is approved |
 | `data/routes/<CC>.track-notes.json` | Track that got no route, and why                                                |
 | `data/routes/admin-notes.json`      | The admin's own notes on the map: Usage, internal, Works and Todo               |
@@ -71,7 +72,7 @@ An AI route is invalid with the reason "AI entry" and grey on the admin map. The
 
 Track that got no route has a pale blue note on the admin map, "Usage (AI)", saying why. Hover to read it, right-click for its sources. They are read-only as well, and "AI Notes" in the map's layers hides them.
 
-**Parts may wait unapproved** (decided on 26 December 2026). Carry on with the next part without waiting for the approval or for answers, and join it to the ends of the unapproved routes. If the admin later moves such an end, move the unapproved routes that meet there too. Before `npm run pullMapData`, tell the admin which parts still wait: it recalculates only approved routes, and one whose track changed in the meantime may need a re-pick.
+**Parts may wait unapproved** (decided on 26 December 2026). Carry on with the next part without waiting for the approval or for answers, and join it to the ends of the unapproved routes. If the admin later moves such an end, move the unapproved routes that meet there too. An approved route may be moved as well, but never stays approved: make it an entry again (`is_valid=false, error_message='AI entry'`), then `lab move` it, and tell the admin which routes to approve again (decided on 28 December 2026). Before `npm run pullMapData`, tell the admin which parts still wait: it recalculates only approved routes, and one whose track changed in the meantime may need a re-pick.
 
 Feedback that applies beyond one route goes into `BRIEF.md`, into the rule it changes.
 
@@ -83,14 +84,8 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, in the two parts of Baden-Württemberg, Rheinland-Pfalz and Saarland, and the two of Hessen:
+**Open now**, in Rheinland-Pfalz and Saarland, and the two parts of Hessen (Baden-Württemberg was answered on 28 December 2026):
 
-- **Amstetten (Württ) Lokalbahn - Gerstetten** is Heritage & tourist, as a museum society runs all its trains, old railcars on summer Sundays. Should it be Regular, like the Räuberbahn and the other Sunday lines that lead to towns?
-- **Haidgauer Torfwerk - Zeiler Torfwerk**, the peat railway at Bad Wurzach, is Heritage & tourist. It is about 1 km long in OSM and runs on two days a month in summer. A route, or a note alone?
-- **Lauchringen - Weizen** has the tag "Weekdays", as before the closure, with a few trains on summer Sundays in the note. Are two tags better?
-- **The former OEG**, Mannheim - Edingen - Heidelberg - Weinheim - Mannheim (line 5 of the rnv), has a note alone, as it runs as a tram, though partly on railway track of its own between the towns. Should it stay so?
-- **Leopoldshafen Frankfurter Straße - KIT-Campus Nord** is Regular, "Weekdays". It ends inside a closed research site, where the public may not be able to get off. A route, or a note alone?
-- **Klepsau [end of track] - Dörzbach**, the Jagsttalbahn, is Heritage & tourist. It is 1.2 km long in OSM and has six running days in 2027. A route, or a note alone? The same question as the peat railway.
 - **Ottweiler (Saar) - Schwarzerden**, the Ostertalbahn, is Heritage & tourist, "Regularly in summer", though the district ends its lease on 31 December 2026 and wants the line closed. Should it be inactive until trains are announced for 2027?
 - **Monsheim - Langmeil**, the Zellertalbahn, has a note alone: no trains since 2017, and works planned for 2027. Should it be an inactive route?
 - **Feldbahn Serrig** has a note alone, like the other field railways, though it is a loop of 1.2 km with trains on summer Sundays. Should it be a route?
@@ -195,8 +190,8 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Bayern, north: 141, 1 of them inactive                                             | Done, all approved                                      |
 |              | Bayern, south-east: 118                                                            | Done, all approved                                      |
 |              | Bayern, south-west: 35                                                             | Done, all approved                                      |
-|              | Baden-Württemberg, south: 115, 5 with incomplete track, 8 in `CH` and `FR.json`    | Entered, waiting for approval                           |
-|              | Baden-Württemberg, north: 146                                                      | Entered, waiting for approval                           |
+|              | Baden-Württemberg, south: 115, 5 with incomplete track, 8 in `CH` and `FR.json`    | Done, all approved                                      |
+|              | Baden-Württemberg, north: 143                                                      | Done, all approved                                      |
 |              | Rheinland-Pfalz and Saarland: 144, 2 of them inactive, 5 in `FR` and `LU.json`     | Entered, waiting for approval                           |
 |              | Hessen, south: 113, 4 of them inactive                                             | Entered, waiting for approval                           |
 |              | Hessen, north: 43                                                                  | Entered, waiting for approval                           |
@@ -204,7 +199,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 ## Next steps
 
 1. **AI:** Germany by parts (see `GERMANY.md`): Arnsberg in Nordrhein-Westfalen is next (part 16, `DE-NW-Arnsberg`), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
-   - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Measured on 27 December 2026, metres along the track: Biberach (Baden) (56, to Oberharmersbach-Riersbach), Gelnhausen (27, to Stockheim), Lauchringen (12, to Weizen), Kassel-Wilhelmshöhe, Hockenheim [junction] and Frankfurt (Main) Galluswarte (3 to 5), Dieburg (3). Bayern's were moved the same day. At Goldshöfe and Hanau Hbf the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
+   - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Measured on 27 December 2026, metres along the track: Gelnhausen (27, to Stockheim), Lauchringen (12, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027), Kassel-Wilhelmshöhe and Frankfurt (Main) Galluswarte (3 to 5), Dieburg (3). Those of Bayern and of the rest of Baden-Württemberg were moved the same day. At Goldshöfe and Hanau Hbf the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
@@ -215,6 +210,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 ## Maybe later
 
 - **Logging a ride by finding the train** in the timetables, by its departure time: `TIMETABLE_IDEA.md`. Its first step, an archive of the feeds, is worth deciding early, as past timetables can't be fetched later.
+- **Line numbers on routes** (RB56, Ex1), made from the timetables: `LINE_NUMBERS_IDEA.md`. Best done once Europe's routes are finished.
 
 ## Before this branch is deployed
 

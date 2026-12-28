@@ -1,7 +1,7 @@
 /** The notes on a route: how the AI note is put together, and what of NOTES_STYLE.md a script can check. */
 
 const WORDING =
-  /—|–|\bfeed\b|\btool\b|\bpath\b|\btags?\b|terminators?|do(es)? not change|judgement|notably|serves? as|\bthin\b|\bpairs?\b|both directions|\bnot \w+ but\b|;/i;
+  /—|–|\bfeed\b|\btool\b|\bpath\b|\btags?\b|terminators?|do(es)? not change|judgement|notably|serves? as|\bthin\b|\bpairs?\b|both directions|\bnot \w+ but\b|\b(it is|they are) run by\b|\bit is the\b|;/i;
 const FIELD = /^(Ends|Type|Tags|Trains|Unsure|Recheck|Confidence|Track): /;
 
 /** The stored AI note: that its track is incomplete, the fields, the confidence, then the sources. */

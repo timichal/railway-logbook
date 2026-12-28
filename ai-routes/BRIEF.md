@@ -40,7 +40,7 @@ Where the last excursion was last year, it depends: three lines in Lubuskie beca
 
 **Where two lines come together**, ask in this order:
 
-1. **Is there a station within about 1 km of where they part?** Split at the station, each line on its own track, even if the trains of one don't stop there (Stalowa Wola Południe). What counts is where the _ways_ part, not where the tracks divide: the freight line past Tczew leaves at Miłobądz, though its own tracks begin at Pszczółki.
+1. **Is there a station within about 1 km of where they part?** Split at the station, each line on its own track, even if the trains of one don't stop there (Stalowa Wola Południe). Where the trains of none of them stop there, as its platform is on another line beside them, it is no station for them: split at a [junction], on the switch (Bruchsal [junction], not Bruchsal Stegwiesen; decided on 28 December 2026). What counts is where the _ways_ part, not where the tracks divide: the freight line past Tczew leaves at Miłobądz, though its own tracks begin at Pszczółki.
    No split where the lines are already well apart at that station, some 30 m or more (Siedlce Wschodnie, Łuków Zapowiednik, Nakło nad Notecią Zachodnie). At Jaktorów, Dąbrowy and Gdańsk Zaspa they still run side by side. A curve that passes well beside a station without platforms there doesn't end at it either: it ends at a [junction], on the switch where it joins, and the station's line splits there too (Bytom Karb).
    No split where each line has its own track and its own platform all the way through to the main station (Białystok Zielone Wzgórza).
    One split is enough: where a [junction] within about 1 km is needed anyway, for a third line, and each line has its own track from the station to there, they all end at the [junction] and none at the station (Barca [junction], 0.8 km from Barca).
@@ -82,12 +82,13 @@ More cases:
 - **Which track:** the one the trains use, or the next platform track, in the order the lines part. Not one at the far side of the station. Where two lines have a track each into the station, each keeps to its own.
 - Not crossing another route goes before all that (the Szczecinek line ends on track 1 at Piła Główna, as from track 6 it crossed others). Try the other tracks, or swap the two ends (Wieliszew, Nędza Wieś). Look at every crossing that `lab check` lists near an end, one by one: most can be avoided, and `lab best` ranks the tracks by crossings. Look at the result with `lab draw`. Leave a crossing where avoiding it takes a reversal, a longer shared stretch or a track at the far side (Sierpc, Tłuszcz), or where the lines really cross.
 
-**At a [junction]:** exactly on the switch where the tracks part, one point shared by every route there. Lines on tracks of their own end beside it, straight across. After moving an end, check that the others still meet it.
+**At a [junction]:** exactly on the switch where the tracks part, one point shared by every route there. Lines on tracks of their own end beside it, straight across, and the junction goes where they still run close together, just before they spread: not 30 m apart, if 100 m further on it is 13 m (Hockenheim [junction], Mannheim-Friedrichsfeld [east junction]; decided on 28 December 2026). `lab check` lists the ends that could be closer, with the points to move them to, and `add` and `move` warn of them. After moving an end, check that the others still meet it.
 
 ## 4. Names
 
 - From and To are station names as the map has them, in local spelling with diacritics (the feed drops them). A short form for a city's main station is fine.
 - A point that is no station is "<Place> [junction]", or "[north junction]" and so on where a place has several. Then every one of them has a direction, with no plain [junction] beside them (Wuhlheide [west junction] and [east junction]; decided on 27 December 2026). So a second junction at a place means renaming the first. One point has one name on every route ending there.
+- [junction] is the only thing that goes in brackets. An end where the track stops short of a place is called by the place alone, and the user note says that the track ends before it (Klepsau; decided on 28 December 2026).
 - Where a Special or Heritage line joins a regular one at a [junction], it is the regular routes that meet at one point. Where they can't all meet, the other line ends straight across from them (Wuhlheide [east junction]; decided on 27 December 2026).
 - **The west end goes first**, whichever way the trains run, and the north end where neither is further west. Only a short branch line may start at its main line's station (Koidula - Piusa). `lab swap <id>` turns an entry round.
 

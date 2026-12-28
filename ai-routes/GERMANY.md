@@ -598,7 +598,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Baden-Württemberg, south
 
-115 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 58 and 59), museum and narrow-gauge track in OSM and the web were gone through.
+115 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 58 and 59), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -617,9 +617,10 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 ### Types decided
 
 - **Under repair, with incomplete track:** the Hochrheinbahn Basel Badischer Bahnhof - Erzingen (Baden) and the Wutachtalbahn Lauchringen - Weizen, five routes. Buses run until December 2027, and OSM has the track as under construction. The lines follow OSM's points of it.
-- **OSM error:** Gammertingen - Sigmaringen, where OSM still has the bridge at Hermentingen as under construction. The trains were due back on 21 November 2026.
+- **OSM error:** Gammertingen - Sigmaringen, where OSM still has the bridge at Hermentingen as under construction. The trains were due back on 21 November 2026, and DB's timetable has them on 28 December 2026.
 - **Regular, "Summer Sundays":** the lines of the state's Freizeitexpresse, as they lead to towns: Eyach - Hechingen, Balingen Süd - Schömberg, Stockach - Mengen (Biberbahn), Altshausen - Pfullendorf (Räuberbahn) and Roßberg [junction] - Bad Wurzach (Moorbahn).
-- **Heritage & tourist:** Haltingen KTB - Kandern, Weizen - Blumberg-Zollhaus, Singen (Hohentwiel) - Arlen-Rielasingen - Ramsen, Warthausen - Ochsenhausen, Amstetten - Oppingen, Amstetten - Gerstetten, and the peat railway Haidgauer Torfwerk - Zeiler Torfwerk at Bad Wurzach.
+- **Heritage & tourist:** Haltingen KTB - Kandern, Weizen - Blumberg-Zollhaus, Singen (Hohentwiel) - Arlen-Rielasingen - Ramsen, Warthausen - Ochsenhausen, Amstetten - Oppingen, Amstetten - Gerstetten (a museum society runs all its trains), and the peat railway Haidgauer Torfwerk - Zeiler Torfwerk at Bad Wurzach (a route, though about 1 km long; both decided on 28 December 2026).
+- **Lauchringen - Weizen** keeps the one tag "Weekdays", with its few trains on summer Sundays in the note (decided on 28 December 2026).
 - **Aulendorf - Kißlegg** is Regular, "Daily", with buses until about the end of March 2027.
 
 ### No routes for
@@ -657,7 +658,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 ### To look at again
 
 - **January 2027:** why the timetable data has far fewer trains on Biberach (Riß) - Ulm and Tuttlingen - Sigmaringen from 1 March 2027, and on Rottweil - Horb from about 20 March. No works were found.
-- **February 2027:** whether OSM has the bridge at Hermentingen again.
+- **With the next map data:** re-pick Gammertingen - Sigmaringen, as the bridge at Hermentingen was put right in OSM on 28 December 2026.
 - **April 2027:** whether trains run again on Aulendorf - Kißlegg, and the season's dates of the Räuberbahn, the Sauschwänzlebahn, Etzwilen, the Alb-Bähnle and the peat railway.
 - **May 2027:** the season's dates of the other summer lines, the closure Friedrichshafen Stadt - Ulm from 14 May to 9 July, and the works between Karlsruhe and Offenburg.
 - **July to December 2027:** works on the Schwarzwaldbahn, Hausach - Freudenstadt, Tübingen - Sigmaringen, Sigmaringen - Tuttlingen, Friedrichshafen - Radolfzell, Tuttlingen - Immendingen and Hattingen - Singen, some with closures. The AI notes give the dates.
@@ -665,12 +666,13 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Baden-Württemberg, north
 
-146 routes, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 53, 54, 58, 59 and 61), museum and narrow-gauge track in OSM and the web were gone through.
+143 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 53, 54, 58, 59 and 61), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
 - **Rastatt - Karlsruhe** is three ways: through the tunnel opened in December 2026 (Rastatt [south junction] - Forchheim (b Karlsruhe) [junction]), by Durmersheim and by Ettlingen West.
 - **Triangles, each side a route:** Wiesental, Bruchsal with Rollenberg [junction], Mühlacker, Eutingen im Gäu, and Mannheim-Friedrichsfeld.
+- **Bruchsal [junction]** is the switch where the trains to the high-speed line leave the main line, 0.4 km beyond Bruchsal Stegwiesen. Not at Bruchsal Stegwiesen itself, whose one platform is on the line to Ubstadt Ort.
 - **Bruchsal - Bretten** takes the shorter of the two curves at Bruchsal, as most of the trains leave from platform 6. The longer one has a note.
 - **Mannheim-Käfertal** splits the line Mannheim-Waldhof - Mannheim Hbf by Käfertal, as the one by Luzenberg has the same two ends and is shorter.
 - **Ettlingen Erbprinz** is where the link from Ettlingen West joins the Albtalbahn. End it on the south-western track: from the other one, the path goes round the turning loop at Ettlingen Albgaubad.
@@ -681,14 +683,15 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Types decided
 
-- **Heritage & tourist:** Rudersberg-Oberndorf - Welzheim (Schwäbische Waldbahn), Weissach - Heimerdingen (GES), Neckarbischofsheim Nord - Hüffenhardt (Krebsbachtalbahn), Neresheim - Katzenstein (Härtsfeld-Museumsbahn) and Klepsau [end of track] - Dörzbach (Jagsttalbahn).
+- **Heritage & tourist:** Rudersberg-Oberndorf - Welzheim (Schwäbische Waldbahn), Weissach - Heimerdingen (GES), Neckarbischofsheim Nord - Hüffenhardt (Krebsbachtalbahn), Neresheim - Katzenstein (Härtsfeld-Museumsbahn) and Klepsau - Dörzbach (Jagsttalbahn; a route, with 1.2 km and six running days, decided on 28 December 2026).
 - **Regular, "Summer Sundays":** Maulbronn West - Maulbronn Stadt/Kloster, with the curve at Mühlacker.
 - **Regular, "Sundays":** Ettlingen West - Ettlingen Erbprinz, for the leisure trains Bruchsal - Bad Herrenalb, which run all year.
 - **Buses in 2027** on many lines, all for less than a year: they stay "Daily", with the dates in their notes.
 
 ### No routes for
 
-- **The former OEG** (line 5 of the rnv) round Mannheim, Edingen, Heidelberg and Weinheim, and its branch to Heddesheim: a tram. The same goes for the Stadtbahn of Stuttgart and the tram tracks at Karlsruhe-Mühlburg and Hochstetten.
+- **Leopoldshafen - KIT-Campus Nord:** only holders of a staff or visitor pass may enter the site (decided on 28 December 2026). So the Hardtbahn isn't split at Leopoldshafen.
+- **The former OEG** (line 5 of the rnv) round Mannheim, Edingen, Heidelberg and Weinheim, and its branch to Heddesheim: a tram (decided on 28 December 2026). Each side of the ring and the branch has a note of its own. The same goes for the Stadtbahn of Stuttgart and the tram tracks at Karlsruhe-Mühlburg and Hochstetten.
 - **Curves used only by diverted trains, on days not known:** Stuttgart-Zuffenhausen - Zazenhausen, Kornwestheim yard, Stuttgart Nord and Nürnberger Straße - Untertürkheim.
 - **Closed or freight lines:** Bühl (Baden) - Söllingen, Rastatt - Wintersdorf, Ludwigsburg - Markgröningen, Gaildorf West - Untergröningen and Weinheim - Viernheim.
 - **Draisines:** the Überwaldbahn and the Kochertal.
