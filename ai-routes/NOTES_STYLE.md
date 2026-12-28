@@ -23,6 +23,7 @@ What a traveller wants to know. One to three short sentences, in this order. Lea
    - Weekends only where the level changes and clearly fewer trains run: "about one at weekends", "less often at weekends".
    - "Long-distance trains" where no others run.
    - A seasonal or tourist line gives its running days, not its trips, unless there are only one or two a day.
+   - Only the main pattern of those days, and the rest summed up: "They run on Tuesdays, Thursdays and Sundays in July, less often in August, and on various holidays", not every weekday with its last date, Easter, Whitsun, the autumn holidays and December one by one. The exact days go in the AI note's sources (decided on 28 December 2026).
    - Count with `hourly.mjs` (by stops, from the timetable), not by matching shapes on the map, which misses trains. The count goes in the AI note. Count a weekday in January, one in April and one in October: trains can be added during the timetable year (Slovakia, 1 March and 13 June 2027), and the level is the one that holds for most of it.
 3. **What differs along the line:** "Some trains terminate at Rakvere". "More often between Rīga and Sloka".
 4. **What is at the end:** "No passenger trains over the border bridge to Ivangorod". Only where track goes on: not at Rédics, where the line to Lendava is long gone.

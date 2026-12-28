@@ -26,6 +26,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `BULGARIA.md`                       | Its timetable, where lines are split, what to look at again                     |
 | `MOLDOVA.md`                        | Where its trains are read from, decisions, what to look at again                |
 | `GERMANY.md`                        | Its 22 parts, its timetable, what to look out for, and the same for each part   |
+| `DENMARK.md`                        | Its timetable, where lines are split, open ends, what to look at again          |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `LINE_NUMBERS_IDEA.md`              | Another: the numbers of passenger lines (RB56, Ex1) on routes                   |
 | `LINE_NAMES_IDEA.md`                | Another: the names of railway lines (Lahntalbahn) on routes                     |
@@ -133,6 +134,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Bulgaria, `bg`        | https://jbb.ghsq.de/gtfs/bg-bdz.gtfs.zip (BDZ, the whole year) and https://gtfs.livetransport.eu/gtfs/bdz.zip (all operators, a month), then `bulgarianFeed.mts`. See `BULGARIA.md`                                                                          |
 | Moldova, `md`         | No feed: read from e-orar.md. See `MOLDOVA.md`                                                                                                                                                                                                               |
 | Germany, `de`         | https://www.opendata-oepnv.de, "Deutschlandweite Sollfahrplandaten (GTFS)" of DELFI (needs the admin's login, CC BY 4.0), then `germanFeed.mjs`. Every operator, but only some three months ahead. See `GERMANY.md`                                          |
+| Denmark, `dk`         | https://www.rejseplanen.info/labs/GTFS.zip (Rejseplanen, every operator, some three months ahead, trains and buses: take the trains with `mergeFeeds.mjs`). To be credited. See `DENMARK.md`                                                                 |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                                                                          |
@@ -201,10 +203,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Niedersachsen, west, with Bremen: 91, 3 in `NL.json`                               | Done, all approved                                      |
 |              | Niedersachsen, east: 89, 2 of them inactive                                        | Done, all approved                                      |
 |              | Schleswig-Holstein and Hamburg: 76, 1 with incomplete track, 2 in `DK.json`        | Done, all approved                                      |
+| Denmark      | 110, and 2 made with Germany                                                       | Done, all approved. See `DENMARK.md`                    |
 
 ## Next steps
 
-1. **AI:** Germany is done, all of it approved (28 December 2026). Denmark is next (see "After Germany" below), with the open ends at Padborg and Tønder in the section on Schleswig-Holstein and Hamburg in `GERMANY.md`, and a file of its own, `DENMARK.md`. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Germany and Denmark are done, all of it approved (28 December 2026). Sweden is next (see "After Germany" below), with the open end at Malmö Hyllie in `DENMARK.md`, and a file of its own, `SWEDEN.md`. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
@@ -216,7 +219,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 
 ## After Germany
 
-The admin's idea of the order (28 December 2026, not final): Denmark, Sweden, Norway, Finland, Luxembourg, Belgium, Netherlands.
+The admin's idea of the order (28 December 2026, not final): Denmark (made on that day), Sweden, Norway, Finland, Luxembourg, Belgium, Netherlands.
 
 How many routes each had in the old production database, as the admin gave them. They are for judging the size of a country and whether to split it into parts, not a number to aim for:
 

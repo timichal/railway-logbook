@@ -1259,17 +1259,6 @@ None.
 - **Hamburg's U-Bahn,** which meets the line from Ulzburg Süd at Norderstedt Mitte.
 - **Yards, ports and works sidings** have notes by place, and were not searched for by name.
 
-### Left for the next parts
-
-- **With Denmark:** the lines beyond Padborg and Tønder.
-
-### Open ends
-
-| End     | Point            | The line that ends there              | For part |
-| ------- | ---------------- | ------------------------------------- | -------- |
-| Padborg | 9.35878,54.82353 | from Flensburg-Friedensweg [junction] | Denmark  |
-| Tønder  | 8.86035,54.93328 | from Süderlügum                       | Denmark  |
-
 ### To look at again
 
 `lab rechecks` has the dates of the routes. Beside them:
