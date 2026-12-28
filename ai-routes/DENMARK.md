@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's pages on Denmark are in `data/egtre/pages/`, the general one last edited on 16 December 2026.
 
-Made in one session, as a whole, on 28 December 2026: 110 routes, 11 of them for museum and excursion trains. All were approved that day. The two across the German border, from Padborg and Tønder, were made with Schleswig-Holstein and are in `DK.json` too. Its leftover track is in `DK.track-notes.json`.
+Made in one session, as a whole, on 28 December 2026: 110 routes, 11 of them for museum and excursion trains. All were approved that day. **Københavns Lufthavn Kastrup - Malmö Hyllie** was shortened to Lernacken [junction] with the south of Sweden, and approved again on 29 December 2026. The two across the German border, from Padborg and Tønder, were made with Schleswig-Holstein and are in `DK.json` too. Its leftover track is in `DK.track-notes.json`.
 
 ## The timetable
 
@@ -47,9 +47,7 @@ Made in one session, as a whole, on 28 December 2026: 110 routes, 11 of them for
 
 ## Open ends
 
-| End          | Point             | The line that ends there         | For part |
-| ------------ | ----------------- | -------------------------------- | -------- |
-| Malmö Hyllie | 12.97585,55.56277 | from Københavns Lufthavn Kastrup | Sweden   |
+None. The one at Malmö Hyllie was joined with the south of Sweden.
 
 ## To look at again
 

@@ -27,7 +27,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `MOLDOVA.md`                        | Where its trains are read from, decisions, what to look at again                |
 | `GERMANY.md`                        | Its 22 parts, its timetable, what to look out for, and the same for each part   |
 | `DENMARK.md`                        | Its timetable, where lines are split, open ends, what to look at again          |
-| `SWEDEN.md`                         | Its 3 parts, its timetable, what to look out for                                |
+| `SWEDEN.md`                         | Its 3 parts, its timetable, what to look out for, and the same for each part    |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `LINE_NUMBERS_IDEA.md`              | Another: the numbers of passenger lines (RB56, Ex1) on routes                   |
 | `LINE_NAMES_IDEA.md`                | Another: the names of railway lines (Lahntalbahn) on routes                     |
@@ -206,10 +206,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Niedersachsen, east: 89, 2 of them inactive                                        | Done, all approved                                      |
 |              | Schleswig-Holstein and Hamburg: 76, 1 with incomplete track, 2 in `DK.json`        | Done, all approved                                      |
 | Denmark      | 110, and 2 made with Germany                                                       | Done, all approved. See `DENMARK.md`                    |
+| Sweden       | South: 79                                                                          | Done, all approved. See `SWEDEN.md`                     |
 
 ## Next steps
 
-1. **AI:** Germany and Denmark are done, all of it approved (28 December 2026). Sweden is next, in 3 parts, prepared but with nothing entered yet: start with part 1, the south, as `SWEDEN.md` says, from the open end at Malmö Hyllie. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Germany and Denmark are done, all of it approved (28 December 2026). Of Sweden's 3 parts the south is done and approved (29 December 2026). Next is part 2, the middle, as `SWEDEN.md` says, from the open ends it lists. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).

@@ -835,7 +835,8 @@ else if (cmd === "leads") {
       st_transform(starting_coordinate,${M}) s,st_transform(ending_coordinate,${M}) e from railway_routes where not closed and start_country is distinct from 'JP';
     create index on ck using gist(g); analyze ck;
     create temp table ck_end as select id,r,ok,n,p,degrees(st_azimuth(p,st_lineinterpolatepoint(g,least(1,400/st_length(g))))) az
-      from (select id,r,ok,f n,s p,g from ck union all select id,r,ok,t,e,st_reverse(g) from ck) x`);
+      from (select id,r,ok,f n,s p,g from ck union all select id,r,ok,t,e,st_reverse(g) from ck) x;
+    analyze ck_end`);
   console.log(
     "Side by side (within 35 m) for over 3 km, or 6 km where one is Special: split where they part, unless BRIEF.md has a reason not to:",
   );
