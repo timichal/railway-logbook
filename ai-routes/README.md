@@ -91,35 +91,11 @@ Feedback that applies beyond one route goes into `BRIEF.md`, into the rule it ch
 The questions only the admin can answer. "Your call?" or "what's left for me?" in a session means this list, for every part that waits, after checking it against the database. Below it, give what stayed uncertain in the unapproved routes, by part and one line each: the "Unsure" lines of their AI notes, and what the country's file says of them. Leave out what a question already covers.
 
 - **On it:** a route or a gap where the AI had to choose and the admin may know better. What a source can settle is not a question for the admin: look it up first. One line each: the route by From - To, what was chosen, and the question.
-- **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
+- **Not on it:** excursion and museum lines with trains on few days, and the splits they make (decided on 28 December 2026: the admin says so when one is odd), routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, in Nordrhein-Westfalen, Arnsberg:
+**Open now**, in Niedersachsen, west, with Bremen:
 
-- **Dortmund Ellinghauser Straße - Dortmund Rheinische Straße** is Heritage & tourist. Historic trams run on it, but on a former works railway, which is no tram line in OSM. A route, or a note alone?
-- **Beckum-Neubeckum - Lippstadt** and **Lippstadt - Warstein** are Special, "Excursions", for a trip as far as Wadersloh every December, and trips to Warstein in January 2025 and January 2026. Hamm - Rheda-Wiedenbrück and Soest - Paderborn are split at Beckum-Neubeckum and Lippstadt for them alone. Routes, or notes alone?
-
-In Nordrhein-Westfalen, Köln:
-
-- **Hürth-Kalscheuren - Köln-Bonntor [junction] - Köln-Poll [junction] - Köln-Buchforst** (three routes) are Regular, "Night trains only", for the European Sleeper Brussels - Milan. Only EGTRE says that it goes this way, with "reportedly". Do you know its way? If it runs through Köln Hauptbahnhof as other trains do, the three become "Diversions" or notes.
-- **Kall - Euskirchen** and **Kall - Trier Hafenstraße**, both approved, were split at Kall for the Oleftalbahn, which got no route. Join them into one?
-- **Köln Hansaring - Köln Messe/Deutz** runs through Köln Hauptbahnhof, where no line branches off. Split it there, as at Trier Hbf, or leave it whole?
-
-In Nordrhein-Westfalen, Düsseldorf:
-
-- **Wuppertal-Vohwinkel - Wuppertal-Oberbarmen** runs through Wuppertal Hauptbahnhof, and **Mülheim (Ruhr)-Styrum - Essen-Frohnhausen** through Mülheim (Ruhr) Hauptbahnhof, where no line branches off. Split them there, or leave them whole?
-- **Duisburg-Hochfeld and Moers-Meerbeck:** Rheinhausen - Duisburg and Xanten - Rheinhausen are split at Duisburg-Hochfeld Süd and Moers-Meerbeck [junction] for the seven Special routes of the Montan-Express and the Walsumbahn, with trips on one or two days a year. Routes, or notes alone?
-- **Neuss Hauptbahnhof - Köln-Worringen [junction]** goes by the long curve of the S11. The RE6 and RE7 take the straight way, which has a note. The other way round?
-- **St. Tönis - Hülser Berg** (Schluff) is inactive since its last trains in December 2026. A society wants to bring it back in 2027. Leave it so?
-
-In Nordrhein-Westfalen, Münster and Detmold:
-
-- **Six excursion routes** have trips on one or two days a year: Dorsten - Dorsten Hafen, Ibbenbüren Aasee - Brochterbeck, Dörenthe Kanalhafen - Brochterbeck, Mettingen - Osnabrück-Eversburg [north junction], Gütersloh Nord - Hövelhof and Ennigerloh - Beckum-Neubeckum. For them alone the lines are split at Dorsten, Osnabrück-Eversburg [north junction], Gütersloh Hbf and Hövelhof. Routes, or notes alone?
-
-In Niedersachsen, west, with Bremen:
-
-- **Hasbergen - Georgsmarienhütte** and **Diepholz - Sulingen** are Special, "Excursions", for trips on one or two days a year. Lengerich - Osnabrück and Bohmte - Syke are split at Hasbergen and Diepholz for them alone. Routes, or notes alone?
-- **Osnabrück Altstadt - Osnabrück-Schinkel [junction]** is Special, "Diversions", for the trains Amsterdam - Berlin that are diverted until 9 July 2027, and splits the line at Osnabrück Altstadt. Keep it when they stop?
 - **Dreye [junction] - Sagehorn [junction]**, past Bremen Hauptbahnhof, is Regular for one or two long-distance trains a day. Right?
 - **Spiekeroog Rettungsschuppen - Spiekeroog Bahnhof**, a museum railway drawn by horses, is Heritage & tourist. A route, or a note alone?
 - **Bog railways:** seven are Heritage & tourist. At Haus im Moor, Essern and Aschhorn it isn't known how far the trips go. Do you know them? The Emsland Moormuseum has a note alone, as its trains only run round the grounds (2.2 km).
@@ -134,6 +110,7 @@ In Niedersachsen, east:
 
 In Schleswig-Holstein and Hamburg:
 
+- **Lübeck Hbf** splits Lübeck-Genin [junction] - Bad Schwartau [junction] as the city's main station, though no other line leaves there since the lines into it share one route. Keep the split, as at Trier Hbf, or join the two, as at Wuppertal?
 - **Niebüll neg - Niebüll** is a route of its own, 0.8 km with a reversal on the way, for the few trains from Dagebüll Mole that go on to the main station. A route, or a note alone?
 - **Himmelmoor - Torfwerk Himmelmoor**, a bog railway, is Heritage & tourist. It isn't known which of its loops the trips take. Do you know it?
 - **Lütjenburg - Flehm** is Heritage & tourist, "A few times a year", from its first season. Have you seen how often it runs?
@@ -225,7 +202,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Sachsen, west: 98, 1 of them inactive                                              | Done, all approved                                      |
 |              | Brandenburg: 108, 6 of them inactive, 1 with incomplete track                      | Done, all approved                                      |
 |              | Berlin: 104                                                                        | Done, all approved                                      |
-|              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved                                      |
+|              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved but Lübeck-Genin [j.] - Bad Kleinen  |
 |              | Sachsen-Anhalt: 83, 1 of them inactive                                             | Done, all approved but Wieren - Stendal Hbf (split)     |
 |              | Thüringen: 80                                                                      | Done, all approved                                      |
 |              | Bayern, north: 141, 1 of them inactive                                             | Done, all approved                                      |
@@ -233,20 +210,20 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Bayern, south-west: 35                                                             | Done, all approved                                      |
 |              | Baden-Württemberg, south: 115, 5 with incomplete track, 8 in `CH` and `FR.json`    | Done, all approved                                      |
 |              | Baden-Württemberg, north: 140                                                      | Done, all approved                                      |
-|              | Rheinland-Pfalz and Saarland: 143, 2 of them inactive, 5 in `FR` and `LU.json`     | Done, all approved                                      |
+|              | Rheinland-Pfalz and Saarland: 142, 2 of them inactive, 5 in `FR` and `LU.json`     | Done, all approved                                      |
 |              | Hessen, south: 114, 2 of them inactive                                             | Done, all approved                                      |
 |              | Hessen, north: 43                                                                  | Done, all approved                                      |
-|              | Nordrhein-Westfalen, Arnsberg: 93, 3 of them inactive                              | Entered, waiting for approval                           |
-|              | Nordrhein-Westfalen, Köln: 64, 3 in `BE` and `NL.json`                             | Entered, waiting for approval                           |
-|              | Nordrhein-Westfalen, Düsseldorf: 66, 1 of them inactive, 2 in `NL.json`            | Entered, waiting for approval                           |
-|              | Nordrhein-Westfalen, Münster and Detmold: 70, 1 in `NL.json`                       | Entered, waiting for approval                           |
-|              | Niedersachsen, west, with Bremen: 90, 3 in `NL.json`                               | Entered, waiting for approval                           |
-|              | Niedersachsen, east: 85, 1 of them inactive                                        | Entered, waiting for approval                           |
-|              | Schleswig-Holstein and Hamburg: 76, 1 with incomplete track, 2 in `DK.json`        | Entered, waiting for approval                           |
+|              | Nordrhein-Westfalen, Arnsberg: 96, 3 of them inactive                              | Done, all approved                                      |
+|              | Nordrhein-Westfalen, Köln: 65, 3 in `BE` and `NL.json`                             | Done, all approved                                      |
+|              | Nordrhein-Westfalen, Düsseldorf: 68, 1 of them inactive, 2 in `NL.json`            | Done, all approved                                      |
+|              | Nordrhein-Westfalen, Münster and Detmold: 72, 1 in `NL.json`                       | Done, all approved                                      |
+|              | Niedersachsen, west, with Bremen: 92, 3 in `NL.json`                               | Entered, approved round Osnabrück alone                 |
+|              | Niedersachsen, east: 87, 1 of them inactive                                        | Entered, waiting for approval                           |
+|              | Schleswig-Holstein and Hamburg: 78, 1 with incomplete track, 2 in `DK.json`        | Entered, waiting for approval                           |
 
 ## Next steps
 
-1. **AI:** all of Germany is entered, and its last seven parts wait for approval. Denmark is next (see "After Germany" below), with the open ends at Padborg and Tønder in the section on Schleswig-Holstein and Hamburg in `GERMANY.md`, and a file of its own, `DENMARK.md`. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** all of Germany is entered, and its last three parts wait for approval: Niedersachsen, west (approved round Osnabrück alone) and east, and Schleswig-Holstein with Hamburg. Denmark is next (see "After Germany" below), with the open ends at Padborg and Tønder in the section on Schleswig-Holstein and Hamburg in `GERMANY.md`, and a file of its own, `DENMARK.md`. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
    - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Those measured on 27 December 2026 are moved, but for Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
