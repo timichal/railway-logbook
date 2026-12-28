@@ -188,7 +188,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 
 ## Next steps
 
-1. **AI:** Germany by parts (see `GERMANY.md`): Arnsberg in Nordrhein-Westfalen is next (part 16, `DE-NW-Arnsberg`), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Germany by parts (see `GERMANY.md`): Arnsberg in Nordrhein-Westfalen is next (part 16, `DE-NW-Arnsberg`), then the next countries (see "After Germany" below), outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
    - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Those measured on 27 December 2026 are moved, but for Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
@@ -196,6 +196,22 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
    2. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
    3. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.
    4. Drop the tools' tables (`explained`, `scope`, `lab_sync`, `lab_unfound`, `tt_*`), which lets the pull commands run again.
+
+## After Germany
+
+The admin's idea of the order (28 December 2026, not final): Denmark, Sweden, Norway, Finland, Luxembourg, Belgium, Netherlands.
+
+How many routes each had in the old production database, as the admin gave them. They are for judging the size of a country and whether to split it into parts, not a number to aim for:
+
+| Country     | Within the country | Cross-border | Total |
+| ----------- | ------------------ | ------------ | ----- |
+| Denmark     | 112                | 3            | 115   |
+| Sweden      | 243                | 6            | 249   |
+| Norway      | 64                 | 4            | 68    |
+| Finland     | 53                 | 1            | 54    |
+| Luxembourg  | 18                 | 9            | 27    |
+| Belgium     | 255                | 12           | 267   |
+| Netherlands | 156                | 10           | 166   |
 
 ## Maybe later
 
