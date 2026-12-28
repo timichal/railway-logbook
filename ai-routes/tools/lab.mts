@@ -864,7 +864,7 @@ else if (cmd === "leads") {
       `with b as (select id,r,ok,n,p from ck_end union all
           select track_id,from_station||' - '||to_station||' (inactive)',is_valid or error_message is distinct from '${AI_ENTRY}',n,st_transform(p,${M}) from railway_routes
             cross join lateral (values (from_station,starting_coordinate),(to_station,ending_coordinate)) v(n,p) where closed and start_country is distinct from 'JP')
-        select b.n place,a.id,a.r,b.id id2,b.r ends_there,round(st_distance(a.g,b.p))::int m from b join ck a on a.id<>b.id and st_dwithin(a.g,b.p,35)
+        select b.n place,a.id,a.r,b.id id2,b.r ends_there,round(st_distance(a.g,b.p))::int m from b join ck a on a.id<>b.id and st_dwithin(a.g,b.p,100)
         where b.n not like '%junction]' and b.n not in (a.f,a.t) and least(st_distance(b.p,a.s),st_distance(b.p,a.e))>500 and ${mine} order by 1,2`,
     ),
   );

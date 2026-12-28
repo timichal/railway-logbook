@@ -84,18 +84,15 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, in Rheinland-Pfalz and Saarland, and the two parts of Hessen (Baden-Württemberg was answered on 28 December 2026):
+**Open now**, in the two parts of Hessen (Baden-Württemberg, and Rheinland-Pfalz and Saarland, were answered on 28 December 2026):
 
-- **Ottweiler (Saar) - Schwarzerden**, the Ostertalbahn, is Heritage & tourist, "Regularly in summer", though the district ends its lease on 31 December 2026 and wants the line closed. Should it be inactive until trains are announced for 2027?
-- **Monsheim - Langmeil**, the Zellertalbahn, has a note alone: no trains since 2017, and works planned for 2027. Should it be an inactive route?
-- **Feldbahn Serrig** has a note alone, like the other field railways, though it is a loop of 1.2 km with trains on summer Sundays. Should it be a route?
 - **Frankfurt Kaiserdamm - Frankfurt Rebstöcker Wald**, the line of the Feldbahnmuseum, is Heritage & tourist. It is 1.15 km long and has 11 running days in 2027. A route, or a note alone? The same question for the Kurbahn, Bad Schwalbach Moorbadehaus - Moorgruben (1.2 km, some summer Sundays).
 - **Bad Soden (Taunus) - Frankfurt-Höchst** is inactive, as it is closed from 2024 to 2028 or 2030 for the Regionaltangente West. Should it be under repair instead?
 - **Bad Nauheim Nord - Münzenberg** is inactive: no regular trains since 2022, though the museum association hopes to run again in 2027. Is it right, or should it be Heritage & tourist and open?
 - **Schlüchtern - Elm [junction]** is inactive, as its last trains were diverted ones in December 2026. More diversions are likely from August 2027. Should it be Special, "Diversions", instead?
 - **Eschwege [south junction] - Eschwege [north junction]** is Special, "Diversions", for one or two long-distance trains a night from 14 December 2026 to 4 February 2027. A route, or a note alone?
 - **Baunatal-Guntershausen - Bebra** takes the curve to the western platforms of Bebra. There are also direct tracks to the eastern side. Do the trains from Kassel use the curve?
-- **Fortuna**, the field railway museum near Solms, has a note alone, though its page gives a line of 2.5 km and 11 running days in 2027. OSM has a loop of about 1.3 km. A note, or a route? The same question as Feldbahn Serrig.
+- **Fortuna**, the field railway museum near Solms, has a note alone, though its page gives a line of 2.5 km and 11 running days in 2027. OSM has a loop of about 1.3 km. A note, or a route? Feldbahn Serrig, a loop of 1.2 km, stays a note (decided on 28 December 2026).
 
 ## Tools
 
@@ -191,15 +188,15 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Bayern, south-east: 118                                                            | Done, all approved                                      |
 |              | Bayern, south-west: 35                                                             | Done, all approved                                      |
 |              | Baden-Württemberg, south: 115, 5 with incomplete track, 8 in `CH` and `FR.json`    | Done, all approved                                      |
-|              | Baden-Württemberg, north: 143                                                      | Done, all approved                                      |
-|              | Rheinland-Pfalz and Saarland: 144, 2 of them inactive, 5 in `FR` and `LU.json`     | Entered, waiting for approval                           |
-|              | Hessen, south: 113, 4 of them inactive                                             | Entered, waiting for approval                           |
+|              | Baden-Württemberg, north: 142                                                      | Done, all approved                                      |
+|              | Rheinland-Pfalz and Saarland: 143, 2 of them inactive, 5 in `FR` and `LU.json`     | Done, all approved                                      |
+|              | Hessen, south: 116, 4 of them inactive                                             | Entered, waiting for approval                           |
 |              | Hessen, north: 43                                                                  | Entered, waiting for approval                           |
 
 ## Next steps
 
 1. **AI:** Germany by parts (see `GERMANY.md`): Arnsberg in Nordrhein-Westfalen is next (part 16, `DE-NW-Arnsberg`), then the next countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
-   - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Measured on 27 December 2026, metres along the track: Gelnhausen (27, to Stockheim), Lauchringen (12, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027), Kassel-Wilhelmshöhe and Frankfurt (Main) Galluswarte (3 to 5), Dieburg (3). Those of Bayern and of the rest of Baden-Württemberg were moved the same day. At Goldshöfe and Hanau Hbf the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
+   - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Those measured on 27 December 2026 are moved, but for Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).

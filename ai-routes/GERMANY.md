@@ -666,7 +666,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Baden-Württemberg, north
 
-143 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 53, 54, 58, 59 and 61), museum and narrow-gauge track in OSM and the web were gone through.
+142 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 53, 54, 58, 59 and 61), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -713,11 +713,15 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Rheinland-Pfalz and Saarland
 
-144 routes, 2 of them inactive, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, the atlas (maps 46, 47, 52, 53 and 57), museum and narrow-gauge track in OSM and the web were gone through.
+143 routes, 2 of them inactive, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 46, 47, 52, 53 and 57), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
-- **Triangles, each side a route:** Ludwigshafen (Mundenheim, Mitte, Hbf and the [north junction]), Hochspeyer, Wemmetsweiler, Konz with Kreuz Konz and Karthaus, Mainz Nord and Koblenz-Kesselheim.
+- **Ludwigshafen (Rhein) Hauptbahnhof** lies inside a triangle, with platforms on all three sides. The lines from Limburgerhof [junction], Frankenthal Hbf and Mannheim Hauptbahnhof all end at the point where the upper and the lower tracks cross, 60 m from the station's dot (decided on 28 December 2026).
+- **Trier Hbf** splits the line Karthaus - Trier Hafenstraße as the city's main station, though no other line leaves there (decided on 28 December 2026).
+- **Brohl** splits Remagen - Andernach, as the Vulkan-Expreß starts beside the station.
+- **Montabaur** splits Siershahn - Staffel and the high-speed line, which have platforms beside each other there, though no track joins them (28 December 2026).
+- **Triangles, each side a route:** Hochspeyer, Wemmetsweiler, Konz with Kreuz Konz and Karthaus, Mainz Nord and Koblenz-Kesselheim.
 - **Ockenheim [junction]** is where the lines from Gensingen-Horrweiler to Bingen(Rhein) Stadt and Gau-Algesheim part, after 4 km side by side.
 - **Limburgerhof [junction]:** the lines from Schifferstadt and Böhl-Iggelheim join there, on neighbouring tracks.
 - **Koblenz:** Koblenz-Horchheim [junction] and Koblenz-Pfaffendorf [junction] are the two ends of the way from Koblenz Hbf to the right bank. Neuwied [junction], 1.5 km beyond Neuwied, is where the lines to Koblenz-Lützel and Koblenz-Ehrenbreitstein part. Neuwied itself is no split.
@@ -726,24 +730,24 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Types decided
 
-- **Heritage & tourist:** Elmstein - Lambrecht (Pfalz) (Kuckucksbähnel), Eiswoog - Ramsen West (Stumpfwaldbahn), Linz (Rhein) - Kalenborn (Kasbachtalbahn), Engeln - Brohl B.E. (Vulkan-Expreß) and Ottweiler (Saar) - Schwarzerden (Ostertalbahn).
+- **Heritage & tourist:** Elmstein - Lambrecht (Pfalz) (Kuckucksbähnel), Eiswoog - Ramsen West (Stumpfwaldbahn), Linz (Rhein) - Kalenborn (Kasbachtalbahn), Engeln - Brohl B.E. (Vulkan-Expreß) and Ottweiler (Saar) - Schwarzerden (Ostertalbahn; it stays open, though the district ends its lease on 31 December 2026, decided on 28 December 2026).
 - **Special, "Once a year":** Bouzonville - Niedaltdorf, for the Good Friday market.
 - **Regular, only in summer:** Hinterweidenthal Ost - Bundenthal-Rumbach, and the curve Hochspeyer [north junction] - Hochspeyer [east junction].
-- **Special, "Daily":** Ludwigshafen(Rhein) BASF Nord - Ludwigshafen (Rhein) Hauptbahnhof, whose trains are for pass holders alone (decided on 27 December 2026).
 - **Inactive:** Konz Mitte - Kreuz Konz and Koblenz-Moselweiß - Koblenz-Lützel, curves that lost their trains in April 2025 and March 2026.
 - **Long closures** for less than a year (the Sieg line to July 2027, the Eifel line to November 2027): the lines keep their tags, with the dates in their notes.
 
 ### No routes for
 
-- **Zellertalbahn** Monsheim - Langmeil: closed since 2017, with works planned from March to September 2027, and no date for the trains.
+- **Zellertalbahn** Monsheim - Langmeil: closed since 2017, with works planned from March to September 2027, and no date for the trains. A note alone (decided on 28 December 2026).
 - **Ramsen - Eiswoog**, the standard-gauge line: closed since 2025 for a damaged bridge. Its track isn't in OSM's map, so it can't be an inactive route. The note of Ramsen - Grünstadt says so.
+- **Ludwigshafen (Rhein) Hbf - Ludwigshafen(Rhein) BASF Nord:** only holders of a works pass may leave the platforms (decided on 28 December 2026).
 - **Brexbachtalbahn** Engers - Siershahn: the society's site says that no trips run, as only Grenzau - Siershahn is open, and for goods trains alone.
 - **Losheim's museum railway:** no trains since September 2022.
 - **Lines without passenger trains:** the Aartalbahn, Siershahn - Altenkirchen, Montabaur - Wallmerod, Scheuerfeld - Weitefeld, Dillingen - Lebach-Jabach, Saarbrücken - Großrosseln and Bitburg-Erdorf - Bitburg. The Hunsrückquerbahn, Langenlonsheim - Büchenbeuren, has goods trains again since 2025.
 - **Ways used only by diverted trains, on days not known:** Koblenz-Pfaffendorf - Niederlahnstein, the single line Koblenz-Lützel - Urmitz Rheinbrücke, and the second line past the yard at Trier-Ehrang.
 - **Draisines:** the Glantal (Altenglan - Staudernheim) and Westheim - Bornheim (Pfalz).
 - **Rhein-Haardtbahn**, Bad Dürkheim - Ludwigshafen-Oggersheim: a tram.
-- **Field railways:** Serrig (a loop of 1.2 km, summer Sundays), Losheim am See (Bruchwaldbahn), Guldental and Lingenfeld. The DB Museum at Koblenz-Lützel has only short rides in the yard.
+- **Field railways:** Serrig (a loop of 1.2 km, summer Sundays; a note alone, decided on 28 December 2026), Losheim am See (Bruchwaldbahn), Guldental and Lingenfeld. The DB Museum at Koblenz-Lützel has only short rides in the yard.
 
 ### Left for the next parts
 
@@ -772,10 +776,11 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ## Hessen, south
 
-113 routes, 4 of them inactive, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
+116 routes, 4 of them inactive, entered on 27 December 2026, waiting for approval. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
 
 ### Where lines are split
 
+- **Bad Nauheim and Wächtersbach** split the lines Großen-Linden [junction] - Friedberg (Hess) and Gelnhausen - Schlüchtern, as the inactive lines to Münzenberg and Bad Orb start beside the stations.
 - **Frankfurt (Main) Hauptbahnhof** has two ends: the surface station, and "Frankfurt (Main) Hauptbahnhof (tief)" for the S-Bahn tunnel. The S-Bahn's own ways to the tunnel, from Galluswarte, Niederrad and Griesheim, are routes beside those of the other trains.
 - **Frankfurt Mainzer Landstraße [junction]** is where the line from Höchst and the direct line from Rödelheim meet before the main station.
 - **The two bridges over the Main:** the routes by Niederrad take the Niederräder Brücke, and those by Stresemannallee and Louisa the Main-Neckar-Brücke. A few long-distance trains change between them, and the timetable doesn't tell which.
@@ -805,7 +810,7 @@ Decided on 27 December 2026, in place of the rule of the day before, which gave 
 
 ### Left for the next parts
 
-- **With Hessen, north:** made on 27 December 2026, see below. The line from Friedberg (Hess) now runs on to Großen-Linden [junction].
+- **With Hessen, north:** made on 27 December 2026, see below. The line from Friedberg (Hess) runs on to Großen-Linden [junction], and is split at Bad Nauheim.
 - **With Nordrhein-Westfalen:** the high-speed line beyond Siegburg/Bonn.
 
 ### Open ends
