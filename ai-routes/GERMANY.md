@@ -367,7 +367,7 @@ None. Büchen and Lübeck Hbf were joined by Schleswig-Holstein and Hamburg.
 ### Left for the next parts
 
 - **With Thüringen:** made on 27 December 2026. Roßleben - Artern has a note alone.
-- **With Niedersachsen:** made with Niedersachsen, east, on 28 December 2026, see below. All four open ends are joined. Uelzen - Stendal Hbf was split at Wieren, where the line to Braunschweig leaves: it is Wieren - Stendal Hbf now, and waits for a new approval.
+- **With Niedersachsen:** made with Niedersachsen, east, on 28 December 2026, see below. All four open ends are joined. Uelzen - Stendal Hbf was split at Wieren, where the line to Braunschweig leaves: it is Wieren - Stendal Hbf now.
 
 ### To look at again
 
@@ -739,12 +739,13 @@ None. They were joined by Nordrhein-Westfalen, Köln.
 
 ## Hessen, south
 
-114 routes, 2 of them inactive, entered on 27 December 2026, all approved. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
+113 routes, 2 of them inactive, entered on 27 December 2026, all approved. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
 
 ### Where lines are split
 
 - **Wächtersbach** splits the line Gelnhausen - Schlüchtern, as the inactive line to Bad Orb starts beside the station.
 - **Frankfurt (Main) Hauptbahnhof** is one station for both levels, and no name has "(tief)". The S-Bahn's tracks from Galluswarte and Niederrad to the tunnel run within 40 m of the other trains', so they have a note alone. Its ways from Griesheim and to Ostendstraße are routes of their own, on the tunnel's tracks (decided on 28 December 2026).
+- **Frankfurt-Höchst**, not Frankfurt-Höchst Farbwerke, 1.1 km before it, splits the lines from Niedernhausen and Mainz-Kostheim (decided on 28 December 2026).
 - **Frankfurt Mainzer Landstraße [junction]** is where the line from Höchst and the direct line from Rödelheim meet before the main station.
 - **The two bridges over the Main:** the routes by Niederrad take the Niederräder Brücke, and those by Stresemannallee and Louisa the Main-Neckar-Brücke. The timetable doesn't tell which way a train takes.
 - **Frankfurt Forsthaus [junction]**, on the line from Stadion to Frankfurt (Main) Süd, is where the curves to Louisa and Niederrad leave. Long-distance trains that go on towards Hanau come into the main station by Louisa and leave it by Niederrad (DB InfraGO's plan for the Frankfurt node, May 2026), and every other RB58 between the main station and Süd runs by Niederrad. The curve from Niederrad joins 0.3 km further west, and has no junction of its own.
@@ -1097,7 +1098,7 @@ None.
 
 ## Niedersachsen, west, with Bremen
 
-92 routes, 3 of them in `NL.json`, entered on 28 December 2026, not approved yet. EGTRE, the timetable, the atlas (maps 42, 43, 47 and 48), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Oldenzaal, Coevorden and Bad Nieuweschans in the Netherlands, and Hamburg-Heimfeld, Buchholz (Nordheide), Soltau (Han), Wunstorf, Weetzen and Elze (Hannover).
+91 routes, 3 of them in `NL.json`, entered on 28 December 2026, approved the same day. EGTRE, the timetable, the atlas (maps 42, 43, 47 and 48), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Oldenzaal, Coevorden and Bad Nieuweschans in the Netherlands, and Hamburg-Heimfeld, Buchholz (Nordheide), Soltau (Han), Wunstorf, Weetzen and Elze (Hannover).
 
 ### Where lines are split
 
@@ -1112,7 +1113,7 @@ None.
 ### Types decided
 
 - **Regular:** the island railways of Borkum, Langeoog and Wangerooge, which the ferries' passengers take. Dreye [junction] - Sagehorn [junction] is Regular too, for a train or two a day between Hamburg and the Ruhr that pass Bremen Hauptbahnhof by.
-- **Heritage & tourist:** the horse railway of Spiekeroog, the Moorexpress between Osterholz-Scharmbeck and Stade, the museum lines, and seven bog railways: Haus im Moor, Freistatt, Ströhen, Uchter Moor, Tister Bauernmoor, Ahlenmoor and Kehdinger Moor.
+- **Heritage & tourist:** the Moorexpress between Osterholz-Scharmbeck and Stade, the museum lines, and seven bog railways: Haus im Moor, Freistatt, Ströhen, Uchter Moor, Tister Bauernmoor, Ahlenmoor and Kehdinger Moor.
 - **Special, "Diversions":** Osnabrück Altstadt - Osnabrück-Schinkel [junction], for trains between Amsterdam and Berlin on known dates of 2027.
 - **Special, "Excursions", "Once a year":** Hasbergen - Georgsmarienhütte and Diepholz - Sulingen.
 - **Long closures:** the works between Bremen and Bremerhaven from 17 September to 10 December 2027, which are in the "Recheck:" lines of the routes there. Osnabrück - Bielefeld-Brackwede has buses between Wellendorf and Osnabrück from 2 January to 14 May 2027.
@@ -1127,6 +1128,7 @@ None.
 - **Abelitz - Aurich, Zeven Süd - Tostedt, Rotenburg (Wümme) - Bremervörde, Sulingen - Barenburg, Nordenham - Blexen, Bohmte - Schwegermoor and Bad Bentheim - Ochtrup-Brechte:** goods lines.
 - **Sulingen - Ströhen, Nienburg (Weser) - Liebenau and Uchte - Rahden:** closed.
 - **Draisines:** Wilstedt - Zeven Süd and Westerstede-Ocholt - Westerstede.
+- **The horse railway of Spiekeroog** has a note alone, like the draisines (decided on 28 December 2026).
 - **Curves with only goods or diverted trains, on days not known:** Osnabrück (Stahlwerk and Münster curves), Bremen, Oldenburg and Cuxhaven, each with a note.
 - **The branch Wangerooge - Westen:** goods trains, and trains for groups on request.
 - **Seelter Foonkieker** at Ramsloh: only for groups by appointment.
@@ -1160,7 +1162,7 @@ None.
 
 ## Niedersachsen, east
 
-87 routes, 1 of them inactive, entered on 28 December 2026, not approved yet. EGTRE, the timetable, the atlas (maps 43, 44, 48 and 49), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hamburg-Harburg and Büchen, both outside Niedersachsen. With this part Niedersachsen is complete.
+89 routes, 2 of them inactive, entered on 28 December 2026, approved the same day. EGTRE, the timetable, the atlas (maps 43, 44, 48 and 49), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hamburg-Harburg and Büchen, both outside Niedersachsen. With this part Niedersachsen is complete.
 
 ### Where lines are split
 
@@ -1169,6 +1171,7 @@ None.
 - **Lehrte:** **[west junction]** is where the S-Bahn to Celle leaves on its curve past the station, and **[north junction]** where it meets the line from the station.
 - **Braunschweig:** **Groß Gleidingen [junction]**, where the lines from Lehrte and Hildesheim meet, **Braunschweig-Leiferde [junction]**, **Wolfenbüttel [junction]**, **Salzgitter-Immendorf [junction]** and Weddel (Braunschweig).
 - **Harz:** **Neuekrug-Hahausen [junction]** is where the lines from Seesen to Goslar and to Salzgitter-Ringelheim part. Oker, Vienenburg and Goslar are the others.
+- **Gifhorn** splits both Lehrte - Fallersleben and Braunschweig - Wieren, which stop there side by side, though no train goes from one to the other (decided on 28 December 2026).
 - **Uelzen:** the regional trains to Wieren take the western curve and the long-distance ones the eastern, 0.6 km long, which has a note. **Wieren** is where the lines to Braunschweig and Stendal part. For it the approved route Uelzen - Stendal Hbf, of Sachsen-Anhalt, was split and is Wieren - Stendal Hbf now.
 - **Lüneburg:** the lines to Büchen and Dannenberg Ost leave there. The western station, where the trains to Dannenberg start, is within Lüneburg, and its link to the main line has a note.
 - **Maschen and Buchholz (Nordheide)** are the ends of the line by Jesteburg.
@@ -1181,7 +1184,7 @@ None.
 - **The works between Lehrte and Berlin** send the long-distance trains by Braunschweig and Magdeburg until 11 December 2027. The notes of the routes from Lehrte to Weddel say so.
 - **Heritage & tourist:** Lüneburg - Bleckede, Wendessen [junction] - Wittmar, Salzgitter-Bad - Klein Mahner, the narrow-gauge Böhmetalbahn (Altenboitzen - Vorwalsrode), the bog railway Großes Moor - Westerbeck and the mining railway Ottiliae-Schacht - Clausthal-Zellerfeld.
 - **Inactive:** Bornum (Harz) - Derneburg (Han) (Nettetalbahn), whose museum trains are cancelled because of works, with no date for their return.
-- **Special, "Excursions":** Winsen (Luhe) - Niedermarschacht, Toppenstedt - Winsen (Luhe) and Soltau (Han) - Lüneburg, goods lines on which the Heide-Express runs. On the last one no train runs in 2027. Its regular trains are due in December 2028.
+- **Special, "Excursions":** Winsen (Luhe) - Niedermarschacht, Toppenstedt - Winsen (Luhe) and Soltau (Han) - Lüneburg, goods lines on which the Heide-Express runs. The last one is inactive, as no train runs in 2027 because of works. Its regular trains are due in December 2028 (decided on 28 December 2026).
 
 ### No routes for
 
@@ -1215,12 +1218,12 @@ None.
 
 ## Schleswig-Holstein and Hamburg
 
-78 routes, 1 of them with incomplete track, 2 in `DK.json`, entered on 28 December 2026, not approved yet. EGTRE, the timetable, the atlas (maps 42 to 45), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Padborg and Tønder in Denmark. With this part all of Germany is entered.
+76 routes, 1 of them with incomplete track, 2 in `DK.json`, entered on 28 December 2026, approved the same day. EGTRE, the timetable, the atlas (maps 42 to 45), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Padborg and Tønder in Denmark. With this part all of Germany is entered.
 
 ### Where lines are split
 
 - **Hamburg-Harburg:** the S-Bahn runs in a tunnel across below the main line, so all routes end where they cross. **Hamburg-Heimfeld [junction]** and **Hamburg-Harburg [junction]** are where the S-Bahn leaves the main line and joins it again.
-- **Hamburg:** **Elbbrücken** is where the S-Bahn parts for Hammerbrook and the diverted trains for **Tiefstack**, **Berliner Tor** where the lines to Hasselbrook and Tiefstack part, and **Hasselbrook** where the S-Bahn leaves for Ohlsdorf. In the west, the triangle of **Holstenstraße**, **Diebsteich** and **Hamburg-Altona** has a route on each side, and **Stellingen** is where the S-Bahn parts for Langenfelde. **Eidelstedt** is where the line to Ulzburg Süd leaves.
+- **Hamburg:** **Elbbrücken** is where the S-Bahn parts for Hammerbrook and the diverted trains for **Tiefstack**, and **Hasselbrook** where the S-Bahn leaves for Ohlsdorf. In the west, the triangle of **Holstenstraße**, **Diebsteich** and **Hamburg-Altona** has a route on each side. **Eidelstedt** is where the line to Ulzburg Süd leaves, and where the S-Bahn's line by Langenfelde begins: it parts at Stellingen, 1 km on, but a route of 1 km between the two is not worth having. For the same reason the lines to Hasselbrook and Tiefstack both start at Hamburg Hauptbahnhof, not at Berliner Tor, 1.4 km on (decided on 28 December 2026).
 - **S-Bahn routes of its own:** Heimfeld - Harburg - [junction], Hammerbrook, Ohlsdorf with its branches, the tunnel by Jungfernstieg, Langenfelde, and Wedel - Blankenese - Hamburg-Altona, split at Blankenese as the trains reverse there. Elsewhere it shares the route of the other trains.
 - **Husum [junction]** is where the line to Bad St. Peter-Ording leaves, 4 km south of Husum. **Tönning** splits it, as the trains reverse there.
 - **Heide (Holstein):** the line to Büsum runs beside the one to Husum for 3.2 km on a track of its own, passes below it and meets it only at the edge of the station. It ends there without a [junction], as lines are few here.

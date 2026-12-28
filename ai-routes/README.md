@@ -94,26 +94,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Not on it:** excursion and museum lines with trains on few days, and the splits they make (decided on 28 December 2026: the admin says so when one is odd), routes that merely wait for approval (the admin sees them on the admin map; don't list them here), routes under repair (approve them as such), and anything settled.
 - The AI adds to it as it enters routes, and deletes a line once it is answered or its route is approved. Most answers settle one case and make no rule: one goes into `BRIEF.md` only where the admin says that it applies elsewhere.
 
-**Open now**, in Niedersachsen, west, with Bremen:
-
-- **Dreye [junction] - Sagehorn [junction]**, past Bremen Hauptbahnhof, is Regular for one or two long-distance trains a day. Right?
-- **Spiekeroog Rettungsschuppen - Spiekeroog Bahnhof**, a museum railway drawn by horses, is Heritage & tourist. A route, or a note alone?
-- **Bog railways:** seven are Heritage & tourist. At Haus im Moor, Essern and Aschhorn it isn't known how far the trips go. Do you know them? The Emsland Moormuseum has a note alone, as its trains only run round the grounds (2.2 km).
-- **Leeste (b Bremen) - Thedinghausen** (Pingelheini) is Heritage & tourist. The society hasn't decided whether it runs in 2027. Leave it so?
-
-In Niedersachsen, east:
-
-- **Wieren - Stendal Hbf** was Uelzen - Stendal Hbf, approved with Sachsen-Anhalt. It was split at Wieren, where the line to Braunschweig leaves, and is an entry again. Approve it again?
-- **Soltau (Han) - Lüneburg** is Special, "Excursions", though no train runs in 2027 because of works. Regular trains are due in December 2028. Leave it so, or make it inactive until then?
-- **Bornum (Harz) - Derneburg (Han)** (Nettetalbahn) is inactive: its trips are cancelled because of works, with no date for the return. Right?
-- **Lüneburg - Dannenberg Ost** starts at the western station, beside the main one. The link north of it, for trains to Hamburg that start there, has a note alone. Right, or a route?
-
-In Schleswig-Holstein and Hamburg:
-
-- **Lübeck Hbf** splits Lübeck-Genin [junction] - Bad Schwartau [junction] as the city's main station, though no other line leaves there since the lines into it share one route. Keep the split, as at Trier Hbf, or join the two, as at Wuppertal?
-- **Niebüll neg - Niebüll** is a route of its own, 0.8 km with a reversal on the way, for the few trains from Dagebüll Mole that go on to the main station. A route, or a note alone?
-- **Himmelmoor - Torfwerk Himmelmoor**, a bog railway, is Heritage & tourist. It isn't known which of its loops the trips take. Do you know it?
-- **Lütjenburg - Flehm** is Heritage & tourist, "A few times a year", from its first season. Have you seen how often it runs?
+**Open now:** nothing.
 
 ## Tools
 
@@ -202,8 +183,8 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Sachsen, west: 98, 1 of them inactive                                              | Done, all approved                                      |
 |              | Brandenburg: 108, 6 of them inactive, 1 with incomplete track                      | Done, all approved                                      |
 |              | Berlin: 104                                                                        | Done, all approved                                      |
-|              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved but Lübeck-Genin [j.] - Bad Kleinen  |
-|              | Sachsen-Anhalt: 83, 1 of them inactive                                             | Done, all approved but Wieren - Stendal Hbf (split)     |
+|              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved                                      |
+|              | Sachsen-Anhalt: 83, 1 of them inactive                                             | Done, all approved                                      |
 |              | Thüringen: 80                                                                      | Done, all approved                                      |
 |              | Bayern, north: 141, 1 of them inactive                                             | Done, all approved                                      |
 |              | Bayern, south-east: 118                                                            | Done, all approved                                      |
@@ -211,20 +192,20 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Baden-Württemberg, south: 115, 5 with incomplete track, 8 in `CH` and `FR.json`    | Done, all approved                                      |
 |              | Baden-Württemberg, north: 140                                                      | Done, all approved                                      |
 |              | Rheinland-Pfalz and Saarland: 142, 2 of them inactive, 5 in `FR` and `LU.json`     | Done, all approved                                      |
-|              | Hessen, south: 114, 2 of them inactive                                             | Done, all approved                                      |
+|              | Hessen, south: 113, 2 of them inactive                                             | Done, all approved                                      |
 |              | Hessen, north: 43                                                                  | Done, all approved                                      |
 |              | Nordrhein-Westfalen, Arnsberg: 96, 3 of them inactive                              | Done, all approved                                      |
 |              | Nordrhein-Westfalen, Köln: 65, 3 in `BE` and `NL.json`                             | Done, all approved                                      |
 |              | Nordrhein-Westfalen, Düsseldorf: 68, 1 of them inactive, 2 in `NL.json`            | Done, all approved                                      |
 |              | Nordrhein-Westfalen, Münster and Detmold: 72, 1 in `NL.json`                       | Done, all approved                                      |
-|              | Niedersachsen, west, with Bremen: 92, 3 in `NL.json`                               | Entered, approved round Osnabrück alone                 |
-|              | Niedersachsen, east: 87, 1 of them inactive                                        | Entered, waiting for approval                           |
-|              | Schleswig-Holstein and Hamburg: 78, 1 with incomplete track, 2 in `DK.json`        | Entered, waiting for approval                           |
+|              | Niedersachsen, west, with Bremen: 91, 3 in `NL.json`                               | Done, all approved                                      |
+|              | Niedersachsen, east: 89, 2 of them inactive                                        | Done, all approved                                      |
+|              | Schleswig-Holstein and Hamburg: 76, 1 with incomplete track, 2 in `DK.json`        | Done, all approved                                      |
 
 ## Next steps
 
-1. **AI:** all of Germany is entered, and its last three parts wait for approval: Niedersachsen, west (approved round Osnabrück alone) and east, and Schleswig-Holstein with Hamburg. Denmark is next (see "After Germany" below), with the open ends at Padborg and Tønder in the section on Schleswig-Holstein and Hamburg in `GERMANY.md`, and a file of its own, `DENMARK.md`. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
-   - **Before a waiting part of Germany is approved,** move the ends that are not straight across from each other, as the admin wants them so. Those measured on 27 December 2026 are moved, but for Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
+1. **AI:** Germany is done, all of it approved (28 December 2026). Denmark is next (see "After Germany" below), with the open ends at Padborg and Tønder in the section on Schleswig-Holstein and Hamburg in `GERMANY.md`, and a file of its own, `DENMARK.md`. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+   - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
    1. Check all approved routes against `BRIEF.md` as it stands by then, before anything is deployed (the admin's idea, 28 December 2026). The rules grew along the way, so the early countries were made by fewer of them. `lab check --all` and `auditRoutes` measure a part of it. The rest is reading: whether the same case was decided the same way everywhere (excursion lines, S-Bahn tracks, main stations, diversions), types, tags and notes, and the seams between parts and countries. The check only reads and gives the admin a list: approved routes are the admin's to change. Best after the ideas under "Maybe later" that add or change routes (`DIVERSIONS_IDEA.md`), so that it covers them too.
