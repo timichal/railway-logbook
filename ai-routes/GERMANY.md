@@ -946,14 +946,11 @@ None.
 
 - **With Düsseldorf (18):** made on 28 December 2026, see below. The route from Köln-Worringen [junction] now runs on past Neuss Süd to Neuss Hauptbahnhof.
 - **With Belgium:** made on 29 December 2026, see `BELGIUM.md`. The goods line to Montzen has a note.
-- **With the Netherlands:** the lines beyond Eygelshoven Markt and Bocholtz.
+- **With the Netherlands:** made on 29 December 2026, see `NETHERLANDS.md`.
 
 ### Open ends
 
-| End               | Point            | The line that ends there | For part    |
-| ----------------- | ---------------- | ------------------------ | ----------- |
-| Eygelshoven Markt | 6.05780,50.89606 | from Herzogenrath        | Netherlands |
-| Bocholtz          | 6.00555,50.81705 | from Vetschau, heritage  | Netherlands |
+None left.
 
 ### To look at again
 
@@ -1012,14 +1009,11 @@ None.
 ### Left for the next parts
 
 - **With Münster and Detmold (19):** made on 28 December 2026, see below. The ends at Bottrop Hauptbahnhof are joined, and the track from Bocholt to Mussum has a note.
-- **With the Netherlands:** the lines beyond Venlo and Zevenaar.
+- **With the Netherlands:** made on 29 December 2026, see `NETHERLANDS.md`.
 
 ### Open ends
 
-| End      | Point            | The line that ends there | For part    |
-| -------- | ---------------- | ------------------------ | ----------- |
-| Venlo    | 6.17124,51.36496 | from Kaldenkirchen       | Netherlands |
-| Zevenaar | 6.07197,51.92318 | from Emmerich            | Netherlands |
+None left.
 
 ### To look at again
 
@@ -1076,13 +1070,11 @@ None.
 
 - **With Niedersachsen, west (20):** made on 28 December 2026, see below. All its open ends are joined, and Osnabrück - Bremen is a line of that part, its corner of Nordrhein-Westfalen included.
 - **With Niedersachsen, east (21):** made on 28 December 2026, see below. Its ends were taken out of the table.
-- **With the Netherlands:** the line beyond Glanerbrug to Enschede.
+- **With the Netherlands:** made on 29 December 2026, see `NETHERLANDS.md`.
 
 ### Open ends
 
-| End        | Point            | The line that ends there | For part    |
-| ---------- | ---------------- | ------------------------ | ----------- |
-| Glanerbrug | 6.97411,52.21867 | from Gronau              | Netherlands |
+None left.
 
 ### To look at again
 
@@ -1138,15 +1130,11 @@ None.
 
 - **With Niedersachsen, east (21):** made on 28 December 2026, see below, with both lines from Buchholz (Nordheide). Its ends were taken out of the table.
 - **With Schleswig-Holstein and Hamburg (22):** made on 28 December 2026, see below. Hamburg-Heimfeld [junction] was taken out of the table.
-- **With the Netherlands:** the lines beyond Oldenzaal, Coevorden and Bad Nieuweschans.
+- **With the Netherlands:** made on 29 December 2026, see `NETHERLANDS.md`.
 
 ### Open ends
 
-| End              | Point            | The line that ends there | For part    |
-| ---------------- | ---------------- | ------------------------ | ----------- |
-| Oldenzaal        | 6.93402,52.30626 | from Bad Bentheim        | Netherlands |
-| Coevorden        | 6.73571,52.66301 | from Laarwald            | Netherlands |
-| Bad Nieuweschans | 7.20053,53.18475 | from Bunde (Ostfriesl)   | Netherlands |
+None left.
 
 ### To look at again
 

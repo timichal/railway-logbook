@@ -117,7 +117,7 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34, 
 
 ### Open ends
 
-Eijsden, 5.7101222,50.7720420, for the Netherlands: the line from Visé ends there. The ends towards the west are joined.
+None. The ends towards the west are joined, and so is Eijsden, with the Netherlands.
 
 ## The west
 
@@ -128,7 +128,7 @@ Three routes of the east were entered again with new ends, for the lines that pa
 ### Where lines are split
 
 - **Antwerp:** Centraal, Berchem, Zuid and Luchtbal. The lines to Essen and Noorderkempen part at Luchtbal, where both already have their own tracks. **Antwerpen-Oost [junction]** is for the way round the tunnel, **Mortsel [junction]** and **Kontich-Lint [junction]** for the lines to Lier, and **Lier [junction]** for Herentals and Aarschot.
-- **Breda [south junction]:** the curve to Breda leaves the high-speed line to Rotterdam. The line on is for the Netherlands.
+- **Breda [south junction]:** the curve to Breda leaves the high-speed line to Rotterdam. The line on is in `NETHERLANDS.md`.
 - **Ghent:** Sint-Pieters, Dampoort, Gentbrugge, Merelbeke, Melle and De Pinte. **Ledeberg [junction]** is for the line to Dampoort, **Melle [junction]** for the curve to the fast line.
 - **Kortrijk:** [east junction] for Deinze and Oudenaarde, [west junction] for Poperinge and Lichtervelde, [central junction] and [south junction] for the curve past the station.
 - **The coast:** **Blauwe Toren [junction]** for Blankenberge, **Dudzele [junction]** for Knokke, **Zeebrugge [junction]** for Strand and Dorp.
@@ -170,9 +170,6 @@ Three routes of the east were entered again with new ends, for the lines that pa
 
 | End                    | Point                | The line that ends there | For part    |
 | ---------------------- | -------------------- | ------------------------ | ----------- |
-| Roosendaal             | 4.4584836,51.5403207 | from Essen               | Netherlands |
-| Breda                  | 4.7800165,51.5952102 | from Noorderkempen       | Netherlands |
-| Breda [south junction] | 4.7268843,51.5798426 | from Noorderkempen, on towards Rotterdam | Netherlands |
 | Tourcoing              | 3.1682334,50.7164545 | from Mouscron            | France      |
 | Baisieux               | 3.2346646,50.6185770 | from Froyennes           | France      |
 | Fretin [east junction] | 3.1682769,50.5716982 | from Le Coucou [junction] | France     |

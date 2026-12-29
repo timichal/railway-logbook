@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and Belgium (`BELGIUM.md`) is entered. Next is the Netherlands, the east.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and Belgium (`BELGIUM.md`) and the east of the Netherlands (`NETHERLANDS.md`) are entered. Next is the Netherlands, the west.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -40,7 +40,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 
 |     | Part                                                                                           | Old routes | Expected  | Area      |
 | --- | ---------------------------------------------------------------------------------------------- | ---------- | --------- | --------- |
-| 1   | East: Groningen, Friesland, Drenthe, Overijssel, Flevoland, Gelderland, Noord-Brabant, Limburg | 88         | 90 to 100 | `NL-east` |
+| 1   | East: Groningen, Friesland, Drenthe, Overijssel, Flevoland, Gelderland, Noord-Brabant, Limburg | 88         | 92, made  | `NL-east` |
 | 2   | West: Utrecht, Noord- and Zuid-Holland, Zeeland                                                | 75         | 75 to 90  | `NL-west` |
 
 ### Switzerland
