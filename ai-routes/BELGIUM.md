@@ -5,7 +5,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on Belgium are in `data/egtr
 |     | Part                                                             | Area      | Routes                 | State                                       |
 | --- | ---------------------------------------------------------------- | --------- | ---------------------- | ------------------------------------------- |
 | 1   | East: Luxembourg, Liège, Namur, Limburg, both Brabants, Brussels | `BE-east` | 128, 1 of them inactive | Entered on 29 December 2026, to be approved |
-| 2   | West: Antwerpen, Oost- and West-Vlaanderen, Hainaut              | `BE-west` |                        | Not begun                                   |
+| 2   | West: Antwerpen, Oost- and West-Vlaanderen, Hainaut              | `BE-west` | 122                    | Entered on 29 December 2026, to be approved |
 
 Four more were made and approved with the neighbours: Hergenrath - Aachen Hauptbahnhof with Germany, and Athus - Rodange, Autelbas [junction] - Kleinbettingen and Gouvy - Troisvierges with Luxembourg.
 
@@ -16,8 +16,8 @@ Four more were made and approved with the neighbours: Hergenrath - Aachen Hauptb
 - **Not in it:** Eurostar, ICE, Eurocity Direct and European Sleeper. The nightjets are.
 - Trains were counted on Wednesday 27 January, Saturday 12 and Sunday 13 June 2027.
 - **SNCB's own pages** (belgiantrain.be) refuse automated reading.
-- `lab todo` and `linkGaps.mts` still list the links into the west.
-- **Diverted trains are in it, on their dates.** They show as trains that skip their usual stops and take far longer, on days when the ordinary line has none. Compare departure with the next arrival: a long wait at a station looks the same otherwise. The tools don't search for this, so the west needs the same search.
+- `lab todo` lists links that are no gaps: between Antwerp's stations and to Sint-Niklaas it takes a way through the port, and at Kortrijk and Marchienne-au-Pont one through the yard.
+- **Diverted trains are in it, on their dates.** They show as trains that skip their usual stops and take far longer, on days when the ordinary line has none. Compare departure with the next arrival: a long wait at a station looks the same otherwise. The tools don't search for this.
 
 ## Look out for
 
@@ -35,6 +35,15 @@ The closures of 2027, first and last day without trains:
 | Liège - Pepinster                   | 27 February, half of the 28th, 27 and 28 March: IC trains by Montzen                      |
 | Lier - Aarschot                     | 6 and 7 February, 3 and 4 April: IC trains by Mechelen                                    |
 | Brussels Airport - Mechelen         | 27 and 28 February, 6 and 7 March, nearly all: IC trains by Aarschot and Lier             |
+| Mons - Quévy                        | 13 February to 7 March, on to Hautmont to 12 March                                         |
+| Marchienne - Mariembourg            | 20 February to 7 March                                                                    |
+| Brugge - Lichtervelde               | 6 to 14 February, and four weekends                                                       |
+| Antwerpen-Zuid - Puurs              | 29 March to 4 April, 10 and 11 April                                                      |
+| Geraardsbergen - Denderleeuw        | 27 March to 9 April, and three weekends                                                   |
+| Marchienne - Erquelinnes - Jeumont  | 3 to 29 August, and several weekends                                                      |
+| Brugge - the coast                  | 20 and 21 March                                                                           |
+
+Many lines of the west have a weekend or two without trains from January to April: the AI notes have them.
 
 - **Arlon - Luxembourg in February:** one source has 13 to 22 February instead. `LUXEMBOURG.md` has the dates of the Luxembourg timetable, a day shorter at some ends.
 - **Virton - Athus:** no trains in the timetable from 3 to 9 May 2027, unexplained.
@@ -108,27 +117,64 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34, 
 
 ### Open ends
 
-| End                 | Point                                          | The line that ends there                         | For part        |
-| ------------------- | ---------------------------------------------- | ------------------------------------------------ | --------------- |
-| Luttre              | 4.3838756,50.5061815                           | from Linkebeek                                   | West            |
-| Charleroi-Central   | 4.4386689,50.4042996                           | from Jemeppe-sur-Sambre                          | West            |
-|                     | 4.4387335,50.4045498                           | from Ottignies                                   | West            |
-|                     | 4.4386153,50.4040924                           | from Mariembourg                                 | West            |
-| Braine-le-Comte     | 4.1387294,50.6054999                           | from Halle                                       | West            |
-| Halle               | 4.2406863,50.7336448                           | none yet: the high-speed line to France          | West            |
-| Enghien             | 4.0471408,50.6972946                           | from Halle and Geraardsbergen, on towards Ath    | West            |
-| Geraardsbergen      | 3.8720792,50.7703965                           | from Enghien                                     | West            |
-| Denderleeuw         | 4.0713776,50.8918839                           | from Liedekerke                                  | West            |
-| Welle [junction]    | 4.0500798,50.9046389                           | from Essene-Lombeek [junction]                   | West            |
-| Dendermonde         | 4.1008774,51.0228169                           | from Jette and Hombeek [junction]                | West            |
-| Hombeek [junction]  | 4.4157333,51.0132645                           | from Dendermonde and Mechelen, on towards Willebroek | West        |
-| Mechelen            | 4.4834809,51.0178400                           | from Muizen                                      | West            |
-|                     | 4.4837741,51.0176929                           | from Weerde                                      | West            |
-|                     | 4.4841071,51.0175259                           | from Machelen [north junction]                   | West            |
-| Mechelen-Nekkerspoel | 4.4904260,51.0302902                          | from Muizen: the line from Mechelen splits there | West            |
-| Lier                | 4.5619002,51.1360540                           | from Aarschot                                    | West            |
-| Mol                 | 5.1145158,51.1905771                           | from Kiewit [junction]                           | West            |
-|                     | 5.1145012,51.1906095                           | from Hamont                                      | West            |
-| Eijsden             | 5.7101222,50.7720420                           | from Visé                                        | Netherlands     |
+Eijsden, 5.7101222,50.7720420, for the Netherlands: the line from Visé ends there. The ends towards the west are joined.
 
-- **Denderleeuw - Welle [junction]** is left for the west. Two trains each way on weekdays use it, between Geraardsbergen and Ghent.
+## The west
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34, 36 and 38) and the web were gone through. Of the 122 routes 118 are regular, 3 heritage and 1 special. 4 start in France and are in `FR.json`, 1 is in `NL.json`.
+
+Three routes of the east were entered again with new ends, for the lines that part from them here: Lier [junction] - Aarschot, Braine-le-Comte - Lembeek and Marchienne-Zone [junction] - Mariembourg.
+
+### Where lines are split
+
+- **Antwerp:** Centraal, Berchem, Zuid and Luchtbal. The lines to Essen and Noorderkempen part at Luchtbal, where both already have their own tracks. **Antwerpen-Oost [junction]** is for the way round the tunnel, **Mortsel [junction]** and **Kontich-Lint [junction]** for the lines to Lier, and **Lier [junction]** for Herentals and Aarschot.
+- **Breda [south junction]:** the curve to Breda leaves the high-speed line to Rotterdam. The line on is for the Netherlands.
+- **Ghent:** Sint-Pieters, Dampoort, Gentbrugge, Merelbeke, Melle and De Pinte. **Ledeberg [junction]** is for the line to Dampoort, **Melle [junction]** for the curve to the fast line.
+- **Kortrijk:** [east junction] for Deinze and Oudenaarde, [west junction] for Poperinge and Lichtervelde, [central junction] and [south junction] for the curve past the station.
+- **The coast:** **Blauwe Toren [junction]** for Blankenberge, **Dudzele [junction]** for Knokke, **Zeebrugge [junction]** for Strand and Dorp.
+- **High-speed line to France:** split at Lembeek, Silly, **Le Coucou [junction]** and **Fretin [east junction]**. Between Le Coucou and Silly, and between Lembeek and Halle, it runs beside the ordinary line and one route covers both.
+- **Jurbise:** [north junction] and [east junction], for the curve that the zoo trains use.
+- **La Louvière:** Centre, Sud, [west junction] and [east junction]. **Manage [junction]** and Familleureux are the triangle at Manage.
+- **Charleroi:** Marchienne-au-Pont and **Marchienne-Zone [junction]**.
+
+### Types decided
+
+- **Regular, on weekdays only:** Antwerpen-Centraal - Antwerpen-Oost [junction] and on to Luchtbal, Kontich-Lint [junction] - Lier, Burst - Aalst, Welle [junction] - Denderleeuw, Gentbrugge - Merelbeke, Melle - Melle [junction], Zeebrugge-Dorp, La Louvière [west junction] - La Louvière-Centre and Familleureux - Manage.
+- **Antwerpen-Oost [junction]:** one train a day from Noorderkempen, and since December 2026 GoVolta between Amsterdam and Paris on most days. That GoVolta goes this way is from EGTRE alone.
+- **Regular, in the season:** Zeebrugge-Strand, the curve past Kortrijk (one train each way between Charleroi and Blankenberge) and the curve at Jurbise (Schaerbeek - Cambron-Casteau).
+- **Heritage & tourist:** Maldegem - Eeklo, Donk - Maldegem (600 mm) and Baasrode-Noord - Puurs (Seinhuiskaai). Their days are those of 2026.
+- **Special, for diversions:** Antwerpen-Oost [junction] - Antwerpen-Berchem, when the tunnel is closed: 23, 24, 30 and 31 January, 6, 7, 13 and 15 to 19 February, 20 and 21 March and 10 April 2027. The way was worked out from the stops and times.
+
+### No routes for
+
+- **Lines that diverted trains may use**, with no dates known: the link at Antoing between the high-speed line and Tournai, and line 27A between Antwerpen-Berchem and Mortsel-Liersesteenweg. On line 27A to Lier five trains ran on weekdays in 2026, and none are in the timetable of 2027.
+- **Single diverted trains**, with their dates in the notes: the curve between Soignies and Écaussinnes (23 and 24 January 2027) and the one past Charleroi-Central (27 February and 3 March 2027).
+- **Second ways of lines that have a route:** line 130C at Couillet, the northern way from Gent-Sint-Pieters to Drongen, the one into Brugge at Oostkamp, the second track of the curve at Melle, and the second pair of tracks between Mechelen and Duffel.
+- **Freight lines:** the ports of Antwerp, Ghent and Zeebrugge, Wondelgem - Zelzate - Terneuzen, Herentals - Geel and the curves at Kontich, Lissewege, Muizen, Ekeren and Monceau.
+- **Dendermonde - Baasrode-Noord:** track of the museum railway, whose trains start at Baasrode-Noord.
+- **Park railways:** the steam trains at Pairi Daiza (600 mm, 2 km), Plopsaland at De Panne, Bobbejaanland at Lichtaart and the mill at Wildert.
+- **Rail bikes:** Kapellen - Brasschaat.
+- **Trams and metro**, without notes: the Charleroi Metro, which `lab todo` goes on listing, the Kusttram and the tram museum Lobbes - Thuin.
+- **Yards and works sidings** have notes by place, and were not searched for by name.
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **Spring 2027:** the running days of the three museum lines, and how often GoVolta runs from April.
+- **June 2027:** when the high-speed line closes in August. It is renewed every summer until 2035, and in 2026 the trains to Paris went by Mons, those to London by Ath and Tournai. With dates, the link at Antoing gets a route.
+- **July 2027:** a TGV between Brussels and Basel by Lille is planned.
+- **End of 2027:** the third and fourth track between Ghent and Bruges.
+
+### Open ends
+
+| End                    | Point                | The line that ends there | For part    |
+| ---------------------- | -------------------- | ------------------------ | ----------- |
+| Roosendaal             | 4.4584836,51.5403207 | from Essen               | Netherlands |
+| Breda                  | 4.7800165,51.5952102 | from Noorderkempen       | Netherlands |
+| Breda [south junction] | 4.7268843,51.5798426 | from Noorderkempen, on towards Rotterdam | Netherlands |
+| Tourcoing              | 3.1682334,50.7164545 | from Mouscron            | France      |
+| Baisieux               | 3.2346646,50.6185770 | from Froyennes           | France      |
+| Fretin [east junction] | 3.1682769,50.5716982 | from Le Coucou [junction] | France     |
+| Hautmont               | 3.9154502,50.2539408 | from Quévy               | France      |
+| Jeumont                | 4.0862977,50.2962166 | from Erquelinnes         | France      |

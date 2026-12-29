@@ -222,11 +222,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Finland      | 95                                                                                 | Done, all approved. See `FINLAND.md`                    |
 | Luxembourg   | 31, of them 3 in `BE.json` and 4 in `FR.json`, and 1 made with Germany             | Done, all approved. See `LUXEMBOURG.md`                 |
 | Belgium      | East: 128, 1 of them inactive                                                      | To be approved. See `BELGIUM.md`                        |
-|              | West                                                                               | Next                                                    |
+|              | West: 122, of them 4 in `FR.json` and 1 in `NL.json`                               | To be approved                                          |
 
 ## Next steps
 
-1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Of Belgium the east is entered, to be approved. Next is its west, which starts from the open ends in `BELGIUM.md`. Then the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
+1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Belgium is entered as a whole, to be approved. Next is the Netherlands, the east, which starts from the open ends in `BELGIUM.md` and `GERMANY.md`. Then the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).

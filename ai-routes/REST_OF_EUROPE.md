@@ -2,14 +2,14 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and the east of Belgium (`BELGIUM.md`) is entered. Next is Belgium, the west.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and Belgium (`BELGIUM.md`) is entered. Next is the Netherlands, the east.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
 | Norway         | 1     | 65         | 70 to 80        |
 | Finland        | 1     | 54         | 60 to 70        |
 | Luxembourg     | 1     | 22         | 25 to 30        |
-| Belgium        | 2     | 261        | 265 to 290      |
+| Belgium        | 2     | 261        | 250, made       |
 | Netherlands    | 2     | 163        | 165 to 190      |
 | Switzerland    | 4     | 411        | 420 to 485      |
 | Italy          | 8     | 457        | 725 to 850      |
@@ -34,7 +34,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 |     | Part                                                             | Old routes | Expected   | Area      |
 | --- | ---------------------------------------------------------------- | ---------- | ---------- | --------- |
 | 1   | East: Luxembourg, Liège, Namur, Limburg, both Brabants, Brussels | 121        | 128, made  | `BE-east` |
-| 2   | West: Antwerpen, Oost- and West-Vlaanderen, Hainaut              | 140        | 140 to 155 | `BE-west` |
+| 2   | West: Antwerpen, Oost- and West-Vlaanderen, Hainaut              | 140        | 122, made  | `BE-west` |
 
 ### Netherlands
 
