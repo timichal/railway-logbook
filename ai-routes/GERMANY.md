@@ -945,14 +945,13 @@ None.
 ### Left for the next parts
 
 - **With Düsseldorf (18):** made on 28 December 2026, see below. The route from Köln-Worringen [junction] now runs on past Neuss Süd to Neuss Hauptbahnhof.
-- **With Belgium:** the high-speed line from Hergenrath, and the goods line to Montzen.
+- **With Belgium:** made on 29 December 2026, see `BELGIUM.md`. The goods line to Montzen has a note.
 - **With the Netherlands:** the lines beyond Eygelshoven Markt and Bocholtz.
 
 ### Open ends
 
 | End               | Point            | The line that ends there | For part    |
 | ----------------- | ---------------- | ------------------------ | ----------- |
-| Hergenrath        | 6.04325,50.70903 | from Aachen Hauptbahnhof | Belgium     |
 | Eygelshoven Markt | 6.05780,50.89606 | from Herzogenrath        | Netherlands |
 | Bocholtz          | 6.00555,50.81705 | from Vetschau, heritage  | Netherlands |
 

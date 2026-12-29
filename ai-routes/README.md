@@ -31,6 +31,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `NORWAY.md`                         | Its timetable, where lines are split, what to look at again                     |
 | `FINLAND.md`                        | Its timetable, its excursion lines, what to look at again                       |
 | `LUXEMBOURG.md`                     | Its timetable, the closures of 2027, where lines are split, open ends           |
+| `BELGIUM.md`                        | Its 2 parts, its timetable, the closures of 2027, where lines are split         |
 | `REST_OF_EUROPE.md`                 | The plan for the 12 countries after Sweden: 40 parts, in order, with their size |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `LINE_NUMBERS_IDEA.md`              | Another: the numbers of passenger lines (RB56, Ex1) on routes                   |
@@ -144,6 +145,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Norway, `no`          | https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs-basic.zip (Entur, every operator, to April or May), then `mergeFeeds.mjs` and `norwegianFeed.mjs`. See `NORWAY.md`                                                  |
 | Finland, `fi`         | https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger.zip (Fintraffic, every operator, to December), then `mergeFeeds.mjs`. See `FINLAND.md`                                                                                                              |
 | Luxembourg, `lu`      | https://data.public.lu/fr/datasets/horaires-et-arrets-des-transport-publics-gtfs/ (every operator, some six months ahead, CC BY), then `mergeFeeds.mjs`. See `LUXEMBOURG.md`                                                                                 |
+| Belgium, `be`         | https://data.gtfs.be/sncb/gtfs/be-sncb-gtfs.zip (public copy of SNCB's open data, some nine months ahead, without Eurostar, ICE and Eurocity Direct), then `mergeFeeds.mjs`. To be credited. See `BELGIUM.md`                                                  |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                                                                          |
@@ -219,10 +221,12 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Norway       | 70, and 4 made with Sweden                                                         | Done, all approved. See `NORWAY.md`                     |
 | Finland      | 95                                                                                 | Done, all approved. See `FINLAND.md`                    |
 | Luxembourg   | 31, of them 3 in `BE.json` and 4 in `FR.json`, and 1 made with Germany             | Done, all approved. See `LUXEMBOURG.md`                 |
+| Belgium      | East: 128, 1 of them inactive                                                      | To be approved. See `BELGIUM.md`                        |
+|              | West                                                                               | Next                                                    |
 
 ## Next steps
 
-1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Next is Belgium, in two parts, the east first. Then the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
+1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Of Belgium the east is entered, to be approved. Next is its west, which starts from the open ends in `BELGIUM.md`. Then the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).

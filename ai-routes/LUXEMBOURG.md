@@ -69,5 +69,4 @@ The closures of 2027, first and last day without trains. Those at single weekend
 
 ## Open ends
 
-- **Belgium:** Autelbas [junction] (5.8415783,49.6433473), Athus (5.8292305,49.5638638) and Gouvy (5.9538775,50.1895456).
 - **France:** Longwy (5.7690337,49.5128465) and Hettange-Grande (6.1567586,49.4077422). Audun-le-Tiche and Volmerange-les-Mines are ends of lines.
