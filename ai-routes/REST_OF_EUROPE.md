@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and Belgium (`BELGIUM.md`) and the east of the Netherlands (`NETHERLANDS.md`) are entered. Next is the Netherlands, the west.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and Belgium (`BELGIUM.md`) and the Netherlands (`NETHERLANDS.md`) are entered. Next is Switzerland, the north.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -10,7 +10,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 | Finland        | 1     | 54         | 60 to 70        |
 | Luxembourg     | 1     | 22         | 25 to 30        |
 | Belgium        | 2     | 261        | 250, made       |
-| Netherlands    | 2     | 163        | 165 to 190      |
+| Netherlands    | 2     | 163        | 162, made       |
 | Switzerland    | 4     | 411        | 420 to 485      |
 | Italy          | 8     | 457        | 725 to 850      |
 | France         | 8     | 336        | 765 to 915      |
@@ -31,17 +31,17 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 
 ### Belgium
 
-|     | Part                                                             | Old routes | Expected   | Area      |
-| --- | ---------------------------------------------------------------- | ---------- | ---------- | --------- |
-| 1   | East: Luxembourg, Liège, Namur, Limburg, both Brabants, Brussels | 121        | 128, made  | `BE-east` |
-| 2   | West: Antwerpen, Oost- and West-Vlaanderen, Hainaut              | 140        | 122, made  | `BE-west` |
+|     | Part                                                             | Old routes | Expected  | Area      |
+| --- | ---------------------------------------------------------------- | ---------- | --------- | --------- |
+| 1   | East: Luxembourg, Liège, Namur, Limburg, both Brabants, Brussels | 121        | 128, made | `BE-east` |
+| 2   | West: Antwerpen, Oost- and West-Vlaanderen, Hainaut              | 140        | 122, made | `BE-west` |
 
 ### Netherlands
 
-|     | Part                                                                                           | Old routes | Expected  | Area      |
-| --- | ---------------------------------------------------------------------------------------------- | ---------- | --------- | --------- |
-| 1   | East: Groningen, Friesland, Drenthe, Overijssel, Flevoland, Gelderland, Noord-Brabant, Limburg | 88         | 92, made  | `NL-east` |
-| 2   | West: Utrecht, Noord- and Zuid-Holland, Zeeland                                                | 75         | 75 to 90  | `NL-west` |
+|     | Part                                                                                           | Old routes | Expected | Area      |
+| --- | ---------------------------------------------------------------------------------------------- | ---------- | -------- | --------- |
+| 1   | East: Groningen, Friesland, Drenthe, Overijssel, Flevoland, Gelderland, Noord-Brabant, Limburg | 88         | 92, made | `NL-east` |
+| 2   | West: Utrecht, Noord- and Zuid-Holland, Zeeland                                                | 75         | 70, made | `NL-west` |
 
 ### Switzerland
 

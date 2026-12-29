@@ -16,18 +16,18 @@ Made in one session, as a whole, on 29 December 2026: 31 routes, 24 regular, 6 h
 
 The closures of 2027, first and last day without trains. Those at single weekends are in the AI notes, where known.
 
-| Line                                | From the timetable                                    | Planned                                        |
-| ----------------------------------- | ----------------------------------------------------- | ---------------------------------------------- |
-| Luxembourg - Bertrange-Strassen     | 6 to 14 February, 27 March to 6 June                  | 17 to 25 July                                  |
-| Luxembourg - Kleinbettingen (Arlon) | 6 to 14 February, 27 March to 11 April, 29 May to 6 June | 23 August to 12 September, 30 October to 7 November |
+| Line                                | From the timetable                                                               | Planned                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Luxembourg - Bertrange-Strassen     | 6 to 14 February, 27 March to 6 June                                             | 17 to 25 July                                                                     |
+| Luxembourg - Kleinbettingen (Arlon) | 6 to 14 February, 27 March to 11 April, 29 May to 6 June                         | 23 August to 12 September, 30 October to 7 November                               |
 | Luxembourg - Leudelange - Pétange   | 6 to 14 February, 29 May to 6 June. East of Leudelange also 27 March to 11 April | East of Leudelange 23 August to 12 September, whole line 30 October to 7 November |
-| Howald - Bettembourg                |                                                       | 16 July to 22 August                           |
-| Bettembourg - Hettange-Grande       |                                                       | 1 to 9 September                               |
-| Bettembourg - Volmerange-les-Mines  | 29 May to 6 June                                      | 16 July to 1 August, 30 October to 7 November  |
-| Rodange - Athus and Longwy          | 6 to 14 February, 24 April to 9 May, 29 May to 6 June |                                                |
-| Luxembourg - Mersch                 | 27 March to 11 April                                  |                                                |
-| Mersch - Ettelbruck - Diekirch      | 22 March to 11 April                                  |                                                |
-| Noertzange - Rumelange              | 3 to 14 May                                           |                                                |
+| Howald - Bettembourg                |                                                                                  | 16 July to 22 August                                                              |
+| Bettembourg - Hettange-Grande       |                                                                                  | 1 to 9 September                                                                  |
+| Bettembourg - Volmerange-les-Mines  | 29 May to 6 June                                                                 | 16 July to 1 August, 30 October to 7 November                                     |
+| Rodange - Athus and Longwy          | 6 to 14 February, 24 April to 9 May, 29 May to 6 June                            |                                                                                   |
+| Luxembourg - Mersch                 | 27 March to 11 April                                                             |                                                                                   |
+| Mersch - Ettelbruck - Diekirch      | 22 March to 11 April                                                             |                                                                                   |
+| Noertzange - Rumelange              | 3 to 14 May                                                                      |                                                                                   |
 
 - **Hollerich** has no stop from 27 March 2027 on, as its station is rebuilt until 2034 by EGTRE. The trains to Arlon and Pétange pass it.
 - **The new line Howald - Bettembourg** is to open on 15 September 2027 and needs a route of its own.

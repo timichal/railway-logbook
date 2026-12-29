@@ -2,10 +2,10 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's pages on Belgium are in `data/egtre/pages/`.
 
-|     | Part                                                             | Area      | Routes                 | State                                       |
-| --- | ---------------------------------------------------------------- | --------- | ---------------------- | ------------------------------------------- |
+|     | Part                                                             | Area      | Routes                  | State                                       |
+| --- | ---------------------------------------------------------------- | --------- | ----------------------- | ------------------------------------------- |
 | 1   | East: Luxembourg, Liège, Namur, Limburg, both Brabants, Brussels | `BE-east` | 128, 1 of them inactive | Entered on 29 December 2026, to be approved |
-| 2   | West: Antwerpen, Oost- and West-Vlaanderen, Hainaut              | `BE-west` | 122                    | Entered on 29 December 2026, to be approved |
+| 2   | West: Antwerpen, Oost- and West-Vlaanderen, Hainaut              | `BE-west` | 122                     | Entered on 29 December 2026, to be approved |
 
 Four more were made and approved with the neighbours: Hergenrath - Aachen Hauptbahnhof with Germany, and Athus - Rodange, Autelbas [junction] - Kleinbettingen and Gouvy - Troisvierges with Luxembourg.
 
@@ -23,25 +23,25 @@ Four more were made and approved with the neighbours: Hergenrath - Aachen Hauptb
 
 The closures of 2027, first and last day without trains:
 
-| Line                                | Without trains                                                                            |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- |
-| Arlon - Luxembourg                  | 6 to 15 February, 27 March to 12 April, 29 May to 7 June, 23 August to 13 September, 30 October to 8 November |
-| Brussels-South - Nivelles - Luttre  | 1 to 9 May, as far as Nivelles also 15 to 17 May and four weekends                        |
-| Hasselt - Bilzen - Tongeren         | 27 March to 2 April (Bilzen - Tongeren to 29 March), and several weekends from February to April |
-| Leuven - Tienen, stopping trains    | 6 to 14 February                                                                          |
-| Anderlecht - Liedekerke, stopping trains | 27 March to 9 April                                                                  |
-| Wavre - Ottignies                   | 30 January to 1 February                                                                  |
-| Ottignies - Gembloux                | 30 and 31 January, 20 and 21 March: trains by Fleurus                                     |
-| Liège - Pepinster                   | 27 February, half of the 28th, 27 and 28 March: IC trains by Montzen                      |
-| Lier - Aarschot                     | 6 and 7 February, 3 and 4 April: IC trains by Mechelen                                    |
-| Brussels Airport - Mechelen         | 27 and 28 February, 6 and 7 March, nearly all: IC trains by Aarschot and Lier             |
-| Mons - Quévy                        | 13 February to 7 March, on to Hautmont to 12 March                                         |
-| Marchienne - Mariembourg            | 20 February to 7 March                                                                    |
-| Brugge - Lichtervelde               | 6 to 14 February, and four weekends                                                       |
-| Antwerpen-Zuid - Puurs              | 29 March to 4 April, 10 and 11 April                                                      |
-| Geraardsbergen - Denderleeuw        | 27 March to 9 April, and three weekends                                                   |
-| Marchienne - Erquelinnes - Jeumont  | 3 to 29 August, and several weekends                                                      |
-| Brugge - the coast                  | 20 and 21 March                                                                           |
+| Line                                     | Without trains                                                                                                |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Arlon - Luxembourg                       | 6 to 15 February, 27 March to 12 April, 29 May to 7 June, 23 August to 13 September, 30 October to 8 November |
+| Brussels-South - Nivelles - Luttre       | 1 to 9 May, as far as Nivelles also 15 to 17 May and four weekends                                            |
+| Hasselt - Bilzen - Tongeren              | 27 March to 2 April (Bilzen - Tongeren to 29 March), and several weekends from February to April              |
+| Leuven - Tienen, stopping trains         | 6 to 14 February                                                                                              |
+| Anderlecht - Liedekerke, stopping trains | 27 March to 9 April                                                                                           |
+| Wavre - Ottignies                        | 30 January to 1 February                                                                                      |
+| Ottignies - Gembloux                     | 30 and 31 January, 20 and 21 March: trains by Fleurus                                                         |
+| Liège - Pepinster                        | 27 February, half of the 28th, 27 and 28 March: IC trains by Montzen                                          |
+| Lier - Aarschot                          | 6 and 7 February, 3 and 4 April: IC trains by Mechelen                                                        |
+| Brussels Airport - Mechelen              | 27 and 28 February, 6 and 7 March, nearly all: IC trains by Aarschot and Lier                                 |
+| Mons - Quévy                             | 13 February to 7 March, on to Hautmont to 12 March                                                            |
+| Marchienne - Mariembourg                 | 20 February to 7 March                                                                                        |
+| Brugge - Lichtervelde                    | 6 to 14 February, and four weekends                                                                           |
+| Antwerpen-Zuid - Puurs                   | 29 March to 4 April, 10 and 11 April                                                                          |
+| Geraardsbergen - Denderleeuw             | 27 March to 9 April, and three weekends                                                                       |
+| Marchienne - Erquelinnes - Jeumont       | 3 to 29 August, and several weekends                                                                          |
+| Brugge - the coast                       | 20 and 21 March                                                                                               |
 
 Many lines of the west have a weekend or two without trains from January to April: the AI notes have them.
 
@@ -80,17 +80,17 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34, 
 - **Heritage & tourist:** Évrehailles-Bauche - Ciney (Bocq), Mariembourg - Treignes (CFV3V) and Rognon - Rebecq (600 mm). Their days are those of 2026.
 - **Special, for diversions** with dates in the timetable of 2027:
 
-  | Route                                                        | Days                                                                      | How sure is the way        |
-  | ------------------------------------------------------------ | ------------------------------------------------------------------------- | -------------------------- |
-  | Genk [junction] - Bilzen                                     | 30 March to 2 April                                                       | sure                       |
-  | Fleurus - Auvelais                                           | 30 and 31 January, 20 and 21 March                                        | sure                       |
-  | Jemeppe-sur-Sambre [north junction] - [east junction]        | several weekends from 6 February to 7 March                               | sure                       |
-  | Visé - Welkenraedt, by Montzen                               | 27 and 28 February, 27 and 28 March, and a late train on some weekdays    | sure                       |
-  | Tour et Taxis - Laeken - Laken [junction]                    | 16 and 17 January, 13 and 14 March                                        | worked out from the times  |
-  | Schaerbeek [junction] - Schaerbeek                           | the same, and 23 and 24 January. Regular trains until 13 December 2025    | worked out from the times  |
-  | Wilsele [west junction] - [east junction]                    | 6 and 7 February, 3 and 4 April                                           | worked out from the times  |
-  | Hasselt [west junction] - [north junction]                   | 2 trains on 8 Sundays from 24 January to 19 September                     | worked out from the times  |
-  | Bierset-Awans [junction] - Kinkempois [junction]             | 3 late trains on 15 nights in January, February and March                 | worked out from the times  |
+  | Route                                                 | Days                                                                   | How sure is the way       |
+  | ----------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------- |
+  | Genk [junction] - Bilzen                              | 30 March to 2 April                                                    | sure                      |
+  | Fleurus - Auvelais                                    | 30 and 31 January, 20 and 21 March                                     | sure                      |
+  | Jemeppe-sur-Sambre [north junction] - [east junction] | several weekends from 6 February to 7 March                            | sure                      |
+  | Visé - Welkenraedt, by Montzen                        | 27 and 28 February, 27 and 28 March, and a late train on some weekdays | sure                      |
+  | Tour et Taxis - Laeken - Laken [junction]             | 16 and 17 January, 13 and 14 March                                     | worked out from the times |
+  | Schaerbeek [junction] - Schaerbeek                    | the same, and 23 and 24 January. Regular trains until 13 December 2025 | worked out from the times |
+  | Wilsele [west junction] - [east junction]             | 6 and 7 February, 3 and 4 April                                        | worked out from the times |
+  | Hasselt [west junction] - [north junction]            | 2 trains on 8 Sundays from 24 January to 19 September                  | worked out from the times |
+  | Bierset-Awans [junction] - Kinkempois [junction]      | 3 late trains on 15 nights in January, February and March              | worked out from the times |
 
 - **Inactive:** Kinkempois [junction] - Angleur (a night train until 12 December 2026).
 
@@ -168,10 +168,10 @@ Three routes of the east were entered again with new ends, for the lines that pa
 
 ### Open ends
 
-| End                    | Point                | The line that ends there | For part    |
-| ---------------------- | -------------------- | ------------------------ | ----------- |
-| Tourcoing              | 3.1682334,50.7164545 | from Mouscron            | France      |
-| Baisieux               | 3.2346646,50.6185770 | from Froyennes           | France      |
-| Fretin [east junction] | 3.1682769,50.5716982 | from Le Coucou [junction] | France     |
-| Hautmont               | 3.9154502,50.2539408 | from Quévy               | France      |
-| Jeumont                | 4.0862977,50.2962166 | from Erquelinnes         | France      |
+| End                    | Point                | The line that ends there  | For part |
+| ---------------------- | -------------------- | ------------------------- | -------- |
+| Tourcoing              | 3.1682334,50.7164545 | from Mouscron             | France   |
+| Baisieux               | 3.2346646,50.6185770 | from Froyennes            | France   |
+| Fretin [east junction] | 3.1682769,50.5716982 | from Le Coucou [junction] | France   |
+| Hautmont               | 3.9154502,50.2539408 | from Quévy                | France   |
+| Jeumont                | 4.0862977,50.2962166 | from Erquelinnes          | France   |
