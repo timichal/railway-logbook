@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's pages on Sweden are in `data/egtre/pages/`: "Sweden", its list of obscure and sparse services by region, and "Sweden - General Information".
 
-The plan was proposed by the AI on 28 December 2026. Parts 1 and 2 are done, and part 3 is not entered yet.
+The plan was proposed by the AI on 28 December 2026. All 3 parts are entered and approved.
 
 **Size:** 249 old routes, as the admin gave them. **3 parts, in this order**, each touching a finished one. The regular lines are an estimate from the timetable's station network, without [junctions], museum lines and lines for excursions, so expect some 80 to 105 routes in each.
 
@@ -12,9 +12,8 @@ The plan was proposed by the AI on 28 December 2026. Parts 1 and 2 are done, and
 | 2   | Middle: Västra Götaland, Värmland, Örebro, Östergötland, Södermanland, Västmanland                | 48            | `SE-middle` |
 | 3   | North: Stockholm, Uppsala, Dalarna, Gävleborg, Västernorrland, Jämtland, Västerbotten, Norrbotten | 54            | `SE-north`  |
 
-- Prepare a part with `lab init SE ai-routes/data/gtfs/se <area>`. The local database is still set to part 2.
+- Prepare a part with `lab init SE ai-routes/data/gtfs/se <area>`. The local database is set to part 3.
 - Each area is its län joined, from Nominatim.
-- If part 3 gets too long, cut it at Gävle: Stockholm with Uppsala first, then the rest.
 
 ## The timetable
 
@@ -145,21 +144,67 @@ The plan was proposed by the AI on 28 December 2026. Parts 1 and 2 are done, and
 - **June 2027:** the data of SJ, Mälartåg, Tåg i Bergslagen and Östgötatrafiken for the second half of the year.
 - **2031:** the new double track from Hallsberg to the south, which replaces both ways to Skymossen.
 
+## Part 3: the north
+
+82 routes, entered on 29 December 2026: 68 regular, 1 of them inactive, 6 special and 8 heritage. All were approved on 29 December 2026. Kopperå - Storlien and Bjørnfjell - Riksgränsen are in `NO.json`. EGTRE, the timetable, the atlas (maps 1, 2, 5 and 6), museum and narrow-gauge track in OSM, "Tågsommar" 2026 and the web were gone through.
+
+### Where lines are split
+
+- **Järna - Södertälje Syd** has two routes of one name, as the station has two levels: long-distance trains use the upper one, commuter trains the lower one, from where they go on to Södertälje hamn. The admin is fine with both having the same name (29 December 2026). **Södertälje hamn** splits for the line to Södertälje centrum.
+- **Flemingsberg** is where the lines from Södertälje by Tumba and from Södertälje Syd come together, and **Älvsjö** where the one from Nynäshamn joins.
+- **Stockholm C and Stockholm City:** the tunnel of the commuter trains has routes of its own, from Stockholms södra and from **Tomteboda [junction]** to Stockholm City. The lines of the other trains end at Stockholm C.
+- **Skavstaby [junction] and Myrbacken [junction]** are where the lines by Märsta and by Arlanda C part, and **Arlanda [junction]** where the Arlanda Express leaves for its own two stations.
+- **Djursholms Ösby and Roslags Näsby** split Roslagsbanan, and **Igelboda** Saltsjöbanan. The closed end Slussen - Saltsjö-Järla is inactive, drawn along OSM's line under construction, which is not on our map.
+- **Strömsbro [junction]**, 2.7 km from Gävle C, is where the lines to Ockelbo and Sundsvall part. **Storvik, Ockelbo, Avesta Krylbo, Borlänge C and Ludvika** split at the stations.
+- **Morastrand - Mora** is a route of its own, as not all trains go on to Morastrand.
+- **Ånge** has **Ovansjö [junction]** and **Moradal [junction]** around it, for the night trains that pass it by. The line from Ljusdal comes into the station from the east, by a loop of 5 km. The search prefers the way in from the west, which only freight trains use, so its route has to start on the southern track at Ovansjö.
+- **Sundsvall** has a west, a north and an east junction, and **Vännäs** a north and an east one, with a route on each side of the triangle.
+- **Buddbyn [junction]** is where the lines to Gällivare and Haparanda part, and **Kiruna [junction]** where trains turn off for the station, at which they reverse.
+- **Inlandsbanan** is split at Brunflo, Östersund Västra, Storuman (for the line to Lycksele) and Arvidsjaur (where the trains reverse).
+- **Forsmo [junction]** is where the line to Ådalsliden leaves the old main line Bräcke - Vännäs.
+- **For a museum line alone:** Falun C and Gammelstad.
+
+### Types decided
+
+- **Regular, on few days:** Avesta Krylbo - Storvik, with trains from Friday to Sunday.
+- **Regular, night trains only:** Moradal [junction] - Ovansjö [junction].
+- **Regular, replaced by buses:** Kopperå - Storlien, until 14 March 2027.
+- **S-Bahn** is the tag of the lines around Stockholm that only commuter trains use (the admin agreed on 29 December 2026).
+- **Special, for diversions:** Storvik - Ockelbo, Sundsvall [west junction] - Sundsvall [north junction], and Bräcke - Forsmo [junction] - Vännäs.
+- **Special, for excursions:** Ådalsliden - Forsmo [junction], with one train a year to the Urkult festival, which also uses the line from Bräcke, and Storuman - Lycksele, with a steam train in September.
+- **Heritage & tourist:** Inlandsbanan (4 routes), Uppsala östra - Faringe, Svartbäcken Nedre - Jädraås, Grycksbo - Falun C and Gammelstad - Karlsvik. Inlandsbanan has had nothing but tourist trains since the early 1990s, beside the night trains to Röjan in winter, which are for skiers (the admin agreed to the type on 29 December 2026).
+
+### No routes for
+
+- **Kilafors - Söderhamn and the line past Gävle C:** diverted trains used them in 2026, and no days are known for 2027. The same holds for the curve past Kiruna.
+- **Hällnäs - Lycksele:** no trains since December 2022. They are to return once the line is electrified.
+- **Goods lines:** Örbyhus - Hallstavik, Repbäcken - Malung, Mora - Älvdalen, Ådalsliden - Hoting, Västeraspby - Långsele, Mellansel - Örnsköldsvik, Bastuträsk - Skelleftehamn, Älvsbyn - Piteå, Umeå - Holmsund, the ore lines to Svappavaara, Vitåfors and Aitik, and Värtabanan. On Mellansel - Örnsköldsvik the local railway society has run trips, but no dates were found. A single train with guests went to Skellefteå on 29 May 2026.
+- **Umeå - Dåva:** the first part of Norrbotniabanan, open for freight trains since December 2026.
+- **Without trains:** Orsa - Furudal, which the atlas marks for heritage trains (two searches found none), Arvidsjaur - Jörn, which is being cleared for use again, and Malung - Malungsfors.
+- **Rail bikes:** Dellenbanan (Ljusdal - Hudiksvall), whose heritage railbus has waited for repairs since before 2025, and Svartvik. Morjärv - Karungi - Haparanda and Vansbro - Mora are not in our data as through lines.
+- **Museum railways:** Galtströmståget (2 km), as no running days were found and its bridge is being rebuilt, and Landabanan (under 1 km). The museum at Gävle has a railbus on its branch in summer, a ride for its visitors.
+- **Trams:** Tvärbanan, Nockebybanan and Lidingöbanan.
+- **Yards, ports and works sidings** have notes by place, and were not searched for by name.
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **March 2027:** whether trains run between Trondheim and Storlien again.
+- **June 2027:** the data of SJ, Mälartåg, Tåg i Bergslagen, X-trafik, Norrtåg and the Arlanda Express for the second half of the year, and the days of Inlandsbanan.
+- **September 2027:** where the trains turn while Sundsvall C is closed, and whether some take the curve past it.
+- **December 2027:** Saltsjö-Järla - Henriksdal, and in 2028 the rest to Slussen.
+
 ## Open ends
 
-Those of part 2. Malmö Hyllie, left by Denmark, and all that part 1 left are joined. Tomteboda [junction] is provisional: part 3 decides where the lines into Stockholm part.
+All that lie inside Sweden are joined, and Malmö Hyllie, left by Denmark, is as well. What is left is for Norway and Finland.
 
 | End                    | Point             | The line that ends there                  | For part |
 | ---------------------- | ----------------- | ----------------------------------------- | -------- |
-| Södertälje Syd         | 17.64560,59.16268 | from Läggesta                             | North    |
-| Järna [north junction] | 17.59902,59.11300 | from Järna [south junction]               | North    |
-| Tomteboda [junction]   | 18.01495,59.35335 | from Västerås [junction]                  | North    |
-| Uppsala C              | 17.64691,59.85837 | from Sala                                 | North    |
-| Avesta Krylbo          | 16.21624,60.12956 | from Sala                                 | North    |
-| Avesta Krylbo          | 16.21617,60.12955 | from Snyten [junction], on the next track | North    |
-| Ludvika                | 15.18304,60.15062 | from Fagersta C                           | North    |
-| Ludvika                | 15.18286,60.15066 | from Ställdalen, on the next track        | North    |
 | Halden                 | 11.38319,59.12014 | from Ed                                   | Norway   |
 | Kongsvinger            | 12.00358,60.18765 | from Charlottenberg                       | Norway   |
+| Kopperå                | 11.84839,63.39216 | from Storlien                             | Norway   |
+| Bjørnfjell             | 18.07091,68.43206 | from Riksgränsen                          | Norway   |
+| Tornio                 | 24.16384,65.84568 | from Haparanda, on the 1524 mm track      | Finland  |
 
 The lines cross into Norway by Kornsjø and Charlottenberg (middle, made), Storlien and Riksgränsen (north), and into Finland at Haparanda (north). Each gets a short route of its own between the last stations on both sides, whose far end is an open end for the next country.

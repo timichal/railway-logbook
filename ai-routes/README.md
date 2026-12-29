@@ -28,6 +28,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `GERMANY.md`                        | Its 22 parts, its timetable, what to look out for, and the same for each part   |
 | `DENMARK.md`                        | Its timetable, where lines are split, open ends, what to look at again          |
 | `SWEDEN.md`                         | Its 3 parts, its timetable, what to look out for, and the same for each part    |
+| `REST_OF_EUROPE.md`                 | The plan for the 12 countries after Sweden: 40 parts, in order, with their size |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `LINE_NUMBERS_IDEA.md`              | Another: the numbers of passenger lines (RB56, Ex1) on routes                   |
 | `LINE_NAMES_IDEA.md`                | Another: the names of railway lines (Lahntalbahn) on routes                     |
@@ -78,7 +79,7 @@ Track that got no route has a pale blue note on the admin map, "Usage (AI)", say
 
 **Parts may wait unapproved** (decided on 26 December 2026). Carry on with the next part without waiting for the approval or for answers, and join it to the ends of the unapproved routes. If the admin later moves such an end, move the unapproved routes that meet there too. An approved route may be moved as well, but never stays approved: make it an entry again (`is_valid=false, error_message='AI entry'`), then `lab move` it, and tell the admin which routes to approve again (decided on 28 December 2026). Before `npm run pullMapData`, tell the admin which parts still wait: it recalculates only approved routes, and one whose track changed in the meantime may need a re-pick.
 
-**A part, from start to finish.** "Let's continue with Germany" means one part, the next one in the country's file, done like this (as parts 16 to 22 of Germany were, on 28 December 2026):
+**A part, from start to finish.** "Let's continue with Germany" means one part, the next one in the country's file (or in `REST_OF_EUROPE.md` for a country not begun), done like this (as parts 16 to 22 of Germany were, on 28 December 2026):
 
 1. Read `BRIEF.md`, `NOTES_STYLE.md` and `DECIDING_USAGE.md` in full, and in the country's file what stands before the first part, then the sections of the parts that touch this one, above all "Left for the next parts" and "Open ends".
 2. `lab init` for the part, then every step of section 8 of `BRIEF.md`, in its order. Join the open ends that other parts left. A line that leaves the part goes on to its first proper split. Export now and then, not only at the end.
@@ -208,10 +209,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Denmark      | 110, and 2 made with Germany                                                       | Done, all approved. See `DENMARK.md`                    |
 | Sweden       | South: 79                                                                          | Done, all approved. See `SWEDEN.md`                     |
 |              | Middle: 98, 1 with incomplete track, 2 in `NO.json`                                | Done, all approved                                      |
+|              | North: 82, 1 of them inactive, 2 in `NO.json`                                      | Done, all approved                                      |
 
 ## Next steps
 
-1. **AI:** Germany and Denmark are done, all of it approved (28 December 2026). Of Sweden's 3 parts the south and the middle are done and approved (29 December 2026). Next is part 3, the north, as `SWEDEN.md` says, from the open ends it lists. Then the other countries, outwards from the finished ones, so that the map grows in one piece. Regions that had old routes come first, the others after them. Portugal comes about last and starts from scratch: the first try at it was thrown away (decided on 23 December 2026). Big countries go by region (decided on 22 December 2026).
+1. **AI:** Germany, Denmark and Sweden are done, all of it approved (29 December 2026). Next is Norway, in one part, from the open ends in `SWEDEN.md`. Then the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
@@ -221,21 +223,9 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
    4. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.
    5. Drop the tools' tables (`explained`, `scope`, `lab_sync`, `lab_unfound`, `tt_*`), which lets the pull commands run again.
 
-## After Germany
+## The rest of Europe
 
-The admin's idea of the order (28 December 2026, not final): Denmark (made on that day), Sweden, Norway, Finland, Luxembourg, Belgium, Netherlands.
-
-How many routes each had in the old production database, as the admin gave them. They are for judging the size of a country and whether to split it into parts, not a number to aim for:
-
-| Country     | Within the country | Cross-border | Total |
-| ----------- | ------------------ | ------------ | ----- |
-| Denmark     | 112                | 3            | 115   |
-| Sweden      | 243                | 6            | 249   |
-| Norway      | 64                 | 4            | 68    |
-| Finland     | 53                 | 1            | 54    |
-| Luxembourg  | 18                 | 9            | 27    |
-| Belgium     | 255                | 12           | 267   |
-| Netherlands | 156                | 10           | 166   |
+40 parts in 12 countries, planned on 29 December 2026: `REST_OF_EUROPE.md` has them in order, with their size. The admin's order is Norway, Finland, Luxembourg, Belgium, Netherlands, Switzerland, then Italy, France, Spain, Portugal, and last the United Kingdom and Ireland.
 
 ## Maybe later
 
