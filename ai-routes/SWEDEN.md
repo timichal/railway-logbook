@@ -197,10 +197,6 @@ The plan was proposed by the AI on 28 December 2026. All 3 parts are entered and
 
 ## Open ends
 
-All that lie inside Sweden are joined, and Malmö Hyllie, left by Denmark, is as well. The four at the Norwegian border were joined with Norway. What is left is for Finland.
-
-| End    | Point             | The line that ends there             | For part |
-| ------ | ----------------- | ------------------------------------ | -------- |
-| Tornio | 24.16384,65.84568 | from Haparanda, on the 1524 mm track | Finland  |
+All that lie inside Sweden are joined, and Malmö Hyllie, left by Denmark, is as well. The four at the Norwegian border were joined with Norway, and Tornio with Finland. None are left.
 
 The lines cross into Norway by Kornsjø and Charlottenberg (middle, made), Storlien and Riksgränsen (north), and into Finland at Haparanda (north). Each gets a short route of its own between the last stations on both sides, whose far end is an open end for the next country.
