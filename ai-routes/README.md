@@ -105,10 +105,6 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 
 **Open now:**
 
-- **Roosendaal - Breda** and **Breda [south junction] - Breda** (the curve from the high-speed line) run side by side for the last 3.5 km, each on its own track, and are not split. Should they be, at a Breda [west junction]?
-- **Utrecht Maliebaan - Blauwkapel [junction]**, the shuttle to the railway museum, is Heritage & tourist, though it has ordinary NS trains six days a week, all year. Should it be Regular?
-- **Amsterdam Sloterdijk - Amsterdam Centraal** has two routes: the direct one (4.6 km) and the one from the upper platforms, which goes round by the north (5.3 km). Keep both?
-- **The Hemboog**, the curve at Amsterdam Sloterdijk with some 75 trains a day between Zaandam and Schiphol, has only a note, as its platforms belong to the station. Should it be a route?
 - **Liestal - Waldenburg** (Waldenburgerbahn, BLT line 19) has no route, as OSM has it as a tramway, and so it is not on the map. It runs along its own valley, outside any city. Leave it out, or have it on the map?
 - **Basel Badischer Bahnhof - Muttenz** is a route for the European Sleeper alone, a few nights a week, and only EGTRE names this way. Keep it?
 - **The Rigi:** Vitznau - Rigi Kaltbad-First is Regular, as the way into a village without cars. The lines above it and Rigi Staffel - Arth-Goldau are Heritage & tourist, though they run every day, all year. Right?
@@ -240,8 +236,8 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Luxembourg   | 31, of them 3 in `BE.json` and 4 in `FR.json`, and 1 made with Germany             | Done, all approved. See `LUXEMBOURG.md`                 |
 | Belgium      | East: 128, 1 of them inactive                                                      | To be approved. See `BELGIUM.md`                        |
 |              | West: 122, of them 4 in `FR.json` and 1 in `NL.json`                               | To be approved                                          |
-| Netherlands  | East: 92                                                                           | To be approved. See `NETHERLANDS.md`                    |
-|              | West: 70, 1 with incomplete track                                                  | To be approved                                          |
+| Netherlands  | East: 92                                                                           | Done, all approved. See `NETHERLANDS.md`                |
+|              | West: 71, 1 with incomplete track                                                  | Done, all approved                                      |
 | Switzerland  | North: 118, 1 of them in `FR.json`                                                 | To be approved. See `SWITZERLAND.md`                    |
 |              | East: 103                                                                          | To be approved                                          |
 |              | Middle: 130, of them 3 in `FR.json`, 3 with incomplete track                       | To be approved                                          |
@@ -249,7 +245,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 
 ## Next steps
 
-1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Belgium, the Netherlands and Switzerland are entered as a whole, all to be approved. Next is Italy, the north-east (`IT-northeast`). Then the rest, in the order and the parts of `REST_OF_EUROPE.md`.
+1. **AI:** Germany, Denmark, Sweden, Norway, Finland, Luxembourg and the Netherlands are done, all of it approved (30 December 2026). Belgium and Switzerland are entered as a whole, all to be approved. Next is Italy, the north-east (`IT-northeast`). Then the rest, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
@@ -269,6 +265,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 - **Line numbers on routes** (RB56, Ex1), made from the timetables: `LINE_NUMBERS_IDEA.md`. Best done once Europe's routes are finished.
 - **Names of railway lines** (Lahntalbahn), in an optional field, on every route whose line has one. Now only some notes give them, most of all in Hessen: `LINE_NAMES_IDEA.md`.
 - **Routes for lines that only diverted trains use**, however rarely, so that people can mark them. Now they get notes unless dates are known. The admin wants it, once Europe is mapped: `DIVERSIONS_IDEA.md`.
+- **Curves that regular trains use, but that have only a note**, as their platforms belong to a station where other routes end. A ride over one can't be marked as such. The admin finds it ugly, and may look at such curves again (30 December 2026). The first on the list: the Hemboog at Amsterdam Sloterdijk, with some 75 trains a day between Zaandam and Schiphol. The rule behind it is "A station inside a triangle" in `BRIEF.md` (Ludwigshafen (Rhein) Hauptbahnhof).
 
 ## Before this branch is deployed
 

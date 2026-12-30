@@ -2,10 +2,10 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's pages on the Netherlands are in `data/egtre/pages/`.
 
-|     | Part                                                                                           | Area      | Routes | State                                       |
-| --- | ---------------------------------------------------------------------------------------------- | --------- | ------ | ------------------------------------------- |
-| 1   | East: Groningen, Friesland, Drenthe, Overijssel, Flevoland, Gelderland, Noord-Brabant, Limburg | `NL-east` | 92     | Entered on 29 December 2026, to be approved |
-| 2   | West: Utrecht, Noord- and Zuid-Holland, Zeeland                                                | `NL-west` | 70     | Entered on 29 December 2026, to be approved |
+|     | Part                                                                                           | Area      | Routes | State                     |
+| --- | ---------------------------------------------------------------------------------------------- | --------- | ------ | ------------------------- |
+| 1   | East: Groningen, Friesland, Drenthe, Overijssel, Flevoland, Gelderland, Noord-Brabant, Limburg | `NL-east` | 92     | Approved 30 December 2026 |
+| 2   | West: Utrecht, Noord- and Zuid-Holland, Zeeland                                                | `NL-west` | 71     | Approved 30 December 2026 |
 
 Nine more were made with the neighbours, from Germany and Belgium to the first station or junction in the Netherlands.
 
@@ -57,8 +57,8 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34, 
 - **Enschede:** the tracks from Hengelo and from Gronau don't meet.
 - **Apeldoorn - Arnhem:** Barneveld [junction], **De Haar [junction]** (west of Ede-Wageningen, for the line to Utrecht), Arnhem Velperpoort and Zevenaar.
 - **The Betuwe:** Elst, **Elst [junction]** and **Meteren [junction]**, for the lines to Tiel and 's-Hertogenbosch and the Betuweroute.
-- **Brabant:** **Vught [junction]**, 1.4 km north of Vught, for the line to Tilburg. **Zevenbergschen Hoek [north junction] and [south junction]** are where the high-speed line and the ordinary one meet, and Lage Zwaluwe is for Roosendaal.
-- **Limburg:** Blerick, Maastricht Noord and **Heerlen [junction]**. Maastricht and Heerlen have no split: nothing leaves there.
+- **Brabant:** **Vught [junction]**, 1.4 km north of Vught, for the line to Tilburg. From **Lage Zwaluwe** to **Breda-Prinsenbeek [junction]**, 0.8 km north of the station, the high-speed line and the conventional one run 20 to 50 m apart, and one route on the high-speed tracks is for both (the admin's choice, 30 December 2026). The conventional tracks and the link between the lines near Zevenbergschen Hoek have only notes. Lage Zwaluwe is also for Roosendaal.
+- **Limburg:** Blerick, Maastricht, Maastricht Noord and **Heerlen [junction]**. The split at Maastricht is the admin's choice (30 December 2026), though nothing leaves there. Heerlen has none.
 - **For museum lines:** Dieren and Schin op Geul.
 - **No split**, as each line has its own track into the station: Leeuwarden, Groningen Europapark, Arnhem from the west, Tilburg from the east, Eindhoven, Roermond, Roosendaal, Amersfoort and Breda.
 
@@ -93,31 +93,33 @@ None left: the west was joined to all of them on 29 December 2026.
 
 ## The west
 
-EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34 to 37), a calendar of special trains (treinposities.nl) and the web were gone through. Of the 70 routes 63 are regular, 6 heritage and 1 special.
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34 to 37), a calendar of special trains (treinposities.nl) and the web were gone through. Of the 71 routes 65 are regular, 4 heritage and 2 special.
 
 ### Where lines are split
 
-- **Rotterdam - Dordrecht:** **Barendrecht [junction]**, where the high-speed line leaves. It passes Lage Zwaluwe on its own tracks, 40 m from the station, and has no split there.
+- **Rotterdam - Dordrecht:** **Barendrecht [junction]**, where the high-speed line leaves. It splits at Lage Zwaluwe, on its own tracks 55 m from the platforms: see "The east", Brabant.
 - **Dordrecht:** **De Staart [junction]**, 1.6 km east of Stadspolders, for the steam trains to De Staart. The route from Geldermalsen, made with the east, was moved to it.
 - **Den Haag:** the sides of the triangle between HS, Centraal and Laan van NOI are routes of their own.
 - **Leiden - Haarlem and Schiphol:** **Warmond [junction]**, where the two tracks cross.
 - **Woerden - Utrecht and Breukelen:** **Harmelen [junction]**.
-- **Amsterdam:** **Riekerpolder [junction]** and **Duivendrecht [junction]** on the southern line, **Diemen [junction]** for Weesp. Sloterdijk has two levels: the lines on the upper one end 8 m from where the tracks cross.
+- **Amsterdam:** **Riekerpolder [junction]** and **Duivendrecht [junction]** on the southern line, **Diemen [junction]** for Weesp, 3.5 km before it, where the tracks come close together. Diemen Zuid, for the halt Amsterdam ArenA. Sloterdijk has two levels: the lines on the upper one end 8 m from where the tracks cross.
 - **Weesp:** **Muiderberg [north junction]** and **[south junction]** are the ends of the curve between Almere and Hilversum. The north one was called Muiderberg [junction] when the east was made.
 - **Utrecht:** **Blauwkapel [junction]** for the museum shuttle, Den Dolder for Baarn, and **De Haar [junction]** for Rhenen.
 - **Goes:** only two routes meet here. The split is for the museum railway, whose station is 0.5 km away.
-- **No split**, as each line has its own tracks: the last 3.1 km into Gouda from Den Haag, Rotterdam and Alphen, and the 3.9 km before Hoofddorp from Leiden and by the high-speed line.
+- **No split**, as each line has its own tracks: the last 3.1 km into Gouda from Den Haag, Rotterdam and Alphen, and the 3.9 km before Hoofddorp from Leiden and by the high-speed line. Breda from Roosendaal and by the curve from the high-speed line (3.5 km) is the same. The admin looked at all three on 30 December 2026 and left them so: single cases, not a rule.
 
 ### Types decided
 
-- **Heritage & tourist:** Goes SGB - Hoedekenskerke - Baarland, Hoorn SHM - Medemblik, Scharendijke - De Punt (RTM), Wassenaarse Wetering - Valkenburg ZH, and the shuttle to the railway museum, Utrecht Maliebaan - Blauwkapel [junction]. The shuttle has ordinary NS trains, but leads to the museum alone.
-- **Special:** De Staart - De Staart [junction], for Dordt in Stoom, every second year.
+- **Heritage & tourist:** Goes SGB - Hoedekenskerke, Hoorn SHM - Medemblik, Scharendijke - De Punt (RTM) and Wassenaarse Wetering - Valkenburg ZH.
+- **Regular:** the shuttle to the railway museum, Utrecht Maliebaan - Blauwkapel [junction], as it has ordinary NS trains in the national timetable (decided on 30 December 2026).
+- **Special:** De Staart - De Staart [junction], for Dordt in Stoom, every second year, and Amsterdam ArenA - Diemen Zuid, for football supporters. No dates of recent trains were found for that halt: it is a route because the admin wants it (30 December 2026).
 - **Incomplete track:** Alphen aan den Rijn - Woerden, as OSM lacks the bridge over the Gouwe. No trains run between Alphen and Bodegraven until 13 July 2027. The whole route is hidden till then, although trains run between Bodegraven and Woerden.
 
 ### No routes for
 
-- **The Hemboog** at Amsterdam Sloterdijk, used by the trains between Zaandam and Schiphol. Their platforms on it belong to the station, where the two routes end.
-- **Other curves:** Schiedam - Rotterdam Noord ("Bokito"), the way through the yard Binckhorst at Den Haag, Diemen Zuid - Bijlmer ArenA with the halt Amsterdam ArenA for football supporters, and the one at Haarlem.
+- **The Hemboog** at Amsterdam Sloterdijk, used by the trains between Zaandam and Schiphol. Their platforms on it belong to the station, where the two routes end. Left so for now by the admin on 30 December 2026, to be looked at again with other curves: see "Maybe later" in `README.md`.
+- **Hoedekenskerke - Baarland:** the railcars of the museum railway from Goes used to run on to Baarland, but since 2024 all trains terminate at Hoedekenskerke.
+- **Other curves:** Schiedam - Rotterdam Noord ("Bokito"), the way through the yard Binckhorst at Den Haag, the eastern one of the two between Diemen Zuid and Bijlmer ArenA (the western one has the halt Amsterdam ArenA), and the one at Haarlem.
 - **Goods lines:** to the port of Rotterdam with Kijfhoek and the Betuweroute, to Vlissingen-Oost, on the canal at Terneuzen, in the port of Amsterdam, and Amersfoort - Leusden.
 - **Excursions over them:** European Railtours ran to Westhaven, Moerdijk and Oosterhout on 1 November 2025, and to Vlissingen-Oost on 29 August 2026. A trip to Pernis and Waalhaven was planned for 28 August 2026. Each place had them in one year only, so they are named in the notes. A second visit makes a route.
 - **The steelworks at IJmuiden:** its museum steam trains have not run since 2022.
@@ -132,4 +134,5 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34 t
 
 - **Spring 2027:** the running days of the museum lines, and whether the narrow-gauge trains at Valkenburg run further round the lake.
 - **July 2027:** Alphen aan den Rijn - Woerden, once the bridge is open and back in OSM.
+- **Summer 2027:** whether trains for football supporters still run to the halt Amsterdam ArenA.
 - **Autumn 2027:** whether excursions ran again to one of the ports.
