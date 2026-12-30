@@ -93,8 +93,6 @@ Where the next part or country goes on. The next line starts at the same point.
 | Griesen (Oberbay)   | 10.9460865,47.478221  | from Ehrwald-Zugspitzbahn               |
 | Pfronten-Steinach   | 10.5744719,47.5661127 | from Vils Stadt                         |
 | Lindau-Reutin       | 9.7031144,47.5524865  | from Lochau-Hörbranz                    |
-| St. Margrethen SG   | 9.6382926,47.4532918  | from Lustenau                           |
-| Buchs SG            | 9.4790597,47.1687597  | from Feldkirch Tosters                  |
 | Brennero            | 11.5054307,47.0024431 | from Gries am Brenner                   |
 | Vierschach-Helm     | 12.3282498,46.7324143 | from Weitlanbrunn                       |
 

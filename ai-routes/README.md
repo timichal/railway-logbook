@@ -111,6 +111,7 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **The Hemboog**, the curve at Amsterdam Sloterdijk with some 75 trains a day between Zaandam and Schiphol, has only a note, as its platforms belong to the station. Should it be a route?
 - **Liestal - Waldenburg** (Waldenburgerbahn, BLT line 19) has no route, as OSM has it as a tramway, and so it is not on the map. It runs along its own valley, outside any city. Leave it out, or have it on the map?
 - **Basel Badischer Bahnhof - Muttenz** is a route for the European Sleeper alone, a few nights a week, and only EGTRE names this way. Keep it?
+- **The Rigi:** Vitznau - Rigi Kaltbad-First is Regular, as the way into a village without cars. The lines above it and Rigi Staffel - Arth-Goldau are Heritage & tourist, though they run every day, all year. Right?
 
 ## Tools
 
@@ -237,10 +238,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Netherlands  | East: 92                                                                           | To be approved. See `NETHERLANDS.md`                    |
 |              | West: 70, 1 with incomplete track                                                  | To be approved                                          |
 | Switzerland  | North: 118, 1 of them in `FR.json`                                                 | To be approved. See `SWITZERLAND.md`                    |
+|              | East: 103                                                                          | To be approved                                          |
 
 ## Next steps
 
-1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Belgium and the Netherlands are entered as a whole, and Switzerland's north, all to be approved. Next is Switzerland, the east (`CH-east`). Then its other two parts and the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
+1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Belgium and the Netherlands are entered as a whole, and Switzerland's north and east, all to be approved. Next is Switzerland, the middle (`CH-middle`). Then its last part and the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).

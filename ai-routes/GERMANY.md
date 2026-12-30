@@ -603,8 +603,7 @@ None. They were joined by Bayern, north.
 ### Left for the next parts
 
 - **With Baden-Württemberg, north:** made on 27 December 2026, see below. Its ends were taken out of the table.
-- **With Switzerland:** Trasadingen and Thayngen - Schaffhausen, and the lines beyond Kreuzlingen and Kreuzlingen Hafen. The ends at Basel, Riehen and Koblenz were joined with Switzerland's north, and Jestetten and Lottstetten are on its route Eglisau - Neuhausen.
-- **Ramsen - Etzwilen**, in Switzerland: the heritage trains go on there. OSM has 57 m of it near Etzwilen as abandoned (way 240857618), so it will need a line drawn across.
+- **With Switzerland:** all ends were joined with its north and east (30 December 2026). Jestetten and Lottstetten are on its route Eglisau - Neuhausen.
 - **With France:** the lines beyond Krimmeri Meinau and Bantzenheim.
 
 ### Open ends
@@ -612,12 +611,7 @@ None. They were joined by Bayern, north.
 | End               | Point            | The line that ends there |
 | ----------------- | ---------------- | ------------------------ |
 | Bantzenheim       | 7.50397,47.81102 | from Neuenburg (Baden)   |
-| Kreuzlingen       | 9.16915,47.65270 | from Konstanz            |
-| Kreuzlingen Hafen | 9.18212,47.64927 | from Konstanz            |
 | Krimmeri Meinau   | 7.75258,48.56354 | from Kehl                |
-| Ramsen            | 8.82132,47.70779 | from Arlen-Rielasingen   |
-| Thayngen          | 8.70447,47.74554 | from Bietingen           |
-| Trasadingen       | 8.43738,47.66563 | from Erzingen (Baden)    |
 
 ### To look at again
 

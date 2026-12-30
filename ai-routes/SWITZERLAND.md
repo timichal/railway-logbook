@@ -5,8 +5,8 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on Switzerland are in `data/
 |     | Part                                                                                                                      | Area           | Routes | State                                       |
 | --- | ------------------------------------------------------------------------------------------------------------------------- | -------------- | ------ | ------------------------------------------- |
 | 1   | North: Basel (both), Aargau, Zürich                                                                                       | `CH-north`     | 118    | Entered on 30 December 2026, to be approved |
-| 2   | East: Schaffhausen, Thurgau, St. Gallen, both Appenzells, Glarus, Graubünden, Luzern, Zug, Schwyz, Uri, Ob- and Nidwalden | `CH-east`      |        | Next                                        |
-| 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | `CH-middle`    |        |                                             |
+| 2   | East: Schaffhausen, Thurgau, St. Gallen, both Appenzells, Glarus, Graubünden, Luzern, Zug, Schwyz, Uri, Ob- and Nidwalden | `CH-east`      | 103    | Entered on 30 December 2026, to be approved |
+| 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | `CH-middle`    |        | Next                                        |
 | 4   | South-west: Vaud, Genève, Valais, Ticino                                                                                  | `CH-southwest` |        |                                             |
 
 Eight more were made with the neighbours, from Austria and Germany to the first station in Switzerland.
@@ -38,6 +38,22 @@ Closures of 2027 and 2028 in the north, from the works list of all Swiss railway
 | Wohlen - Muri, Hendschiken - Lenzburg | weekends from 20 February to 14 March 2027 |
 | Männedorf - Stäfa                     | weekends from 27 March to 18 April 2027    |
 | Birmensdorf - Bonstetten-Wettswil     | weekends from 24 April to 7 May 2027       |
+
+In the east, from the same list and from the railways:
+
+| Line                               | Without trains                                                             |
+| ---------------------------------- | -------------------------------------------------------------------------- |
+| Rheineck - Walzenhausen            | from 8 March 2027. Driverless trains from 2028                             |
+| Arth-Goldau - Rigi Staffel         | 5 to 23 April 2027                                                         |
+| Zuoz - Zernez                      | 12 April to 15 May 2027                                                    |
+| Reichenau-Tamins - Disentis/Mustér | 16 April to 3 May 2027, still being examined                               |
+| Sulgen - Bischofszell Stadt        | 2 July to 16 August 2027                                                   |
+| Wolhusen - Luzern Littau           | 5 July to 14 August 2027                                                   |
+| Klosters Platz - Davos Platz       | 23 August to 15 October 2027                                               |
+| Oberwald - Realp                   | 1 September to 30 November 2027 or the timetable change, and again in 2028 |
+| Cavaglia - Tirano                  | 4 October to 26 November 2027, still being examined                        |
+| Chur - Untervaz-Trimmis (RhB)      | 15 to 25 October 2027                                                      |
+| Schaffhausen - Singen              | 8 days between 15 October and 10 December 2027                             |
 
 Stops closed: Waldburg until 15 May 2027, Neue Forch from 26 February 2027, and Wildpark-Höfli from 2027 to June 2028.
 
@@ -72,29 +88,10 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 - **Park, mine and field railways:** Schinznach, Rümlang, Herznach, Käpfnach and Otelfingen.
 - **Yards and works sidings** have notes by place, and were not searched for by name.
 
-### Left for the next parts
-
-- **With the east:** Schaffhausen - Feuerthalen - Langwiesen - Etzwilen, though part of it is in the canton of Zürich, and Etzwilen - Ramsen.
-
 ### Open ends
 
 | End                     | Point            | The line that ends there                   | For    |
 | ----------------------- | ---------------- | ------------------------------------------ | ------ |
-| Biberbrugg              | 8.72261,47.15659 | from Samstagern                            | East   |
-| Emmenbrücke Gersag      | 8.27683,47.07827 | from Lenzburg                              | East   |
-| Etzwilen                | 8.81853,47.66131 | from Oberwinterthur                        | East   |
-| Frauenfeld              | 8.89639,47.55825 | from Oberwinterthur                        | East   |
-| Neuhausen               | 8.62510,47.68299 | from Eglisau                               | East   |
-| Neuhausen               | 8.62522,47.68302 | from Winterthur                            | East   |
-| Pfäffikon SZ            | 8.77810,47.20318 | from Wädenswil                             | East   |
-| Pfäffikon SZ            | 8.77809,47.20309 | from Samstagern                            | East   |
-| Rapperswil SG           | 8.81688,47.22478 | from Zürich Stadelhofen                    | East   |
-| Rapperswil SG           | 8.81691,47.22468 | from Rüti ZH                               | East   |
-| Rotkreuz                | 8.43039,47.14203 | from Wohlen                                | East   |
-| Sursee                  | 8.09781,47.17076 | from Zofingen                              | East   |
-| Wil SG                  | 9.04092,47.46230 | from Winterthur Grüze                      | East   |
-| Zug                     | 8.51511,47.17379 | from Sihlbrugg                             | East   |
-| Zug Chollermüli         | 8.48614,47.18036 | from Zürich Altstetten                     | East   |
 | Delémont                | 7.35020,47.36195 | from Basel SBB                             | Middle |
 | Langenthal              | 7.78459,47.21751 | from Rothrist                              | Middle |
 | Olten                   | 7.90781,47.35191 | from Rothrist, for Oensingen and Solothurn | Middle |
@@ -107,3 +104,57 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 
 - **Spring 2027:** whether the railways announce the closures of the Sihltal line and the Forchbahn, and whether the museum trains to Sihlbrugg run in the meantime.
 - **Basel Badischer Bahnhof - Muttenz:** the European Sleeper's way rests on EGTRE alone.
+
+## The east
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 68, 69, 72 and 73) and the web were gone through. Of the 103 routes 96 are regular and 7 heritage.
+
+### Where lines are split
+
+- **Sargans:** **Trübbach [junction]** for the two ways into Sargans. The eastern loop is for the trains between Buchs SG and Zürich, which would have to reverse otherwise.
+- **Luzern:** **Luzern [junction]** at Fluhmühle, where the lines from Emmenbrücke, Rotkreuz and Wolhusen meet.
+- **Zug:** **Zug Chollermüli**, where the line from Affoltern am Albis comes in.
+- **The Gotthard:** **Rynächt [junction]** and **Pollegio [junction]** for the base tunnel and the old line. At Pollegio each has an end on its own track, 14 m apart.
+- **The Vereina tunnel:** the triangle at its south end is **Sasslatsch [junction]**, Susch and Sagliains.
+- **Romanshorn, St. Gallen St. Fiden, Rorschach:** no [junction], as each line runs into the station on its own track.
+- **Not split:** at Disentis/Mustér, Thusis and Davos Platz, where many trains terminate but nothing branches. So Andermatt - Reichenau-Tamins is one route of 78 km.
+- **Landquart - Chur** has two routes, the standard-gauge line and the narrow-gauge one, side by side for 9 km. Each has its own stations.
+- **Oberwald - Realp** has two, the base tunnel and the steam railway across the pass, each with its own stations.
+- **Emmenmatt [junction]** and **Huttwil** are where the middle's lines go on.
+
+### Types decided
+
+- **Heritage & tourist:** Rigi Kaltbad-First - Rigi Staffel - Rigi Kulm and Rigi Staffel - Arth-Goldau (Rigi Bahnen), Pilatus Kulm - Alpnachstad, Oberwald - Realp (Dampfbahn Furka-Bergstrecke), Etzwilen - Ramsen and Sursee - Triengen-Winikon.
+- **Regular:** Vitznau - Rigi Kaltbad-First, as the way into a village without cars. See "Your call" in `README.md`. Rorschach - Heiden, Rheineck - Walzenhausen and Altstätten Stadt - Gais lead to villages too.
+- **Tram-train:** the Appenzeller Bahnen's St. Gallen - Gais - Appenzell and Schülerhaus - Trogen. Between them the trains run along tram tracks through St. Gallen, which are not on the map.
+
+### No routes for
+
+- **The curve at Romanshorn** that avoids the station: no booked trains, but diverted ones whenever the line to Feldkirch is closed. Its note says so.
+- **The car trains** between Klosters Selfranga and Sagliains.
+- **Steam and historic trains on lines with regular trains:** Romanshorn - Rorschach (Mittel-Thurgau-Bahn), the Rhaetian Railway, the Rigi and the Erlebniszug San Gottardo.
+- **The Rheinbähnle at Widnau:** its trains stay in Austria since the bridge at Wiesenrain was closed in 2024.
+- **Park, mine, field and garden railways:** the Steiner Liliputbahn, Locorama, Körbligen, Schleitheim, Sachseln and the zoo in Rapperswil have notes. The mine train of the Gonzen at Sargans (2 km, for guided tours) is not on the map. Nameless garden railways have none.
+- **Yards and works sidings** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End                  | Point            | The line that ends there                | For        |
+| -------------------- | ---------------- | --------------------------------------- | ---------- |
+| Emmenmatt [junction] | 7.75397,46.95097 | from Wolhusen                           | Middle     |
+| Huttwil              | 7.84248,47.11457 | from Wolhusen                           | Middle     |
+| Meiringen            | 8.18424,46.72728 | from Alpnachstad                        | Middle     |
+| Oberwald             | 8.34324,46.53079 | from Realp                              | South-west |
+| Pollegio [junction]  | 8.93330,46.36706 | from Rynächt, by the base tunnel        | South-west |
+| Pollegio [junction]  | 8.93343,46.36715 | from Göschenen                          | South-west |
+| Tirano               | 10.16644,46.2158 | from Campocologno, on the RhB's station | Italy      |
+
+Huttwil also has the museum trains to Sumiswald-Grünen and Wasen (Emmental), with 9 days announced for 2027: for the middle.
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **Schaffhausen - Thayngen** is drawn through the goods yard of Schaffhausen, a few metres shorter than the main tracks beside it, which the trains use. The approval would find the same way again.
+- **Spring 2027:** whether the closures still being examined come, at Disentis/Mustér and on the Bernina line.
+- **Altstätten Stadt - Gais** is to run until about 2035, and then to give way to buses.
