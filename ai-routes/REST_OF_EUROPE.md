@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and Belgium (`BELGIUM.md`) and the Netherlands (`NETHERLANDS.md`) are entered. Next is Switzerland, the north.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and Belgium (`BELGIUM.md`) and the Netherlands (`NETHERLANDS.md`) are entered, and Switzerland's north (`SWITZERLAND.md`). Next is Switzerland, the east.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -11,7 +11,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 | Luxembourg     | 1     | 22         | 25 to 30        |
 | Belgium        | 2     | 261        | 250, made       |
 | Netherlands    | 2     | 163        | 162, made       |
-| Switzerland    | 4     | 411        | 420 to 485      |
+| Switzerland    | 4     | 411        | 450 to 500      |
 | Italy          | 8     | 457        | 725 to 850      |
 | France         | 8     | 336        | 765 to 915      |
 | Spain          | 3     | 99         | 325 to 405      |
@@ -47,7 +47,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 
 |     | Part                                                                                                                      | Old routes | Expected   | Area           |
 | --- | ------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | -------------- |
-| 1   | North: Basel (both), Aargau, Zürich                                                                                       | 89         | 90 to 105  | `CH-north`     |
+| 1   | North: Basel (both), Aargau, Zürich                                                                                       | 89         | 118, made  | `CH-north`     |
 | 2   | East: Schaffhausen, Thurgau, St. Gallen, both Appenzells, Glarus, Graubünden, Luzern, Zug, Schwyz, Uri, Ob- and Nidwalden | 110        | 115 to 130 | `CH-east`      |
 | 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | 125        | 125 to 145 | `CH-middle`    |
 | 4   | South-west: Vaud, Genève, Valais, Ticino                                                                                  | 87         | 90 to 105  | `CH-southwest` |

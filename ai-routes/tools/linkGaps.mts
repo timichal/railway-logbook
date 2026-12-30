@@ -18,7 +18,7 @@ const { rows } = await pool.query(
   `with links as materialized (select row_number() over() i,a,b,st_transform(g,3035) g from tt_link where inside),
    missing as materialized (
      select i,a,b,st_difference(g,coalesce((select st_union(c.g) from tt_cover c where c.kind='wide' and st_intersects(c.g,l.g)),st_geomfromtext('POLYGON EMPTY',3035))) g from links l),
-   border as materialized (select st_transform(st_setsrid(st_geomfromgeojson($1),4326),3035) g),
+   border as materialized (select st_makevalid(st_transform(st_setsrid(st_geomfromgeojson($1),4326),3035)) g),
    inside as materialized (
      select i,a,b,st_length(g) missing,case when $1::text is null then g else st_intersection(g,(select g from border)) end g
      from missing where st_length(g)>400),

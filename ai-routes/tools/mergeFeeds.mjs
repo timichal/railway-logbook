@@ -38,13 +38,16 @@ async function* rows(zip, file) {
   }
 }
 
+/** Quotes only where a value needs them: they made Switzerland's file larger than GitHub takes. */
+const quoted = (value) => (/[",\s]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value);
+
 const files = {};
 /** Adds a row to a file, whose columns are those of its first row. */
 function write(file, row) {
   files[file] ??= { head: Object.keys(row), stream: fs.createWriteStream(`${out}/${file}`), n: 0 };
   const { head, stream } = files[file];
   if (!files[file].n++) stream.write(`${head.join()}\n`);
-  stream.write(`${head.map((k) => `"${(row[k] ?? "").replaceAll('"', '""')}"`).join()}\n`);
+  stream.write(`${head.map((k) => quoted(row[k] ?? "")).join()}\n`);
 }
 
 const agencies = new Set();

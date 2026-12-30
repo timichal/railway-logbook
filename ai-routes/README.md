@@ -33,6 +33,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `LUXEMBOURG.md`                     | Its timetable, the closures of 2027, where lines are split, open ends           |
 | `BELGIUM.md`                        | Its 2 parts, its timetable, the closures of 2027, where lines are split         |
 | `NETHERLANDS.md`                    | Its 2 parts, its timetable, the works of 2027, where lines are split            |
+| `SWITZERLAND.md`                    | Its 4 parts, its timetable, the closures of 2027, where lines are split         |
 | `REST_OF_EUROPE.md`                 | The plan for the 12 countries after Sweden: 40 parts, in order, with their size |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `LINE_NUMBERS_IDEA.md`              | Another: the numbers of passenger lines (RB56, Ex1) on routes                   |
@@ -108,6 +109,8 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **Utrecht Maliebaan - Blauwkapel [junction]**, the shuttle to the railway museum, is Heritage & tourist, though it has ordinary NS trains six days a week, all year. Should it be Regular?
 - **Amsterdam Sloterdijk - Amsterdam Centraal** has two routes: the direct one (4.6 km) and the one from the upper platforms, which goes round by the north (5.3 km). Keep both?
 - **The Hemboog**, the curve at Amsterdam Sloterdijk with some 75 trains a day between Zaandam and Schiphol, has only a note, as its platforms belong to the station. Should it be a route?
+- **Liestal - Waldenburg** (Waldenburgerbahn, BLT line 19) has no route, as OSM has it as a tramway, and so it is not on the map. It runs along its own valley, outside any city. Leave it out, or have it on the map?
+- **Basel Badischer Bahnhof - Muttenz** is a route for the European Sleeper alone, a few nights a week, and only EGTRE names this way. Keep it?
 
 ## Tools
 
@@ -153,6 +156,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Luxembourg, `lu`      | https://data.public.lu/fr/datasets/horaires-et-arrets-des-transport-publics-gtfs/ (every operator, some six months ahead, CC BY), then `mergeFeeds.mjs`. See `LUXEMBOURG.md`                                                                                 |
 | Belgium, `be`         | https://data.gtfs.be/sncb/gtfs/be-sncb-gtfs.zip (public copy of SNCB's open data, some nine months ahead, without Eurostar, ICE and Eurocity Direct), then `mergeFeeds.mjs`. To be credited. See `BELGIUM.md`                                                |
 | Netherlands, `nl`     | https://gtfs.ovapi.nl/nl/gtfs-nl.zip (OVapi, every operator, the whole timetable year; one download a day at most, with a User-Agent), then `mergeFeeds.mjs`. See `NETHERLANDS.md`                                                                           |
+| Switzerland, `ch`     | https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020/permalink (every operator, the whole timetable year), then `mergeFeeds.mjs` with two routes named. See `SWITZERLAND.md`                                                              |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
 | Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                                                                          |
@@ -232,10 +236,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | West: 122, of them 4 in `FR.json` and 1 in `NL.json`                               | To be approved                                          |
 | Netherlands  | East: 92                                                                           | To be approved. See `NETHERLANDS.md`                    |
 |              | West: 70, 1 with incomplete track                                                  | To be approved                                          |
+| Switzerland  | North: 118, 1 of them in `FR.json`                                                 | To be approved. See `SWITZERLAND.md`                    |
 
 ## Next steps
 
-1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Belgium and the Netherlands are entered as a whole, both to be approved. Next is Switzerland, the north (`CH-north`). Then the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
+1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Belgium and the Netherlands are entered as a whole, and Switzerland's north, all to be approved. Next is Switzerland, the east (`CH-east`). Then its other two parts and the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
