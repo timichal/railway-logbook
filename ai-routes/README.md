@@ -114,6 +114,9 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 - **The Rigi:** Vitznau - Rigi Kaltbad-First is Regular, as the way into a village without cars. The lines above it and Rigi Staffel - Arth-Goldau are Heritage & tourist, though they run every day, all year. Right?
 - **Wengen - Kleine Scheidegg - Grindelwald** and **Kleine Scheidegg - Jungfraujoch** are Heritage & tourist, and Lauterbrunnen - Wengen is Regular, as at the Rigi. Right?
 - **Löchligut [junction] - Bern Wankdorf [junction]**, the curve past Bern, is a Regular route with "Limited service", for one early S-Bahn train and a few long-distance trains at weekends. Keep it?
+- **Lancy-Pont-Rouge - Genève-Stade** is Special with the tag Event: trains for football fans through the goods yard, on a few match days at most. No date for 2027 was found. Keep it?
+- **Furet [junction] - Jonction [junction]**, the curve at Genève, is a Regular route with "Limited service", for a few trains between Annemasse, Vernier and the airport. Keep it?
+- **Blonay - Les Pléiades** and **Villars-sur-Ollon - Col de Bretaye** are Heritage & tourist, though they run every day, all year. Right?
 
 ## Tools
 
@@ -242,10 +245,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Switzerland  | North: 118, 1 of them in `FR.json`                                                 | To be approved. See `SWITZERLAND.md`                    |
 |              | East: 103                                                                          | To be approved                                          |
 |              | Middle: 130, of them 3 in `FR.json`, 3 with incomplete track                       | To be approved                                          |
+|              | South-west: 96, of them 3 in `FR.json` and 3 in `IT.json`                          | To be approved                                          |
 
 ## Next steps
 
-1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Belgium and the Netherlands are entered as a whole, and Switzerland's north, east and middle, all to be approved. Next is Switzerland, the south-west (`CH-southwest`), its last part. Then the other countries, in the order and the parts of `REST_OF_EUROPE.md`.
+1. **AI:** Germany, Denmark, Sweden, Norway, Finland and Luxembourg are done, all of it approved (29 December 2026). Belgium, the Netherlands and Switzerland are entered as a whole, all to be approved. Next is Italy, the north-east (`IT-northeast`). Then the rest, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).

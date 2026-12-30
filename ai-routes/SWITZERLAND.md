@@ -7,7 +7,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on Switzerland are in `data/
 | 1   | North: Basel (both), Aargau, Zürich                                                                                       | `CH-north`     | 118    | Entered on 30 December 2026, to be approved |
 | 2   | East: Schaffhausen, Thurgau, St. Gallen, both Appenzells, Glarus, Graubünden, Luzern, Zug, Schwyz, Uri, Ob- and Nidwalden | `CH-east`      | 103    | Entered on 30 December 2026, to be approved |
 | 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | `CH-middle`    | 130    | Entered on 30 December 2026, to be approved |
-| 4   | South-west: Vaud, Genève, Valais, Ticino                                                                                  | `CH-southwest` |        | Next                                        |
+| 4   | South-west: Vaud, Genève, Valais, Ticino                                                                                  | `CH-southwest` | 96     | Entered on 30 December 2026, to be approved |
 
 Eight more were made with the neighbours, from Austria and Germany to the first station in Switzerland.
 
@@ -72,6 +72,24 @@ In the middle, from the same list, EGTRE and the railways. The timetable data do
 | Solothurn West - Oberdorf SO            | 30 August to 8 November 2027                                        |
 | Auvernier - Boudry (Littorail)          | in part from March to October 2027, or in 2028                      |
 | La Chaux-de-Fonds - Les Ponts-de-Martel | 1 March to 15 October 2028                                          |
+
+In the south-west, from the timetable data, the same list, EGTRE and the railways. Where the list has other dates than the timetable, the timetable's are given:
+
+| Line                                | Without trains                                                       |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| Orbe - Chavornay                    | until 12 June 2027, then over a new curve                            |
+| Cadenazzo - Luino                   | 27 December 2026 to 28 January 2027                                  |
+| Haut-de-Caux - Rochers-de-Naye      | most Mondays and Tuesdays from January to March 2027                 |
+| Monthey - St-Gingolph               | 5 April to 5 September 2027 (list only)                              |
+| Martigny - Les Marécottes           | 3 May to 13 June 2027. The list has 26 April to 23 May               |
+| Martigny - Martigny-Croix           | 28 June to 8 August 2027                                             |
+| Cheseaux - Bercher (LEB)            | 3 to 9 July 2027, and Echallens - Bercher until 8 August             |
+| Bière - Apples, L'Isle - Apples     | 3 July to 22 August 2027 (timetable only)                            |
+| Nyon - La Cure                      | 3 July to 22 August 2027, still being examined (list only)           |
+| Ponte Tresa - Agno                  | 2 to 21 August 2027                                                  |
+| Vallorcine - Le Châtelard-Frontière | 27 September to 3 December 2027                                      |
+| Le Châtelard-Frontière - Martigny   | 4 October to 28 November 2027. The list has 11 October to 5 December |
+| Zermatt - Gornergrat                | 8 to 19 November 2027                                                |
 
 Between Biel/Bienne and Grenchen Süd the S20 is replaced by buses until further notice, as an embankment is damaged. The other trains run.
 
@@ -156,9 +174,6 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 68, 
 
 | End                 | Point            | The line that ends there                | For        |
 | ------------------- | ---------------- | --------------------------------------- | ---------- |
-| Oberwald            | 8.34324,46.53079 | from Realp                              | South-west |
-| Pollegio [junction] | 8.93330,46.36706 | from Rynächt, by the base tunnel        | South-west |
-| Pollegio [junction] | 8.93343,46.36715 | from Göschenen                          | South-west |
 | Tirano              | 10.16644,46.2158 | from Campocologno, on the RhB's station | Italy      |
 
 ### To look at again
@@ -208,13 +223,6 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 
 | End                   | Point            | The line that ends there                | For        |
 | --------------------- | ---------------- | --------------------------------------- | ---------- |
-| Yverdon-les-Bains     | 6.64105,46.78161 | from Auvernier                          | South-west |
-| Yverdon-les-Bains     | 6.64112,46.78173 | from Payerne                            | South-west |
-| Palézieux             | 6.83774,46.54283 | from Romont, for Lausanne               | South-west |
-| Palézieux             | 6.83763,46.54287 | from Payerne                            | South-west |
-| Chamby                | 6.91361,46.44936 | from Montbovon, for Montreux and Blonay | South-west |
-| Brig                  | 7.98826,46.31973 | from Kandersteg                         | South-west |
-| St. German [junction] | 7.84800,46.30561 | from Wengi-Ey, by the base tunnel       | South-west |
 | Delle                 | 7.01012,47.50557 | from Boncourt                           | France     |
 | Morteau               | 6.60473,47.05363 | from Le Locle-Col-des-Roches            | France     |
 | Pontarlier            | 6.35327,46.90050 | from Travers                            | France     |
@@ -226,3 +234,59 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 - **September 2027:** whether OSM has the track back between Sonceboz-Sombeval, Tavannes and Moutier, and between Tramelan and Tavannes. Then the three routes need a re-pick.
 - **Wengen - Kleine Scheidegg - Grindelwald:** the timetable data has no trains from 1 June 2027 on.
 - **Les Brenets - Le Locle** is to close in 2031.
+
+## The south-west
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67 and 70 to 73) and the web were gone through. Of the 96 routes 87 are regular, 8 heritage and 1 special. None has incomplete track.
+
+### Where lines are split
+
+- **Genève:** **Furet [junction]** and **Jonction [junction]**, the corners of the triangle between the lines to the airport, to La Plaine and to Lancy-Pont-Rouge. The line from the airport has its own track to Furet, 8 m beside the one from La Plaine.
+- **Lausanne, the west:** Denges-Echandens, Bussigny and Renens, the corners of the triangle for the trains that leave out Lausanne. **Daillens [junction]** is where the lines to Yverdon-les-Bains and Vallorbe part.
+- **Lausanne, the east:** Puidoux, for the line down to Vevey.
+- **Saint-Maurice [junction]:** where the line from Saint-Gingolph joins.
+- **Bellinzona, the north:** **Giustizia [junction]**, where the way through Biasca and the way past it meet again. Both start at Pollegio [junction], so two routes have the same ends, 8 m apart.
+- **The Ceneri:** **Vigana [junction]** and **Vezia [junction]** for the base tunnel. The mountain line is split at Rivera-Bironico, as the approval would take the shorter way through the base tunnel.
+- **Cadenazzo:** **Contone [junction]**, where the lines from Locarno and Luino meet. No split at Cadenazzo station, 1.4 km further on.
+- **Two routes with the same ends, side by side:** Visp - Brig, the main line and the narrow-gauge one.
+- **Where the trains reverse:** Aigle-Dépôt, Les Planches, Monthey-En Place and Chamby (museum trains).
+- **Ends on tracks of their own:** Chamby (the museum trains, 14 m from the line to Montbovon), Vigana [junction] (the curve to Giubiasco, 10 m), and Locarno and Zermatt, where the two railways have separate stations.
+
+### Types decided
+
+- **Heritage & tourist:** Blonay - Les Pléiades, Haut-de-Caux - Rochers-de-Naye, Villars-sur-Ollon - Col de Bretaye, Zermatt - Gornergrat, Capolago-Riva San Vitale - Monte Generoso Vetta, Pied du Barrage - Les Montuires, and the museum trains Blonay - Chamby and Chamby-Musée - Chamby.
+- **Regular:** Montreux - Haut-de-Caux, Aigle - Leysin-Grand-Hôtel and Bex - Villars-sur-Ollon, as the ways into villages.
+- **Special:** Lancy-Pont-Rouge - Genève-Stade, for football fans.
+
+### No routes for
+
+- **Capolago Lago:** the last 250 m of the Monte Generoso railway. No regular trains since October 2023, only charters.
+- **Chiasso - Albate-Camerlata by the Monte Olimpino 2 tunnel:** every passenger train in the timetable calls at Como San Giovanni. Left to Lombardia's part to look at again.
+- **Beyond Saint-Gingolph (Suisse),** the line to Évian-les-Bains: closed since 1998, its reopening proposed.
+- **Stabio - Valmorea - Malnate:** tourist trains are only proposed.
+- **The mine train of the salt mines of Bex, the miniature railways at Le Bouveret and Lausanne-Vidy.**
+- **Lausanne's metro lines** M1 and M2.
+- **Steam trains on lines with regular trains:** the Vallée de Joux, on 23 May, 6 and 20 June, 21 August, 19 September and 2 October 2027.
+- **Nyon - Eysins, the barracks at Bière, Lausanne-Sébeillon:** goods and army tracks.
+- **Yards and works sidings** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End                      | Point            | The line that ends there    | For    |
+| ------------------------ | ---------------- | --------------------------- | ------ |
+| Pougny-Chancy            | 5.96125,46.14469 | from La Plaine              | France |
+| Annemasse                | 6.23685,46.19980 | from Chêne-Bourg            | France |
+| Labergement-Sainte-Marie | 6.28035,46.77660 | from Vallorbe               | France |
+| Vallorcine               | 6.93276,46.03243 | from Le Châtelard-Frontière | France |
+| Iselle di Trasquera      | 8.20701,46.20691 | from Brig                   | Italy  |
+| Re                       | 8.53910,46.12736 | from Camedo                 | Italy  |
+| Pino-Tronzano            | 8.73688,46.09867 | from Ranzo-S. Abbondio      | Italy  |
+| Cantello-Gaggiolo        | 8.90740,45.83782 | from Stabio                 | Italy  |
+| Como San Giovanni        | 9.07250,45.80897 | from Chiasso                | Italy  |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **June 2027:** whether OSM has the new curve at Chavornay. The route Orbe - Chavornay follows the old track, and then needs a re-pick.
+- **Yverdon-les-Bains - Sainte-Croix:** works are announced, but no dates were found that could be read. The railway's own page and sbb.ch refuse automated reading.
