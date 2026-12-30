@@ -170,7 +170,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Estonia      | 14 with Lugaži - Valga                                                             | Done, all approved                                      |
 | Latvia       | 25 with the 2 from Lithuania                                                       | Done, all approved                                      |
 | Lithuania    | 31 with the 2 made with Latvia                                                     | Done, all approved. Trakiszki - Mockava is in `PL.json` |
-| Poland       | 823, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 17 with incomplete track     | Done, all approved. See `POLAND.md`                     |
+| Poland       | 833, 11 in `DE.json`, 7 in `CZ.json`, 3 in `SK.json`, 17 with incomplete track     | Done, all approved. See `POLAND.md`                     |
 | Slovakia     | 146, 4 in `CZ.json`, 2 in `AT.json`, 1 in `HU.json`                                | Done, all approved. See `SLOVAKIA.md`                   |
 | Austria      | East: 135, 1 in `CZ.json`, 2 in `HU.json`, 3 with incomplete track                 | East done, all approved. See `AUSTRIA.md`               |
 |              | South: 82, 1 in `IT.json`                                                          | South done, all approved                                |
@@ -190,7 +190,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | Pardubický kraj: 30                                                                | Done, all approved                                      |
 |              | Královéhradecký kraj: 42                                                           | Done, all approved                                      |
 |              | Liberecký kraj: 32                                                                 | Done, all approved                                      |
-|              | Ústecký kraj: 86, 2 of them inactive                                               | Done, all approved                                      |
+|              | Ústecký kraj: 88, 4 of them inactive                                               | Done, all approved                                      |
 |              | Karlovarský kraj: 38, 5 of them in `DE.json`                                       | Done, all approved                                      |
 |              | Středočeský kraj, the west: 34                                                     | Done, all approved                                      |
 |              | Praha: 45                                                                          | Done, all approved                                      |
@@ -207,49 +207,49 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Bulgaria     | 76                                                                                 | Done, all approved. See `BULGARIA.md`                   |
 | Germany      | Sachsen, east: 75                                                                  | East done, all approved. See `GERMANY.md`               |
 |              | Sachsen, west: 98, 1 of them inactive                                              | Done, all approved                                      |
-|              | Brandenburg: 108, 6 of them inactive, 1 with incomplete track                      | Done, all approved                                      |
+|              | Brandenburg: 112, 7 of them inactive, 1 with incomplete track                      | Done, all approved                                      |
 |              | Berlin: 104                                                                        | Done, all approved                                      |
 |              | Mecklenburg-Vorpommern: 73                                                         | Done, all approved                                      |
 |              | Sachsen-Anhalt: 83, 1 of them inactive                                             | Done, all approved                                      |
 |              | Thüringen: 80                                                                      | Done, all approved                                      |
-|              | Bayern, north: 141, 1 of them inactive                                             | Done, all approved                                      |
-|              | Bayern, south-east: 118                                                            | Done, all approved                                      |
+|              | Bayern, north: 142, 1 of them inactive                                             | Done, all approved                                      |
+|              | Bayern, south-east: 121                                                            | Done, all approved                                      |
 |              | Bayern, south-west: 35                                                             | Done, all approved                                      |
 |              | Baden-Württemberg, south: 115, 5 with incomplete track, 8 in `CH` and `FR.json`    | Done, all approved                                      |
 |              | Baden-Württemberg, north: 140                                                      | Done, all approved                                      |
-|              | Rheinland-Pfalz and Saarland: 142, 2 of them inactive, 5 in `FR` and `LU.json`     | Done, all approved                                      |
-|              | Hessen, south: 113, 2 of them inactive                                             | Done, all approved                                      |
+|              | Rheinland-Pfalz and Saarland: 143, 2 of them inactive, 5 in `FR` and `LU.json`     | Done, all approved                                      |
+|              | Hessen, south: 115, 2 of them inactive                                             | Done, all approved                                      |
 |              | Hessen, north: 43                                                                  | Done, all approved                                      |
-|              | Nordrhein-Westfalen, Arnsberg: 96, 3 of them inactive                              | Done, all approved                                      |
-|              | Nordrhein-Westfalen, Köln: 65, 3 in `BE` and `NL.json`                             | Done, all approved                                      |
-|              | Nordrhein-Westfalen, Düsseldorf: 68, 1 of them inactive, 2 in `NL.json`            | Done, all approved                                      |
+|              | Nordrhein-Westfalen, Arnsberg: 99, 4 of them inactive                              | Done, all approved                                      |
+|              | Nordrhein-Westfalen, Köln: 67, 3 in `BE` and `NL.json`                             | Done, all approved                                      |
+|              | Nordrhein-Westfalen, Düsseldorf: 70, 2 of them inactive, 2 in `NL.json`            | Done, all approved                                      |
 |              | Nordrhein-Westfalen, Münster and Detmold: 72, 1 in `NL.json`                       | Done, all approved                                      |
 |              | Niedersachsen, west, with Bremen: 91, 3 in `NL.json`                               | Done, all approved                                      |
-|              | Niedersachsen, east: 89, 2 of them inactive                                        | Done, all approved                                      |
+|              | Niedersachsen, east: 91, 2 of them inactive                                        | Done, all approved                                      |
 |              | Schleswig-Holstein and Hamburg: 76, 1 with incomplete track, 2 in `DK.json`        | Done, all approved                                      |
 | Denmark      | 110, and 2 made with Germany                                                       | Done, all approved. See `DENMARK.md`                    |
 | Sweden       | South: 79                                                                          | Done, all approved. See `SWEDEN.md`                     |
-|              | Middle: 98, 1 with incomplete track, 2 in `NO.json`                                | Done, all approved                                      |
-|              | North: 82, 1 of them inactive, 2 in `NO.json`                                      | Done, all approved                                      |
+|              | Middle: 101, 1 with incomplete track, 2 in `NO.json`                               | Done, all approved                                      |
+|              | North: 95, 5 of them inactive, 2 in `NO.json`                                      | Done, all approved                                      |
 | Norway       | 70, and 4 made with Sweden                                                         | Done, all approved. See `NORWAY.md`                     |
 | Finland      | 95                                                                                 | Done, all approved. See `FINLAND.md`                    |
 | Luxembourg   | 31, of them 3 in `BE.json` and 4 in `FR.json`, and 1 made with Germany             | Done, all approved. See `LUXEMBOURG.md`                 |
-| Belgium      | East: 128, 1 of them inactive                                                      | To be approved. See `BELGIUM.md`                        |
-|              | West: 122, of them 4 in `FR.json` and 1 in `NL.json`                               | To be approved                                          |
+| Belgium      | East: 129, 1 of them inactive                                                      | Done, all approved. See `BELGIUM.md`                    |
+|              | West: 131, of them 4 in `FR.json` and 1 in `NL.json`                               | Done, all approved                                      |
 | Netherlands  | East: 92                                                                           | Done, all approved. See `NETHERLANDS.md`                |
-|              | West: 71, 1 with incomplete track                                                  | Done, all approved                                      |
-| Switzerland  | North: 118, 1 of them in `FR.json`                                                 | To be approved. See `SWITZERLAND.md`                    |
+|              | West: 73, 1 of them inactive, 1 with incomplete track                              | Done, all approved                                      |
+| Switzerland  | North: 126, 4 of them inactive, 1 of them in `FR.json`                             | To be approved. See `SWITZERLAND.md`                    |
 |              | East: 103                                                                          | To be approved                                          |
 |              | Middle: 130, of them 3 in `FR.json`, 3 with incomplete track                       | To be approved                                          |
 |              | South-west: 96, of them 3 in `FR.json` and 3 in `IT.json`                          | To be approved                                          |
 
 ## Next steps
 
-1. **AI:** Germany, Denmark, Sweden, Norway, Finland, Luxembourg and the Netherlands are done, all of it approved (30 December 2026). Belgium and Switzerland are entered as a whole, all to be approved. Next is Italy, the north-east (`IT-northeast`). Then the rest, in the order and the parts of `REST_OF_EUROPE.md`.
+1. **AI:** Germany, Denmark, Sweden, Norway, Finland, Luxembourg, Belgium and the Netherlands are done, all of it approved, but for the routes that were moved to a free track or split for a diversion on 30 December 2026, some in the countries before them too (`lab list` has what is open). Switzerland is entered as a whole, all to be approved. Next is Italy, the north-east (`IT-northeast`). Then the rest, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
-   1. Check all approved routes against `BRIEF.md` as it stands by then, before anything is deployed (the admin's idea, 28 December 2026). The rules grew along the way, so the early countries were made by fewer of them. `lab check --all` and `auditRoutes` measure a part of it. The rest is reading: whether the same case was decided the same way everywhere (excursion lines, S-Bahn tracks, main stations, diversions), types, tags and notes, and the seams between parts and countries. The check only reads and gives the admin a list: approved routes are the admin's to change. Best after the ideas under "Maybe later" that add or change routes (`DIVERSIONS_IDEA.md`), so that it covers them too.
+   1. Check all approved routes against `BRIEF.md` as it stands by then, before anything is deployed (the admin's idea, 28 December 2026). The rules grew along the way, so the early countries were made by fewer of them. `lab check --all` and `auditRoutes` measure a part of it. What `lab check --all` lists under "Share track into a station from the same side" was gone through for all countries on 30 December 2026: some 80 of 220 pairs got a track each, and 6 of the 19 that start on one track but share less than 100 m, and the others have no better one or share on purpose (Berlin Hbf, Dortmund-Dorstfeld). The rest is reading: whether the same case was decided the same way everywhere (excursion lines, S-Bahn tracks, main stations, diversions), types, tags and notes, and the seams between parts and countries. The check only reads and gives the admin a list: approved routes are the admin's to change. Best after the ideas under "Maybe later" that add or change routes (`DIVERSIONS_IDEA.md`), so that it covers them too.
    2. Deploy this branch (see below), and back up the server (`npm run backupRouteData`).
    3. The admin logs their rides again on the new routes, on the main account in the local database. The old log is in `railmap_prod`.
    4. Put the local routes and rides on the server (import to be written; it replaces what is there), and all of `admin_notes`: the AI's track notes (type `UsageAI`) and the admin's own, replacing the ones on the server, so that those deleted here are gone there too.

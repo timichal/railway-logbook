@@ -175,11 +175,11 @@ None. They were joined by Sachsen-Anhalt, Thüringen and Bayern, north.
 
 ## Brandenburg
 
-108 routes, entered and approved on 26 December 2026. EGTRE, the timetable, the atlas (maps 44, 45, 49, 50 and 51), museum and narrow-gauge track in OSM and the web were gone through.
+112 routes, 7 of them inactive, entered and approved on 26 December 2026, but for the 4 more that the diversions at Werder (Havel) made on 30 December. EGTRE, the timetable, the atlas (maps 44, 45, 49, 50 and 51), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
-- **The ring round Berlin** is split where a line used by trains joins or leaves it: Priort, Elstal, Falkenhagen and Hennigsdorf [junction] in the north-west, Golm and Potsdam Pirschheide in the west, and Genshagener Heide [west] and [east], Glasower Damm [west], [east] and [north], and Eichwalde [west] and [north junction] in the south.
+- **The ring round Berlin** is split where a line used by trains joins or leaves it: Priort, Elstal, Falkenhagen and Hennigsdorf [junction] in the north-west, Golm and Potsdam Pirschheide [junction] in the west, and Genshagener Heide [west] and [east], Glasower Damm [west], [east] and [north], and Eichwalde [west] and [north junction] in the south.
 - **Selchow** is no split: the line to the airport and the old one by Schönefeld run side by side for 2.5 km from Glasower Damm [east junction], each on its own tracks, so both start there (decided on 26 December 2026).
 - **Potsdam Pirschheide** has two levels, so all four routes end where the tracks cross.
 - **Potsdam Park Sanssouci, Potsdam Charlottenhof** and the junction between them are a triangle. Most trains from Jüterbog have ended at Park Sanssouci since 13 December 2026, and a few still run to Potsdam Hbf.
@@ -204,7 +204,7 @@ None. They were joined by Sachsen-Anhalt, Thüringen and Bayern, north.
 
 ### No routes for
 
-- **Diversions without dates**, which only EGTRE names: the ring at Hennigsdorf, Golm - Werder, Michendorf - Saarmund, the curves at Wilhelmshorst, Brieselang, Ferch-Lienewitz, Werbig and Doberlug-Kirchhain, and the direct curve Großbeeren - Saarmund.
+- **Diversions without dates**, which only EGTRE names: the ring at Hennigsdorf, Michendorf - Saarmund, the curves at Wilhelmshorst, Brieselang, Ferch-Lienewitz, Werbig and Doberlug-Kirchhain, and the direct curve Großbeeren - Saarmund.
 - **Closed lines:** Joachimsthal - Templin (December 2022), Neustadt (Dosse) - Neuruppin, Werneuchen - Wriezen, Lübben - Beeskow, Luckau - Uckro, Rheinsberg - Stechlinsee, Pritzwalk - Putlitz and Finsterwalde - Crinitz.
 - **Finsterwalde - Lichterfeld (F60):** the atlas shows tourist trains, but none was found for 2026 or 2027.
 - **Draisines:** Zossen - Jänickendorf, for hire from April to October.
@@ -430,7 +430,7 @@ None. They were joined by Bayern, north.
 
 ## Bayern, north
 
-141 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 54, 55 and 56), museum and narrow-gauge track in OSM and the web were gone through.
+142 routes, entered on 27 December 2026, all approved then. EGTRE, the timetable, the atlas (maps 54, 55 and 56), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -482,7 +482,7 @@ None. They were joined by Bayern, north.
 
 ## Bayern, south-east
 
-118 routes, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 60 and 61), museum and narrow-gauge track in OSM and the web were gone through.
+121 routes, entered on 27 December 2026, all approved, but for the 3 more that the diversion Olching - Feldmoching made on 30 December. EGTRE, the timetable, the atlas (maps 60 and 61), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -509,7 +509,7 @@ None. They were joined by Bayern, north.
 
 ### No routes for
 
-- **The rest of the northern ring line at München**, with its curves, the link from Daglfing to Trudering and the freight tracks at Laim: diversions without dates. The steam trains of December also use the tracks at Laim, close beside the route.
+- **The curves of the northern ring line at München**, whose western half has a route, Olching - Feldmoching (an ICE on the nights of 4 to 6 February 2027), the link from Daglfing to Trudering and the freight tracks at Laim: diversions without dates. The steam trains of December also use the tracks at Laim, close beside the route.
 - **Eggmühl - Langquaid:** see "Bayern, north".
 - **Landshut - Neuhausen:** the last museum trains ran in 2017.
 - **Special trains now and then, none known in 2025 or 2026:** Landsberg (Lech) - Schongau (railcar trips are announced for 19 September 2027), Rohrbach (Ilm) - Wolnzach, Langenbach (Oberbay) - Haag (Amper) and Vilshofen (Niederbay) - Neustift-Blindham.
@@ -608,10 +608,10 @@ None. They were joined by Bayern, north.
 
 ### Open ends
 
-| End               | Point            | The line that ends there |
-| ----------------- | ---------------- | ------------------------ |
-| Bantzenheim       | 7.50397,47.81102 | from Neuenburg (Baden)   |
-| Krimmeri Meinau   | 7.75258,48.56354 | from Kehl                |
+| End             | Point            | The line that ends there |
+| --------------- | ---------------- | ------------------------ |
+| Bantzenheim     | 7.50397,47.81102 | from Neuenburg (Baden)   |
+| Krimmeri Meinau | 7.75258,48.56354 | from Kehl                |
 
 ### To look at again
 
@@ -671,7 +671,7 @@ None. They were joined by Bayern, north.
 
 ## Rheinland-Pfalz and Saarland
 
-142 routes, 2 of them inactive, entered on 27 December 2026, all approved. EGTRE, the timetable, the atlas (maps 46, 47, 52, 53 and 57), museum and narrow-gauge track in OSM and the web were gone through.
+143 routes, 2 of them inactive, entered on 27 December 2026, all approved, but for Niederlahnstein - Koblenz-Pfaffendorf [junction] of 30 December. EGTRE, the timetable, the atlas (maps 46, 47, 52, 53 and 57), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -702,7 +702,7 @@ None. They were joined by Bayern, north.
 - **Brexbachtalbahn** Engers - Siershahn: the society's site says that no trips run, as only Grenzau - Siershahn is open, and for goods trains alone.
 - **Losheim's museum railway:** no trains since September 2022.
 - **Lines without passenger trains:** the Aartalbahn, Siershahn - Altenkirchen, Montabaur - Wallmerod, Scheuerfeld - Weitefeld, Dillingen - Lebach-Jabach, Saarbrücken - Großrosseln and Bitburg-Erdorf - Bitburg. The Hunsrückquerbahn, Langenlonsheim - Büchenbeuren, has goods trains again since 2025.
-- **Ways used only by diverted trains, on days not known:** Koblenz-Pfaffendorf - Niederlahnstein, the single line Koblenz-Lützel - Urmitz Rheinbrücke, and the second line past the yard at Trier-Ehrang.
+- **Ways used only by diverted trains, on days not known:** the single line Koblenz-Lützel - Urmitz Rheinbrücke, and the second line past the yard at Trier-Ehrang.
 - **Draisines:** the Glantal (Altenglan - Staudernheim) and Westheim - Bornheim (Pfalz).
 - **Rhein-Haardtbahn**, Bad Dürkheim - Ludwigshafen-Oggersheim: a tram.
 - **Field railways:** Serrig (a loop of 1.2 km, summer Sundays; a note alone, decided on 28 December 2026), Losheim am See (Bruchwaldbahn), Guldental and Lingenfeld. The DB Museum at Koblenz-Lützel has only short rides in the yard.
@@ -729,7 +729,7 @@ None. They were joined by Nordrhein-Westfalen, Köln.
 
 ## Hessen, south
 
-113 routes, 2 of them inactive, entered on 27 December 2026, all approved. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
+115 routes, 2 of them inactive, entered on 27 December 2026, all approved then. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
 
 ### Where lines are split
 
@@ -761,7 +761,8 @@ None. They were joined by Nordrhein-Westfalen, Köln.
 - **Aartalbahn** beyond Wiesbaden-Dotzheim: no trains since 2009. Reopening of the southern part is discussed, for 2028 or 2029.
 - **Wölfersheim-Södel - Hungen**, the rest of the Horlofftalbahn: no trains since 2003, planned to reopen in December 2028.
 - **Butzbach Ost - Griedel** and Griedel - Pohlgöns, Reinheim - Groß Bieberau, and Darmstadt Ost - Bessunger Forsthaus: freight or out of use.
-- **Ways used only by diverted trains, on days not known:** Großkrotzenburg - Hanau Nord, Frankfurt-Niederrad - Frankfurt-Höchst, Frankfurt am Main Stadion - Neu Isenburg, the two curves at Groß Gerau, and Weiterstadt - Darmstadt-Kranichstein past Darmstadt Hauptbahnhof.
+- **Past Hanau Hauptbahnhof**, Wolfgang (Kr Hanau) - Großkrotzenburg has a route since 30 December 2026 (Special, "Diversions"): an RE54 takes it on 10 February 2027 and reverses at Wolfgang. The lines from Hanau Hbf split at both stations for it. The curve to Hanau Nord has no dates of its own.
+- **Ways used only by diverted trains, on days not known:** Frankfurt-Niederrad - Frankfurt-Höchst, Frankfurt am Main Stadion - Neu Isenburg, the two curves at Groß Gerau, and Weiterstadt - Darmstadt-Kranichstein past Darmstadt Hauptbahnhof.
 - **Darmstadt-Kranichstein's museum shuttles** from Darmstadt Hauptbahnhof, on 6, 8 and 9 May 2027: they run mostly over lines that have routes, and the museum's note names them.
 - **Trams, metros and people movers:** the U-Bahn in Frankfurt, the former OEG at Viernheim, the two at the airport and at the Squaire, and the Nerobergbahn in Wiesbaden.
 
@@ -825,7 +826,7 @@ None. Siegburg/Bonn was joined by Nordrhein-Westfalen, Köln.
 
 ## Nordrhein-Westfalen, Arnsberg
 
-96 routes, 3 of them inactive, entered on 28 December 2026, approved the same day. EGTRE, the timetable, the atlas (maps 46, 47, 48 and 53), museum and narrow-gauge track in OSM, sauerlandbahnen.info (the history of every line in the south of the part) and the web were gone through. Lines were entered as far as Essen, Gelsenkirchen, Gladbeck-Zweckel, Recklinghausen, Dülmen, Münster, Rheda-Wiedenbrück, Paderborn, Wuppertal-Oberbarmen and Gummersbach-Dieringhausen, all outside the Regierungsbezirk.
+99 routes, 4 of them inactive, entered on 28 December 2026, approved the same day. EGTRE, the timetable, the atlas (maps 46, 47, 48 and 53), museum and narrow-gauge track in OSM, sauerlandbahnen.info (the history of every line in the south of the part) and the web were gone through. Lines were entered as far as Essen, Gelsenkirchen, Gladbeck-Zweckel, Recklinghausen, Dülmen, Münster, Rheda-Wiedenbrück, Paderborn, Wuppertal-Oberbarmen and Gummersbach-Dieringhausen, all outside the Regierungsbezirk.
 
 ### Where lines are split
 
@@ -860,7 +861,8 @@ None. Siegburg/Bonn was joined by Nordrhein-Westfalen, Köln.
 - **Belecke - Rüthen** (Möhnetalbahn), **Hagen-Haspe - Ennepetal-Altenvoerde**, **Neheim-Hüsten - Arnsberg Süd**, **Siegen-Weidenau - Dreis-Tiefenbach** and **Dortmund's harbour railway:** goods lines, with an excursion in one year at most.
 - **Brilon Stadt - Alme - Büren** and the line to the cement works at Geseke: works tracks at most.
 - **Draisines:** the Schleifkottenbahn, Halver-Oberbrügge - Halver.
-- **Ways used only by diverted trains, on days not known:** Hamm - Lünen-Horstmar - Recklinghausen Ost, Dortmund-Mengede - Dortmund-Deusen - Dortmund-Kirchderne and - Dortmund-Scharnhorst, Herne - Gelsenkirchen Zoo by Crange, the curve Herne - Bochum-Riemke, Bochum-Riemke - Bochum-Langendreer by Bochum Nord, and the goods lines beside the main lines between Gelsenkirchen, Bochum and Dortmund.
+- **Round the north of Dortmund**, Dortmund-Nette [junction] - Dortmund-Scharnhorst has an inactive route since 30 December 2026 (Special, "Diversions"), for an RE3 on 9 December 2026.
+- **Ways used only by diverted trains, on days not known:** Hamm - Lünen-Horstmar - Recklinghausen Ost, Herne - Gelsenkirchen Zoo by Crange, the curve Herne - Bochum-Riemke, Bochum-Riemke - Bochum-Langendreer by Bochum Nord, and the goods lines beside the main lines between Gelsenkirchen, Bochum and Dortmund.
 - **Siegen-Weidenau - Siegen Ost**, the curve past Siegen Hauptbahnhof: diverted trains, and perhaps the Urlaubs-Express between Hamburg and Tirol on a few winter nights. No source gives its way, so it has a note alone.
 - **Goods tracks that the timetable draws trains on:** round Hamm (Westf) Hbf (trains between Dortmund and Münster that pass Hamm), Bönen - Nordbögge, Dortmund-Deusen, Bochum Nord, the north side of Hagen-Kabel and at Dortmund-Dorstfeld. The timetable guesses the way there: OSM has most of them for goods trains only, or the running times are too short for it.
 - **Wengern Ost - Hagen-Vorhalle:** the museum trains to Hagen ended in July 2019.
@@ -892,7 +894,7 @@ None.
 
 ## Nordrhein-Westfalen, Köln
 
-65 routes, 3 of them in `BE.json` and `NL.json`, entered on 28 December 2026, approved the same day. The line to Gummersbach is not among them: it is one route with Arnsberg's, Köln Frankfurter Straße - Lüdenscheid-Brügge (Westf.). EGTRE, the timetable, the atlas (maps 42, 46, 47, 52 and 53), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hergenrath in Belgium, Eygelshoven Markt and Bocholtz in the Netherlands, and Rheydt, Grevenbroich, Neuss, Düsseldorf-Oberbilk, Solingen and Wuppertal-Rauenthal, all outside the Regierungsbezirk.
+67 routes, 3 of them in `BE.json` and `NL.json`, entered on 28 December 2026, approved the same day. The line to Gummersbach is not among them: it is one route with Arnsberg's, Köln Frankfurter Straße - Lüdenscheid-Brügge (Westf.). EGTRE, the timetable, the atlas (maps 42, 46, 47, 52 and 53), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hergenrath in Belgium, Eygelshoven Markt and Bocholtz in the Netherlands, and Rheydt, Grevenbroich, Neuss, Düsseldorf-Oberbilk, Solingen and Wuppertal-Rauenthal, all outside the Regierungsbezirk.
 
 ### Where lines are split
 
@@ -953,7 +955,7 @@ None left.
 
 ## Nordrhein-Westfalen, Düsseldorf
 
-68 routes, 1 of them inactive, 2 of them in `NL.json`, entered on 28 December 2026, approved the same day. EGTRE, the timetable, the atlas (maps 37, 42, 46, 47, 52 and 53), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Venlo and Zevenaar in the Netherlands, and Bocholt, Bottrop and Gelsenkirchen, all outside the Regierungsbezirk.
+70 routes, 2 of them inactive, 2 of them in `NL.json`, entered on 28 December 2026, approved the same day. EGTRE, the timetable, the atlas (maps 37, 42, 46, 47, 52 and 53), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Venlo and Zevenaar in the Netherlands, and Bocholt, Bottrop and Gelsenkirchen, all outside the Regierungsbezirk.
 
 ### Where lines are split
 
@@ -984,6 +986,7 @@ None left.
 
 - **Schwebebahn** in Wuppertal and the airport's **SkyTrain** in Düsseldorf, as for all metros.
 - **Light rail and trams:** Düsseldorf with the lines to Neuss, Ratingen, Meerbusch, Krefeld and Duisburg, and those of Duisburg, Essen, Mülheim (Ruhr) and Krefeld. OSM has most of the Stadtbahn as light rail, so it has notes, one per place.
+- **Past Mönchengladbach Hauptbahnhof**, Viersen-Helenabrunn [junction] - Rheydt [junction] has an inactive route since 30 December 2026 (Special, "Diversions"), for the RE4 trains of 8 to 11 December 2026. Both lines from Rheydt split for it, as they run side by side there.
 - **Goods lines that take only diverted trains, on days not known:** the Ruhr's northern line Oberhausen-Osterfeld Süd - Bottrop Süd - Gelsenkirchen-Schalke with its curves, Düsseldorf-Rath - Düsseldorf-Eller, Opladen - Hilden, the line past Düsseldorf Hauptbahnhof to the east, Meerbusch-Osterath - Neuss Süd, the lines past Krefeld-Oppum and Mönchengladbach, and Oberhausen West - Essen-Dellwig Ost.
 - **Rheinkamp - Kamp-Lintfort Süd:** weekend trains in the summer of 2020 alone. Regular trains are planned for 2028.
 - **Duisburg-Wedau - Duisburg-Entenfang:** no trains since December 2019.
@@ -1139,7 +1142,7 @@ None left.
 
 ## Niedersachsen, east
 
-89 routes, 2 of them inactive, entered on 28 December 2026, approved the same day. EGTRE, the timetable, the atlas (maps 43, 44, 48 and 49), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hamburg-Harburg and Büchen, both outside Niedersachsen. With this part Niedersachsen is complete.
+91 routes, 2 of them inactive, entered on 28 December 2026, approved the same day. EGTRE, the timetable, the atlas (maps 43, 44, 48 and 49), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hamburg-Harburg and Büchen, both outside Niedersachsen. With this part Niedersachsen is complete.
 
 ### Where lines are split
 
@@ -1165,7 +1168,8 @@ None left.
 
 ### No routes for
 
-- **The goods line round Hannover** by Hannover-Linden and Misburg, with its curves, the goods tracks at Maschen, and the links at Northeim, Göttingen, Hildesheim and Braunschweig: diverted trains only, some of them on single known dates, which are in the notes.
+- **The goods line round Hannover** by Hannover-Linden, with its curves. Its east side has a route since 30 December 2026, Hannover-Waldheim [junction] - Lehrte [west junction] (Special, "Diversions"), for ICE 273 on three nights of 2027.
+- **Links for goods trains:** the goods tracks at Maschen, and the links at Northeim, Göttingen, Hildesheim and Braunschweig: diverted trains only, with no known dates to come.
 - **Goods lines where museum trains ran in earlier years:** Celle - Hankensbüttel - Wittingen, Celle - Bergen - Soltau, Beckedorf - Munster, Toppenstedt - Hützel, Walsrode - Bomlitz, Klein Mahner - Börßum and Dannenberg - Lüchow.
 - **Goods lines and works railways:** those of the Verkehrsbetriebe Peine-Salzgitter, Helmstedt - Weferlingen, Helmstedt - Buschhaus, Wunstorf - Bokeloh and Braunschweig - Harvesse.
 - **Almetalbahn (Almstedt-Segeste):** museum track of 0.8 km.

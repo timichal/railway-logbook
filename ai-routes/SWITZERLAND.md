@@ -97,7 +97,7 @@ Stops closed: Waldburg until 15 May 2027, Neue Forch from 26 February 2027, and 
 
 ## The north
 
-EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 68 and 69) and the web were gone through. Of the 118 routes 114 are regular, 3 heritage, and one is the night train's way through Basel, counted as regular.
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 68 and 69) and the web were gone through. Of the 126 routes 118 are regular, 4 special and inactive, 3 heritage, and one is the night train's way through Basel, counted as regular.
 
 ### Where lines are split
 
@@ -120,8 +120,8 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 
 ### No routes for
 
-- **Goods lines and curves:** Mellingen - Wettingen by Baden Oberstadt, Laufenburg - Koblenz, Killwangen-Spreitenbach - Würenlos, the curves at Birr and Brugg, and the lines to the ports of Basel.
-- **Curves with diverted or special trains only:** at Zürich Seebach, and at Zürich Altstetten towards Oerlikon and towards Wiedikon. Their notes give the dates found.
+- **Goods lines and curves:** Mellingen - Wettingen by Baden Oberstadt, Laufenburg - Koblenz, the curves at Birr and Brugg, and the lines to the ports of Basel.
+- **The curve at Zürich Altstetten towards Wiedikon:** special trains only, one of them in May 2026. The lines with dated diversions in 2026 have inactive routes (Special, "Diversions") since 30 December 2026: Zürich Altstetten - Zürich Hard [junction], Zürich Seebach - Glattbrugg and - Opfikon, and Killwangen-Spreitenbach - Würenlos.
 - **The marshalling yard at Dietikon:** trains to a railway show are planned for 29 and 30 May 2027, a single event.
 - **Park, mine and field railways:** Schinznach, Rümlang, Herznach, Käpfnach and Otelfingen.
 - **Yards and works sidings** have notes by place, and were not searched for by name.
@@ -172,9 +172,9 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 68, 
 
 ### Open ends
 
-| End                 | Point            | The line that ends there                | For        |
-| ------------------- | ---------------- | --------------------------------------- | ---------- |
-| Tirano              | 10.16644,46.2158 | from Campocologno, on the RhB's station | Italy      |
+| End    | Point            | The line that ends there                | For   |
+| ------ | ---------------- | --------------------------------------- | ----- |
+| Tirano | 10.16644,46.2158 | from Campocologno, on the RhB's station | Italy |
 
 ### To look at again
 
@@ -221,11 +221,11 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 
 ### Open ends
 
-| End                   | Point            | The line that ends there                | For        |
-| --------------------- | ---------------- | --------------------------------------- | ---------- |
-| Delle                 | 7.01012,47.50557 | from Boncourt                           | France     |
-| Morteau               | 6.60473,47.05363 | from Le Locle-Col-des-Roches            | France     |
-| Pontarlier            | 6.35327,46.90050 | from Travers                            | France     |
+| End        | Point            | The line that ends there     | For    |
+| ---------- | ---------------- | ---------------------------- | ------ |
+| Delle      | 7.01012,47.50557 | from Boncourt                | France |
+| Morteau    | 6.60473,47.05363 | from Le Locle-Col-des-Roches | France |
+| Pontarlier | 6.35327,46.90050 | from Travers                 | France |
 
 ### To look at again
 

@@ -93,7 +93,7 @@ None left: the west was joined to all of them on 29 December 2026.
 
 ## The west
 
-EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34 to 37), a calendar of special trains (treinposities.nl) and the web were gone through. Of the 71 routes 65 are regular, 4 heritage and 2 special.
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34 to 37), a calendar of special trains (treinposities.nl) and the web were gone through. Of the 73 routes 66 are regular, 4 heritage and 3 special, 1 of them inactive.
 
 ### Where lines are split
 
@@ -119,7 +119,8 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 34 t
 
 - **The Hemboog** at Amsterdam Sloterdijk, used by the trains between Zaandam and Schiphol. Their platforms on it belong to the station, where the two routes end. Left so for now by the admin on 30 December 2026, to be looked at again with other curves: see "Maybe later" in `README.md`.
 - **Hoedekenskerke - Baarland:** the railcars of the museum railway from Goes used to run on to Baarland, but since 2024 all trains terminate at Hoedekenskerke.
-- **Other curves:** Schiedam - Rotterdam Noord ("Bokito"), the way through the yard Binckhorst at Den Haag, the eastern one of the two between Diemen Zuid and Bijlmer ArenA (the western one has the halt Amsterdam ArenA), and the one at Haarlem.
+- **Other curves:** Schiedam - Rotterdam Noord ("Bokito"), the eastern one of the two between Diemen Zuid and Bijlmer ArenA (the western one has the halt Amsterdam ArenA), and the one at Haarlem.
+- **The way through the yard Binckhorst** has an inactive route since 30 December 2026, Den Haag HS - Voorburg (Special, "Diversions"), for the trains of 29 and 30 January 2026.
 - **Goods lines:** to the port of Rotterdam with Kijfhoek and the Betuweroute, to Vlissingen-Oost, on the canal at Terneuzen, in the port of Amsterdam, and Amersfoort - Leusden.
 - **Excursions over them:** European Railtours ran to Westhaven, Moerdijk and Oosterhout on 1 November 2025, and to Vlissingen-Oost on 29 August 2026. A trip to Pernis and Waalhaven was planned for 28 August 2026. Each place had them in one year only, so they are named in the notes. A second visit makes a route.
 - **The steelworks at IJmuiden:** its museum steam trains have not run since 2022.

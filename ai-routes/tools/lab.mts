@@ -728,6 +728,11 @@ else if (cmd === "fork") {
     }
     w = x.w;
     console.log("stations:", (await along(w)).map((s) => `${s.name}@${s.km}`).join(", "));
+    // The note's dot goes halfway along the line, which may then be on the regular line beside it
+    if (x.back)
+      console.log(
+        "WARNING: the line turns back on itself, so the dot may be off the track it is about: delete the note and give it points on that track alone",
+      );
   }
   const country = (await countriesAt(pool, [p[0]]))[0] ?? "XX";
   // Together: a note stored without its dot would be entered a second time
@@ -896,6 +901,19 @@ else if (cmd === "leads") {
       `with u as (select a.* from ck_end a where not exists (select 1 from ck_end b where b.id<>a.id and st_dwithin(a.p,b.p,2) and cos(radians(a.az-b.az))<-0.3))
         select a.n place,round(st_distance(a.p,b.p)::numeric,1) m,a.id,a.r a,b.id id2,b.r b from u a join u b on a.id<b.id and a.n=b.n and st_dwithin(a.p,b.p,60)
         where cos(radians(a.az-b.az))<-0.7 and ${mine} order by 2`,
+    ),
+  );
+  // Seen by add and move only for ends at one point, and only when the route is made. Two routes
+  // on one track into a station look like one line on the map (Visé - Welkenraedt). Over 100 m, or
+  // any length where both start on the same track
+  console.log(
+    "Share track into a station from the same side: move one to a free track, if the station has one (lab best):",
+  );
+  table(
+    await q(
+      `select a.n place,a.id,a.r a,b.id id2,b.r b,round(l)::int shared_m from ck_end a join ck_end b on a.n=b.n and a.id<b.id and st_dwithin(a.p,b.p,150) join ck x on x.id=a.id join ck y on y.id=b.id
+        cross join lateral (select st_length(st_intersection(st_intersection(x.g,st_buffer(a.p,3000)),y.g)) l) z
+        where a.n not like '%junction]' and cos(radians(a.az-b.az))>0 and l>case when st_dwithin(a.p,b.p,2) then 3 else 100 end and ${mine} order by l desc`,
     ),
   );
   console.log("Cross within 2 km of an end (a preference: a flyover or a triangle is fine):");

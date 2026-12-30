@@ -6,9 +6,11 @@ Written down on 28 December 2026. The admin wants it, but later, once Europe's r
 
 ## How it is now
 
-- `BRIEF.md` (sections 5 and 7) gives a route to diversions with known dates: Special with the tag "Diversions" where more are planned, Regular where they last a year or more, inactive where the last ended this year.
+- `BRIEF.md` (sections 5 and 7) gives a route to diversions with known dates: Special with the tag "Diversions" where more are planned, Regular where they last a year or more, inactive where the last ended this year. Since 30 December 2026 one train on one day is enough, and Belgium has its routes by that rule.
 - It doesn't say what happens where trains "may be diverted" but nobody gives a date. In Germany these all became notes. EGTRE names most of them, without dates.
-- A few with known trains became notes too, as the agents found them too small to count, which no rule says: Viersen-Helenabrunn - Rheydt (8 to 11 December 2026), Dortmund-Mengede - Dortmund-Scharnhorst (one train each on 6 and 9 December 2026) and Großkrotzenburg - Hanau Nord (8 December 2026 and 10 February 2027).
+- In the countries before Belgium, some with known dates became notes too. They got their routes on 30 December 2026, and the lines they leave were split:
+  - Dates to come: Hannover-Waldheim [junction] - Lehrte [west junction], Wolfgang (Kr Hanau) - Großkrotzenburg and Södertälje Syd [west junction] - [north junction].
+  - Dates in 2026 only, so inactive: Viersen-Helenabrunn [junction] - Rheydt [junction], Dortmund-Nette [junction] - Dortmund-Scharnhorst, Děčín východ dolní nádraží - Děčín východ [junction], Zürich Altstetten - Zürich Hard [junction], Zürich Seebach - Glattbrugg and - Opfikon, Killwangen-Spreitenbach - Würenlos, Den Haag HS - Voorburg, and Mysłowice Brzęczkowice - Sosnowiec Jęzor Południowy.
 
 Different notes that mention diversions, on 28 December 2026, once all of Germany was entered. Not all are for such lines, as some only mention an old diversion:
 

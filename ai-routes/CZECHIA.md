@@ -14,7 +14,7 @@ Made kraj by kraj, starting with Zlínský, then Moravskoslezský and Olomoucký
 | Pardubický            | `lab init CZ ai-routes/data/gtfs/cz CZ-53`    | Done, 30 routes, all approved                      |
 | Královéhradecký       | `lab init CZ ai-routes/data/gtfs/cz CZ-52`    | Done, 42 routes, all approved                      |
 | Liberecký             | `lab init CZ ai-routes/data/gtfs/cz CZ-51`    | Done, 32 routes, all approved                      |
-| Ústecký               | `lab init CZ ai-routes/data/gtfs/cz CZ-42`    | Done, 86 routes, all approved, 2 of them inactive  |
+| Ústecký               | `lab init CZ ai-routes/data/gtfs/cz CZ-42`    | Done, 88 routes, all approved, 4 of them inactive  |
 | Karlovarský           | `lab init CZ ai-routes/data/gtfs/cz CZ-41`    | Done, 38 routes, all approved                      |
 | Praha and Středočeský | `lab init CZ ai-routes/data/gtfs/cz CZ-10-20` | Done, 127 routes, all approved, 1 of them inactive |
 | Plzeňský              | `lab init CZ ai-routes/data/gtfs/cz CZ-32`    | Done, 33 routes, all approved                      |
@@ -415,7 +415,7 @@ The line Straškov - Zlonice leaves Straškov to the west. It has one train each
 - **March 2027:** the season of the museum railway to Zubrnice, and whether trains run on beyond it.
 - **August 2027:** the pump trolley championship in the port of Děčín-Loubí and its trains.
 - **October 2027:** excursions Rumburk - Ebersbach (Sachsen).
-- **December 2027:** the tourist lines' next season, the train over the curve at Postoloprty, and Velké Březno - Děčín východ, whose trains ended on 12 December 2026.
+- **December 2027:** the tourist lines' next season, the train over the curve at Postoloprty, and Velké Březno - Děčín východ, whose trains ended on 12 December 2026. It is split at Děčín východ [junction] since 30 December 2026, where the line to the lower station parts (inactive, Special, "Diversions").
 - **From 2027:** Litoměřice - Ústí nad Labem-Střekov is being upgraded until June 2030, and Chomutov station is to move, not before 2028.
 
 ## Karlovarský kraj
