@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and Belgium (`BELGIUM.md`) and the Netherlands (`NETHERLANDS.md`) are entered, and Switzerland's north and east (`SWITZERLAND.md`). Next is Switzerland, the middle.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) and Luxembourg (`LUXEMBOURG.md`) are done, and Belgium (`BELGIUM.md`) and the Netherlands (`NETHERLANDS.md`) are entered, and Switzerland's north, east and middle (`SWITZERLAND.md`). Next is Switzerland, the south-west.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -49,7 +49,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 | --- | ------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | -------------- |
 | 1   | North: Basel (both), Aargau, Zürich                                                                                       | 89         | 118, made  | `CH-north`     |
 | 2   | East: Schaffhausen, Thurgau, St. Gallen, both Appenzells, Glarus, Graubünden, Luzern, Zug, Schwyz, Uri, Ob- and Nidwalden | 110        | 103, made  | `CH-east`      |
-| 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | 125        | 125 to 145 | `CH-middle`    |
+| 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | 125        | 130, made  | `CH-middle`    |
 | 4   | South-west: Vaud, Genève, Valais, Ticino                                                                                  | 87         | 90 to 105  | `CH-southwest` |
 
 ### Italy

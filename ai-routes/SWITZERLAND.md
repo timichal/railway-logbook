@@ -6,8 +6,8 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on Switzerland are in `data/
 | --- | ------------------------------------------------------------------------------------------------------------------------- | -------------- | ------ | ------------------------------------------- |
 | 1   | North: Basel (both), Aargau, Zürich                                                                                       | `CH-north`     | 118    | Entered on 30 December 2026, to be approved |
 | 2   | East: Schaffhausen, Thurgau, St. Gallen, both Appenzells, Glarus, Graubünden, Luzern, Zug, Schwyz, Uri, Ob- and Nidwalden | `CH-east`      | 103    | Entered on 30 December 2026, to be approved |
-| 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | `CH-middle`    |        | Next                                        |
-| 4   | South-west: Vaud, Genève, Valais, Ticino                                                                                  | `CH-southwest` |        |                                             |
+| 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | `CH-middle`    | 130    | Entered on 30 December 2026, to be approved |
+| 4   | South-west: Vaud, Genève, Valais, Ticino                                                                                  | `CH-southwest` |        | Next                                        |
 
 Eight more were made with the neighbours, from Austria and Germany to the first station in Switzerland.
 
@@ -55,6 +55,26 @@ In the east, from the same list and from the railways:
 | Chur - Untervaz-Trimmis (RhB)      | 15 to 25 October 2027                                                      |
 | Schaffhausen - Singen              | 8 days between 15 October and 10 December 2027                             |
 
+In the middle, from the same list, EGTRE and the railways. The timetable data doesn't show most of them:
+
+| Line                                    | Without trains                                                      |
+| --------------------------------------- | ------------------------------------------------------------------- |
+| Sonceboz-Sombeval - Tavannes - Moutier  | until 3 September 2027. The track is missing in OSM                 |
+| Tramelan - Tavannes                     | until 3 September 2027 (timetable) or 11 December 2027 (list)       |
+| Tramelan-Chalet - Tramelan              | 4 January to 3 September 2027                                       |
+| Les Brenets - Le Locle                  | until 7 March 2027, after an accident                               |
+| Spiez - Interlaken Ost                  | 30 March to 15 May 2027. Fewer trains beyond West until summer 2028 |
+| Oberbipp Industrie - Niederbipp (asm)   | 43 days from 3 July 2027                                            |
+| Niederbipp - Bannwil (asm)              | 50 days from 3 July 2027                                            |
+| Büren zum Hof - Biberist (RBS)          | 3 July to 7 August 2027                                             |
+| Gruyères - Montbovon                    | 5 July to 1 August 2027                                             |
+| Châtel-St-Denis - Vuadens               | 2 to 25 August 2027                                                 |
+| Solothurn West - Oberdorf SO            | 30 August to 8 November 2027                                        |
+| Auvernier - Boudry (Littorail)          | in part from March to October 2027, or in 2028                      |
+| La Chaux-de-Fonds - Les Ponts-de-Martel | 1 March to 15 October 2028                                          |
+
+Between Biel/Bienne and Grenchen Süd the S20 is replaced by buses until further notice, as an embankment is damaged. The other trains run.
+
 Stops closed: Waldburg until 15 May 2027, Neue Forch from 26 February 2027, and Wildpark-Höfli from 2027 to June 2028.
 
 ## The north
@@ -90,13 +110,9 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 
 ### Open ends
 
-| End                     | Point            | The line that ends there                   | For    |
-| ----------------------- | ---------------- | ------------------------------------------ | ------ |
-| Delémont                | 7.35020,47.36195 | from Basel SBB                             | Middle |
-| Langenthal              | 7.78459,47.21751 | from Rothrist                              | Middle |
-| Olten                   | 7.90781,47.35191 | from Rothrist, for Oensingen and Solothurn | Middle |
-| Wanzwil [junction]      | 7.69411,47.19743 | from Rothrist                              | Middle |
-| Saint-Louis (Haut-Rhin) | 7.55534,47.59012 | from Basel St. Johann                      | France |
+| End                     | Point            | The line that ends there | For    |
+| ----------------------- | ---------------- | ------------------------ | ------ |
+| Saint-Louis (Haut-Rhin) | 7.55534,47.59012 | from Basel St. Johann    | France |
 
 ### To look at again
 
@@ -120,7 +136,6 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 68, 
 - **Not split:** at Disentis/Mustér, Thusis and Davos Platz, where many trains terminate but nothing branches. So Andermatt - Reichenau-Tamins is one route of 78 km.
 - **Landquart - Chur** has two routes, the standard-gauge line and the narrow-gauge one, side by side for 9 km. Each has its own stations.
 - **Oberwald - Realp** has two, the base tunnel and the steam railway across the pass, each with its own stations.
-- **Emmenmatt [junction]** and **Huttwil** are where the middle's lines go on.
 
 ### Types decided
 
@@ -139,17 +154,12 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 68, 
 
 ### Open ends
 
-| End                  | Point            | The line that ends there                | For        |
-| -------------------- | ---------------- | --------------------------------------- | ---------- |
-| Emmenmatt [junction] | 7.75397,46.95097 | from Wolhusen                           | Middle     |
-| Huttwil              | 7.84248,47.11457 | from Wolhusen                           | Middle     |
-| Meiringen            | 8.18424,46.72728 | from Alpnachstad                        | Middle     |
-| Oberwald             | 8.34324,46.53079 | from Realp                              | South-west |
-| Pollegio [junction]  | 8.93330,46.36706 | from Rynächt, by the base tunnel        | South-west |
-| Pollegio [junction]  | 8.93343,46.36715 | from Göschenen                          | South-west |
-| Tirano               | 10.16644,46.2158 | from Campocologno, on the RhB's station | Italy      |
-
-Huttwil also has the museum trains to Sumiswald-Grünen and Wasen (Emmental), with 9 days announced for 2027: for the middle.
+| End                 | Point            | The line that ends there                | For        |
+| ------------------- | ---------------- | --------------------------------------- | ---------- |
+| Oberwald            | 8.34324,46.53079 | from Realp                              | South-west |
+| Pollegio [junction] | 8.93330,46.36706 | from Rynächt, by the base tunnel        | South-west |
+| Pollegio [junction] | 8.93343,46.36715 | from Göschenen                          | South-west |
+| Tirano              | 10.16644,46.2158 | from Campocologno, on the RhB's station | Italy      |
 
 ### To look at again
 
@@ -158,3 +168,61 @@ Huttwil also has the museum trains to Sumiswald-Grünen and Wasen (Emmental), wi
 - **Schaffhausen - Thayngen** is drawn through the goods yard of Schaffhausen, a few metres shorter than the main tracks beside it, which the trains use. The approval would find the same way again.
 - **Spring 2027:** whether the closures still being examined come, at Disentis/Mustér and on the Bernina line.
 - **Altstätten Stadt - Gais** is to run until about 2035, and then to give way to buses.
+
+## The middle
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 68, 71 and 72) and the web were gone through. Of the 130 routes 121 are regular and 9 heritage. 3 have incomplete track.
+
+### Where lines are split
+
+- **Bern, the east:** **Löchligut [junction]**, where the lines to Zollikofen and Olten and the curve towards Thun meet, and **Bern Wankdorf [junction]**, 600 m beyond the station. No split at Wylerfeld or at the station of Bern Wankdorf, as the lines to Löchligut and to Thun run there 30 to 40 m apart.
+- **Bern, the west:** **Bern Weyermannshaus [junction]** for the lines to Kerzers, Fribourg/Freiburg and Belp, and Bern Europaplatz, where they cross on two levels.
+- **The high-speed line:** **Mattstetten [junction]**, where it crosses the old line and the trains to Burgdorf leave it, and **Wanzwil [junction]**. At Mattstetten each line has its own end, 8 m apart.
+- **Neuchâtel:** **Neuchâtel-Vauseyon [junction]** for the line to La Chaux-de-Fonds. It is split again at Chambrelien, where the trains reverse.
+- **Kerzers:** all routes end at the one point where the two lines cross on the level.
+- **Muntelier-Löwenberg** is the split for the lines from Murten/Morat to Kerzers and to Ins.
+- **The Lötschberg:** **Wengi-Ey [junction]** for the base tunnel and the mountain line. The base tunnel has its own track from there, past Frutigen, and its route ends 6 m beside the others. The mountain line is split at Kandersteg, where the car trains start: the way from Wengi-Ey to Brig is 11 km shorter through the base tunnel, and the approval would take it. **St. German [junction]** is the south end of the base tunnel.
+- **Emmental:** Hasle-Rüegsau, Ramsei and **Emmenmatt [junction]**. Sumiswald-Grünen is where the museum trains go on.
+- **Two routes with the same ends, side by side:** Solothurn - Niederbipp and Niederbipp - Oensingen, the main line and the narrow-gauge one.
+- **Where the trains reverse:** Combe-Tabeillon, Grindelwald Grund, Chambrelien and Meiringen. The two routes end on neighbouring tracks.
+- **Not split:** Spiez - Interlaken Ost at Interlaken West, Bulle - Montbovon at Gruyères, and Wengi-Ey - Kandersteg at Frutigen, where only the number of trains changes.
+- **Belp and Münsingen:** the two lines into Thun run side by side for 3.1 km and are not split.
+
+### Types decided
+
+- **Heritage & tourist:** Wilderswil - Schynige Platte, Wengen - Kleine Scheidegg - Grindelwald Grund - Grindelwald, Kleine Scheidegg - Jungfraujoch, Brienz - Brienzer Rothorn, Sumiswald-Grünen - Huttwil and - Wasen i.E. (Emmentalbahn), and Saint-Sulpice - Fleurier (Vapeur Val-de-Travers).
+- **Regular:** Lauterbrunnen - Wengen and Grütschalp - Mürren, as the ways into villages without a road.
+
+### No routes for
+
+- **The line through the yard of Biel/Bienne,** Bözingenfeld - Brügg: diverted trains on two weekends in 2023, and none since.
+- **Solothurn - Arch:** goods trains only. The line to Büren an der Aare is cut in Büren.
+- **Laupen BE - Gümmenen:** rail bikes.
+- **Interlaken Ost - Bönigen** and **Courtemaîche - Bure:** the BLS workshops and the army.
+- **Tram line 6, Worb Dorf - Gümligen:** a tramway in OSM, and so not on the map.
+- **Steam and historic trains on lines with regular trains:** Oensingen - Balsthal (OeBB Historic), La Traction in the Jura and Dampfbahn Bern.
+- **Garden and park railways:** Thun, the Gurten, Valangin and Lenk.
+- **Yards and works sidings** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End                   | Point            | The line that ends there                | For        |
+| --------------------- | ---------------- | --------------------------------------- | ---------- |
+| Yverdon-les-Bains     | 6.64105,46.78161 | from Auvernier                          | South-west |
+| Yverdon-les-Bains     | 6.64112,46.78173 | from Payerne                            | South-west |
+| Palézieux             | 6.83774,46.54283 | from Romont, for Lausanne               | South-west |
+| Palézieux             | 6.83763,46.54287 | from Payerne                            | South-west |
+| Chamby                | 6.91361,46.44936 | from Montbovon, for Montreux and Blonay | South-west |
+| Brig                  | 7.98826,46.31973 | from Kandersteg                         | South-west |
+| St. German [junction] | 7.84800,46.30561 | from Wengi-Ey, by the base tunnel       | South-west |
+| Delle                 | 7.01012,47.50557 | from Boncourt                           | France     |
+| Morteau               | 6.60473,47.05363 | from Le Locle-Col-des-Roches            | France     |
+| Pontarlier            | 6.35327,46.90050 | from Travers                            | France     |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **September 2027:** whether OSM has the track back between Sonceboz-Sombeval, Tavannes and Moutier, and between Tramelan and Tavannes. Then the three routes need a re-pick.
+- **Wengen - Kleine Scheidegg - Grindelwald:** the timetable data has no trains from 1 June 2027 on.
+- **Les Brenets - Le Locle** is to close in 2031.
