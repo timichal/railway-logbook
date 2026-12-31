@@ -10,8 +10,8 @@ const files = asked.length
 let count = 0;
 for (const file of files) {
   for (const route of JSON.parse(fs.readFileSync(new URL(file, dir), "utf8"))) {
-    // What the admin approved is theirs to word
-    if (route.state === "approved") continue;
+    // What the admin approved, as under repair too, is theirs to word
+    if (route.state !== "entry") continue;
     for (const remark of checkNotes(route.note, route.ai_note)) {
       count++;
       console.log(`${file} ${route.from} - ${route.to}: ${remark}`);

@@ -2,16 +2,16 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's pages on Italy are in `data/egtre/pages/`, one for each region ("Italy (Veneto).wiki").
 
-|     | Part                                                           | Area                | Routes     | State              |
-| --- | -------------------------------------------------------------- | ------------------- | ---------- | ------------------ |
-| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | `IT-northeast`      | 85         | Done, all approved |
-| 2   | Lombardia                                                      | `IT-lombardia`      | 148        | Done, all approved |
-| 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | `IT-northwest`      | 105 to 120 |                    |
-| 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 80 to 90   |                    |
-| 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 85 to 95   |                    |
-| 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 60 to 80   |                    |
-| 7   | Campania, Basilicata, Puglia                                   | `IT-south`          | 95 to 120  |                    |
-| 8   | Calabria, Sicilia, Sardegna                                    | `IT-islands`        | 75 to 95   |                    |
+|     | Part                                                           | Area                | Routes    | State              |
+| --- | -------------------------------------------------------------- | ------------------- | --------- | ------------------ |
+| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | `IT-northeast`      | 85        | Done, all approved |
+| 2   | Lombardia                                                      | `IT-lombardia`      | 148       | Done, all approved |
+| 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | `IT-northwest`      | 111       | Done, all approved |
+| 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 80 to 90  |                    |
+| 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 85 to 95  |                    |
+| 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 60 to 80  |                    |
+| 7   | Campania, Basilicata, Puglia                                   | `IT-south`          | 95 to 120 |                    |
+| 8   | Calabria, Sicilia, Sardegna                                    | `IT-islands`        | 75 to 95  |                    |
 
 Eleven more were made with the neighbours, from Austria, Slovenia and Switzerland to the first station in Italy.
 
@@ -27,7 +27,7 @@ Eleven more were made with the neighbours, from Austria, Slovenia and Switzerlan
 | Trentino Trasporti | Trento - Mezzana                                    | 25 June 2027     | https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip                           |
 | Austria            | the trains of ÖBB, DB and FUC that go on into Italy | 11 December 2027 | `data/gtfs/at`                                                                                         |
 
-- **Not in it:** Italo, Trenitalia Tper (the regional trains of Emilia-Romagna, also Mantova - Modena, Suzzara - Parma, Suzzara - Ferrara and Cremona - Fidenza) and Venezia Mestre - Adria.
+- **Not in it:** the trains of Arenaways (Cuneo - Savigliano by Saluzzo) and SNCF's trains to Nice, whose user notes rest on news and EGTRE, Italo, Trenitalia Tper (the regional trains of Emilia-Romagna, also Mantova - Modena, Suzzara - Parma, Suzzara - Ferrara and Cremona - Fidenza) and Venezia Mestre - Adria.
 - `searchItaly.mjs` looks up single lines on lefrecce.it, one at a time. It gave the trains to Adria and Tper's in Lombardia's part.
 - Trenord's trains to Milano Centrale and Como after 28 February 2027 aren't in it yet, as their timetable isn't published.
 - **The summer of 2027** isn't published. Lines with trains in summer alone rest on 2026.
@@ -49,6 +49,13 @@ Eleven more were made with the neighbours, from Austria, Slovenia and Switzerlan
 | Bozzolo - Mantova                     | 14 January 2024 to the second half of 2028                                                      |
 | Luino - Ternate-Varano Borghi         | 7 to 28 January 2027                                                                            |
 | Bergamo - Seriate, Bergamo - Verdello | 2 to 6 January 2027                                                                             |
+| Ivrea - Pont-Saint-Martin             | since January 2024, to 24 January 2027                                                          |
+| Pont-Saint-Martin - Aosta / Aoste     | since January 2024, to spring 2027                                                              |
+| Breil-sur-Roya - Ventimiglia          | 26 November 2026 to 31 May 2027, after a storm                                                  |
+| Genova, the underground line          | 30 March 2026 to about 30 January 2027                                                          |
+| Genova Piazza Manin - Vicomorasso     | 6 September 2024 to the end of 2027                                                             |
+| Domodossola - Arona                   | 13 June to 22 July 2027. By Omegna the trains run                                               |
+| Iselle di Trasquera - Domodossola     | weekdays 10:15 to 13:15 until 24 April, and 3 to 22 July 2027                                   |
 
 At Venezia Mestre some tracks are closed until 31 July 2027, but the trains run.
 
@@ -150,14 +157,6 @@ EGTRE, the timetable, museum and miniature track in OSM, the atlas (maps 80 and 
 
 | End                      | Point             | The line that ends there                              | For            |
 | ------------------------ | ----------------- | ----------------------------------------------------- | -------------- |
-| Arona                    | 8.55928,45.75550  | from Gallarate [junction]                             | North-west     |
-| Novara                   | 8.62481,45.45129  | from Rho, and from Mortara                            | North-west     |
-| Novara Nord              | 8.62696,45.45234  | from Saronno                                          | North-west     |
-| Torino Stura             | 7.71349,45.12202  | the high-speed line from Rho Fiera                    | North-west     |
-| Vercelli [junction]      | 8.44122,45.33846  | from Mortara                                          | North-west     |
-| Casale Monferrato        | 8.46011,45.13400  | from Mortara                                          | North-west     |
-| Alessandria              | 8.60732,44.90863  | from Torreberetti                                     | North-west     |
-| Tortona                  | 8.86182,44.90014  | from Voghera                                          | North-west     |
 | Piacenza                 | 9.70626,45.05209  | from Broni, Piacenza [north junction] and Castelvetro | Emilia-Romagna |
 | Piacenza [west junction] | 9.70268,45.11489  | the high-speed line from San Zenone al Lambro         | Emilia-Romagna |
 | Fidenza                  | 10.06316,44.86781 | from Castelvetro                                      | Emilia-Romagna |
@@ -172,3 +171,59 @@ EGTRE, the timetable, museum and miniature track in OSM, the atlas (maps 80 and 
 
 - **March 2027:** the lines round Malpensa Aeroporto. The S50 changes its way on 1 March, and the timetable from then on isn't published yet.
 - **Early 2027:** the days of the diverted trains by Laveno Mombello - Sesto Calende and Cucciago - Chiasso, if any are given.
+
+## The north-west
+
+EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (maps 80 and 81) and the web were gone through. Of the 111 routes 105 are regular, 2 of them inactive, 1 is heritage and 5 are special. The part goes past its border to Modane, Menton - Garavan and Breil-sur-Roya in France, and to Viareggio and Aulla Lunigiana in Toscana.
+
+### Where lines are split
+
+- **Cuzzago [junction]:** the lines from Domodossola to Milano and to Novara run side by side from Vogogna Ossola to here, 5.7 km, and share a route. North of Vogogna Ossola each has a line of its own, by Beura and by Villadossola.
+- **Novara [west junction]** and **Novara [east junction]:** the link past the station, used by diverted trains only, splits the high-speed line and the line to Milano. The line to Mortara runs beside that one and splits there too.
+- **Vignale:** for Arona, Omegna and Varallo Sesia, 3 km before Novara.
+- **Casale Monferrato [junction]:** 2 km north of the station, where the lines to Castelrosso and Mortara part.
+- **Torino:** **Torino Crocetta [junction]**, **Torino Zappata [junction]** and **Torino San Paolo [junction]** between Torino Porta Susa, Torino Porta Nuova, Torino Lingotto and the line to Bussoleno. The second way from Torino Lingotto to Torino Porta Susa, by a flyover, has a note.
+- **Torino Stura:** for the high-speed line to Rho Fiera and the old line by Settimo Torinese.
+- **Cuneo [junction]:** north of the station, for Fossano and Saluzzo. The route from Limone Piemonte runs through Cuneo to it.
+- **Alessandria [junction]** and **Tortona [junction]:** the lines between Alessandria, Tortona and Novi Ligure part here, and two of them share the track into each station.
+- **Arquata Scrivia - Ronco Scrivia** and **San Giuseppe di Cairo - Savona:** two lines each between the same stations, told apart by their notes.
+- **Genova:** **Genova Fegino [junction]**, **Genova Bersaglio [junction]**, **Genova Rivarolo [junction]** and **Genova Polcevera [junction]** for the two lines from Ronco Scrivia, the lines from Ovada and Voltri, and the links between them. Genova Polcevera [junction] is the point south of Genova Rivarolo where all the lines have come together. One route runs from there to Genova Sampierdarena, and those north of it share some track (decided on 31 December 2026). The coast line is split at Genova Cornigliano, for the summer trains that leave out Genova Sampierdarena. Genova Piazza Principe and Genova Piazza Principe sotterranea are two stations.
+- **Santo Stefano di Magra [junction]**, Vezzano Ligure and Arcola: a triangle, each side a route.
+- **Casella Deposito:** the trains reverse there.
+- **Not split:** at Salbertrand and Riomaggiore, where the two tracks run apart for some kilometres and meet again.
+
+### Types decided
+
+- **Heritage & tourist:** Sassi - Superga, a rack railway to a basilica on a hilltop, though it runs by the timetable nearly all year (decided on 31 December 2026).
+- **Special:** Ceva - Ormea, Varallo Sesia - Vignale, Chivasso - Asti and Castagnole delle Lanze - Nizza Monferrato, for historic trains on a few days a year. Novara [west junction] - Novara [east junction], for diverted trains on four days in April 2026.
+- **Inactive:** Aosta / Aoste - Pont-Saint-Martin, and Genova Piazza Manin - Vicomorasso.
+- **Regular, before its trains start:** Pont-Saint-Martin - Ivrea (25 January 2027) and the underground line in Genova (about 30 January 2027; decided on 31 December 2026).
+- **Regular:** Granarolo - Genova Piazza Principe, a rack railway in the city, like Römerhof - Dolder in Zürich (decided on 31 December 2026).
+- **OSM error:** Sassi - Superga, a tramway in OSM, like Liestal - Waldenburg.
+
+### No routes for
+
+- **Closed lines:** Alessandria - Ovada, Pont Canavese - Rivarolo Canavese, Cavallermaggiore - Bra, Oleggio - Sesto Calende and Aosta / Aoste - Pré-Saint-Didier have notes. Pinerolo - Torre Pellice, Cuneo - Mondovì, Santhià - Arona, Vercelli - Casale Monferrato and Alessandria - Nizza Monferrato have no track on the map.
+- **The link at Ronco Scrivia** between the two lines from Genova: one historic train a year. Both lines run into the station, 1 km further on. A note is enough (decided on 31 December 2026).
+- **The link Genova Voltri - Genova Borzoli:** freight only since August 2025.
+- **The link at Livorno Ferraris** between the high-speed line and the old one: diverted trains, on days that nobody gives.
+- **Historic trains on lines with regular trains:** the Ferrovia delle Meraviglie (Torino - Imperia), Milano - Alba, Torino - Ceres and the trains to Ovada.
+- **Funiculars** (Genova, Biella, Mondovì, Saint-Vincent), and the mine trains of Cogne and Gambatesa.
+- **Yards and works sidings** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End              | Point             | The line that ends there                             | For     |
+| ---------------- | ----------------- | ---------------------------------------------------- | ------- |
+| Viareggio        | 10.25287,43.87395 | from Arcola, on to Pisa, and the line to Lucca       | Toscana |
+| Aulla Lunigiana  | 9.97708,44.21895  | from Santo Stefano di Magra, on to Fornovo and Lucca | Toscana |
+| Modane           | 6.65907,45.19329  | from Bardonecchia                                    | France  |
+| Menton - Garavan | 7.51724,43.78527  | from Ventimiglia                                     | France  |
+| Breil-sur-Roya   | 7.51630,43.94406  | from Vievola and Ventimiglia, on to Nice             | France  |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **Spring 2027:** once trains run to Aosta / Aoste again, join its route with Pont-Saint-Martin - Ivrea and Ivrea - Chivasso, unless the trains change at Ivrea.
+- **After 2030:** the Terzo Valico, the high-speed line Genova - Tortona, under construction.

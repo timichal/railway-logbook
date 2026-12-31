@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy's north-east and Lombardia (`ITALY.md`) are done. Next is Italy's north-west.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy's north-east, Lombardia and north-west (`ITALY.md`) are done. Next is Italy's Emilia-Romagna and Marche.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -54,16 +54,16 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 
 ### Italy
 
-|     | Part                                                           | Old routes | Expected   | Area                |
-| --- | -------------------------------------------------------------- | ---------- | ---------- | ------------------- |
-| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | 77         | 85, made   | `IT-northeast`      |
-| 2   | Lombardia                                                      | 131        | 148, made  | `IT-lombardia`      |
-| 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | 101        | 105 to 120 | `IT-northwest`      |
-| 4   | Emilia-Romagna and Marche                                      | 73         | 80 to 90   | `IT-emilia-marche`  |
-| 5   | Toscana and Umbria                                             | 75         | 85 to 95   | `IT-toscana-umbria` |
-| 6   | Lazio, Abruzzo, Molise                                         | none       | 60 to 80   | `IT-lazio-abruzzo`  |
-| 7   | Campania, Basilicata, Puglia                                   | none       | 95 to 120  | `IT-south`          |
-| 8   | Calabria, Sicilia, Sardegna                                    | none       | 75 to 95   | `IT-islands`        |
+|     | Part                                                           | Old routes | Expected  | Area                |
+| --- | -------------------------------------------------------------- | ---------- | --------- | ------------------- |
+| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | 77         | 85, made  | `IT-northeast`      |
+| 2   | Lombardia                                                      | 131        | 148, made | `IT-lombardia`      |
+| 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | 101        | 111, made | `IT-northwest`      |
+| 4   | Emilia-Romagna and Marche                                      | 73         | 80 to 90  | `IT-emilia-marche`  |
+| 5   | Toscana and Umbria                                             | 75         | 85 to 95  | `IT-toscana-umbria` |
+| 6   | Lazio, Abruzzo, Molise                                         | none       | 60 to 80  | `IT-lazio-abruzzo`  |
+| 7   | Campania, Basilicata, Puglia                                   | none       | 95 to 120 | `IT-south`          |
+| 8   | Calabria, Sicilia, Sardegna                                    | none       | 75 to 95  | `IT-islands`        |
 
 ### France
 

@@ -58,5 +58,5 @@ The tool adds "Track" where it is missing in OSM, the confidence and the sources
 - Don't mention the feed, the tool, the path, the map's track or the rules, except under Unsure.
 - Plain verbs: run, terminate, stop, close, reopen. No "serves as", "notably", "thin", "through the season", "judgement call", no dashes joining clauses, no "not X but Y".
 - Full, ordinary sentences, not clipped maxims: "Trains are coordinated with the flight schedule and run only a few times a week in winter", never "The days follow the flights".
-- Station names as in From/To. Dates as "11 December 2026". Numbers as digits, except "one" and "two".
+- Station names as in From/To. Dates as "11 December 2026". Numbers from one to nine as words, from 10 on as digits: "on eight days in 2026", "every two hours" (decided on 31 December 2026; routes approved before that may still have 3 to 9 as digits). Always digits in dates, times, measures ("2 km") and names ("High-speed line 2", "platform 3"), and in the counts of trains in the AI note.
 - Same thing, same words, on every route.
