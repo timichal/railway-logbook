@@ -7,7 +7,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on Italy are in `data/egtre/
 | 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | `IT-northeast`      | 85        | Done, all approved |
 | 2   | Lombardia                                                      | `IT-lombardia`      | 148       | Done, all approved |
 | 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | `IT-northwest`      | 111       | Done, all approved |
-| 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 80 to 90  |                    |
+| 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 64        | Done, all approved |
 | 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 85 to 95  |                    |
 | 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 60 to 80  |                    |
 | 7   | Campania, Basilicata, Puglia                                   | `IT-south`          | 95 to 120 |                    |
@@ -27,7 +27,8 @@ Eleven more were made with the neighbours, from Austria, Slovenia and Switzerlan
 | Trentino Trasporti | Trento - Mezzana                                    | 25 June 2027     | https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip                           |
 | Austria            | the trains of ÖBB, DB and FUC that go on into Italy | 11 December 2027 | `data/gtfs/at`                                                                                         |
 
-- **Not in it:** the trains of Arenaways (Cuneo - Savigliano by Saluzzo) and SNCF's trains to Nice, whose user notes rest on news and EGTRE, Italo, Trenitalia Tper (the regional trains of Emilia-Romagna, also Mantova - Modena, Suzzara - Parma, Suzzara - Ferrara and Cremona - Fidenza) and Venezia Mestre - Adria.
+- **Not in it:** the trains of Arenaways (Cuneo - Savigliano by Saluzzo) and SNCF's trains to Nice, whose user notes rest on news and EGTRE, and Italo's.
+- **Trenitalia Tper** (the regional trains of Emilia-Romagna, also Mantova - Modena, Suzzara - Parma, Suzzara - Ferrara and Cremona - Fidenza) and the other trains missing from Trenitalia's feed are read out of Trenitalia's timetable book, [In Treno Tutt'Italia](https://www.trenitalia.com/content/dam/trenitalia/allegati/info/orario-digitale/In_Treno_Orario_TuttItalia.pdf) (13 December 2026 to 12 June 2027): `inTreno.py <book.pdf> <tables.json>` reads its tables, and `inTreno.mts <tables.json> <gtfs folder> 2026-12-13 2027-06-12 --write` adds the trains to the feed, with ids that start with `6:`. `italianFeed.mjs` drops them, so run both again after it. The book leaves some trains out of some tables (Pianoro - Bologna Centrale has 56 each way, not 28): where the two directions differ much, look the line up with `searchItaly.mjs`. `inTreno.py` reads no table without a column of km: Torino - Ceres (105), lines round Palermo (M95) and Ferrovie del Sud Est in Puglia (460 to 465).
 - `searchItaly.mjs` looks up single lines on lefrecce.it, one at a time. It gave the trains to Adria and Tper's in Lombardia's part.
 - Trenord's trains to Milano Centrale and Como after 28 February 2027 aren't in it yet, as their timetable isn't published.
 - **The summer of 2027** isn't published. Lines with trains in summer alone rest on 2026.
@@ -56,6 +57,10 @@ Eleven more were made with the neighbours, from Austria, Slovenia and Switzerlan
 | Genova Piazza Manin - Vicomorasso     | 6 September 2024 to the end of 2027                                                             |
 | Domodossola - Arona                   | 13 June to 22 July 2027. By Omegna the trains run                                               |
 | Iselle di Trasquera - Domodossola     | weekdays 10:15 to 13:15 until 24 April, and 3 to 22 July 2027                                   |
+| San Benedetto Sambro - Vernio         | 3 May to 31 July 2027. Pianoro - Prato also has 4 hours without trains on many weekdays         |
+| Ferrara - Codigoro                    | 15 June 2026 to 15 September 2027                                                               |
+| Bologna Centrale - Budrio             | since 11 December 2022 as far as Bologna Roveri, and 1 February 2026 beyond, to February 2027   |
+| Lavezzola - Lugo - Granarolo Faentino | since May 2023, without a date for the return                                                   |
 
 At Venezia Mestre some tracks are closed until 31 July 2027, but the trains run.
 
@@ -97,7 +102,7 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (map 82) a
 
 ### Open ends
 
-None left: Brescia, Mantova and Poggio Rusco were joined with Lombardia, and Ferrara is in its table.
+None left: Brescia, Mantova and Poggio Rusco were joined with Lombardia, and Ferrara with Emilia-Romagna.
 
 ### To look at again
 
@@ -155,15 +160,7 @@ EGTRE, the timetable, museum and miniature track in OSM, the atlas (maps 80 and 
 
 ### Open ends
 
-| End                      | Point             | The line that ends there                              | For            |
-| ------------------------ | ----------------- | ----------------------------------------------------- | -------------- |
-| Piacenza                 | 9.70626,45.05209  | from Broni, Piacenza [north junction] and Castelvetro | Emilia-Romagna |
-| Piacenza [west junction] | 9.70268,45.11489  | the high-speed line from San Zenone al Lambro         | Emilia-Romagna |
-| Fidenza                  | 10.06316,44.86781 | from Castelvetro                                      | Emilia-Romagna |
-| Parma                    | 10.32853,44.81008 | from Parma [junction]                                 | Emilia-Romagna |
-| Modena                   | 10.92899,44.65364 | from Suzzara                                          | Emilia-Romagna |
-| Poggio Rusco             | 11.12489,44.98183 | from Nogara, Suzzara and Ferrara, on to Mirandola     | Emilia-Romagna |
-| Ferrara                  | 11.60358,44.84301 | from Poggio Rusco, and from Rovigo                    | Emilia-Romagna |
+None left: Piacenza, Fidenza, Parma, Modena, Poggio Rusco and Ferrara were joined with Emilia-Romagna.
 
 ### To look at again
 
@@ -216,7 +213,7 @@ EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (
 | End              | Point             | The line that ends there                             | For     |
 | ---------------- | ----------------- | ---------------------------------------------------- | ------- |
 | Viareggio        | 10.25287,43.87395 | from Arcola, on to Pisa, and the line to Lucca       | Toscana |
-| Aulla Lunigiana  | 9.97708,44.21895  | from Santo Stefano di Magra, on to Fornovo and Lucca | Toscana |
+| Aulla Lunigiana  | 9.97708,44.21895  | from Santo Stefano di Magra and Fornovo, on to Lucca | Toscana |
 | Modane           | 6.65907,45.19329  | from Bardonecchia                                    | France  |
 | Menton - Garavan | 7.51724,43.78527  | from Ventimiglia                                     | France  |
 | Breil-sur-Roya   | 7.51630,43.94406  | from Vievola and Ventimiglia, on to Nice             | France  |
@@ -227,3 +224,59 @@ EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (
 
 - **Spring 2027:** once trains run to Aosta / Aoste again, join its route with Pont-Saint-Martin - Ivrea and Ivrea - Chivasso, unless the trains change at Ivrea.
 - **After 2030:** the Terzo Valico, the high-speed line Genova - Tortona, under construction.
+
+## Emilia-Romagna and Marche
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 81 and 83) and the web were gone through. Of the 64 routes 56 are regular, 1 of them inactive and 1 with incomplete track, and 8 are special, 6 of them inactive. Three of the 64 are the second halves of routes of Lombardia that were split here. The part goes past its border to Aulla Lunigiana, Pistoia, Prato Centrale, Firenze Castello and Borgo San Lorenzo in Toscana, Foligno in Umbria and Giulianova in Abruzzo.
+
+### Where lines are split
+
+- **The high-speed line** Milano - Bologna is split where a link to the old line has a route: Piacenza [southeast junction] and Fidenza [north junction]. It is also split at Reggio Emilia AV Mediopadana, where the line to Guastalla passes under it.
+- **Castelfranco Emilia - Bologna:** the high-speed line and the old line run 18 to 45 m apart for some 15 km and share a route, on the high-speed tracks, from **Castelfranco Emilia [junction]** on (decided on 31 December 2026). It is split at **Lavino [junction]**, where the line round Bologna leaves, and runs on to Bologna Centrale on the high-speed tracks, which lead to the platforms underground. Bologna Centrale is one station for both levels.
+- **Bologna, the west side:** not split. The lines from Verona and Porretta Terme and the high-speed line run side by side for the last 5 km, and the trains from Padova to the platforms underground for 2 km, each on its own tracks to Bologna Centrale. That is over the 3 km of the rule, and fine here (decided on 31 December 2026).
+- **Bologna, the north side:** at **Bologna Corticella [south junction]** the line from Ferrara parts for the platforms underground and on the surface. **Bologna Corticella [west junction]** is on the line round the city.
+- **Bologna, the east side:** not split. The lines to Prato, Firenze and Rimini each have tracks and platforms of their own. The high-speed line and the line to Prato run side by side for 5.6 km, as far as Bologna San Ruffillo, and stay two routes (decided on 31 December 2026).
+- **Fidenza [west junction]:** 3.4 km before Fidenza, where the link from the high-speed line joins the line from Castelvetro.
+- **Piacenza [east junction]:** where the link to the high-speed line leaves the line to Castelvetro.
+- **Guastalla:** for Reggio Emilia, on the line from Parma to Suzzara. The three splits of approved routes were decided on 31 December 2026.
+- **Fornovo:** the lines from Fidenza and Parma each have a track into the station.
+- **Ravenna:** the lines from Portomaggiore and Russi run side by side for 1.6 km. Not split before the station.
+- **Albacina:** for Falconara Marittima and Civitanova Marche-Montegranaro. **Fabriano:** for Pergola.
+- **Not split:** at Porretta Terme, where all trains end, at Lavezzola, Lugo and Granarolo Faentino, whose line has no trains, and at Ancona.
+
+### Types decided
+
+- **Special:** Pergola - Fabriano, for historic trains on 13 days of autumn 2026.
+- **Special and inactive,** for diverted trains of 2026: the line round Bologna from Lavino [junction] and Calderara-Bargellino [junction] to Bologna Corticella (Milano and Verona to Venezia, January to August), Bologna Corticella [west junction] - Bologna Arcoveggio (regional trains, 18 to 29 August) and Piacenza [east junction] - Piacenza [southeast junction] (all high-speed trains, 10 to 17 August). They stay as routes, with the splits they make (decided on 31 December 2026).
+- **Inactive:** Bologna Centrale - Budrio, until the line underground opens.
+- **Incomplete track:** Ferrara - Codigoro. OSM has its new way into Ferrara as under construction.
+
+### No routes for
+
+- **Closed lines:** Lavezzola - Lugo - Granarolo Faentino, Portomaggiore - Dogato and Ancona - Ancona Marittima have notes. Fano - Urbino has no track on the map.
+- **Links and curves for diverted trains,** on days that nobody gives: Parma and Modena between the high-speed line and the lines to Suzzara and Mantova, Bologna San Ruffillo to the high-speed line, and the line round Bologna by Bologna Fiere.
+- **The link at Castelfranco Emilia** between the high-speed line and the old line, with two trains a day in each direction: a note (decided on 31 December 2026).
+- **Second tracks** where the two of a line run apart: Ancona - Varano and Cattolica - Pesaro.
+- **San Marino:** the Treno Bianco Azzurro, on less than 1 km.
+- **The Marconi Express** in Bologna, a people mover, and the monorail at Rimini.
+- **Historic trains on lines with regular trains:** the Porrettana Express.
+- **Yards and works sidings** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End               | Point             | The line that ends there                                   | For     |
+| ----------------- | ----------------- | ---------------------------------------------------------- | ------- |
+| Pistoia           | 10.91448,43.92680 | from Porretta Terme                                        | Toscana |
+| Prato Centrale    | 11.10949,43.87896 | from Bologna                                               | Toscana |
+| Firenze Castello  | 11.21853,43.81972 | the high-speed line from Bologna                           | Toscana |
+| Borgo San Lorenzo | 11.38031,43.95982 | from Faenza, on to Firenze by San Piero a Sieve or Rufina  | Toscana |
+| Foligno           | 12.71111,42.95430 | from Fabriano, on to Terontola and Orte                    | Umbria  |
+| Giulianova        | 13.96571,42.75171 | from Porto d'Ascoli, on to Pescara, and the line to Teramo | Abruzzo |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **February 2027:** if trains run between Bologna Centrale and Budrio, join that route with Budrio - Portomaggiore.
+- **September 2027:** once OSM has the new way into Ferrara, see how far the lines to Codigoro and Portomaggiore run side by side, and whether they need a split at Ferrara.
+- **Spring 2027:** whether days are given for trains by the line round Bologna and to Bologna Arcoveggio. The works that caused them go on. The closures of summer 2027 weren't announced yet, and RFI usually closes the lines Bologna - Porretta Terme, Faenza - Borgo San Lorenzo and Fabriano - Falconara Marittima for some weeks.
