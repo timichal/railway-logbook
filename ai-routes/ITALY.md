@@ -8,7 +8,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on Italy are in `data/egtre/
 | 2   | Lombardia                                                      | `IT-lombardia`      | 148       | Done, all approved |
 | 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | `IT-northwest`      | 111       | Done, all approved |
 | 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 64        | Done, all approved |
-| 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 85 to 95  |                    |
+| 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 94        | Done, all approved |
 | 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 60 to 80  |                    |
 | 7   | Campania, Basilicata, Puglia                                   | `IT-south`          | 95 to 120 |                    |
 | 8   | Calabria, Sicilia, Sardegna                                    | `IT-islands`        | 75 to 95  |                    |
@@ -61,6 +61,9 @@ Eleven more were made with the neighbours, from Austria, Slovenia and Switzerlan
 | Ferrara - Codigoro                    | 15 June 2026 to 15 September 2027                                                               |
 | Bologna Centrale - Budrio             | since 11 December 2022 as far as Bologna Roveri, and 1 February 2026 beyond, to February 2027   |
 | Lavezzola - Lugo - Granarolo Faentino | since May 2023, without a date for the return                                                   |
+| Firenze Rifredi - the next stations   | 27 to 28 February 2027, for 12 hours                                                            |
+| Città di Castello - Sansepolcro       | since September 2017, to 2030                                                                   |
+| Perugia Ponte San Giovanni - Terni    | since September 2017, without a date for the return                                             |
 
 At Venezia Mestre some tracks are closed until 31 July 2027, but the trains run.
 
@@ -210,13 +213,11 @@ EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (
 
 ### Open ends
 
-| End              | Point             | The line that ends there                             | For     |
-| ---------------- | ----------------- | ---------------------------------------------------- | ------- |
-| Viareggio        | 10.25287,43.87395 | from Arcola, on to Pisa, and the line to Lucca       | Toscana |
-| Aulla Lunigiana  | 9.97708,44.21895  | from Santo Stefano di Magra and Fornovo, on to Lucca | Toscana |
-| Modane           | 6.65907,45.19329  | from Bardonecchia                                    | France  |
-| Menton - Garavan | 7.51724,43.78527  | from Ventimiglia                                     | France  |
-| Breil-sur-Roya   | 7.51630,43.94406  | from Vievola and Ventimiglia, on to Nice             | France  |
+| End              | Point            | The line that ends there                 | For    |
+| ---------------- | ---------------- | ---------------------------------------- | ------ |
+| Modane           | 6.65907,45.19329 | from Bardonecchia                        | France |
+| Menton - Garavan | 7.51724,43.78527 | from Ventimiglia                         | France |
+| Breil-sur-Roya   | 7.51630,43.94406 | from Vievola and Ventimiglia, on to Nice | France |
 
 ### To look at again
 
@@ -232,7 +233,7 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 81 a
 ### Where lines are split
 
 - **The high-speed line** Milano - Bologna is split where a link to the old line has a route: Piacenza [southeast junction] and Fidenza [north junction]. It is also split at Reggio Emilia AV Mediopadana, where the line to Guastalla passes under it.
-- **Castelfranco Emilia - Bologna:** the high-speed line and the old line run 18 to 45 m apart for some 15 km and share a route, on the high-speed tracks, from **Castelfranco Emilia [junction]** on (decided on 31 December 2026). It is split at **Lavino [junction]**, where the line round Bologna leaves, and runs on to Bologna Centrale on the high-speed tracks, which lead to the platforms underground. Bologna Centrale is one station for both levels.
+- **Castelfranco Emilia - Bologna:** the high-speed line and the old line run 18 to 45 m apart for some 15 km and share a route, on the high-speed tracks, from **Castelfranco Emilia [junction]** on (decided on 31 December 2026). The junction serves as the link between the two lines, which two trains a day in each direction use, so the link has no route of its own. It is split at **Lavino [junction]**, where the line round Bologna leaves, and runs on to Bologna Centrale on the high-speed tracks, which lead to the platforms underground. Bologna Centrale is one station for both levels.
 - **Bologna, the west side:** not split. The lines from Verona and Porretta Terme and the high-speed line run side by side for the last 5 km, and the trains from Padova to the platforms underground for 2 km, each on its own tracks to Bologna Centrale. That is over the 3 km of the rule, and fine here (decided on 31 December 2026).
 - **Bologna, the north side:** at **Bologna Corticella [south junction]** the line from Ferrara parts for the platforms underground and on the surface. **Bologna Corticella [west junction]** is on the line round the city.
 - **Bologna, the east side:** not split. The lines to Prato, Firenze and Rimini each have tracks and platforms of their own. The high-speed line and the line to Prato run side by side for 5.6 km, as far as Bologna San Ruffillo, and stay two routes (decided on 31 December 2026).
@@ -255,7 +256,6 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 81 a
 
 - **Closed lines:** Lavezzola - Lugo - Granarolo Faentino, Portomaggiore - Dogato and Ancona - Ancona Marittima have notes. Fano - Urbino has no track on the map.
 - **Links and curves for diverted trains,** on days that nobody gives: Parma and Modena between the high-speed line and the lines to Suzzara and Mantova, Bologna San Ruffillo to the high-speed line, and the line round Bologna by Bologna Fiere.
-- **The link at Castelfranco Emilia** between the high-speed line and the old line, with two trains a day in each direction: a note (decided on 31 December 2026).
 - **Second tracks** where the two of a line run apart: Ancona - Varano and Cattolica - Pesaro.
 - **San Marino:** the Treno Bianco Azzurro, on less than 1 km.
 - **The Marconi Express** in Bologna, a people mover, and the monorail at Rimini.
@@ -264,14 +264,9 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 81 a
 
 ### Open ends
 
-| End               | Point             | The line that ends there                                   | For     |
-| ----------------- | ----------------- | ---------------------------------------------------------- | ------- |
-| Pistoia           | 10.91448,43.92680 | from Porretta Terme                                        | Toscana |
-| Prato Centrale    | 11.10949,43.87896 | from Bologna                                               | Toscana |
-| Firenze Castello  | 11.21853,43.81972 | the high-speed line from Bologna                           | Toscana |
-| Borgo San Lorenzo | 11.38031,43.95982 | from Faenza, on to Firenze by San Piero a Sieve or Rufina  | Toscana |
-| Foligno           | 12.71111,42.95430 | from Fabriano, on to Terontola and Orte                    | Umbria  |
-| Giulianova        | 13.96571,42.75171 | from Porto d'Ascoli, on to Pescara, and the line to Teramo | Abruzzo |
+| End        | Point             | The line that ends there                                   | For     |
+| ---------- | ----------------- | ---------------------------------------------------------- | ------- |
+| Giulianova | 13.96571,42.75171 | from Porto d'Ascoli, on to Pescara, and the line to Teramo | Abruzzo |
 
 ### To look at again
 
@@ -280,3 +275,53 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 81 a
 - **February 2027:** if trains run between Bologna Centrale and Budrio, join that route with Budrio - Portomaggiore.
 - **September 2027:** once OSM has the new way into Ferrara, see how far the lines to Codigoro and Portomaggiore run side by side, and whether they need a split at Ferrara.
 - **Spring 2027:** whether days are given for trains by the line round Bologna and to Bologna Arcoveggio. The works that caused them go on. The closures of summer 2027 weren't announced yet, and RFI usually closes the lines Bologna - Porretta Terme, Faenza - Borgo San Lorenzo and Fabriano - Falconara Marittima for some weeks.
+
+## Toscana and Umbria
+
+EGTRE (its page on the Direttissima too), the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (maps 81, 83 and 84) and the web were gone through. Of the 94 routes 91 are regular and 3 special. The part goes past its border to Maccarese - Fregene, Viterbo Porta Fiorentina and Orte in Lazio and to Sulmona in Abruzzo.
+
+### Where lines are split
+
+- **The Direttissima** Firenze - Roma is split at every link to the old line, as each has trains in 2027: Figline Valdarno [north junction], Montevarchi-Terranuova [east junction], Arezzo [northwest junction] and [southwest junction], Montallese [north junction], Città della Pieve [south junction], Orvieto [north junction] and [southeast junction], Orte [northwest junction] and [south junction]. The old line is split at the other ends of the links. Every link keeps its route, also the ones with a single train (decided on 31 December 2026).
+- **Signa:** the old line Montelupo-Capraia - San Donnino is split there, because the new line by Lastra a Signa is 3 km shorter. `lab check` lists it as split for nothing.
+- **Lucca:** the ends lie 100 m east of the middle of the platforms. From there Aulla Lunigiana - Lucca is found up the valley, by some 170 m, and not by the coast. Don't move them back.
+- **Firenze:** at **Firenze Rifredi [junction]** the line from Empoli parts for Firenze Castello. **Firenze Le Cure [junction]** and Firenze San Marco Vecchio are the triangle to Borgo San Lorenzo. Two lines run from Firenze Santa Maria Novella to Firenze Campo di Marte, each with its own routes: the southern by Firenze Le Cure [junction] for regional trains, and the northern for high-speed trains. The northern one joins the line from Firenze Rifredi by Firenze Statuto at **Firenze Statuto [junction]**, 0.4 km east of that station (decided on 31 December 2026). Firenze Castello - Firenze Rifredi - Firenze Santa Maria Novella lies on the tracks of the high-speed line, and Firenze Campo di Marte - Firenze Rovezzano on those of the Direttissima, the northern two of four, and the old line to Pontassieve starts beside it, on its own.
+- **Pisa:** two ways from **Pisa Centrale [junction]** to Pisa Centrale, west and east of the airport. The lines from Viareggio and Pisa to Lucca meet at **Nozzano [junction]**.
+- **Campiglia Marittima:** a triangle to Piombino, with a [north junction] and a [west junction]. Piombino is split, as the trains to Piombino Marittima turn round there.
+- **Siena [junction]:** 3.4 km from Siena, where the lines to Chiusi and Monte Antico part. No switch joins them.
+- **Attigliano-Bomarzo [north junction]:** 3.1 km from the station, where the lines from Orvieto and Viterbo part. One route goes on from there to Orte.
+- **Montallese [south junction]:** where the link from the Direttissima joins the line from Siena to Chiusi.
+- **Vada:** for the line by Collesalvetti.
+
+### Types decided
+
+- **Special:** Monte Antico - Asciano (Treno Natura, on about 10 days of 2026), Cecina - Volterra-Saline-Pomarance (Treno del Sale, in November) and Pisa Centrale - Vada by Collesalvetti, for a night train on 29 nights from 4 May to 11 June 2027.
+- **Regular, though one night train a few times a month uses it:** Montallese [north junction] - Montallese [south junction].
+
+### No routes for
+
+- **Closed lines:** Città di Castello - Sansepolcro, Perugia Ponte San Giovanni - Terni and Firenze Cascine - Firenze Porta al Prato have notes.
+- **The curve past Pisa Centrale** (binario Mezzaluna), for diverted trains on days that nobody gives.
+- **Trains for workers alone:** Firenze Santa Maria Novella - Osmannoro.
+- **Second tracks** where the two of a line or link run apart: Montevarchi-Terranuova, Arezzo, Montallese, Firenze Rovezzano, Firenze Castello and Firenze Rifredi.
+- **The mine train of San Silvestro** and a monorail at Fortezza delle Verrucole. The funiculars, the Minimetrò in Perugia and the Pisa Mover have no note.
+- **Historic trains on lines with regular trains:** the Porrettana Express, and those to Garfagnana and Faenza.
+- **Yards and works sidings** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End                      | Point             | The line that ends there                        | For     |
+| ------------------------ | ----------------- | ----------------------------------------------- | ------- |
+| Maccarese - Fregene      | 12.23739,41.87900 | the coast line from Grosseto                    | Lazio   |
+| Viterbo Porta Fiorentina | 12.10622,42.42527 | from Attigliano-Bomarzo, on to Roma             | Lazio   |
+| Orte                     | 12.40893,42.43758 | from Attigliano-Bomarzo, and from Terni         | Lazio   |
+| Orte [south junction]    | 12.41908,42.40562 | the Direttissima, and its link to Orte          | Lazio   |
+| Sulmona [west junction]  | 13.89481,42.06640 | from Terni, to Sulmona and the curve to Pescara | Abruzzo |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **Spring 2027:** closures of summer 2027 weren't announced yet. In 2026 there were some at Firenze, Terni - Foligno, Terontola - Perugia and Perugia Ponte San Giovanni - Città di Castello, and on the Direttissima from 10 to 28 August. RFI also plans to close Firenze Rifredi - Firenze Santa Maria Novella for 18 hours, without a date.
+- **2027:** whether trains return to Perugia Ponte San Giovanni - Terni, which was under renewal.
+- **After 2027:** the second station of Firenze (Belfiore) and its tunnel, and a second track for Empoli - Siena and Pistoia - Lucca.

@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy's north-east, Lombardia, north-west, and Emilia-Romagna and Marche (`ITALY.md`) are done. Next is Italy's Toscana and Umbria.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy's north-east, Lombardia, north-west, Emilia-Romagna and Marche, and Toscana and Umbria (`ITALY.md`) are done. Next is Italy's Lazio, Abruzzo and Molise.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -60,7 +60,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 | 2   | Lombardia                                                      | 131        | 148, made | `IT-lombardia`      |
 | 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | 101        | 111, made | `IT-northwest`      |
 | 4   | Emilia-Romagna and Marche                                      | 73         | 64, made  | `IT-emilia-marche`  |
-| 5   | Toscana and Umbria                                             | 75         | 85 to 95  | `IT-toscana-umbria` |
+| 5   | Toscana and Umbria                                             | 75         | 94, made  | `IT-toscana-umbria` |
 | 6   | Lazio, Abruzzo, Molise                                         | none       | 60 to 80  | `IT-lazio-abruzzo`  |
 | 7   | Campania, Basilicata, Puglia                                   | none       | 95 to 120 | `IT-south`          |
 | 8   | Calabria, Sicilia, Sardegna                                    | none       | 75 to 95  | `IT-islands`        |
