@@ -225,7 +225,7 @@ None. They were joined by Sachsen-Anhalt, Thüringen and Bayern, north.
 
 ## Berlin
 
-104 routes, all approved. Entered on 26 December 2026 as 113, and reworked on 27 December, when the S-Bahn lost its routes beside other lines. EGTRE, the timetable, the atlas (map 51), museum and narrow-gauge track in OSM and the web were gone through.
+111 routes, 3 of them inactive, all approved, but for the 12 that the diversions at Grünau, Karow and Biesdorf made, moved or split on 30 December. Entered on 26 December 2026 as 113, and reworked on 27 December, when the S-Bahn lost its routes beside other lines. EGTRE, the timetable, the atlas (map 51), museum and narrow-gauge track in OSM and the web were gone through.
 
 ### Where lines are split
 
@@ -233,7 +233,7 @@ None. They were joined by Sachsen-Anhalt, Thüringen and Bayern, north.
 - **Berlin Ostkreuz - Berlin-Lichtenberg** is two routes, as the trains from the low level, the S-Bahn among them, and those from the high level take ways of their own.
 - **Grünauer Kreuz** has Grünau [north], [south] and [west junction], and Adlershof [junction] on the line to Berlin-Schöneweide. The lines from there and from Wuhlheide meet at a switch some 200 m past Grünau, and are split at the station instead (decided on 27 December 2026). The S-Bahn to the airport starts at Adlershof [junction] too, some 500 m before its tracks leave.
 - **Karow** has a triangle: Karow [west] and [east junction] on the ring, and Blankenburg [junction] on the line to Berlin Gesundbrunnen.
-- **Biesdorfer Kreuz and Wuhlheide:** Friedrichsfelde Ost, Springpfuhl, Wuhlheide [west junction] and Wuhlheide [east junction]. The long curves without trains have notes alone.
+- **Biesdorfer Kreuz and Wuhlheide:** Friedrichsfelde Ost, Springpfuhl, Biesdorf [junction], and Wuhlheide [north], [south], [east] and [west junction]. The outer ring runs from Springpfuhl to Biesdorf [junction] and Wuhlheide [north] and [south junction]. The long curves without trains have notes alone.
 - **Griebnitzsee [junction]** is where the lines from Potsdam and Seddin meet. The S-Bahn has a route of its own from Griebnitzsee station to Berlin-Wannsee, up to some 80 m from the other trains (decided on 27 December 2026).
 - **Westkreuz** has two levels, so the S-Bahn's routes end where its tracks cross. The other trains don't pass the station: their lines from Grunewald and Heerstraße both run through to Berlin-Charlottenburg, each on tracks of its own. They are side by side for the last 1.7 km, which is too short for a split. The FLX30 takes the tracks south-east of the yard, up to 350 m from the S-Bahn, on a route of its own, Grunewald - Messe Nord/ZOB. There its track comes beside the ring, which is split for it, and one route goes on to Berlin Jungfernheide (decided on 27 December 2026).
 - **Long-distance line 10 between Grunewald and Berlin Hbf:** the shapes in the timetable data lead by the FLX30's way, which is wrong from 13 December 2026, as the trains go on to Berlin Ostbahnhof and so use the Stadtbahn.
@@ -251,7 +251,7 @@ None. They were joined by Sachsen-Anhalt, Thüringen and Bayern, north.
 ### Types decided
 
 - **Wuhlheide [west junction] - Wuhlheide [east junction]** lies on the S-Bahn's tracks, and so does the start of Wuhlheide [east junction] - Fürstenwalde (Spree), so that the two meet. The diversion line ends straight across from them, at its switch. The other trains run through the works at Köpenick on a track with no switch drawn in OSM, which was an OSM error while they had a route of their own.
-- **Special, "Diversions":** the old line by Schönefeld on both sides of the stretch that the S-Bahn uses, Grünau [west junction] to Adlershof [junction] and Grünau [north junction], and Friedrichsfelde Ost - Wuhlheide [east junction]. All have diverted trains with dates in the timetable to March 2027. The old line by Schönefeld stays Special while it has them (decided on 27 December 2026).
+- **Special, "Diversions":** the old line by Schönefeld on both sides of the stretch that the S-Bahn uses, Grünau [west junction] to Adlershof [junction] and Grünau [north junction], and Friedrichsfelde Ost - Biesdorf [junction] - Wuhlheide [north junction] - Wuhlheide [east junction]. All have diverted trains with dates in the timetable to March 2027. So has the curve Grünau [west junction] - Grünau, on 9 and 10 January and 8 and 9 February 2027. The curve Blankenburg [junction] - Karow [east junction] is inactive, as its last trains known ran on 11 December 2026. So are Springpfuhl - Biesdorf [junction] and Wuhlheide [north junction] - Wuhlheide [south junction], used by an RE2 and an RE3 late that day (all entered on 30 December 2026). The old line by Schönefeld stays Special while it has them (decided on 27 December 2026).
 - **Night trains only:** Frankfurter Allee - Berlin-Lichtenberg, for the night train from Zürich. DB's journey planner has it ending at Berlin-Lichtenberg and shows it on this line (confirmed by the admin on 27 December 2026).
 
 ### No routes for
@@ -650,7 +650,7 @@ None. They were joined by Bayern, north.
 
 - **Leopoldshafen - KIT-Campus Nord:** only holders of a staff or visitor pass may enter the site (decided on 28 December 2026). So the Hardtbahn isn't split at Leopoldshafen.
 - **The former OEG** (line 5 of the rnv) round Mannheim, Edingen, Heidelberg and Weinheim, and its branch to Heddesheim: a tram (decided on 28 December 2026). Each side of the ring and the branch has a note of its own. The same goes for the Stadtbahn of Stuttgart and the tram tracks at Karlsruhe-Mühlburg and Hochstetten.
-- **Curves used only by diverted trains, on days not known:** Stuttgart-Zuffenhausen - Zazenhausen, Kornwestheim yard, Stuttgart Nord and Nürnberger Straße - Untertürkheim.
+- **Curves used only by diverted trains, on days not known:** Stuttgart-Zuffenhausen - Zazenhausen, Kornwestheim yard, Stuttgart Nord and Nürnberger Straße - Untertürkheim. Night trains between Singen and Ludwigsburg don't call at Stuttgart Hbf on 2 and 3 January 2027. They may use the curve at Stuttgart Nord or go by Renningen, so it has a note alone.
 - **Closed or freight lines:** Bühl (Baden) - Söllingen, Rastatt - Wintersdorf, Ludwigsburg - Markgröningen, Gaildorf West - Untergröningen and Weinheim - Viernheim.
 - **Draisines:** the Überwaldbahn and the Kochertal.
 - **Museum track under 1 km:** Technoseum and Historische Eisenbahn Mannheim, and the field railways at Wiesloch, Dossenheim and Neckarbischofsheim. The mine railway at Wasseralfingen has a note too.
@@ -729,7 +729,7 @@ None. They were joined by Nordrhein-Westfalen, Köln.
 
 ## Hessen, south
 
-115 routes, 2 of them inactive, entered on 27 December 2026, all approved then. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
+118 routes, 2 of them inactive, entered on 27 December 2026, all approved then. Those that the diversion at Raunheim made or split on 30 December wait for approval. EGTRE, the timetable, museum and narrow-gauge track in OSM and the web were gone through. The count has the one route more that each of the splits at Elm and Bürstadt made. The high-speed line to Köln was entered with it, as far as Siegburg/Bonn.
 
 ### Where lines are split
 
@@ -739,7 +739,7 @@ None. They were joined by Nordrhein-Westfalen, Köln.
 - **Frankfurt Mainzer Landstraße [junction]** is where the line from Höchst and the direct line from Rödelheim meet before the main station.
 - **The two bridges over the Main:** the routes by Niederrad take the Niederräder Brücke, and those by Stresemannallee and Louisa the Main-Neckar-Brücke. The timetable doesn't tell which way a train takes.
 - **Frankfurt Forsthaus [junction]**, on the line from Stadion to Frankfurt (Main) Süd, is where the curves to Louisa and Niederrad leave. Long-distance trains that go on towards Hanau come into the main station by Louisa and leave it by Niederrad (DB InfraGO's plan for the Frankfurt node, May 2026), and every other RB58 between the main station and Süd runs by Niederrad. The curve from Niederrad joins 0.3 km further west, and has no junction of its own.
-- **Frankfurt am Main Flughafen:** the long-distance station and the regional station are two ends, each with its own line to Stadion. Raunheim [south junction] and [north junction] are the two ends of the link from the Mainz line to the high-speed line.
+- **Frankfurt am Main Flughafen:** the long-distance station and the regional station are two ends, each with its own line to Stadion. Raunheim [south junction] and [north junction] are the two ends of the link from the Mainz line to the high-speed line. Raunheim [west junction] and Kelsterbach [junction] are those of the curve from the high-speed line to Kelsterbach.
 - **Mainz-Kostheim [junction]** is where the lines from Mainz-Kastel, Mainz Nord, Hochheim (Main) and Mainz-Bischofsheim meet.
 - **Wiesbaden Kinzenberg [junction]** is where the high-speed line to Breckenheim [junction] leaves the Ländchesbahn.
 - **Elm [junction]** is where the old line from Schlüchtern, now inactive, meets Flieden - Burgsinn.
@@ -749,6 +749,7 @@ None. They were joined by Nordrhein-Westfalen, Köln.
 ### Types decided
 
 - **Heritage & tourist:** Wiesbaden-Dotzheim - Wiesbaden Ost (Aartalbahn), Bad Schwalbach Moorbadehaus - Moorgruben (Kurbahn) and Frankfurt Kaiserdamm - Frankfurt Rebstöcker Wald (Feldbahnmuseum), each "A few times a year".
+- **Special, "Diversions":** Raunheim [west junction] - Kelsterbach [junction], for ICE 524 on 22 February 2027. Both lines were split for it on 30 December 2026.
 - **Special, "Excursions":** Frankfurt-Griesheim [junction] - Frankfurt Osthafen, the harbour line.
 - **Regular, "Night trains only":** Frankfurt (Main) Galluswarte - Frankfurt-Niederrad and - Frankfurt-Louisa, one for each direction of the night train between Hamburg and Zürich.
 - **Regular, "Weekdays", with a few trains:** Wiesbaden Kinzenberg [junction] - Breckenheim [junction], Kelsterbach - Frankfurt am Main Stadion, and Frankfurt-Rödelheim - Frankfurt Mainzer Landstraße [junction].
@@ -863,6 +864,7 @@ None. Siegburg/Bonn was joined by Nordrhein-Westfalen, Köln.
 - **Draisines:** the Schleifkottenbahn, Halver-Oberbrügge - Halver.
 - **Round the north of Dortmund**, Dortmund-Nette [junction] - Dortmund-Scharnhorst has an inactive route since 30 December 2026 (Special, "Diversions"), for an RE3 on 9 December 2026.
 - **Ways used only by diverted trains, on days not known:** Hamm - Lünen-Horstmar - Recklinghausen Ost, Herne - Gelsenkirchen Zoo by Crange, the curve Herne - Bochum-Riemke, Bochum-Riemke - Bochum-Langendreer by Bochum Nord, and the goods lines beside the main lines between Gelsenkirchen, Bochum and Dortmund.
+- **Dortmund-Dorstfeld - Dortmund Signal-Iduna-Park:** an excursion train from Köln to Willingen may use it on 23 January 2027, between Bochum and Schwerte. No source gives its way.
 - **Siegen-Weidenau - Siegen Ost**, the curve past Siegen Hauptbahnhof: diverted trains, and perhaps the Urlaubs-Express between Hamburg and Tirol on a few winter nights. No source gives its way, so it has a note alone.
 - **Goods tracks that the timetable draws trains on:** round Hamm (Westf) Hbf (trains between Dortmund and Münster that pass Hamm), Bönen - Nordbögge, Dortmund-Deusen, Bochum Nord, the north side of Hagen-Kabel and at Dortmund-Dorstfeld. The timetable guesses the way there: OSM has most of them for goods trains only, or the running times are too short for it.
 - **Wengern Ost - Hagen-Vorhalle:** the museum trains to Hagen ended in July 2019.
@@ -894,13 +896,13 @@ None.
 
 ## Nordrhein-Westfalen, Köln
 
-67 routes, 3 of them in `BE.json` and `NL.json`, entered on 28 December 2026, approved the same day. The line to Gummersbach is not among them: it is one route with Arnsberg's, Köln Frankfurter Straße - Lüdenscheid-Brügge (Westf.). EGTRE, the timetable, the atlas (maps 42, 46, 47, 52 and 53), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hergenrath in Belgium, Eygelshoven Markt and Bocholtz in the Netherlands, and Rheydt, Grevenbroich, Neuss, Düsseldorf-Oberbilk, Solingen and Wuppertal-Rauenthal, all outside the Regierungsbezirk.
+67 routes, 3 of them in `BE.json` and `NL.json`, entered on 28 December 2026, all approved. The line to Gummersbach is not among them: it is one route with Arnsberg's, Köln Frankfurter Straße - Lüdenscheid-Brügge (Westf.). EGTRE, the timetable, the atlas (maps 42, 46, 47, 52 and 53), museum and narrow-gauge track in OSM and the web were gone through. Lines were entered as far as Hergenrath in Belgium, Eygelshoven Markt and Bocholtz in the Netherlands, and Rheydt, Grevenbroich, Neuss, Düsseldorf-Oberbilk, Solingen and Wuppertal-Rauenthal, all outside the Regierungsbezirk.
 
 ### Where lines are split
 
 - **Köln Hbf** is an end, as the main station of a very large node, though no line branches off there (decided on 28 December 2026). The lines from Köln-Ehrenfeld, Köln West and Köln-Nippes each run there on their own track, without a split at Köln Hansaring (decided on 28 December 2026). On the way from Köln-Ehrenfeld the S-Bahn and the trains towards Aachen pass the depot on the north, and the trains towards Köln on the south, up to 450 m apart. That is one way with one route, on the southern side. Those from the right bank meet at Köln Messe/Deutz.
 - **Köln Messe/Deutz** has two levels, and all routes end where they cross. Two routes go on to Köln-Buchforst, one from each level. The one from the lower platforms, 11 and 12, is for the long-distance trains that pass Köln Hauptbahnhof.
-- **Köln-Vingst [junction]** is where the line to the airport and Gummersbach leaves the one to Troisdorf. It lies on the switch where their tracks divide, 3 km from Köln Messe/Deutz. The two run side by side for 2.4 km more, but no switch joins them there, and with the junction further on the routes didn't meet. The trains by the airport come back to it at Porz-Wahn, so the lines are split there and at Köln Frankfurter Straße.
+- **Köln-Vingst [junction]** is where the line to the airport and Gummersbach leaves the one to Troisdorf. It lies on the switch where their tracks divide, 4 km from Köln Messe/Deutz and 0.2 km past the one where the goods line from Köln-Mülheim by Kalk Nord joins, so that this line ends there too (moved on 30 December 2026). The trains by the airport come back to the other line at Porz-Wahn, so the lines are split there and at Köln Frankfurter Straße.
 - **Köln Steinstraße - Siegburg/Bonn** (three routes) lies on the high-speed track, which begins at Köln Steinstraße. The lines to Linz, to Au (Sieg) and by the airport end beside it on their own tracks (28 December 2026).
 - **Köln-Bonntor [junction]** and **Köln-Poll [junction]** are the ends of the Südbrücke, where the ways from Köln Süd and Hürth-Kalscheuren, and to Gremberg and Kalk Nord, come together.
 - **Köln-Eifeltor [junction]**, 1 km south of Köln Süd, is where the freight line to the Südbrücke leaves. It runs beside the line from Hürth-Kalscheuren for 5.1 km, at most 100 m away with a freight yard between them, so one route covers both (28 December 2026).
@@ -912,7 +914,7 @@ None.
 
 ### Types decided
 
-- **Special, "Diversions":** the ways round Köln Hauptbahnhof, which is closed from 8 to 19 January 2027: the curves Köln-Ehrenfeld - Köln West, Köln-Ehrenfeld - Köln-Nippes and Köln West - Köln-Nippes, and Köln Süd - Köln-Bonntor [junction] and Köln-Poll [junction] - Köln Steinstraße by Gremberg.
+- **Special, "Diversions":** the ways round Köln Hauptbahnhof, which is closed from 8 to 19 January 2027: the curves Köln-Ehrenfeld - Köln West, Köln-Ehrenfeld - Köln-Nippes and Köln West - Köln-Nippes, and Köln Süd - Köln-Bonntor [junction] and Köln-Poll [junction] - Köln Steinstraße by Gremberg. So is Köln-Mülheim - Köln-Vingst [junction] through the yard of Kalk Nord, for the IC trains between Berlin and Koblenz (entered on 30 December 2026).
 - **Regular, "Limited service", "Night trains only":** Köln-Eifeltor [junction] - Köln-Bonntor [junction] - Köln-Poll [junction] - Köln-Buchforst, for the European Sleeper Brussels - Milan. EGTRE alone names this way, and the admin trusts it (decided on 28 December 2026).
 - **Heritage & tourist:** the rack railway Königswinter Drachenfelsbahn - Drachenfels ("Daily"), Schierwaldenrath - Gillrath (Selfkantbahn, "Regularly in summer"), Bocholtz - Vetschau (Miljoenenlijn, "Limited service") and Wuppertal-Rauenthal [junction] - Radevormwald-Remlingrade (Wuppertalbahn, "A few times a year").
 - **Long closures** of less than a year keep their type, with the dates in their notes: Hennef Im Siegbogen - Au (Sieg) until 9 July 2027, and Euskirchen - Bonn Hauptbahnhof in February 2027.
@@ -926,8 +928,8 @@ None.
 - **Stolberg Altstadt - Breinig - Walheim:** one day of special trains to Breinig in July 2025. Regular trains are planned from 12 December 2027. The Vennbahn's museum trains beyond ended in 2001.
 - **Wuppertalbahn** beyond Remlingrade: no trains yet. The association plans to go on to Dahlerau.
 - **Troisdorf - Niederkassel-Lülsdorf**, a goods line: one museum trip is planned for March 2027.
-- **Goods lines:** Aachen West - Montzen, Opladen - Hilden, Opladen - Köln-Mülheim by Köln-Dünnwald and on by Kalk Nord, which take diverted trains on days not known, the HGK's Köln-Niehl - Frechen and Brühl-Vochem - Wesseling, and the lines of the Chempark.
-- **Curves and links between lines** have notes of their own: a second curve Köln West - Köln Hansaring, Köln-Kalk Nord - Köln-Vingst, the links at Köln-Mülheim, Köln-Poll, Köln-Müngersdorf, Hürth-Kalscheuren, Düren and Troisdorf, and those of the goods lines at Brühl-Vochem, Wesseling, Köln-Godorf and Stolberg.
+- **Goods lines:** Aachen West - Montzen, Opladen - Hilden, Opladen - Köln-Mülheim by Köln-Dünnwald, which take diverted trains on days not known, the HGK's Köln-Niehl - Frechen and Brühl-Vochem - Wesseling, and the lines of the Chempark.
+- **Curves and links between lines** have notes of their own: a second curve Köln West - Köln Hansaring, the links at Köln-Mülheim, Köln-Poll, Köln-Müngersdorf, Hürth-Kalscheuren, Düren and Troisdorf, and those of the goods lines at Brühl-Vochem, Wesseling, Köln-Godorf and Stolberg.
 - **The eastern curve at Horrem**, which the trains between Bedburg (Erft) and Köln take: both curves have platforms at the station, so the line from Grevenbroich has one route, by the western curve.
 - **RWE's coal lines** (Nord-Süd-Bahn and Hambachbahn), and the test centre at Wegberg-Wildenrath.
 - **Dalheim - Roermond** (Eiserner Rhein) and **Bonn-Beuel - Hangelar:** no trains.
@@ -986,8 +988,9 @@ None left.
 
 - **Schwebebahn** in Wuppertal and the airport's **SkyTrain** in Düsseldorf, as for all metros.
 - **Light rail and trams:** Düsseldorf with the lines to Neuss, Ratingen, Meerbusch, Krefeld and Duisburg, and those of Duisburg, Essen, Mülheim (Ruhr) and Krefeld. OSM has most of the Stadtbahn as light rail, so it has notes, one per place.
-- **Past Mönchengladbach Hauptbahnhof**, Viersen-Helenabrunn [junction] - Rheydt [junction] has an inactive route since 30 December 2026 (Special, "Diversions"), for the RE4 trains of 8 to 11 December 2026. Both lines from Rheydt split for it, as they run side by side there.
+- **Past Mönchengladbach Hauptbahnhof**, Viersen-Helenabrunn [junction] - Rheydt [junction] has an inactive route since 30 December 2026 (Special, "Diversions"), for the RE4 trains of 8 to 11 December 2026. Rheydt [junction] is 0.9 km further south-west since 31 December 2026, on the switch where the lines from Lindern and Dalheim join, with one route from there to Rheydt Hauptbahnhof for both, though the trains from Dalheim have a track of their own beside it (the admin). The inactive route ends 9 m beside the switch, on the next track, as no track leads to the switch from the north-west (the admin).
 - **Goods lines that take only diverted trains, on days not known:** the Ruhr's northern line Oberhausen-Osterfeld Süd - Bottrop Süd - Gelsenkirchen-Schalke with its curves, Düsseldorf-Rath - Düsseldorf-Eller, Opladen - Hilden, the line past Düsseldorf Hauptbahnhof to the east, Meerbusch-Osterath - Neuss Süd, the lines past Krefeld-Oppum and Mönchengladbach, and Oberhausen West - Essen-Dellwig Ost.
+- **Duisburg - Wuppertal without a stop** (ICE 24 on 22 and 23 January 2027) is an error in the timetable: the train would then need 23 minutes from Wuppertal to Dortmund. So it proves no diversion by Düsseldorf-Rath.
 - **Rheinkamp - Kamp-Lintfort Süd:** weekend trains in the summer of 2020 alone. Regular trains are planned for 2028.
 - **Duisburg-Wedau - Duisburg-Entenfang:** no trains since December 2019.
 - **Moers - Neukirchen-Vluyn** and **Moers - Orsoy - Rheinberg (Rheinland)**, goods lines of the NIAG.

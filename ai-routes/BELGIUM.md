@@ -153,7 +153,7 @@ Three routes of the east were entered again with new ends, for the lines that pa
 
 ### No routes for
 
-- **Lines that diverted trains may use**, with no dates known: the link at Antoing between the high-speed line and Tournai.
+- **The link at Antoing** between the high-speed line and Tournai: EGTRE has it for the trains between Brussels and Paris in August 2024. No source names their way in August 2026, when the works lay between Halle and Silly and the journey took 15 minutes more.
 - **Second ways of lines that have a route:** line 130C at Couillet, the northern way from Gent-Sint-Pieters to Drongen, the one into Brugge at Oostkamp, the second track of the curve at Melle, and the second pair of tracks between Mechelen and Duffel.
 - **Freight lines:** the ports of Antwerp, Ghent and Zeebrugge, Wondelgem - Zelzate - Terneuzen, Herentals - Geel and the curves at Kontich, Lissewege, Muizen, Ekeren and Monceau. Trains were diverted through the yards at Monceau on 5 and 6 December 2026, which gets no route: it is the way of the regular line, a few tracks further west (the admin, 30 December 2026).
 - **Dendermonde - Baasrode-Noord:** track of the museum railway, whose trains start at Baasrode-Noord.
@@ -167,7 +167,7 @@ Three routes of the east were entered again with new ends, for the lines that pa
 `lab rechecks` has the dates of the routes. Beside them:
 
 - **Spring 2027:** the running days of the three museum lines, and how often GoVolta runs from April.
-- **June 2027:** when the high-speed line closes in August. It is renewed every summer until 2035, and in 2026 the trains to Paris went by Mons, those to London by Ath and Tournai. With dates, the link at Antoing gets a route.
+- **June 2027:** when the high-speed line closes in August. It is renewed every summer until 2035, and no source says which way the trains took in 2026 (6 to 23 August). With dates and a way, the link at Antoing gets a route.
 - **July 2027:** a TGV between Brussels and Basel by Lille is planned.
 - **End of 2027:** the third and fourth track between Ghent and Bruges.
 

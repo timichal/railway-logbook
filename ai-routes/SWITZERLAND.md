@@ -2,12 +2,12 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's pages on Switzerland are in `data/egtre/pages/`.
 
-|     | Part                                                                                                                      | Area           | Routes | State                                       |
-| --- | ------------------------------------------------------------------------------------------------------------------------- | -------------- | ------ | ------------------------------------------- |
-| 1   | North: Basel (both), Aargau, Zürich                                                                                       | `CH-north`     | 118    | Entered on 30 December 2026, to be approved |
-| 2   | East: Schaffhausen, Thurgau, St. Gallen, both Appenzells, Glarus, Graubünden, Luzern, Zug, Schwyz, Uri, Ob- and Nidwalden | `CH-east`      | 103    | Entered on 30 December 2026, to be approved |
-| 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | `CH-middle`    | 130    | Entered on 30 December 2026, to be approved |
-| 4   | South-west: Vaud, Genève, Valais, Ticino                                                                                  | `CH-southwest` | 96     | Entered on 30 December 2026, to be approved |
+|     | Part                                                                                                                      | Area           | Routes | State                                  |
+| --- | ------------------------------------------------------------------------------------------------------------------------- | -------------- | ------ | -------------------------------------- |
+| 1   | North: Basel (both), Aargau, Zürich                                                                                       | `CH-north`     | 119    | Done, all approved on 31 December 2026 |
+| 2   | East: Schaffhausen, Thurgau, St. Gallen, both Appenzells, Glarus, Graubünden, Luzern, Zug, Schwyz, Uri, Ob- and Nidwalden | `CH-east`      | 102    | Done, all approved on 31 December 2026 |
+| 3   | Middle: Bern, Solothurn, Jura, Neuchâtel, Fribourg                                                                        | `CH-middle`    | 127    | Done, all approved on 31 December 2026 |
+| 4   | South-west: Vaud, Genève, Valais, Ticino                                                                                  | `CH-southwest` | 94     | Done, all approved on 31 December 2026 |
 
 Eight more were made with the neighbours, from Austria and Germany to the first station in Switzerland.
 
@@ -22,7 +22,7 @@ Eight more were made with the neighbours, from Austria and Germany to the first 
 
 ## Look out for
 
-- **Tramways that are railways by law** are `railway=tram` in OSM, and so not on the map: Liestal - Waldenburg (BLT line 19). See "Your call" in `README.md`.
+- **Liestal - Waldenburg** (Waldenburgerbahn) is `railway=tram` in OSM since 22 November 2026, and was light rail before (changeset 192300894). So its track is not on the map, and the route is an OSM error, drawn along the track in OSM (decided on 30 December 2026). Other railways may be changed in the same way.
 - **Two ways between the same places** are common round Zürich. The approval finds a path again from the ends alone, so the longer of two ways needs an end on track of its own.
 
 Closures of 2027 and 2028 in the north, from the works list of all Swiss railways, https://www.oev-info.ch/sites/default/files/2026-10/baustellen_isb_2027.xlsx (October 2026). The timetable data doesn't show the first two, and no announcement by the railways themselves was found:
@@ -97,7 +97,7 @@ Stops closed: Waldburg until 15 May 2027, Neue Forch from 26 February 2027, and 
 
 ## The north
 
-EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 68 and 69) and the web were gone through. Of the 126 routes 118 are regular, 4 special and inactive, 3 heritage, and one is the night train's way through Basel, counted as regular.
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 68 and 69) and the web were gone through. Of the 127 routes 119 are regular, 1 of them an OSM error, 4 special and inactive, 3 heritage, and one is the night train's way through Basel, counted as regular.
 
 ### Where lines are split
 
@@ -141,24 +141,25 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 
 ## The east
 
-EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 68, 69, 72 and 73) and the web were gone through. Of the 103 routes 96 are regular and 7 heritage.
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 68, 69, 72 and 73) and the web were gone through. Of the 102 routes 99 are regular and 3 heritage.
 
 ### Where lines are split
 
-- **Sargans:** **Trübbach [junction]** for the two ways into Sargans. The eastern loop is for the trains between Buchs SG and Zürich, which would have to reverse otherwise.
+- **Sargans:** **Trübbach [junction]** for the two ways into Sargans, and **Sargans [junction]**, 0.8 km south-east of the station, where they meet the lines from Ziegelbrücke and Landquart at one point (the admin, 30 December 2026). No split at the station, which lies between the lines, with platforms on both. The eastern loop is for the trains between Buchs SG and Zürich, which would have to reverse otherwise.
 - **Luzern:** **Luzern [junction]** at Fluhmühle, where the lines from Emmenbrücke, Rotkreuz and Wolhusen meet.
-- **Zug:** **Zug Chollermüli**, where the line from Affoltern am Albis comes in.
-- **The Gotthard:** **Rynächt [junction]** and **Pollegio [junction]** for the base tunnel and the old line. At Pollegio each has an end on its own track, 14 m apart.
+- **Zug:** **Zug Chollermüli**, where the line from Affoltern am Albis comes in. The lines meet in a V at Zug itself, so all three routes end 0.1 km north of the middle of the station, where the tracks are 14 m apart (decided on 31 December 2026).
+- **The Gotthard:** **Rynächt [junction]** and **Pollegio [junction]** for the base tunnel and the old line. At Pollegio each has an end on its own track, 14 m apart. The junction is needed: one IC2 a day each way changes there between the base tunnel and Biasca.
 - **The Vereina tunnel:** the triangle at its south end is **Sasslatsch [junction]**, Susch and Sagliains.
 - **Romanshorn, St. Gallen St. Fiden, Rorschach:** no [junction], as each line runs into the station on its own track.
 - **Not split:** at Disentis/Mustér, Thusis and Davos Platz, where many trains terminate but nothing branches. So Andermatt - Reichenau-Tamins is one route of 78 km.
-- **Landquart - Chur** has two routes, the standard-gauge line and the narrow-gauge one, side by side for 9 km. Each has its own stations.
+- **Landquart - Chur** has two routes, the standard-gauge line and the narrow-gauge one, side by side for 9 km. Each has its own stations. They stay two, as they run apart elsewhere (decided on 31 December 2026).
 - **Oberwald - Realp** has two, the base tunnel and the steam railway across the pass, each with its own stations.
 
 ### Types decided
 
-- **Heritage & tourist:** Rigi Kaltbad-First - Rigi Staffel - Rigi Kulm and Rigi Staffel - Arth-Goldau (Rigi Bahnen), Pilatus Kulm - Alpnachstad, Oberwald - Realp (Dampfbahn Furka-Bergstrecke), Etzwilen - Ramsen and Sursee - Triengen-Winikon.
-- **Regular:** Vitznau - Rigi Kaltbad-First, as the way into a village without cars. See "Your call" in `README.md`. Rorschach - Heiden, Rheineck - Walzenhausen and Altstätten Stadt - Gais lead to villages too.
+- **Regular:** Pilatus Kulm - Alpnachstad, though it runs only from May to November (decided on 30 December 2026).
+- **Heritage & tourist:** Oberwald - Realp (Dampfbahn Furka-Bergstrecke), Etzwilen - Ramsen and Sursee - Triengen-Winikon.
+- **Regular:** all lines of the Rigi Bahnen, as their trains run by the timetable all year, though mostly for tourists (decided on 30 December 2026). So there is no split at Rigi Kaltbad-First, only at Rigi Staffel. Rorschach - Heiden, Rheineck - Walzenhausen and Altstätten Stadt - Gais lead to villages too.
 - **Tram-train:** the Appenzeller Bahnen's St. Gallen - Gais - Appenzell and Schülerhaus - Trogen. Between them the trains run along tram tracks through St. Gallen, which are not on the map.
 
 ### No routes for
@@ -186,27 +187,30 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 68, 
 
 ## The middle
 
-EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 68, 71 and 72) and the web were gone through. Of the 130 routes 121 are regular and 9 heritage. 3 have incomplete track.
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 68, 71 and 72) and the web were gone through. Of the 127 routes 124 are regular and 3 heritage. 3 have incomplete track.
 
 ### Where lines are split
 
 - **Bern, the east:** **Löchligut [junction]**, where the lines to Zollikofen and Olten and the curve towards Thun meet, and **Bern Wankdorf [junction]**, 600 m beyond the station. No split at Wylerfeld or at the station of Bern Wankdorf, as the lines to Löchligut and to Thun run there 30 to 40 m apart.
-- **Bern, the west:** **Bern Weyermannshaus [junction]** for the lines to Kerzers, Fribourg/Freiburg and Belp, and Bern Europaplatz, where they cross on two levels.
-- **The high-speed line:** **Mattstetten [junction]**, where it crosses the old line and the trains to Burgdorf leave it, and **Wanzwil [junction]**. At Mattstetten each line has its own end, 8 m apart.
-- **Neuchâtel:** **Neuchâtel-Vauseyon [junction]** for the line to La Chaux-de-Fonds. It is split again at Chambrelien, where the trains reverse.
+- **Bern, the west:** the lines from Kerzers and Flamatt run to Bern, each on its own track, with no split at Weyermannshaus. Those from Schwarzenburg and Thun by Belp end side by side on the lower level of Bern Europaplatz, and one route goes on to Bern (decided on 30 December 2026).
+- **The high-speed line:** **Mattstetten [south junction]**, where the trains to Burgdorf leave it, and **Wanzwil [junction]**. A route of 0.8 km leads from there to **Mattstetten [north junction]** on the old line (decided on 30 December 2026).
+- **Neuchâtel:** no split at Vauseyon, 1.3 km before it, where the line from La Chaux-de-Fonds joins the one from Auvernier: each has a track of its own from there (decided on 30 December 2026). The former is split at Chambrelien, where the trains reverse.
 - **Kerzers:** all routes end at the one point where the two lines cross on the level.
 - **Muntelier-Löwenberg** is the split for the lines from Murten/Morat to Kerzers and to Ins.
 - **The Lötschberg:** **Wengi-Ey [junction]** for the base tunnel and the mountain line. The base tunnel has its own track from there, past Frutigen, and its route ends 6 m beside the others. The mountain line is split at Kandersteg, where the car trains start: the way from Wengi-Ey to Brig is 11 km shorter through the base tunnel, and the approval would take it. **St. German [junction]** is the south end of the base tunnel.
 - **Emmental:** Hasle-Rüegsau, Ramsei and **Emmenmatt [junction]**. Sumiswald-Grünen is where the museum trains go on.
-- **Two routes with the same ends, side by side:** Solothurn - Niederbipp and Niederbipp - Oensingen, the main line and the narrow-gauge one.
+- **Two routes with the same ends:** Solothurn - Niederbipp, the main line and the narrow-gauge one, which run apart.
+- **One route for both gauges:** Niederbipp - Oensingen, where the narrow-gauge line runs beside the main one for its 2 km. The user note names it, and its track has a note (decided on 31 December 2026).
 - **Where the trains reverse:** Combe-Tabeillon, Grindelwald Grund, Chambrelien and Meiringen. The two routes end on neighbouring tracks.
 - **Not split:** Spiez - Interlaken Ost at Interlaken West, Bulle - Montbovon at Gruyères, and Wengi-Ey - Kandersteg at Frutigen, where only the number of trains changes.
 - **Belp and Münsingen:** the two lines into Thun run side by side for 3.1 km and are not split.
 
 ### Types decided
 
-- **Heritage & tourist:** Wilderswil - Schynige Platte, Wengen - Kleine Scheidegg - Grindelwald Grund - Grindelwald, Kleine Scheidegg - Jungfraujoch, Brienz - Brienzer Rothorn, Sumiswald-Grünen - Huttwil and - Wasen i.E. (Emmentalbahn), and Saint-Sulpice - Fleurier (Vapeur Val-de-Travers).
-- **Regular:** Lauterbrunnen - Wengen and Grütschalp - Mürren, as the ways into villages without a road.
+- **Regular:** Wilderswil - Schynige Platte and Brienz - Brienzer Rothorn, though they run only in summer (decided on 30 December 2026).
+- **Heritage & tourist:** Sumiswald-Grünen - Huttwil and - Wasen i.E. (Emmentalbahn), and Saint-Sulpice - Fleurier (Vapeur Val-de-Travers).
+- **Regular:** Lauterbrunnen - Kleine Scheidegg - Grindelwald Grund - Grindelwald and Kleine Scheidegg - Jungfraujoch, as at the Rigi (decided on 30 December 2026). No split at Wengen, as both halves are Regular.
+- **Regular:** Grütschalp - Mürren, as the way into a village without a road.
 
 ### No routes for
 
@@ -237,7 +241,7 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 
 ## The south-west
 
-EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67 and 70 to 73) and the web were gone through. Of the 96 routes 87 are regular, 8 heritage and 1 special. None has incomplete track.
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67 and 70 to 73) and the web were gone through. Of the 94 routes 90 are regular, 3 heritage and 1 special. None has incomplete track.
 
 ### Where lines are split
 
@@ -247,15 +251,16 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67 a
 - **Saint-Maurice [junction]:** where the line from Saint-Gingolph joins.
 - **Bellinzona, the north:** **Giustizia [junction]**, where the way through Biasca and the way past it meet again. Both start at Pollegio [junction], so two routes have the same ends, 8 m apart.
 - **The Ceneri:** **Vigana [junction]** and **Vezia [junction]** for the base tunnel. The mountain line is split at Rivera-Bironico, as the approval would take the shorter way through the base tunnel.
-- **Cadenazzo:** **Contone [junction]**, where the lines from Locarno and Luino meet. No split at Cadenazzo station, 1.4 km further on.
-- **Two routes with the same ends, side by side:** Visp - Brig, the main line and the narrow-gauge one.
+- **Cadenazzo** splits the lines from Locarno and Luino, which part 1.5 km west of it. Each has a track of its own to the station (decided on 30 December 2026).
+- **One route for both gauges:** Visp - Brig, on the main line, as at Niederbipp - Oensingen (decided on 31 December 2026).
 - **Where the trains reverse:** Aigle-Dépôt, Les Planches, Monthey-En Place and Chamby (museum trains).
-- **Ends on tracks of their own:** Chamby (the museum trains, 14 m from the line to Montbovon), Vigana [junction] (the curve to Giubiasco, 10 m), and Locarno and Zermatt, where the two railways have separate stations.
+- **Ends on tracks of their own:** Sant'Antonino - Giubiasco at both ends (4 m from the others), Chamby (the museum trains, 14 m from the line to Montbovon), Vigana [junction] (the curve to Giubiasco, 10 m), and Locarno and Zermatt, where the two railways have separate stations.
 
 ### Types decided
 
-- **Heritage & tourist:** Blonay - Les Pléiades, Haut-de-Caux - Rochers-de-Naye, Villars-sur-Ollon - Col de Bretaye, Zermatt - Gornergrat, Capolago-Riva San Vitale - Monte Generoso Vetta, Pied du Barrage - Les Montuires, and the museum trains Blonay - Chamby and Chamby-Musée - Chamby.
-- **Regular:** Montreux - Haut-de-Caux, Aigle - Leysin-Grand-Hôtel and Bex - Villars-sur-Ollon, as the ways into villages.
+- **Regular:** Blonay - Les Pléiades, Villars-sur-Ollon - Col de Bretaye, Montreux - Rochers-de-Naye, Zermatt - Gornergrat and Capolago-Riva San Vitale - Monte Generoso Vetta, as at the Rigi (decided on 30 December 2026). The last has trains mostly at weekends in winter. No split at Haut-de-Caux, as both halves are Regular (decided on 30 December 2026).
+- **Heritage & tourist:** Pied du Barrage - Les Montuires, and the museum trains Blonay - Chamby and Chamby-Musée - Chamby.
+- **Regular:** Aigle - Leysin-Grand-Hôtel and Bex - Villars-sur-Ollon, as the ways into villages.
 - **Special:** Lancy-Pont-Rouge - Genève-Stade, for football fans.
 
 ### No routes for

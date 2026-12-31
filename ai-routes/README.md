@@ -105,15 +105,6 @@ The questions only the admin can answer. "Your call?" or "what's left for me?" i
 
 **Open now:**
 
-- **Liestal - Waldenburg** (Waldenburgerbahn, BLT line 19) has no route, as OSM has it as a tramway, and so it is not on the map. It runs along its own valley, outside any city. Leave it out, or have it on the map?
-- **Basel Badischer Bahnhof - Muttenz** is a route for the European Sleeper alone, a few nights a week, and only EGTRE names this way. Keep it?
-- **The Rigi:** Vitznau - Rigi Kaltbad-First is Regular, as the way into a village without cars. The lines above it and Rigi Staffel - Arth-Goldau are Heritage & tourist, though they run every day, all year. Right?
-- **Wengen - Kleine Scheidegg - Grindelwald** and **Kleine Scheidegg - Jungfraujoch** are Heritage & tourist, and Lauterbrunnen - Wengen is Regular, as at the Rigi. Right?
-- **Löchligut [junction] - Bern Wankdorf [junction]**, the curve past Bern, is a Regular route with "Limited service", for one early S-Bahn train and a few long-distance trains at weekends. Keep it?
-- **Lancy-Pont-Rouge - Genève-Stade** is Special with the tag Event: trains for football fans through the goods yard, on a few match days at most. No date for 2027 was found. Keep it?
-- **Furet [junction] - Jonction [junction]**, the curve at Genève, is a Regular route with "Limited service", for a few trains between Annemasse, Vernier and the airport. Keep it?
-- **Blonay - Les Pléiades** and **Villars-sur-Ollon - Col de Bretaye** are Heritage & tourist, though they run every day, all year. Right?
-
 ## Tools
 
 `tools/lab` without arguments lists its commands. `lab init <CC> ai-routes/data/gtfs/<name>` prepares a country (its timetable and track). For one region of it, add the name of its border in `data/areas/`: `lab init PL ai-routes/data/gtfs/pl PL-20` (Podlaskie). `lab todo` lists what is still uncovered, `lab check` what breaks the rules on splits and ends, `lab rechecks` what to look at again and when, and `lab osm` what to correct in OSM for the routes marked as OSM errors: the way, what happened to it, the tags to set and a link to the editor. It reads OSM only. The admin checks each correction and saves it, as OSM lets no AI edit it.
@@ -126,7 +117,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 - `lab best "<place>;id;id"`: tries two routes on every track there, those with the fewest crossings first.
 - `lab draw out.png "<place>;<half width km>;id,id"`: a picture of the tracks with those routes in colour, a panel for each place given. Give the file's full path, outside the repo.
 
-`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `approvalTest.mts` finds the entries that the approval would refuse, `linkGaps.mts` the timetabled links without a route or a note, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's, `germanFeed.mjs` Germany's, `romanianDays.mjs` corrects the days of Romania's, `bulgarianFeed.mts` makes Bulgaria's, `norwegianFeed.mjs` tells the buses from the trains in Norway's.
+`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `approvalTest.mts` finds the entries that the approval would refuse, `linkGaps.mts` the timetabled links without a route or a note, `diversions.mts` the trains that leave their usual way on a few days, and the track without a route that they may use, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's, `germanFeed.mjs` Germany's, `romanianDays.mjs` corrects the days of Romania's, `bulgarianFeed.mts` makes Bulgaria's, `norwegianFeed.mjs` tells the buses from the trains in Norway's.
 
 | Timetable             | Where from                                                                                                                                                                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -238,14 +229,14 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | West: 131, of them 4 in `FR.json` and 1 in `NL.json`                               | Done, all approved                                      |
 | Netherlands  | East: 92                                                                           | Done, all approved. See `NETHERLANDS.md`                |
 |              | West: 73, 1 of them inactive, 1 with incomplete track                              | Done, all approved                                      |
-| Switzerland  | North: 126, 4 of them inactive, 1 of them in `FR.json`                             | To be approved. See `SWITZERLAND.md`                    |
-|              | East: 103                                                                          | To be approved                                          |
-|              | Middle: 130, of them 3 in `FR.json`, 3 with incomplete track                       | To be approved                                          |
-|              | South-west: 96, of them 3 in `FR.json` and 3 in `IT.json`                          | To be approved                                          |
+| Switzerland  | North: 127, 4 of them inactive, 1 of them in `FR.json`                             | Done, all approved. See `SWITZERLAND.md`                |
+|              | East: 102                                                                          | Done, all approved                                      |
+|              | Middle: 127, of them 3 in `FR.json`, 3 with incomplete track                       | Done, all approved                                      |
+|              | South-west: 94, of them 3 in `FR.json` and 3 in `IT.json`                          | Done, all approved                                      |
 
 ## Next steps
 
-1. **AI:** Germany, Denmark, Sweden, Norway, Finland, Luxembourg, Belgium and the Netherlands are done, all of it approved, but for the routes that were moved to a free track or split for a diversion on 30 December 2026, some in the countries before them too (`lab list` has what is open). Switzerland is entered as a whole, all to be approved. Next is Italy, the north-east (`IT-northeast`). Then the rest, in the order and the parts of `REST_OF_EUROPE.md`.
+1. **AI:** Germany, Denmark, Sweden, Norway, Finland, Luxembourg, Belgium, the Netherlands and Switzerland are done, all of it approved (`lab list` has what is open). Next is Italy, the north-east (`IT-northeast`). Then the rest, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).
