@@ -33,6 +33,7 @@ async function connect(): Promise<Client | null> {
 const VRBOVCE: [number, number] = [17.5163, 48.82439];
 const PRAGUE: [number, number] = [14.4378, 50.0755];
 const NORTH_SEA: [number, number] = [3, 56];
+const VATICAN: [number, number] = [12.45095, 41.90089];
 
 test("countriesAt takes the boundary table first and country-coder where it has nothing", async (t) => {
   const client = await connect();
@@ -60,7 +61,8 @@ test("countriesAt takes the boundary table first and country-coder where it has 
       await client.query(`
         INSERT INTO country_boundaries (code, geometry) VALUES
           ('SK', ST_MakeEnvelope(17.4, 48.7, 17.6, 48.9, 4326)),
-          ('CZ', ST_MakeEnvelope(17.6, 48.7, 17.8, 48.9, 4326))
+          ('CZ', ST_MakeEnvelope(17.6, 48.7, 17.8, 48.9, 4326)),
+          ('VA', ST_MakeEnvelope(12.44, 41.89, 12.46, 41.91, 4326))
       `);
 
       assert.deepEqual(await countriesAt(client, []), []);
@@ -74,11 +76,12 @@ test("countriesAt takes the boundary table first and country-coder where it has 
         ["CZ"],
         "a point on a shared border takes the first code alphabetically",
       );
+      assert.deepEqual(await countriesAt(client, [VATICAN]), ["IT"], "the Vatican counts as Italy");
 
       await client.query("DROP TABLE country_boundaries");
       assert.deepEqual(
-        await countriesAt(client, [VRBOVCE, NORTH_SEA]),
-        ["CZ", null],
+        await countriesAt(client, [VRBOVCE, NORTH_SEA, VATICAN]),
+        ["CZ", null, "IT"],
         "with no table, country-coder answers everything (and the query doesn't fail)",
       );
     } finally {

@@ -9,7 +9,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on Italy are in `data/egtre/
 | 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | `IT-northwest`      | 111       | Done, all approved |
 | 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 64        | Done, all approved |
 | 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 94        | Done, all approved |
-| 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 60 to 80  |                    |
+| 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 68        | Done, all approved |
 | 7   | Campania, Basilicata, Puglia                                   | `IT-south`          | 95 to 120 |                    |
 | 8   | Calabria, Sicilia, Sardegna                                    | `IT-islands`        | 75 to 95  |                    |
 
@@ -64,6 +64,14 @@ Eleven more were made with the neighbours, from Austria, Slovenia and Switzerlan
 | Firenze Rifredi - the next stations   | 27 to 28 February 2027, for 12 hours                                                            |
 | Città di Castello - Sansepolcro       | since September 2017, to 2030                                                                   |
 | Perugia Ponte San Giovanni - Terni    | since September 2017, without a date for the return                                             |
+| Francavilla al Mare - San Severo      | 9 to 17 January 2027, with San Vito-Lanciano - Lanciano                                         |
+| Cassino - Napoli, high-speed line     | 18 January to 1 February 2027, from the junction south of Cassino to Napoli Afragola            |
+| Roma Tuscolana - Roma Tiburtina       | 22 weekends in 2027                                                                             |
+| Avezzano - Roccasecca                 | in 2027, dates not yet given                                                                    |
+| Interporto d'Abruzzo - Scafa          | in 2027, dates not yet given                                                                    |
+| Montebello - Morlupo - Capena         | since 23 June 2025. It was to end in December 2026, and has no new date                         |
+| Bojano - Campobasso                   | since 14 June 2020, to 2028                                                                     |
+| Campobasso - Termoli                  | since March 2023. The works were to end in December 2026, and no return is known                |
 
 At Venezia Mestre some tracks are closed until 31 July 2027, but the trains run.
 
@@ -264,9 +272,7 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 81 a
 
 ### Open ends
 
-| End        | Point             | The line that ends there                                   | For     |
-| ---------- | ----------------- | ---------------------------------------------------------- | ------- |
-| Giulianova | 13.96571,42.75171 | from Porto d'Ascoli, on to Pescara, and the line to Teramo | Abruzzo |
+None left: Giulianova is joined.
 
 ### To look at again
 
@@ -310,13 +316,7 @@ EGTRE (its page on the Direttissima too), the timetable, museum, narrow-gauge an
 
 ### Open ends
 
-| End                      | Point             | The line that ends there                        | For     |
-| ------------------------ | ----------------- | ----------------------------------------------- | ------- |
-| Maccarese - Fregene      | 12.23739,41.87900 | the coast line from Grosseto                    | Lazio   |
-| Viterbo Porta Fiorentina | 12.10622,42.42527 | from Attigliano-Bomarzo, on to Roma             | Lazio   |
-| Orte                     | 12.40893,42.43758 | from Attigliano-Bomarzo, and from Terni         | Lazio   |
-| Orte [south junction]    | 12.41908,42.40562 | the Direttissima, and its link to Orte          | Lazio   |
-| Sulmona [west junction]  | 13.89481,42.06640 | from Terni, to Sulmona and the curve to Pescara | Abruzzo |
+None left: Maccarese - Fregene, Viterbo Porta Fiorentina, Orte, Orte [south junction] and Sulmona [west junction] are joined.
 
 ### To look at again
 
@@ -325,3 +325,54 @@ EGTRE (its page on the Direttissima too), the timetable, museum, narrow-gauge an
 - **Spring 2027:** closures of summer 2027 weren't announced yet. In 2026 there were some at Firenze, Terni - Foligno, Terontola - Perugia and Perugia Ponte San Giovanni - Città di Castello, and on the Direttissima from 10 to 28 August. RFI also plans to close Firenze Rifredi - Firenze Santa Maria Novella for 18 hours, without a date.
 - **2027:** whether trains return to Perugia Ponte San Giovanni - Terni, which was under renewal.
 - **After 2027:** the second station of Firenze (Belfiore) and its tunnel, and a second track for Empoli - Siena and Pistoia - Lucca.
+
+## Lazio, Abruzzo and Molise
+
+EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (map 84) and the web were gone through. Of the 68 routes 64 are regular, 2 of them inactive and 1 with an OSM error, 1 is heritage and 3 are special. The part goes past its border to San Severo in Puglia and to Vairano-Caianello, Villa Literno and Pignataro Maggiore [west junction] in Campania.
+
+### Where lines are split
+
+- **Roma, the main stations:** each line has a track of its own at Roma Termini, Roma Tiburtina, Roma Tuscolana and Roma Prenestina. The lines cross on flyovers between them, which `lab check` lists.
+- **Roma Casilina [junction]:** where the lines to Ciampino and Campoleone part, for the trains from Roma Termini, Roma Tuscolana and Roma Tiburtina.
+- **Settebagni - Roma Nomentana:** two routes, as the high-speed line and the old line by Nuovo Salario run apart in the middle. They run side by side for some 3 km from Settebagni. **Roma Nomentana - Roma Tiburtina** is one route for both.
+- **La Rustica U.I.R.:** the high-speed line to Napoli and the line to Avezzano share a route from Roma Prenestina as far as there.
+- **Roma San Pietro - Roma Trastevere:** two routes, as the fast line and the one by Quattro Venti run up to 200 m apart.
+- **Anagni [junction]:** where the link from the high-speed line leaves for the old line by Cassino. The link runs beside the old line for 3 km as far as Sgurgola and has its own route.
+- **Rocca d'Evandro:** at the **[west junction]** the old line parts for Venafro, Vairano-Caianello and the link to the high-speed line, which ends at the **[southeast junction]**. The route to Venafro starts on the second track, as the two lines run side by side for the first kilometre.
+- **Sulmona:** a triangle with a [west junction] and a [north junction]. One train a day takes the curve, by Sulmona Santa Rufina.
+- **Castel di Sangro and Carovilli-Roccasicura:** where the historic trains from Sulmona become fewer.
+- **Morlupo - Capena and Montebello:** the ends of the closed part of the line Roma - Viterbo. Bojano is the same for Campobasso.
+
+### Types decided
+
+- **Heritage:** Sulmona - Castel di Sangro (Ferrovia dei Parchi), on most weekends of the year.
+- **Special:** Castel di Sangro - Carovilli-Roccasicura and Carovilli-Roccasicura - Carpinone, for fewer of the same trains, and Città del Vaticano - Roma San Pietro, for a pilgrim train on 7 September 2025 and Saturday trains in 2023 (decided on 31 December 2026). The Vatican counts as Italy in the app.
+- **Inactive:** Bojano - Campobasso and Montebello - Morlupo - Capena.
+- **OSM error:** Cristoforo Colombo - Roma Porta San Paolo (Metromare), which OSM has as a metro. It counts as a railway (decided on 31 December 2026).
+
+### No routes for
+
+- **Closed lines** with notes: Campobasso - Termoli, Bosco Redole - Benevento, Priverno-Fossanova - Terracina, Formia - Gaeta, Orte - Capranica - Civitavecchia, and the Sangritana line from Fossacesia by Archi to Villa Santa Maria.
+- **Roma Laziali - Centocelle - Giardinetti,** the narrow-gauge line, closed as far as Centocelle on 4 March 2026 and beyond in 2015. It is to come back as a tram line, so it has notes alone (decided on 31 December 2026).
+- **The second curve Roma Tiburtina - Roma Prenestina,** between the high-speed lines, for diverted trains on days that nobody gives.
+- **The curve at Venafro** between the lines to Rocca d'Evandro and Vairano-Caianello, without trains.
+- **Second tracks** where the two of a line run apart: Orte, Roma Tiburtina, Roma Ostiense and Quattro Venti.
+- **The museum at Colonna,** which gives no rides. The metro and the trams of Roma have no note.
+- **Yards, ports and works sidings** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End                                | Point             | The line that ends there                                                     | For      |
+| ---------------------------------- | ----------------- | ---------------------------------------------------------------------------- | -------- |
+| Pignataro Maggiore [west junction] | 14.14504,41.15839 | the high-speed line from Roma, on to Napoli Afragola and the link to Caserta | Campania |
+| Vairano-Caianello                  | 14.10384,41.31758 | from Cassino, and from Venafro at 14.10397,41.31763, on to Caserta           | Campania |
+| Villa Literno                      | 14.06729,41.00522 | from Formia-Gaeta, on to Napoli and Aversa                                   | Campania |
+| San Severo                         | 15.39257,41.68455 | from Termoli, on to Foggia                                                   | Puglia   |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **Spring 2027:** whether trains are back on Campobasso - Termoli, and whether Priverno-Fossanova - Terracina has a date. Closures of summer 2027 weren't announced yet.
+- **January 2027:** Roma Pigneto, a new station between Roma Tuscolana and Roma Tiburtina, was to open on 12 January.
+- **Later:** the line from Vigna Clara on to Tor di Quinto and Val d'Ala, and the tramway Formia - Gaeta.

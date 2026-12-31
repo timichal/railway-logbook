@@ -2,6 +2,16 @@ import type { ClientBase, Pool } from "pg";
 import { countryAt } from "./countryUtils";
 
 /**
+ * Countries that count as another. The Vatican has a single station, on a branch
+ * from Roma, and isn't in `SUPPORTED_COUNTRIES`: under its own code, the user map's
+ * country filter would hide that line whatever is ticked.
+ */
+const COUNTS_AS: Readonly<Record<string, string>> = { VA: "IT" };
+
+const countedAs = (code: string | null): string | null =>
+  code === null ? null : (COUNTS_AS[code] ?? code);
+
+/**
  * The country of a route's or scenic line's end, as stored in
  * `start_country`/`end_country`.
  *
@@ -15,7 +25,8 @@ import { countryAt } from "./countryUtils";
  * Schandau in CZ), which is why it is not the first answer.
  *
  * A point on a shared border, or where two claims overlap, takes the first code
- * alphabetically, so the answer never depends on row order.
+ * alphabetically, so the answer never depends on row order. The Vatican counts as
+ * Italy (`COUNTS_AS`).
  */
 export async function countriesAt(
   db: Pool | ClientBase,
@@ -29,7 +40,7 @@ export async function countriesAt(
   const table = await db.query<{ exists: boolean }>(
     "SELECT to_regclass('country_boundaries') IS NOT NULL AS exists",
   );
-  if (!table.rows[0].exists) return points.map((point) => countryAt(point));
+  if (!table.rows[0].exists) return points.map((point) => countedAs(countryAt(point)));
   const result = await db.query<{ i: string; code: string | null }>(
     `
     SELECT u.i, (
@@ -43,5 +54,5 @@ export async function countriesAt(
     [points.map((p) => p[0]), points.map((p) => p[1])],
   );
   const codes = new Map(result.rows.map((row) => [Number(row.i) - 1, row.code]));
-  return points.map((point, index) => codes.get(index) ?? countryAt(point));
+  return points.map((point, index) => countedAs(codes.get(index) ?? countryAt(point)));
 }
