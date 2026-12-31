@@ -28,4 +28,4 @@ Use a search only where the site allows automated lookups (robots.txt and its te
 | RFI station boards           | Refuse automated requests                                    |
 | Transitous                   | Bars automated lookups                                       |
 
-Italy's feed has Trenitalia alone, from 19 December 2026 to 12 June 2027, without excursions or the summer. For excursions there, see Fondazione FS's calendar.
+Italy's feed is put together from four (see `ITALY.md`). Trenitalia's part runs from 19 December 2026 to 12 June 2027, without excursions or the summer, and Italo and Trenord are missing. For excursions there, see Fondazione FS's calendar.

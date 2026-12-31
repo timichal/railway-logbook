@@ -34,6 +34,7 @@ The AI rebuilds Europe's routes from scratch, country by country. The admin appr
 | `BELGIUM.md`                        | Its 2 parts, its timetable, the closures of 2027, where lines are split         |
 | `NETHERLANDS.md`                    | Its 2 parts, its timetable, the works of 2027, where lines are split            |
 | `SWITZERLAND.md`                    | Its 4 parts, its timetable, the closures of 2027, where lines are split         |
+| `ITALY.md`                          | Its 8 parts, its timetable, the closures of 2027, where lines are split         |
 | `REST_OF_EUROPE.md`                 | The plan for the 12 countries after Sweden: 40 parts, in order, with their size |
 | `TIMETABLE_IDEA.md`                 | An idea for later, nothing to do with making routes                             |
 | `LINE_NUMBERS_IDEA.md`              | Another: the numbers of passenger lines (RB56, Ex1) on routes                   |
@@ -117,7 +118,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 - `lab best "<place>;id;id"`: tries two routes on every track there, those with the fewest crossings first.
 - `lab draw out.png "<place>;<half width km>;id,id"`: a picture of the tracks with those routes in colour, a panel for each place given. Give the file's full path, outside the repo.
 
-`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `approvalTest.mts` finds the entries that the approval would refuse, `linkGaps.mts` the timetabled links without a route or a note, `diversions.mts` the trains that leave their usual way on a few days, and the track without a route that they may use, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's, `germanFeed.mjs` Germany's, `romanianDays.mjs` corrects the days of Romania's, `bulgarianFeed.mts` makes Bulgaria's, `norwegianFeed.mjs` tells the buses from the trains in Norway's.
+`hourly.mjs` counts trains an hour, `feedDates.mjs` tells trains from buses by date, `searchItaly.mjs` looks up Italian trains, `pdftext.mjs` reads PDFs, `atlasPage.ps1` turns pages of the atlas into images (Windows only), `checkNotes.mjs` checks the notes' wording, `approvalTest.mts` finds the entries that the approval would refuse, `linkGaps.mts` the timetabled links without a route or a note, `diversions.mts` the trains that leave their usual way on a few days, and the track without a route that they may use, `mergeFeeds.mjs` makes one timetable of trains out of several zips, `czechFeed.mjs` makes Czechia's, `germanFeed.mjs` Germany's, `romanianDays.mjs` corrects the days of Romania's, `bulgarianFeed.mts` makes Bulgaria's, `norwegianFeed.mjs` tells the buses from the trains in Norway's, `italianFeed.mjs` makes Italy's out of four.
 
 | Timetable             | Where from                                                                                                                                                                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -151,7 +152,7 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 | Netherlands, `nl`     | https://gtfs.ovapi.nl/nl/gtfs-nl.zip (OVapi, every operator, the whole timetable year; one download a day at most, with a User-Agent), then `mergeFeeds.mjs`. See `NETHERLANDS.md`                                                                           |
 | Switzerland, `ch`     | https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020/permalink (every operator, the whole timetable year), then `mergeFeeds.mjs` with two routes named. See `SWITZERLAND.md`                                                              |
 | Portugal, `cp`        | https://publico.cp.pt/gtfs/gtfs.zip (replacement buses are listed as trains)                                                                                                                                                                                 |
-| Italy, `it2`          | https://github.com/deryclem/trenitalia-gtfs (Trenitalia only, no excursions)                                                                                                                                                                                 |
+| Italy, `it`           | Trenitalia's, Südtirol's and Trentino Trasporti's feeds and Austria's, put together by `italianFeed.mjs`. Without Italo and Trenord. See `ITALY.md`                                                                                                          |
 | Great Britain, `psul` | https://www.branchline.uk/PSULintro.php: PDF of unusual passenger services, for personal use. Facts and a link only                                                                                                                                          |
 
 ## Status
@@ -233,10 +234,11 @@ For choosing where routes end at a station (`tracks.mts`, all read-only). A plac
 |              | East: 102                                                                          | Done, all approved                                      |
 |              | Middle: 127, of them 3 in `FR.json`, 3 with incomplete track                       | Done, all approved                                      |
 |              | South-west: 94, of them 3 in `FR.json` and 3 in `IT.json`                          | Done, all approved                                      |
+| Italy        | North-east: 85, 2 of them inactive                                                 | Done, all approved. See `ITALY.md`                      |
 
 ## Next steps
 
-1. **AI:** Germany, Denmark, Sweden, Norway, Finland, Luxembourg, Belgium, the Netherlands and Switzerland are done, all of it approved (`lab list` has what is open). Next is Italy, the north-east (`IT-northeast`). Then the rest, in the order and the parts of `REST_OF_EUROPE.md`.
+1. **AI:** Germany, Denmark, Sweden, Norway, Finland, Luxembourg, Belgium, the Netherlands, Switzerland and Italy's north-east are done, all of it approved (`lab list` has what is open). Next is Lombardia (`IT-lombardia`, see `ITALY.md`), whose timetable needs Trenord's feed first. Then the rest, in the order and the parts of `REST_OF_EUROPE.md`.
    - **Ends that are not straight across from each other** are moved before a part is approved, as the admin wants them so. In Germany one is left: Lauchringen (12 m along the track, to Weizen; under repair, so `lab move` refuses it: put it right at the re-pick in December 2027). At Goldshöfe, Hanau Hbf and Kassel-Wilhelmshöhe the tracks aren't parallel, and the ends lie straight across from the main track. Where the platforms or levels themselves are apart, as at Berlin Südkreuz, they stay.
 2. **AI:** the rechecks. `lab rechecks` lists them by month, from the "Recheck:" lines of the AI notes, and the first are due in January 2027. Look at the timetable changes in June and December as well. Track that has only a note is in the country's file, and for Lithuania here: whether trains came back to Panevėžys - Rokiškis (December 2027).
 3. **When Europe is done**, in this order. The accounts on the server other than the admin's are not kept (decided on 22 December 2026).

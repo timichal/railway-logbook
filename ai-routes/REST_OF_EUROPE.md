@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`) Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`) and the Netherlands (`NETHERLANDS.md`) are done, and Switzerland (`SWITZERLAND.md`) is entered. Next is Italy, the north-east.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy's north-east (`ITALY.md`) are done. Next is Lombardia.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -56,7 +56,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 
 |     | Part                                                           | Old routes | Expected   | Area                |
 | --- | -------------------------------------------------------------- | ---------- | ---------- | ------------------- |
-| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | 77         | 90 to 100  | `IT-northeast`      |
+| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | 77         | 85, made   | `IT-northeast`      |
 | 2   | Lombardia                                                      | 131        | 135 to 150 | `IT-lombardia`      |
 | 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | 101        | 105 to 120 | `IT-northwest`      |
 | 4   | Emilia-Romagna and Marche                                      | 73         | 80 to 90   | `IT-emilia-marche`  |
@@ -104,7 +104,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 ## Look out for
 
 - **Lines without a usage in OSM.** The last list of `lab todo` shows only main, branch and tourist track. Corsica's railway has no usage at all, and parts of Abruzzo, Sardegna, the Comunitat Valenciana and Auvergne lack it too: look for them in the list of clusters.
-- **Italy's timetable** at hand (`it2`) is Trenitalia's alone. Lombardia, Campania and Puglia have other big operators.
+- **Italy's timetable** (`it`, see `ITALY.md`) has Trenitalia and the north-east's operators. Lombardia, Campania and Puglia have other big operators.
 - **Portugal** starts from scratch: the first try at it was thrown away (decided on 23 December 2026).
 - **Île-de-France and London** are cities like Berlin: many lines side by side, and rapid transit that shares track with trains. Settle the rules at the start, as for Berlin in `GERMANY.md`.
 
