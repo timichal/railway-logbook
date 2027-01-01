@@ -1,13 +1,22 @@
-// node ai-routes/tools/appendFeed.mjs <gtfs folder> <n> <unzipped feed> [--agency=<agency_id>]
+// node ai-routes/tools/appendFeed.mjs <gtfs folder> <n> <unzipped feed> [--agency=<agency_id>] [--routes=<route_id>,…]
 //
 // Adds the trains of one more GTFS feed to a joined one, with "<n>:" in front of its ids: Italy's
-// EAV and Italo. Buses are left out, by the type of the route or a route id with "BUS" in it.
+// EAV and Italo, France's Transilien. Buses are left out, by the type of the route or a route id
+// with "BUS" in it. --routes takes only the lines named, as the file of a whole large feed can be
+// over what GitHub takes.
 // Running it again replaces the rows it added.
 import fs from "node:fs";
 
 const [dir, n, from] = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const agency = process.argv.find((a) => a.startsWith("--agency="))?.slice(9);
-if (!from) throw new Error("appendFeed.mjs <gtfs folder> <n> <unzipped feed> [--agency=<id>]");
+const only = process.argv
+  .find((a) => a.startsWith("--routes="))
+  ?.slice(9)
+  .split(",");
+if (!from)
+  throw new Error(
+    "appendFeed.mjs <gtfs folder> <n> <unzipped feed> [--agency=<id>] [--routes=<id>,…]",
+  );
 
 const fields = (line) =>
   [...line.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)]
@@ -27,6 +36,10 @@ const csv = (file) => {
 const quote = (v = "") => (/[",]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v);
 const id = (v) => (v ? `${n}:${v}` : "");
 const add = (file, ids, items) => {
+  // A feed whose days are all in calendar_dates.txt has no calendar.txt
+  if (!fs.existsSync(`${dir}/${file}`) && items.length)
+    fs.writeFileSync(`${dir}/${file}`, `${Object.keys(items[0]).join()}\n`);
+  if (!fs.existsSync(`${dir}/${file}`)) return;
   const [head, ...old] = fs.readFileSync(`${dir}/${file}`, "utf8").split(/\r?\n/).filter(Boolean);
   const names = head.split(",");
   const rows = items.map((r) =>
@@ -38,8 +51,13 @@ const add = (file, ids, items) => {
 };
 
 const routes = csv("routes.txt").filter(
-  (r) => r.route_type === "2" && !/\bBUS\b/.test(r.route_id) && (!agency || r.agency_id === agency),
+  (r) =>
+    r.route_type === "2" &&
+    !/\bBUS\b/.test(r.route_id) &&
+    (!agency || r.agency_id === agency) &&
+    (!only || only.includes(r.route_id)),
 );
+const agencies = new Set(routes.map((r) => r.agency_id));
 const routeIds = new Set(routes.map((r) => r.route_id));
 const trips = csv("trips.txt").filter((t) => routeIds.has(t.route_id));
 const tripIds = new Set(trips.map((t) => t.trip_id));
@@ -52,7 +70,7 @@ for (const s of stops) if (used.has(s.stop_id) && s.parent_station) used.add(s.p
 add(
   "agency.txt",
   ["agency_id"],
-  csv("agency.txt").filter((a) => !agency || a.agency_id === agency),
+  csv("agency.txt").filter((a) => agencies.has(a.agency_id) || !a.agency_id),
 );
 add("routes.txt", ["route_id", "agency_id"], routes);
 add("trips.txt", ["trip_id", "route_id", "service_id"], trips);

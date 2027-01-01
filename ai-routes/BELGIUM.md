@@ -173,10 +173,4 @@ Three routes of the east were entered again with new ends, for the lines that pa
 
 ### Open ends
 
-| End                    | Point                | The line that ends there  | For part |
-| ---------------------- | -------------------- | ------------------------- | -------- |
-| Tourcoing              | 3.1682334,50.7164545 | from Mouscron             | France   |
-| Baisieux               | 3.2346646,50.6185770 | from Froyennes            | France   |
-| Fretin [east junction] | 3.1682769,50.5716982 | from Le Coucou [junction] | France   |
-| Hautmont               | 3.9154502,50.2539408 | from Quévy                | France   |
-| Jeumont                | 4.0862977,50.2962166 | from Erquelinnes          | France   |
+None. Tourcoing, Baisieux, Fretin [east junction], Hautmont and Jeumont were joined with France's Hauts-de-France (1 January 2027).
