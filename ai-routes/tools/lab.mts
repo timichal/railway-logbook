@@ -21,6 +21,7 @@ const { aiNote, checkNotes } = await import("./notes.mjs");
 const { showOsmErrors } = await import("./osm.mts");
 const { draw, offSwitch, showBest, showMeetings, showSwitches, showTracks, wideJunctions } =
   await import("./tracks.mts");
+const { showCurves } = await import("./curves.mts");
 type P = [number, number];
 const [cmd, ...a] = process.argv.slice(2);
 const q = async (s: string, p: unknown[] = []) => (await pool.query(s, p)).rows as any[];
@@ -1013,7 +1014,8 @@ else if (cmd === "leads") {
       select id,a,id2,b,round(st_length(s))::int shared_m,(select round(st_x(w)::numeric,4)||','||round(st_y(w)::numeric,4) from st_transform(st_pointonsurface(s),4326) w) at from z group by id,a,id2,b,s having min(side)*max(side)<0 order by a`,
     ),
   );
-} else if (cmd === "tracks") await showTracks(pool, a[0], Number(a[1] ?? 60));
+} else if (cmd === "curves") await showCurves(pool, a[0], a[1]);
+else if (cmd === "tracks") await showTracks(pool, a[0], Number(a[1] ?? 60));
 else if (cmd === "switches") await showSwitches(pool, pt(a[0]), Number(a[1] ?? 400));
 else if (cmd === "meet") await showMeetings(pool, a);
 else if (cmd === "best") await showBest(pool, a);
@@ -1047,6 +1049,6 @@ else if (cmd === "rechecks") {
   }
 } else
   console.log(
-    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | explain notes.json | leads file | list [CC] | swap id | delete id | todo | check [--all] | tracks <place> [m] | switches lon,lat [m] | meet "A;B;C" … | best "<place>;id;id" … | draw out.png "<place>;<half width km>[;id,id…]" … | rechecks [until YYYY-MM] | osm [text|way id] ["comment"] | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
+    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | explain notes.json | leads file | list [CC] | swap id | delete id | todo | curves <area|CC> | check [--all] | tracks <place> [m] | switches lon,lat [m] | meet "A;B;C" … | best "<place>;id;id" … | draw out.png "<place>;<half width km>[;id,id…]" … | rechecks [until YYYY-MM] | osm [text|way id] ["comment"] | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
   );
 await pool.end();
