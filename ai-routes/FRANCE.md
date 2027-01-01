@@ -7,7 +7,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on France are in `data/egtre
 | 1   | Grand Est                                       | `FR-grand-est`       | 118    | Done, all approved |
 | 2   | Hauts-de-France                                 | `FR-hauts-de-france` | 112    | Done, all approved |
 | 3   | Île-de-France                                   | `FR-ile-de-france`   | 146    | Done, all approved |
-| 4   | Bourgogne-Franche-Comté and Centre-Val de Loire | `FR-centre`          |        |                    |
+| 4   | Bourgogne-Franche-Comté and Centre-Val de Loire | `FR-centre`          | 126    | Done, all approved |
 | 5   | Auvergne-Rhône-Alpes                            | `FR-rhone-alpes`     |        |                    |
 | 6   | Provence-Alpes-Côte d'Azur, Occitanie, Corse    | `FR-south`           |        |                    |
 | 7   | Nouvelle-Aquitaine                              | `FR-aquitaine`       |        |                    |
@@ -79,6 +79,17 @@ Read from the timetable data, where a line has buses or nothing on these days. N
 | Troyes - Culmont-Chalindrey - Vesoul                                    | the expresses are missing from 26 June 2027                                                    |
 | Nancy - Pont-Saint-Vincent                                              | from 28 June 2027, perhaps works for the reopening to Vittel                                   |
 | Wissembourg - Schweighofen                                              | from 28 June 2027                                                                              |
+| Clamecy - Corbigny                                                      | since November 2025, with buses. To be repaired from 2027                                      |
+| Joué-les-Tours - Chinon                                                 | until 26 February 2027, with buses                                                             |
+| Montargis - Nevers                                                      | 23 to 24 January, 20 to 21 March, 29 to 30 May and 19 to 20 June 2027                          |
+| Dijon - Is-sur-Tille                                                    | 2 to 25 March 2027, most trains, with some buses                                               |
+| Is-sur-Tille - Culmont-Chalindrey                                       | 6 to 7 and 13 to 14 March, and 23 May 2027                                                     |
+| Vierzon - Châteauroux, Vierzon - Les Aubrais                            | 27 to 29 March 2027, nearly all trains                                                         |
+| Tours - Vierzon, Blois - Tours, Châteaudun - Voves                      | 28 March, 7 to 8 and 16 May 2027, all or nearly all trains                                     |
+| Saint-Pierre-des-Corps - Vendôme TGV                                    | 28 March, 8 and 16 May 2027, all or nearly all trains                                          |
+| Nogent-le-Rotrou - Le Mans                                              | 3 and 24 April 2027                                                                            |
+| Besançon-Viotte - Mouchard                                              | 15 and 22 May 2027                                                                             |
+| Mâcon - Bourg-en-Bresse                                                 | in the school holidays and around holidays, the local trains                                   |
 
 ### Île-de-France
 
@@ -148,23 +159,13 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 30, 
 - **The Traconne,** Sézanne - Esternay, not used since 2008, and **the rail bikes** of the Grand Morin, Aube, Mortagne, Pays Secret and Vallée du Spin.
 - **Amagne - Amagne-Lucquy** and **Artonges - Mézy:** no source has the museum trains there. Those at Montmirail may run on to Mézy one day.
 - **Goods lines and curves that diverted trains may use,** on days that nobody gives for 2027: the western avoiding lines of Metz and Strasbourg, the curves at Uckange, Mohon and Mulhouse, the eastern link at Baudrecourt, and Poix-Terron - Lumes.
-- **The curve at Culmont-Chalindrey** between Dijon and Torcenay. 17 trains between Nancy and Dijon leave out the stop there, mostly at weekends from 21 February to 6 June 2027. Their times are those of the trains that stop and reverse, so the way isn't known. See it again with the line to Dijon.
+- **The curve at Culmont-Chalindrey** between Dijon and Torcenay. 17 trains between Nancy and Dijon leave out the stop there, mostly at weekends from 21 February to 6 June 2027. Their times are those of the trains that stop and reverse, so the way isn't known. The line to Dijon is made, and shows nothing more.
 - **Narrow-gauge trains in sites:** the fort of Villey-le-Sec, part of the guided visit, and the Val de Passey, whose track is being taken up. Miniature railways in parks.
 - **Other goods lines, yards and works sidings** have notes by place, and were not searched for by name.
 
-### Left for the next parts
-
-- **Bourgogne-Franche-Comté:** Culmont-Chalindrey - Dijon, the high-speed line west of Petit-Croix [junction], the line by Belfort to Petit-Croix, and Belfort - Lure. From Petit-Croix [junction] the line to Mulhouse is made.
-
 ### Open ends
 
-| End                    | Point            | The line that ends there                          | For                     |
-| ---------------------- | ---------------- | ------------------------------------------------- | ----------------------- |
-| Culmont - Chalindrey   | 5.44312,47.81000 | from Chaumont [junction] and Torcenay [junction]  | Bourgogne-Franche-Comté |
-| Lure                   | 6.49256,47.68303 | from Torcenay [junction] and Épinal-Saint-Laurent | Bourgogne-Franche-Comté |
-| Petit-Croix [junction] | 6.97350,47.61189 | from Mulhouse-Ville                               | Bourgogne-Franche-Comté |
-
-Fismes, Givet and Verdun are ends of lines.
+None: those to the south were joined with Bourgogne-Franche-Comté. Fismes, Givet and Verdun are ends of lines.
 
 ### To look at again
 
@@ -279,18 +280,11 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 23 t
 
 ### Open ends
 
-| End                   | Point            | The line that ends there          | For                                             |
-| --------------------- | ---------------- | --------------------------------- | ----------------------------------------------- |
-| Pasilly [junction]    | 4.07129,47.69599 | from Coubert [south junction]     | Bourgogne-Franche-Comté and Centre-Val de Loire |
-| Laroche - Migennes    | 3.51301,47.96087 | from Montereau                    | Bourgogne-Franche-Comté and Centre-Val de Loire |
-| Nevers                | 3.15050,46.98726 | from Moret - Veneux-les-Sablons   | Bourgogne-Franche-Comté and Centre-Val de Loire |
-| Les Aubrais           | 1.90614,47.92665 | from Brétigny-sur-Orge            | Bourgogne-Franche-Comté and Centre-Val de Loire |
-| Voves                 | 1.62211,48.27511 | from Brétigny-sur-Orge            | Bourgogne-Franche-Comté and Centre-Val de Loire |
-| Courtalain [junction] | 1.11123,48.08436 | from Massy-TGV                    | Bourgogne-Franche-Comté and Centre-Val de Loire |
-| Chartres              | 1.48081,48.44847 | from Saint-Cyr                    | Bourgogne-Franche-Comté and Centre-Val de Loire |
-| Surdon                | 0.13350,48.66543 | from Plaisir - Grignon [junction] | Normandie                                       |
-| Serquigny             | 0.71899,49.10743 | from Mantes-la-Jolie              | Normandie                                       |
-| Oissel                | 1.10210,49.34305 | from Mantes-la-Jolie              | Normandie                                       |
+| End       | Point            | The line that ends there          | For       |
+| --------- | ---------------- | --------------------------------- | --------- |
+| Surdon    | 0.13350,48.66543 | from Plaisir - Grignon [junction] | Normandie |
+| Serquigny | 0.71899,49.10743 | from Mantes-la-Jolie              | Normandie |
+| Oissel    | 1.10210,49.34305 | from Mantes-la-Jolie              | Normandie |
 
 Malesherbes, Provins, Coulommiers, Crécy-la-Chapelle, Luzarches and the other ends of the suburban lines are ends of lines.
 
@@ -304,3 +298,71 @@ Malesherbes, Provins, Coulommiers, Crécy-la-Chapelle, Luzarches and the other e
 - **Long-distance trains between Créteil and Villeneuve-Saint-Georges** pass the yard on its other side, up to 0.6 km from the route, which goes by Créteil Pompadour.
 - **At Saint-Nom-la-Bretèche** the end of the line from Saint-Cloud is 0.5 m off the ends of T13, whose track bends there.
 - **At Mantes-la-Jolie** the routes to Conflans-Fin-d'Oise and Épône - Mézières cross east of the station. They stay so, as each starts where the line from the west that it continues ends.
+
+## Bourgogne-Franche-Comté and Centre-Val de Loire
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 27, 31 and 32) and the web were gone through. Of the 126 routes 113 are regular, 11 are heritage and 2 are special. 2 of them are inactive. The part goes past its border to the first proper split: Montluçon-Ville, Moulins-sur-Allier, Lozanne, Saint-Germain-au-Mont-d'Or, Montanay, Bourg-en-Bresse, Saint-Claude, Saint-Sulpice-Laurière, Poitiers, Saumur, Le Mans and Connerré.
+
+### Where lines are split
+
+- **High-speed lines:** **Pasilly [junction]**, **Aisy-sur-Armançon [junction]** (the link to Dijon), **Vinzelles [junction]**, **Grièges [junction]** (the link to Bourg-en-Bresse), **Villers-les-Pots [junction]**, **Besançon Franche-Comté TGV**, **Belfort-Montbéliard TGV**, **Petit-Croix [junction]**, **Courtalain [junction]**, **Connerré** ([west] and [east junction]), **Montlouis-sur-Loire** ([west] and [north junction]), **Sorigny [junction]**, **Monts [junction]**, and **La Celle-Saint-Avant** ([south] and [north junction]).
+- **Mâcon:** the line to Lyon has **Varennes-lès-Mâcon [junction]** and **Crêches-sur-Saône [junction]**, where the links from the high-speed line join it. The local trains to Bourg-en-Bresse have a track of their own from Mâcon-Ville to Pont-de-Veyle.
+- **Dijon:** **Perrigny-lès-Dijon [junction]** and **Longvic [junction]**, with the curve for trains that leave out Dijon-Ville. The line to Saint-Amour leaves Dijon-Ville on its own track.
+- **Chagny:** **Corpeau [junction]** and **Remigny [junction]**, for the trains between Dijon and Montchanin that leave out Chagny.
+- **Laroche - Migennes:** trains between Auxerre and Dijon reverse there.
+- **East:** Dole, Franois, Besançon-Viotte, **Besançon [junction]** (the line to Morteau), Arc-et-Senans, Mouchard, Andelot, Frasne, **Saint-Amour [junction]**, Belfort and **Danjoutin [junction]**.
+- **Nevers:** **Saincaize** ([west] and [north junction]) and Saincaize itself. **Montchanin** and **Paray-le-Monial** split the lines south of it.
+- **Vierzon and Bourges:** Vierzon, Vierzon-Forges, and the triangle of **Marmagne** ([west], [east] and [south junction]). Bourges has no split, as no line branches off there.
+- **Orléans:** Les Aubrais, **Orléans** ([west] and [east junction]) for the trains that leave out the terminus. Salbris and Giévres are the ends of the metre-gauge Blanc-Argent.
+- **Tours:** **Tours** ([west] and [south junction]) for the trains that leave out the terminus, Saint-Pierre-des-Corps, **La Riche [junction]**, La Membrolle-sur-Choisille, Joué-les-Tours and **Joué-les-Tours [junction]**.
+- **Chartres [junction]** for Courtalain, and Voves.
+- **Museum railways** split at Dracy-sur-Ouanne, where the trains turn now, and at Écueillé.
+
+- **Courtalain [junction] and Pasilly [junction]** lie on the switches. Courtalain [junction] - Massy-TGV and Coubert [south junction] - Pasilly [junction], of Île-de-France, were moved there too (1 January 2027).
+
+### Types decided
+
+- **Heritage & tourist:** Coni'fer, the Train de Puisaye (two routes, one inactive), the Vallée de l'Ouche, the Parc des Combes at Le Creusot, the P'tit Train de l'Yonne, Trôo - Thoré-la-Rochette, the Train du Bas-Berry (two routes), Pithiviers and the lake of Rillé.
+- **Special, for diversions:** Saincaize [west junction] - Saincaize on 23 and 24 January 2027, and Mâcon-Loché-TGV - Crêches-sur-Saône [junction] on 20 days in April 2027.
+- **Inactive:** Clamecy - Corbigny, closed in November 2025, and Villiers - Saint-Benoît - Dracy-sur-Ouanne, without trains until its track is repaired.
+
+### No routes for
+
+- **Lines without passenger trains:** Étang - Autun (since March 2020), Saint-Claude - Oyonnax (since December 2017), Avallon - Autun (since December 2011) and Orléans - Châteauneuf-sur-Loire, whose return has been planned for years.
+- **Goods lines:** Cercy-la-Tour - Corbigny, Nevers - Prémery, Nuits-sous-Ravières - Châtillon-sur-Seine - Brion, Villers-les-Pots - Gray, Saint-Jean-de-Losne - Chaugey, Chalon - Gergy, Tavaux - Dole, Les Aubrais - Pithiviers, Orléans - Voves, Montargis - Auxy, Blois - Villefrancœur, Argy - Châteauroux, Port-de-Piles - Descartes, Toury - Janville and Courtalain - Droué.
+- **Curves and links without booked trains:** Saint-Florentin (to the high-speed line), the east curve at Besançon Franche-Comté TGV, Belfort (Montbéliard - Mulhouse), Laroche - Migennes (Auxerre - Dijon), Chagny and Longvic.
+- **Rail bikes:** Puisaye (Charny, closed since October 2023), Sancerrois, Valençay - Luçay-le-Mâle, Gallardon, Veuxhaulles and Château-Chinon.
+- **The circle of the Train des Combes** at Le Creusot, and the loops at Bellébat and Rillé, which have a note.
+- **Steam excursions** of the 141 R 840 run only over lines with regular trains.
+- **Yards, works and other goods tracks** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End                        | Point                                 | The line that ends there                                        | For                  |
+| -------------------------- | ------------------------------------- | --------------------------------------------------------------- | -------------------- |
+| Bourg-en-Bresse            | 5.21459,46.20003 and 5.21442,46.20001 | from Saint-Amour [junction] and Pont-de-Veyle                   | Auvergne-Rhône-Alpes |
+| Saint-Claude               | 5.86026,46.39007                      | from Andelot, the end of the line                               | Auvergne-Rhône-Alpes |
+| Montanay [junction]        | 4.87723,45.89295                      | from Grièges [junction], the high-speed line                    | Auvergne-Rhône-Alpes |
+| Saint-Germain-au-Mont-d'Or | 4.80451,45.88835                      | from Crêches-sur-Saône [junction]                               | Auvergne-Rhône-Alpes |
+| Lozanne                    | 4.68225,45.85401                      | from Paray-le-Monial                                            | Auvergne-Rhône-Alpes |
+| Moulins-sur-Allier         | 3.33944,46.56159                      | from Saincaize and Paray-le-Monial                              | Auvergne-Rhône-Alpes |
+| Montluçon-Ville            | 2.59596,46.33785                      | from Marmagne [south junction]                                  | Auvergne-Rhône-Alpes |
+| Saint-Sulpice-Laurière     | 1.47611,46.04683                      | from Vierzon-Forges                                             | Nouvelle-Aquitaine   |
+| Poitiers [junction]        | 0.35004,46.61001                      | from La Celle-Saint-Avant [south junction]                      | Nouvelle-Aquitaine   |
+| Jaunay-Clan [junction]     | 0.35528,46.66834                      | from La Celle-Saint-Avant [north junction], the high-speed line | Nouvelle-Aquitaine   |
+| Saumur                     | -0.07170,47.26883                     | from La Riche [junction]                                        | Pays de la Loire     |
+| Le Mans                    | 0.19217,47.99529                      | from La Membrolle-sur-Choisille                                 | Pays de la Loire     |
+| Connerré [west junction]   | 0.44254,48.05110                      | from Chartres [junction]                                        | Pays de la Loire     |
+| Connerré [east junction]   | 0.47247,48.05168                      | from Courtalain [junction], the high-speed line                 | Pays de la Loire     |
+
+Avallon, Chinon, Loches, Valençay and the museum lines are ends of lines.
+
+### To look at again
+
+- **Moulins-sur-Allier:** the two ends lie on neighbouring tracks. Put one of them on the point where the line to Clermont-Ferrand starts.
+- **Vinzelles [junction] - Varennes-lès-Mâcon [junction]:** whether any booked train takes this link. The times of one or two trains a day speak for it, two undated or older sources against it, and the admin does not know either (1 January 2027).
+- **The train to Lyon Perrache in April 2027:** its way is taken from its times.
+- **March 2027:** whether the trains to Chinon are back.
+- **Spring 2027:** the calendars of the museum railways, most of which are out for 2026 alone, and the works between Clamecy and Corbigny.
+- **At Dijon-Ville and Montchanin** two routes come in on one track, 0.5 and 0.1 km.
+- **OSM writes** Giévres and Joué-les-Tours, SNCF Gièvres and Joué-lès-Tours. The routes follow OSM.
