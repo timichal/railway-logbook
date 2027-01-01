@@ -128,9 +128,7 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67, 
 
 ### Open ends
 
-| End                     | Point            | The line that ends there | For    |
-| ----------------------- | ---------------- | ------------------------ | ------ |
-| Saint-Louis (Haut-Rhin) | 7.55534,47.59012 | from Basel St. Johann    | France |
+None. Saint-Louis (Haut-Rhin) was joined with France's Grand Est (1 January 2027).
 
 ### To look at again
 

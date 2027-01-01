@@ -413,7 +413,7 @@ export async function showBest(pool: Pool, jobs: string[], width = 32, count = 6
       b.found.map((y) => {
         const c = crossings(x.line, y.line);
         const end = (f: typeof x, id: string) =>
-          `${id} on ${f.t.m}${f.now ? " (now)" : ""} ${text([f.t.x, f.t.y])}${f.over.length ? ` [${f.over.join("; ")}]` : ""}`;
+          `${id} on ${f.t.m}${f.now ? " (now)" : ""}${f.t.usage ? "" : " (SIDING, perhaps without a platform)"} ${text([f.t.x, f.t.y])}${f.over.length ? ` [${f.over.join("; ")}]` : ""}`;
         return {
           now: x.now && y.now,
           score: c.times + c.shared / 300 + x.score + y.score,

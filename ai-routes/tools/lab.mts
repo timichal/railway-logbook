@@ -727,40 +727,62 @@ else if (cmd === "fork") {
     [r.t, x.e.at],
   ]);
 } else if (cmd === "explain") {
-  // lon,lat [lon,lat …] "note" "source": along the line through the points, or 800 m round one point
-  const p = a.slice(0, -2).map(pt),
-    [note, source] = a.slice(-2);
-  if (!p.length || !note || !source) throw new Error("points, note, source");
-  let w: string;
-  if (p.length === 1) w = `POINT(${p[0].join(" ")})`;
-  else {
-    const x = await route({
-      start: p[0],
-      via: p.slice(1, -1),
-      end: p.at(-1),
-      intended_backtracking: true,
-    });
-    if (!x) {
-      console.log("NO PATH");
-      process.exit(1);
-    }
-    w = x.w;
-    console.log("stations:", (await along(w)).map((s) => `${s.name}@${s.km}`).join(", "));
-    // The note's dot goes halfway along the line, which may then be on the regular line beside it
-    if (x.back)
-      console.log(
-        "WARNING: the line turns back on itself, so the dot may be off the track it is about: delete the note and give it points on that track alone",
-      );
-  }
-  const country = (await countriesAt(pool, [p[0]]))[0] ?? "XX";
+  // lon,lat [lon,lat …] "note" "source": along the line through the points, or 800 m round one point.
+  // Or a JSON file with a list of {"at": ["lon,lat", …], "note", "source"}, stored all together
+  const list: { at: string[]; note: string; source: string }[] =
+    a.length === 1
+      ? JSON.parse(fs.readFileSync(a[0], "utf8"))
+      : [{ at: a.slice(0, -2), note: a.at(-2), source: a.at(-1) }];
+  if (!list.length || list.some((n) => !n.at?.length || !n.note || !n.source))
+    throw new Error("points, note, source");
+  const found = list.map((n) => ({ ...n, p: n.at.map(pt), w: "" }));
+  // A few at a time, as each search takes a connection
+  for (let i = 0; i < found.length; i += 4)
+    await Promise.all(
+      found.slice(i, i + 4).map(async (n) => {
+        const { p } = n;
+        if (p.length === 1) {
+          n.w = `POINT(${p[0].join(" ")})`;
+          return;
+        }
+        const x = await route({
+          start: p[0],
+          via: p.slice(1, -1),
+          end: p.at(-1),
+          intended_backtracking: true,
+        });
+        const name = list.length > 1 ? `${n.note.slice(0, 60)}: ` : "";
+        if (!x) {
+          console.log(`${name}NO PATH`);
+          process.exitCode = 1;
+          return;
+        }
+        n.w = x.w;
+        console.log(
+          `${name}stations:`,
+          (await along(n.w)).map((s) => `${s.name}@${s.km}`).join(", "),
+        );
+        // The note's dot goes halfway along the line, which may then be on the regular line beside it
+        if (x.back)
+          console.log(
+            `WARNING: ${name}the line turns back on itself, so the dot may be off the track it is about: delete the note and give it points on that track alone`,
+          );
+      }),
+    );
+  const notes = found.filter((n) => n.w),
+    countries = await countriesAt(
+      pool,
+      notes.map((n) => n.p[0]),
+    );
   // Together: a note stored without its dot would be entered a second time
   const client = await pool.connect();
   try {
     await client.query("begin");
-    await client.query(
-      `insert into explained(g,buffer_m,note,source,country) values(st_transform(st_geomfromtext($1,4326),${M}),$2,$3,$4,$5)`,
-      [w, p.length === 1 ? 800 : 250, note, source, country],
-    );
+    for (const [i, n] of notes.entries())
+      await client.query(
+        `insert into explained(g,buffer_m,note,source,country) values(st_transform(st_geomfromtext($1,4326),${M}),$2,$3,$4,$5)`,
+        [n.w, n.p.length === 1 ? 800 : 250, n.note, n.source, countries[i] ?? "XX"],
+      );
     await mirrorTrackNotes(client);
     await client.query("commit");
   } catch (error) {
@@ -769,7 +791,7 @@ else if (cmd === "fork") {
   } finally {
     client.release();
   }
-  console.log("noted");
+  console.log("noted", notes.length);
 } else if (cmd === "delete") {
   const [r] = await q(
     "delete from railway_routes where track_id=$1 and not is_valid and error_message=$2 returning from_station f,to_station t",
@@ -1025,6 +1047,6 @@ else if (cmd === "rechecks") {
   }
 } else
   console.log(
-    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | leads file | list [CC] | swap id | delete id | todo | check [--all] | tracks <place> [m] | switches lon,lat [m] | meet "A;B;C" … | best "<place>;id;id" … | draw out.png "<place>;<half width km>[;id,id…]" … | rechecks [until YYYY-MM] | osm [text|way id] ["comment"] | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
+    `station <name> | timetable [stop] [stop2] | path lon,lat [via…] lon,lat | fork common b c | add file.json | move id start|end lon,lat | explain lon,lat [lon,lat…] "note" "source" | explain notes.json | leads file | list [CC] | swap id | delete id | todo | check [--all] | tracks <place> [m] | switches lon,lat [m] | meet "A;B;C" … | best "<place>;id;id" … | draw out.png "<place>;<half width km>[;id,id…]" … | rechecks [until YYYY-MM] | osm [text|way id] ["comment"] | init CC gtfs-folder [area] | export [--overwrite] | load [--discard]`,
   );
 await pool.end();

@@ -604,14 +604,11 @@ None. They were joined by Bayern, north.
 
 - **With Baden-Württemberg, north:** made on 27 December 2026, see below. Its ends were taken out of the table.
 - **With Switzerland:** all ends were joined with its north and east (30 December 2026). Jestetten and Lottstetten are on its route Eglisau - Neuhausen.
-- **With France:** the lines beyond Krimmeri Meinau and Bantzenheim.
+- **With France:** the lines beyond Krimmeri Meinau and Bantzenheim were joined with Grand Est (1 January 2027).
 
 ### Open ends
 
-| End             | Point            | The line that ends there |
-| --------------- | ---------------- | ------------------------ |
-| Bantzenheim     | 7.50397,47.81102 | from Neuenburg (Baden)   |
-| Krimmeri Meinau | 7.75258,48.56354 | from Kehl                |
+None.
 
 ### To look at again
 

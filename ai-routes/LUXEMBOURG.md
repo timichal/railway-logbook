@@ -69,4 +69,4 @@ The closures of 2027, first and last day without trains. Those at single weekend
 
 ## Open ends
 
-- **France:** Longwy (5.7690337,49.5128465) and Hettange-Grande (6.1567586,49.4077422). Audun-le-Tiche and Volmerange-les-Mines are ends of lines.
+None. Longwy and Hettange-Grande were joined with France's Grand Est (1 January 2027). Audun-le-Tiche and Volmerange-les-Mines are ends of lines.

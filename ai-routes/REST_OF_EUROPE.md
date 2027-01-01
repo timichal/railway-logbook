@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy (`ITALY.md`) are made. Next is France, from Grand Est.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy (`ITALY.md`) are made. France (`FRANCE.md`) is begun: Grand Est is made, and next is Hauts-de-France.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -69,7 +69,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 
 |     | Part                                            | Old routes | Expected   | Area                 |
 | --- | ----------------------------------------------- | ---------- | ---------- | -------------------- |
-| 1   | Grand Est                                       | 87         | 110 to 125 | `FR-grand-est`       |
+| 1   | Grand Est                                       | 87         | 118, made  | `FR-grand-est`       |
 | 2   | Hauts-de-France                                 | 42         | 80 to 95   | `FR-hauts-de-france` |
 | 3   | Île-de-France                                   | none       | 100 to 125 | `FR-ile-de-france`   |
 | 4   | Bourgogne-Franche-Comté and Centre-Val de Loire | 27         | 100 to 120 | `FR-centre`          |
