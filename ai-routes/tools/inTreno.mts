@@ -8,7 +8,8 @@
 //   read to the end: a note with words it doesn't know is listed, and its train runs every day.
 // - A train can stand in several tables, with some of its stops in each. They are put together
 //   by its number, for each day.
-// - Stations are found by name in the feed, then on the map. ALIASES has those written otherwise.
+// - Stations are found by name in the feed, then on the map. ALIASES has those written otherwise,
+//   as another name or as "#" and the id on the map.
 // Its rows begin with "6:". Running it again replaces them.
 import fs from "node:fs";
 
@@ -294,6 +295,8 @@ for (const s of osm) if (s.name) all.push({ ...s, id: `6:${s.id}` });
 for (const p of all) places.set(key(p.name), [...(places.get(key(p.name)) ?? []), p]);
 const km = (a: Place, b: Place) => Math.hypot((a.lon - b.lon) * 79, (a.lat - b.lat) * 111);
 const options = (name: string): Place[] => {
+  if (ALIASES[name]?.startsWith("#"))
+    return all.filter((p) => p.id === `6:${ALIASES[name].slice(1)}`);
   const want = key(ALIASES[name] ?? name);
   const same = places.get(want);
   if (same) return same;
@@ -374,7 +377,7 @@ if (write) {
         times.push([t.id, time(s.in), time(s.out), p.id, i + 1].join());
       });
   add("agency.txt", [
-    `6:1,"In Treno (Trenitalia Tper and others)",https://www.trenitalia.com,Europe/Rome`,
+    `6:1,"In Treno (Trenitalia Tper and others) and the south's posters",https://www.trenitalia.com,Europe/Rome`,
   ]);
   add("routes.txt", ["6:1,6:1,REG,,2"]);
   add(

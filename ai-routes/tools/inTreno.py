@@ -23,9 +23,16 @@ def page(d,n):
                 if t: sp.append((s['bbox'][0],s['bbox'][1],s['bbox'][2],s['size'],s['font'].split('+')[-1],t))
     kms=[s for s in sp if s[5]=='Km' and s[3]<6]
     titles=[s for s in sp if s[3]>12 and s[4].startswith('Arial') and re.match(r'^(M?\d+[a-z]?)$',s[5])]
+    # Ferrovie del Sud Est's tables have no column of km. The sign above their names stands in for its
+    # heading, moved to where the first times begin.
+    if not kms:
+        marks=[s for s in sp if s[3]>13 and s[4]=='Infotra2' and not any(abs(s[1]-t[1])<3 and (abs(s[0]-t[2])<3 or abs(s[2]-t[0])<3) for t in titles)]
+        for s in marks:
+            below=[t[1] for t in sp if re.match(r'^\d\d\.\d\d$',t[5]) and t[1]>s[1]+10]
+            if below: kms.append((s[0]-2,min(below)-3,s[0]-1,5,'','Km'))
     out=[]
     for km in kms:
-        trains=[s for s in sp if 4.9<s[3]<6 and s[4].startswith('Arial') and re.match(r'^[A-Z]{0,3}\d{1,6}[A-Z]?$',s[5]) and s[1]<km[1]+1 and km[1]-s[1]<34 and s[0]>km[2]+20]
+        trains=[s for s in sp if 4.9<s[3]<6 and s[4].startswith('Arial') and re.match(r'^[A-Z]{0,3}\d{1,6}[A-Z]?\d?$',s[5]) and s[1]<km[1]+1 and km[1]-s[1]<34 and s[0]>km[2]+20]
         # The number stands in the first line of the column, or the second below its category. Two
         # numbers above each other are one train that changes its number.
         if not trains: continue

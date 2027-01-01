@@ -2,22 +2,22 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's pages on Italy are in `data/egtre/pages/`, one for each region ("Italy (Veneto).wiki").
 
-|     | Part                                                           | Area                | Routes    | State              |
-| --- | -------------------------------------------------------------- | ------------------- | --------- | ------------------ |
-| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | `IT-northeast`      | 85        | Done, all approved |
-| 2   | Lombardia                                                      | `IT-lombardia`      | 148       | Done, all approved |
-| 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | `IT-northwest`      | 111       | Done, all approved |
-| 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 64        | Done, all approved |
-| 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 94        | Done, all approved |
-| 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 68        | Done, all approved |
-| 7   | Campania, Basilicata, Puglia                                   | `IT-south`          | 95 to 120 |                    |
-| 8   | Calabria, Sicilia, Sardegna                                    | `IT-islands`        | 75 to 95  |                    |
+|     | Part                                                           | Area                | Routes   | State              |
+| --- | -------------------------------------------------------------- | ------------------- | -------- | ------------------ |
+| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | `IT-northeast`      | 85       | Done, all approved |
+| 2   | Lombardia                                                      | `IT-lombardia`      | 148      | Done, all approved |
+| 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | `IT-northwest`      | 111      | Done, all approved |
+| 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 64       | Done, all approved |
+| 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 94       | Done, all approved |
+| 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 68       | Done, all approved |
+| 7   | Campania, Basilicata, Puglia                                   | `IT-south`          | 128      | Done, all approved |
+| 8   | Calabria, Sicilia, Sardegna                                    | `IT-islands`        | 75 to 95 |                    |
 
 Eleven more were made with the neighbours, from Austria, Slovenia and Switzerland to the first station in Italy.
 
 ## The timetable
 
-`data/gtfs/it` is made by `tools/italianFeed.mjs` out of five feeds, looked up on 30 and 31 December 2026:
+`data/gtfs/it` is made by `tools/italianFeed.mjs` out of the first five of these feeds, looked up on 30 and 31 December 2026. The last two are added to it by `tools/appendFeed.mjs`:
 
 | Feed               | What it has                                         | Until            | Where from                                                                                             |
 | ------------------ | --------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------ |
@@ -26,9 +26,13 @@ Eleven more were made with the neighbours, from Austria, Slovenia and Switzerlan
 | STA (Südtirol)     | every train there                                   | 11 December 2027 | https://files.mobilitydatabase.org/mdb-3573/latest.zip                                                 |
 | Trentino Trasporti | Trento - Mezzana                                    | 25 June 2027     | https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip                           |
 | Austria            | the trains of ÖBB, DB and FUC that go on into Italy | 11 December 2027 | `data/gtfs/at`                                                                                         |
+| EAV                | the railways round Napoli                           | 31 December 2027 | https://www.wimob.it/cfile/download.php?file=google-transit.zip (Italian Open Data Licence)            |
+| Italo              | its own trains                                      | 12 June 2027     | https://raw.githubusercontent.com/deryclem/italo-gtfs/refs/heads/main/gtfs-italo.zip (CC BY 4.0)       |
 
-- **Not in it:** the trains of Arenaways (Cuneo - Savigliano by Saluzzo) and SNCF's trains to Nice, whose user notes rest on news and EGTRE, and Italo's.
-- **Trenitalia Tper** (the regional trains of Emilia-Romagna, also Mantova - Modena, Suzzara - Parma, Suzzara - Ferrara and Cremona - Fidenza) and the other trains missing from Trenitalia's feed are read out of Trenitalia's timetable book, [In Treno Tutt'Italia](https://www.trenitalia.com/content/dam/trenitalia/allegati/info/orario-digitale/In_Treno_Orario_TuttItalia.pdf) (13 December 2026 to 12 June 2027): `inTreno.py <book.pdf> <tables.json>` reads its tables, and `inTreno.mts <tables.json> <gtfs folder> 2026-12-13 2027-06-12 --write` adds the trains to the feed, with ids that start with `6:`. `italianFeed.mjs` drops them, so run both again after it. The book leaves some trains out of some tables (Pianoro - Bologna Centrale has 56 each way, not 28): where the two directions differ much, look the line up with `searchItaly.mjs`. `inTreno.py` reads no table without a column of km: Torino - Ceres (105), lines round Palermo (M95) and Ferrovie del Sud Est in Puglia (460 to 465).
+- **Not in it:** the trains of Arenaways (Cuneo - Savigliano by Saluzzo) and SNCF's trains to Nice, whose user notes rest on news and EGTRE. Italo's were missing until part 7, so parts 1 to 6 were counted without them. Its trains Napoli - Benevento - Bari appear in it on few of the days that were counted.
+- **Trenitalia Tper** (the regional trains of Emilia-Romagna, also Mantova - Modena, Suzzara - Parma, Suzzara - Ferrara and Cremona - Fidenza) and the other trains missing from Trenitalia's feed are read out of Trenitalia's timetable book, [In Treno Tutt'Italia](https://www.trenitalia.com/content/dam/trenitalia/allegati/info/orario-digitale/In_Treno_Orario_TuttItalia.pdf) (13 December 2026 to 12 June 2027): `inTreno.py <book.pdf> <tables.json>` reads its tables, and `inTreno.mts <tables.json> <gtfs folder> 2026-12-13 2027-06-12 --write` adds the trains to the feed, with ids that start with `6:`. `italianFeed.mjs` drops them, so run them again after it (see "After `italianFeed.mjs`"). The book leaves some trains out of some tables (Pianoro - Bologna Centrale has 56 each way, not 28): where the two directions differ much, look the line up with `searchItaly.mjs`. `inTreno.py` reads no table without a column of km: Torino - Ceres (105) and lines round Palermo (M95).
+- **The other railways of the south** have no feed. `southItaly.py <folder of PDFs> <tables.json>` reads the posters of Ferrotramviaria (https://www.ferrotramviaria.it/web/guest/orari-e-percorsi), Ferrovie Appulo Lucane (https://ferrovieappulolucane.it) and Ferrovie del Gargano (https://www.ferroviedelgargano.com), and adds them to the tables that `inTreno.py` wrote, so `inTreno.mts` puts them in the feed with the rest. Ferrovie del Sud Est is in Trenitalia's book, on pages 2658 to 2678.
+- **After `italianFeed.mjs`,** run in this order: `inTreno.py`, `southItaly.py`, `inTreno.mts … --write`, then `appendFeed.mjs ai-routes/data/gtfs/it 7 <EAV, unzipped> --agency=NA0004` and `appendFeed.mjs ai-routes/data/gtfs/it 8 <Italo, unzipped>`. The number starts the ids of the feed's trains.
 - `searchItaly.mjs` looks up single lines on lefrecce.it, one at a time. It gave the trains to Adria and Tper's in Lombardia's part.
 - Trenord's trains to Milano Centrale and Como after 28 February 2027 aren't in it yet, as their timetable isn't published.
 - **The summer of 2027** isn't published. Lines with trains in summer alone rest on 2026.
@@ -67,6 +71,19 @@ Eleven more were made with the neighbours, from Austria, Slovenia and Switzerlan
 | Francavilla al Mare - San Severo      | 9 to 17 January 2027, with San Vito-Lanciano - Lanciano                                         |
 | Cassino - Napoli, high-speed line     | 18 January to 1 February 2027, from the junction south of Cassino to Napoli Afragola            |
 | Roma Tuscolana - Roma Tiburtina       | 22 weekends in 2027                                                                             |
+| Villa Literno - Napoli Campi Flegrei  | 13 December 2026 to 11 April 2027                                                               |
+| Caserta - Benevento - Foggia          | 25 January to 1 February 2027. Read from the timetable data alone, no announcement found        |
+| Cancello - Benevento                  | since 2021, to July 2027                                                                        |
+| Mercato San Severino - Benevento      | since December 2021, perhaps to summer 2027                                                     |
+| Volla - San Giorgio a Cremano         | to summer 2027                                                                                  |
+| Napoli Porta Nolana - Volla           | since July 2024, without a date for the return                                                  |
+| Melfi - Rocchetta                     | since June 2024, to December 2027                                                               |
+| Francavilla Fontana - Novoli          | since June 2024, without a date for the return                                                  |
+| Putignano - Francavilla Fontana       | to 6 or 7 March 2027, with Maglie - Otranto on weekdays                                         |
+| Nardò Centrale - Casarano             | without a date for the return                                                                   |
+| San Nicola - Genzano                  | since 1 January 2027, without a date for the return                                             |
+| Andria - Barletta                     | to early 2027                                                                                   |
+| Cagnano Varano - Peschici Calenella   | to 13 June 2027 at the least                                                                    |
 | Avezzano - Roccasecca                 | in 2027, dates not yet given                                                                    |
 | Interporto d'Abruzzo - Scafa          | in 2027, dates not yet given                                                                    |
 | Montebello - Morlupo - Capena         | since 23 June 2025. It was to end in December 2026, and has no new date                         |
@@ -362,12 +379,7 @@ EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (
 
 ### Open ends
 
-| End                                | Point             | The line that ends there                                                     | For      |
-| ---------------------------------- | ----------------- | ---------------------------------------------------------------------------- | -------- |
-| Pignataro Maggiore [west junction] | 14.14504,41.15839 | the high-speed line from Roma, on to Napoli Afragola and the link to Caserta | Campania |
-| Vairano-Caianello                  | 14.10384,41.31758 | from Cassino, and from Venafro at 14.10397,41.31763, on to Caserta           | Campania |
-| Villa Literno                      | 14.06729,41.00522 | from Formia-Gaeta, on to Napoli and Aversa                                   | Campania |
-| San Severo                         | 15.39257,41.68455 | from Termoli, on to Foggia                                                   | Puglia   |
+None. All four were joined by part 7.
 
 ### To look at again
 
@@ -376,3 +388,54 @@ EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (
 - **Spring 2027:** whether trains are back on Campobasso - Termoli, and whether Priverno-Fossanova - Terracina has a date. Closures of summer 2027 weren't announced yet.
 - **January 2027:** Roma Pigneto, a new station between Roma Tuscolana and Roma Tiburtina, was to open on 12 January.
 - **Later:** the line from Vigna Clara on to Tor di Quinto and Val d'Ala, and the tramway Formia - Gaeta.
+
+## Campania, Basilicata and Puglia
+
+EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (maps 84 and 86) and the web were gone through. Of the 128 routes 124 are regular, 1 is heritage and 3 are special. 13 are inactive. The part goes past its border to Paola and Sibari in Calabria.
+
+### Where lines are split
+
+- **Napoli, the main stations:** the underground line has its route through Napoli Piazza Garibaldi from Villa Literno to **Napoli Gianturco**. The trains from Napoli Centrale join it there. **Traccia [junction]** is where the lines to Gianturco and Napoli Centrale come together, some 2 km northeast of them.
+- **Napoli Porta Nolana:** the lines to Barra and to Volla [junction] both run to the terminus, each on its own tracks, without a split at Napoli Garibaldi (decided on 1 January 2027).
+- **Casalnuovo:** a triangle of the high-speed lines, with a [north junction], [south junction] and [east junction]. The new line to Cancello by Napoli Afragola, opened on 1 July 2026, runs over it too.
+- **Aversa:** a triangle with a [north junction] and a [west junction].
+- **Maddaloni:** [west junction], [north junction] and [south junction], where the line to Benevento leaves the one from Caserta to Cancello.
+- **Nocera Superiore [junction]:** where the link from the old line joins the high-speed line to Salerno. **Sarno [junction]** is where the line from Cancello joins it.
+- **Volla [junction] and Vesuvio de Meis,** on the railways round Napoli: at the second the closed line Volla - San Giorgio a Cremano crosses the one to Poggiomarino, and trains of both stop.
+- **Taranto:** a triangle with a [west junction], [north junction] and [northwest junction].
+- **Bari:** a [west junction] and a [south junction], between which a curve avoids Bari Centrale. The narrow-gauge line and the one to the airport have tracks of their own all the way.
+- **Potenza Superiore [junction]:** where the narrow-gauge line leaves the one from Avigliano Lucania, 0.4 km before Potenza Superiore and Potenza Santa Maria. Those are two stations, though side by side, so neither line is split there (decided on 1 January 2027).
+- **Mungivacca - Putignano:** two routes, by Conversano and by Casamassima.
+- **Bitonto [junction] - Fesca-San Girolamo [junction]:** two routes, by the airport and by Palese. The second starts some 15 m beyond the switch, as the approval would otherwise take it by the airport, which is shorter.
+- **Foggia - Bari and San Severo - Peschici Calenella** are one route each. Barletta gets a split once trains run from there to Andria.
+
+### Types decided
+
+- **Heritage:** Avellino - Rocchetta Sant'Antonio-Lacedonia (Irpinia Express), on most Sundays of autumn. One route, though the trains reach Rocchetta only once or twice a year (decided on 1 January 2027).
+- **Special:** Benevento - Fragneto Monforte, for the balloon festival in October, and two lines for diverted trains, both inactive: Bari [west junction] - Bari [south junction] (5 to 8 March 2026) and Gricignano-Teverola - Cancello (11 and 13 July 2026). Both keep their route (decided on 1 January 2027).
+- **Inactive, trains gone for good or for long:** Rocchetta Sant'Antonio-Lacedonia - Cervaro [junction], since 13 December 2026, and the curve Taranto [northwest junction] - Taranto [north junction]. The others wait for works, see "Closures of 2027".
+- **Sundays only:** Casarano - Gagliano-Leuca and Gallipoli - Casarano, where buses run on weekdays.
+
+### No routes for
+
+- **Closed lines** with notes: Rocchetta - Gravina - Gioia del Colle, Barletta - Spinazzola, Gravina - Genzano, San Nicola - Avigliano Lucania, Licola - Torregaveta, Sarno - Codola, Fragneto Monforte - Bosco Redole, Pomigliano d'Arco - Acerra, and the old line Napoli - Cancello by Casalnuovo.
+- **Curves** with notes: Foggia between the lines to Benevento and Bari, Volla between Madonnelle and Casoria Arpino-Volla, Maddaloni from the freight yard towards Caserta, and Napoli Traccia, for diverted trains on days that nobody gives.
+- **Second tracks** where the two of a line run apart, most of them in tunnels between Salerno and Paola.
+- **Lines whose track is gone from our map:** Castellammare di Stabia - Gragnano and Sicignano - Lagonegro. The line Ferrandina - Matera is being built.
+- **The metro of Salerno** runs beside the main line, whose route covers it.
+- **Yards, ports and works sidings** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End    | Point             | The line that ends there                    | For      |
+| ------ | ----------------- | ------------------------------------------- | -------- |
+| Paola  | 16.03298,39.35943 | from Battipaglia, on to Lamezia and Cosenza | Calabria |
+| Sibari | 16.45650,39.74928 | from Metaponto, on to Cosenza and Crotone   | Calabria |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **February 2027:** whether the line Caserta - Foggia was closed at the end of January, and whether regional trains still run Metaponto - Sibari, which the data has only until 27 January.
+- **Spring 2027:** what follows on the lines of Ferrovie del Sud Est, whose timetable ends on 31 March.
+- **Later:** Barletta - Spinazzola, the tourist line Gioia del Colle - Spinazzola, and Licola - Torregaveta. None has a date.

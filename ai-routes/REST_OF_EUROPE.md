@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy's north-east, Lombardia, north-west, Emilia-Romagna and Marche, Toscana and Umbria, and Lazio, Abruzzo and Molise (`ITALY.md`) are done. Next is Italy's Campania, Basilicata and Puglia.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy's north-east, Lombardia, north-west, Emilia-Romagna and Marche, Toscana and Umbria, Lazio, Abruzzo and Molise, and Campania, Basilicata and Puglia (`ITALY.md`) are done. Next are Calabria, Sicilia and Sardegna.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -62,7 +62,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 | 4   | Emilia-Romagna and Marche                                      | 73         | 64, made  | `IT-emilia-marche`  |
 | 5   | Toscana and Umbria                                             | 75         | 94, made  | `IT-toscana-umbria` |
 | 6   | Lazio, Abruzzo, Molise                                         | none       | 68, made  | `IT-lazio-abruzzo`  |
-| 7   | Campania, Basilicata, Puglia                                   | none       | 95 to 120 | `IT-south`          |
+| 7   | Campania, Basilicata, Puglia                                   | none       | 128, made | `IT-south`          |
 | 8   | Calabria, Sicilia, Sardegna                                    | none       | 75 to 95  | `IT-islands`        |
 
 ### France
@@ -104,7 +104,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 ## Look out for
 
 - **Lines without a usage in OSM.** The last list of `lab todo` shows only main, branch and tourist track. Corsica's railway has no usage at all, and parts of Abruzzo, Sardegna, the Comunitat Valenciana and Auvergne lack it too: look for them in the list of clusters.
-- **Italy's timetable** (`it`, see `ITALY.md`) has Trenitalia, Trenord, Trenitalia Tper and the north-east's operators. Campania and Puglia have other big operators.
+- **Italy's timetable** (`it`, see `ITALY.md`) has Trenitalia, Trenord, Trenitalia Tper, the north-east's operators, and since part 7 Italo, EAV and Puglia's and Basilicata's railways.
 - **Portugal** starts from scratch: the first try at it was thrown away (decided on 23 December 2026).
 - **Île-de-France and London** are cities like Berlin: many lines side by side, and rapid transit that shares track with trains. Settle the rules at the start, as for Berlin in `GERMANY.md`.
 
