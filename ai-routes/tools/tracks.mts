@@ -226,6 +226,73 @@ export async function wideJunctions(pool: Pool, where: string, params: unknown[]
   return [...found.values()].map((f) => f.says);
 }
 
+/**
+ * Ends at a [junction] on two tracks that come together behind them, within 600 m, with a single
+ * track from there on: the routes belong on that switch, all at one point. On a double-track line
+ * the switch is a mere crossover, and the ends stay side by side. `where` picks the ends a and b.
+ */
+export async function offSwitch(pool: Pool, where: string, params: unknown[] = []) {
+  const found = [];
+  for (const j of await rows(
+    pool,
+    `with e as materialized (select track_id id,from_station||' - '||to_station r,(is_valid or error_message is distinct from 'AI entry') ok,n,p,st_azimuth(p::geography,st_lineinterpolatepoint(g,least(1,50/st_length(g::geography)))::geography) az
+        from railway_routes,lateral (values (from_station,starting_coordinate::geometry,geometry::geometry),(to_station,ending_coordinate::geometry,st_reverse(geometry))) v(n,p,g)
+        where start_country is distinct from 'JP' and n like '%junction]')
+      select a.n,a.id,a.r,b.id id2,b.r b,st_x(a.p) x,st_y(a.p) y,a.az::float8 az,st_x(b.p) x2,st_y(b.p) y2,b.az::float8 az2,
+        (select json_agg(st_asgeojson(q.geometry)::json) from railway_parts q where q.geometry && st_expand(a.p,0.01)) parts
+      from e a join e b on a.n=b.n and a.id<>b.id and b.p && st_expand(a.p,0.001) and cos(a.az-b.az)>0.9
+      where st_distance(a.p::geography,b.p::geography) between 0.1 and 40 and (${where}) order by a.n,a.id,b.id`,
+    params,
+  )) {
+    const k = 111320 * Math.cos((j.y * Math.PI) / 180);
+    const back = (x: number, y: number, az: number) => {
+      const metres = (p: P): P => [(p[0] - x) * k, (p[1] - y) * 111200];
+      return follow(
+        (j.parts ?? []).map((p: { coordinates: P[] }) => p.coordinates.map(metres)),
+        [-Math.sin(az), -Math.cos(az)],
+        700,
+      ).map(([dx, dy]): P => [x + dx / k, y + dy / 111200]);
+    };
+    const metres = (p: P): P => [(p[0] - j.x) * k, (p[1] - j.y) * 111200];
+    const mine = back(j.x, j.y, j.az),
+      other = back(j.x2, j.y2, j.az2).map(metres);
+    const i = other.length > 1 ? mine.findIndex((p) => nearest(metres(p), other).m < 0.3) : -1;
+    if (i < 0) continue;
+    const at = mine[i],
+      m = Math.round(Math.hypot(...metres(at)));
+    const on = mine.slice(i).find((p) => Math.hypot(...metres(p)) > m + 60);
+    const double =
+      !on ||
+      (j.parts ?? []).some((p: { coordinates: P[] }) => {
+        const gap = nearest(metres(on), p.coordinates.map(metres)).m;
+        return gap > 1 && gap < 8;
+      });
+    if (m > 600 || double) continue;
+    // The points along the track lie up to 20 m apart: the switch is the first end of a piece of
+    // track that both have passed
+    const line = [[0, 0] as P, ...mine.map(metres)],
+      beside = [metres([j.x2, j.y2]), ...other];
+    const [to] = (j.parts ?? [])
+      .flatMap((p: { coordinates: P[] }) => [p.coordinates[0], p.coordinates.at(-1) as P])
+      .filter((p: P) => nearest(metres(p), line).m < 0.3 && nearest(metres(p), beside).m < 0.3)
+      .sort((p: P, q: P) => Math.hypot(...metres(p)) - Math.hypot(...metres(q)));
+    if (!to) continue;
+    const far = (x: number, y: number) => Math.hypot((to[0] - x) * k, (to[1] - y) * 111200);
+    const gap = Math.max(far(j.x, j.y), far(j.x2, j.y2));
+    if (gap < 1) continue;
+    found.push({
+      place: j.n,
+      id: j.id,
+      a: j.r,
+      id2: j.id2,
+      b: j.b,
+      m: Math.round(gap),
+      to: text(to),
+    });
+  }
+  return found;
+}
+
 /** How often line b changes sides of line a, and how many metres they share. Points in metres. */
 function crossings(a: P[], b: P[]) {
   let times = 0,
@@ -272,6 +339,12 @@ function crossings(a: P[], b: P[]) {
  * Tries both routes on every track within `width` metres, and lists the choices with the
  * fewest crossings first, with each other and with the other routes near. The other end stays.
  */
+const lengthOf = (line: P[]) =>
+  line.reduce(
+    (sum, p, i) => sum + (i ? Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]) : 0),
+    0,
+  );
+
 export async function showBest(pool: Pool, jobs: string[], width = 32, count = 6) {
   for (const job of jobs) {
     const [place, ...ids] = job.split(";");
@@ -295,9 +368,9 @@ export async function showBest(pool: Pool, jobs: string[], width = 32, count = 6
         // 4 km out is far enough to see every crossing at the station
         const [r] = await rows(
           pool,
-          `select name,at_start,st_x(p) x,st_y(p) y,st_x(e) ex,st_y(e) ey from (select *,st_lineinterpolatepoint(geometry,case when at_start then far else 1-far end) p,
+          `select name,at_start,st_x(p) x,st_y(p) y,st_x(e) ex,st_y(e) ey,st_x(o) ox,st_y(o) oy,length_km::float8 km from (select *,case when at_start then ending_coordinate else starting_coordinate end o,st_lineinterpolatepoint(geometry,case when at_start then far else 1-far end) p,
               case when at_start then starting_coordinate else ending_coordinate end e
-            from (select from_station||' - '||to_station name,geometry,starting_coordinate,ending_coordinate,least(1,4/length_km)::float8 far,
+            from (select from_station||' - '||to_station name,geometry,starting_coordinate,ending_coordinate,length_km,least(1,4/length_km)::float8 far,
               st_distance(starting_coordinate::geography,${POINT}::geography)<st_distance(ending_coordinate::geography,${POINT}::geography) at_start
               from railway_routes where track_id=$3) z) t`,
           [...at, id],
@@ -305,12 +378,18 @@ export async function showBest(pool: Pool, jobs: string[], width = 32, count = 6
         if (!r) throw new Error("no route " + id);
         const found = [];
         for (const t of tracks) {
-          const line = (await path(pool, [t.x, t.y], [r.x, r.y]))?.map(metres);
-          if (!line) continue;
-          const length = line.reduce(
-            (sum, p, i) => sum + (i ? Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]) : 0),
-            0,
-          );
+          let line = (await path(pool, [t.x, t.y], [r.x, r.y]))?.map(metres);
+          if (!line) {
+            // The tracks may come together only further out (Dulcino): the way to the other end
+            const whole = (await path(pool, [t.x, t.y], [r.ox, r.oy]))?.map(metres);
+            if (!whole || lengthOf(whole) > r.km * 1000 + 250) continue;
+            let sum = 0;
+            line = whole.filter((p, i) => {
+              if (i) sum += Math.hypot(p[0] - whole[i - 1][0], p[1] - whole[i - 1][1]);
+              return sum <= 4000;
+            });
+          }
+          const length = lengthOf(line);
           const [ex, ey] = metres([r.ex, r.ey]),
             [tx, ty] = metres([t.x, t.y]);
           const over: string[] = [];

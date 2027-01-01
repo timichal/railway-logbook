@@ -19,9 +19,8 @@ const { AI_ENTRY } = await import(R + "lib/aiEntry.ts");
 const { exportRoutes, loadRoutes, mirrorTrackNotes } = await import("./sync.mts");
 const { aiNote, checkNotes } = await import("./notes.mjs");
 const { showOsmErrors } = await import("./osm.mts");
-const { draw, showBest, showMeetings, showSwitches, showTracks, wideJunctions } = await import(
-  "./tracks.mts"
-);
+const { draw, offSwitch, showBest, showMeetings, showSwitches, showTracks, wideJunctions } =
+  await import("./tracks.mts");
 type P = [number, number];
 const [cmd, ...a] = process.argv.slice(2);
 const q = async (s: string, p: unknown[] = []) => (await pool.query(s, p)).rows as any[];
@@ -238,6 +237,23 @@ async function classify(id: number) {
   );
 }
 
+/** Ends beside each other that are not straight across, and by how many metres along the track (m):
+ * of the ends m for which `where` holds, each with the ends o around it. Less than 1 m `apart` they
+ * are on one track, and miss each other on it. At a [junction] only where the two run parallel, as
+ * no line is straight across from both otherwise. */
+const aslant = (where: string, params: unknown[] = [], among = "true") =>
+  q(
+    `with r as materialized (select track_id,from_station f,to_station t,is_valid or error_message is distinct from '${AI_ENTRY}' ok,geometry g,starting_coordinate::geometry s,ending_coordinate::geometry e from railway_routes where start_country is distinct from 'JP' and ${among}),
+      e as materialized (select track_id,f,t,ok,n,p,st_transform(p,3857) w,st_azimuth(st_transform(p,3857),st_transform(st_lineinterpolatepoint(l,least(1,30/st_length(l::geography))),3857)) az
+        from r, lateral (values(f,s,g),(t,e,st_reverse(g))) v(n,p,l))
+    select distinct m.track_id mine,m.f||' - '||m.t route,o.track_id id,o.f,o.t,m.n name,st_x(m.p) x,st_y(m.p) y,round(along::numeric,1) m,apart
+    from e m join e o on o.track_id<>m.track_id and o.p && st_expand(m.p,0.001),
+      lateral (select st_distance(o.p::geography,m.p::geography) d,st_azimuth(m.w,o.w) az) y,
+      lateral (select d*least(abs(cos(y.az-m.az)),abs(cos(y.az-o.az))) along,abs(d*sin(y.az-m.az)) apart) z
+    where ${where} and d between 0.1 and 40 and along>case when apart<1 then 0.1 else 0.3 end and (m.n not like '%[%' or abs(sin(m.az-o.az))<0.1) order by m desc`,
+    params,
+  );
+
 /** Says where the ends break BRIEF.md: a route runs to the station itself, its west end first,
  * starts on another track than the routes leaving in the same direction, on one line with their ends that crosses the tracks at 90 degrees. */
 async function checkEnds(id: number, ends: [string, P][]) {
@@ -263,30 +279,32 @@ async function checkEnds(id: number, ends: [string, P][]) {
   }
   // Each route's ends with the direction it leaves in, taken 300 m along
   const shared = await q(
-    `with e as (select track_id,from_station f,to_station t,p,st_azimuth(p,st_lineinterpolatepoint(g,least(1,300/st_length(g::geography)))) az from railway_routes,
-      lateral (values(starting_coordinate::geometry,geometry),(ending_coordinate::geometry,st_reverse(geometry))) v(p,g)
+    `with e as (select track_id,from_station f,to_station t,n,p,st_azimuth(p,st_lineinterpolatepoint(g,least(1,300/st_length(g::geography)))) az from railway_routes,
+      lateral (values(from_station,starting_coordinate::geometry,geometry),(to_station,ending_coordinate::geometry,st_reverse(geometry))) v(n,p,g)
       where geometry && (select st_expand(geometry,0.001) from railway_routes where track_id=$1))
     select o.track_id id,o.f,o.t,round(st_x(m.p)::numeric,6)||','||round(st_y(m.p)::numeric,6) pos from e m join e o on o.track_id<>m.track_id and st_distance(o.p::geography,m.p::geography)<1
-    where m.track_id=$1 and cos(o.az-m.az)>0`,
+    where m.track_id=$1 and cos(o.az-m.az)>0 and m.n not like '%junction]'`,
     [id],
   );
   for (const s of shared)
     console.log(
       `WARNING: starts at the same point as ${s.f} - ${s.t} (${s.id}) and in the same direction, at ${s.pos}: move one to another track, if the station has one`,
     );
-  const beside = await q(
-    `with e as (select track_id,from_station f,to_station t,n,p,st_transform(p,3857) w,st_azimuth(st_transform(p,3857),st_transform(st_lineinterpolatepoint(g,least(1,30/st_length(g::geography))),3857)) az from railway_routes,
-      lateral (values(from_station,starting_coordinate::geometry,geometry),(to_station,ending_coordinate::geometry,st_reverse(geometry))) v(n,p,g)
-      where geometry && (select st_expand(geometry,0.001) from railway_routes where track_id=$1))
-    select distinct o.track_id id,o.f,o.t,m.n name,round(abs(d*cos(turn))::numeric,1) m from e m join e o on o.track_id<>m.track_id,
-      lateral (select st_distance(o.p::geography,m.p::geography) d,st_azimuth(m.w,o.w)-m.az turn) z
-    where m.track_id=$1 and m.n not like '%[%' and d between 1 and 40 and abs(d*cos(turn))>0.5`,
+  const beside = await aslant(
+    "m.track_id=$1",
     [id],
+    "geometry && (select st_expand(geometry,0.001) from railway_routes where track_id=$1)",
   );
   // At the end of the track each keeps to its own
   for (const s of beside.filter((x) => !buffers.has(x.name)))
     console.log(
-      `WARNING: the end at ${s.name} is not straight across from ${s.f} - ${s.t} (${s.id}), but ${s.m} m along the track: move one`,
+      s.apart < 1
+        ? `WARNING: the end at ${s.name} misses that of ${s.f} - ${s.t} (${s.id}) by ${s.m} m on the same track: give both one point`
+        : `WARNING: the end at ${s.name} is not straight across from ${s.f} - ${s.t} (${s.id}), but ${s.m} m along the track: move one`,
+    );
+  for (const s of await offSwitch(pool, "a.id=$1", [id]))
+    console.log(
+      `WARNING: ${s.place} is ${s.m} m from the switch where this line and ${s.b} (${s.id2}) part: move all its ends to ${s.to}`,
     );
   for (const w of await wideJunctions(pool, "$1 in (a.id,b.id)", [id]))
     console.log("WARNING: " + w);
@@ -886,6 +904,39 @@ else if (cmd === "leads") {
   );
   for (const w of await wideJunctions(pool, a.includes("--all") ? "true" : "not (a.ok and b.ok)"))
     console.log("  " + w);
+  console.log(
+    "Ends at a [junction] beside the switch where the tracks part: move all of them onto it:",
+  );
+  table(
+    await offSwitch(pool, a.includes("--all") ? "a.id<b.id" : "not a.ok and (b.ok or a.id<b.id)"),
+  );
+  const slanted: any[] = [];
+  // One at a time: the temporary tables are on one connection, and the pool opens more for queries
+  // made together
+  for (const x of await aslant(
+    a.includes("--all") ? "m.track_id<o.track_id" : "not m.ok and (o.ok or m.track_id<o.track_id)",
+  )) {
+    // At a head station each goes to the end of its own track
+    const left = x.apart < 1 ? null : await trackLeft(x.mine, [x.x, x.y]);
+    if (!left || left.m > 1) slanted.push(x);
+  }
+  const pairs = (l: any[]) =>
+    table(
+      l.map((x) => ({
+        place: x.name,
+        id: x.mine,
+        a: x.route,
+        id2: x.id,
+        b: `${x.f} - ${x.t}`,
+        m: x.m,
+      })),
+    );
+  console.log("Ends on one track that miss each other by a few metres (m): give both one point:");
+  pairs(slanted.filter((x) => x.apart < 1));
+  console.log(
+    "Ends on neighbouring tracks that are not straight across from each other, by m along the track: move one, unless the platforms themselves are apart:",
+  );
+  pairs(slanted.filter((x) => x.apart >= 1));
   console.log("Lines come in from opposite sides, and no two of them meet at one point:");
   table(
     await q(

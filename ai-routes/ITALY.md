@@ -2,16 +2,16 @@
 
 Read with `README.md` and `BRIEF.md`. EGTRE's pages on Italy are in `data/egtre/pages/`, one for each region ("Italy (Veneto).wiki").
 
-|     | Part                                                           | Area                | Routes   | State              |
-| --- | -------------------------------------------------------------- | ------------------- | -------- | ------------------ |
-| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | `IT-northeast`      | 85       | Done, all approved |
-| 2   | Lombardia                                                      | `IT-lombardia`      | 148      | Done, all approved |
-| 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | `IT-northwest`      | 111      | Done, all approved |
-| 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 64       | Done, all approved |
-| 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 94       | Done, all approved |
-| 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 68       | Done, all approved |
-| 7   | Campania, Basilicata, Puglia                                   | `IT-south`          | 128      | Done, all approved |
-| 8   | Calabria, Sicilia, Sardegna                                    | `IT-islands`        | 75 to 95 |                    |
+|     | Part                                                           | Area                | Routes | State              |
+| --- | -------------------------------------------------------------- | ------------------- | ------ | ------------------ |
+| 1   | North-east: Friuli-Venezia Giulia, Veneto, Trentino-Alto Adige | `IT-northeast`      | 85     | Done, all approved |
+| 2   | Lombardia                                                      | `IT-lombardia`      | 148    | Done, all approved |
+| 3   | North-west: Piemonte, Valle d'Aosta, Liguria                   | `IT-northwest`      | 111    | Done, all approved |
+| 4   | Emilia-Romagna and Marche                                      | `IT-emilia-marche`  | 64     | Done, all approved |
+| 5   | Toscana and Umbria                                             | `IT-toscana-umbria` | 94     | Done, all approved |
+| 6   | Lazio, Abruzzo, Molise                                         | `IT-lazio-abruzzo`  | 68     | Done, all approved |
+| 7   | Campania, Basilicata, Puglia                                   | `IT-south`          | 128    | Done, all approved |
+| 8   | Calabria, Sicilia, Sardegna                                    | `IT-islands`        | 79     | Done, all approved |
 
 Eleven more were made with the neighbours, from Austria, Slovenia and Switzerland to the first station in Italy.
 
@@ -89,6 +89,17 @@ Eleven more were made with the neighbours, from Austria, Slovenia and Switzerlan
 | Montebello - Morlupo - Capena         | since 23 June 2025. It was to end in December 2026, and has no new date                         |
 | Bojano - Campobasso                   | since 14 June 2020, to 2028                                                                     |
 | Campobasso - Termoli                  | since March 2023. The works were to end in December 2026, and no return is known                |
+| Paola - Castiglione Cosentino         | to 27 January 2027, with the trains to Cosenza and Sibari that use it                           |
+| Bicocca - Siracusa, and Caltagirone   | to the end of January 2027                                                                      |
+| Aragona - Canicattì, and Caltagirone  | buses from 15 May 2027 in the data, no announcement found                                       |
+| Palermo Centrale - Notarbartolo       | 18 to 27 January 2027                                                                           |
+| Piane Crati - Rogliano                | since February 2026. To end in March 2027, perhaps later in the year                            |
+| Madonna di Porto - Catanzaro Città    | since October 2026, without a date for the return                                               |
+| Soveria Mannelli - Madonna di Porto   | since July 2023. It was to end in December 2026, and has no new date                            |
+| Linguaglossa - Riposto                | since October 2025, without a date for the return                                               |
+| Decimomannu - Iglesias and Carbonia   | 1 July 2025 to 31 March 2027                                                                    |
+| Ozieri-Chilivani - Porto Torres       | nine months from 1 April 2027                                                                   |
+| Monserrato - Senorbì                  | since December 2025. It was to end in summer 2026, and has no new date                          |
 
 At Venezia Mestre some tracks are closed until 31 July 2027, but the trains run.
 
@@ -427,10 +438,7 @@ EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (
 
 ### Open ends
 
-| End    | Point             | The line that ends there                    | For      |
-| ------ | ----------------- | ------------------------------------------- | -------- |
-| Paola  | 16.03298,39.35943 | from Battipaglia, on to Lamezia and Cosenza | Calabria |
-| Sibari | 16.45650,39.74928 | from Metaponto, on to Cosenza and Crotone   | Calabria |
+None left. Paola and Sibari were joined with Calabria.
 
 ### To look at again
 
@@ -439,3 +447,54 @@ EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (
 - **February 2027:** whether the line Caserta - Foggia was closed at the end of January, and whether regional trains still run Metaponto - Sibari, which the data has only until 27 January.
 - **Spring 2027:** what follows on the lines of Ferrovie del Sud Est, whose timetable ends on 31 March.
 - **Later:** Barletta - Spinazzola, the tourist line Gioia del Colle - Spinazzola, and Licola - Torregaveta. None has a date.
+
+## Calabria, Sicilia and Sardegna
+
+EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (maps 85, 87 and 88) and the web were gone through. Of the 79 routes 73 are regular, 5 are heritage and 1 is special. 4 are inactive, 3 are under repair with track missing in OSM, and 1 is an OSM error. The part starts from Paola and Sibari.
+
+The railways without a feed were read from their own timetables: Ferrovie della Calabria, Ferrovia Circumetnea and ARST (https://app.arstspa.it/quadri/TCA.html, `TMA.html`, `TSS1.html` and `TSS2.html`). The site arst.sardegna.it refuses automated reading. The days of the Trenino Verde come from its booking calendar (https://www.treninoverde.com/CAL20/).
+
+### Where lines are split
+
+- **Between Paola and Cosenza:** two triangles at the ends of the Santomarco tunnel. In the west **San Lucido Marina [junction]** and **Pantani [junction]**, in the east **Settimo [junction]** and **Sant'Antonello [junction]**, with Castiglione Cosentino as the third corner. Each junction is on the switch from which a single track goes on, at Sant'Antonello 390 m north of where OSM has its name.
+- **Rosarno - Eccellente [junction]:** two routes, the direct one and the one by Tropea.
+- **Villa San Giovanni - Catanzaro Lido** is split at **Melito di Porto Salvo**, since the way by Lamezia is shorter and the approval would otherwise take it.
+- **Catanzaro:** the narrow-gauge line has a station of its own at Catanzaro Lido, 160 m from the other. The new line from Germaneto joins it at **Dulcino**, where it has the west track and the line Catanzaro Città - Catanzaro Lido the east one. The split at Catanzaro Città stays until a date is known for the trains' return to Madonna di Porto (decided on 1 January 2027).
+- **Cosenza Vaglio Lise - Rogliano** is one route, though buses run beyond Piane Crati: the trains are to return in 2027 (decided on 1 January 2027).
+- **Patti-San Piero Patti - Terme Vigliatore:** two routes, the new line and the old one by Falcone. They run side by side for a little over 3 km, at both ends together.
+- **Palermo:** the lines part at Palermo Guadagna and Palermo Brancaccio. The branch to Palermo Politeama has its route from Palermo Notarbartolo.
+- **Fiumetorto [junction], Lercara [junction] and Valsavoia [junction]:** no station with trains near by.
+- **Ozieri-Chilivani:** a [south junction] and a [west junction], 1.7 and 1.9 km from the station, as one train a day takes the curve between them.
+- **Macomer and Sassari:** the narrow-gauge lines have tracks of their own beside the main line, and the lines of both are split there.
+- **Isili - Senorbì** is one route, though fewer trains run beyond Mandas. It gets a split at Mandas once trains run to Sadali.
+
+### Types decided
+
+- **Regular:** the tracks to the train ferries at Villa San Giovanni and Messina, as intercity trains are put aboard with their passengers (decided on 1 January 2027).
+- **Heritage:** the Trenino Verde (Bosa Marina - Macomer, Laconi - Isili, Lanusei - Arbatax, Tempio - Luras) and the Treno della Sila.
+- **Special:** Porto Empedocle Centrale - Agrigento Bassa, for historic trains.
+- **Inactive:** San Lucido Marina [junction] - Pantani [junction], which lost its trains in December 2026, and three lines with buses and no date for the return: Linguaglossa - Riposto, Santa Maria di Licodia Sud - Paternò and Senorbì - Monserrato.
+- **Under repair:** Decimomannu - Villamassargia-Domusnovas - Iglesias and Carbonia Serbariu. OSM has the missing pieces as under construction.
+- **OSM error:** Camigliatello Silano - San Nicola-Silvana Mansio, which OSM had as preserved and not as narrow-gauge track. The admin corrected it in OSM on 1 January 2027, so the route needs only a re-pick once newer map data is in.
+
+### No routes for
+
+- **Closed lines** with notes: Soveria Mannelli - Madonna di Porto, Rogliano - Soveria Mannelli, Mandas - Seui - Lanusei, Laconi - Sorgono, Sassari - Tempio, Luras - Palau, Noto - Pachino and Caltagirone - Gela. The last two and Rogliano - Soveria Mannelli have only their first stretch on our map.
+- **Lines whose track is not on our map:** Alcamo Diramazione - Trapani by Milo, Alcantara - Randazzo, Gioia Tauro - Palmi and Cinquefrondi, Pedace - Camigliatello Silano, San Nicola-Silvana Mansio - San Giovanni in Fiore, and Catania Borgo - Paternò.
+- **Mine trains** for guided tours, with notes: the Galleria Henry at Buggerru, and San Giovanni at Iglesias.
+- **The metro of Cagliari,** which counts as city transport.
+- **Second tracks** where the two of a line run apart, most of them on the coast between Sapri and Villa San Giovanni.
+- **Yards, ports and works sidings** have notes by place, and were not searched for by name.
+
+### Open ends
+
+None. The part ends at the sea.
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **Early 2027:** whether trains run Mandas - Sadali again, which was planned for the end of 2026, or by March 2027 as far as Seui.
+- **March 2027:** whether trains run Soveria Mannelli - Madonna di Porto again.
+- **June 2027:** whether Alcamo Diramazione - Trapani by Milo reopens. OSM may have its track again by then.
+- **Later:** Luras - Arzachena (works until December 2028), Alcantara - Randazzo and Noto - Pachino as tourist lines, and Rogliano - Soveria Mannelli.
