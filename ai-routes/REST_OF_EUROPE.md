@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy (`ITALY.md`) are made. France (`FRANCE.md`) is begun: Grand Est and Hauts-de-France are made, and next is Île-de-France.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy (`ITALY.md`) are made. France (`FRANCE.md`) is begun: Grand Est, Hauts-de-France and Île-de-France are made, and next is Bourgogne-Franche-Comté with Centre-Val de Loire.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -71,7 +71,7 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 | --- | ----------------------------------------------- | ---------- | ---------- | -------------------- |
 | 1   | Grand Est                                       | 87         | 118, made  | `FR-grand-est`       |
 | 2   | Hauts-de-France                                 | 42         | 112, made  | `FR-hauts-de-france` |
-| 3   | Île-de-France                                   | none       | 100 to 125 | `FR-ile-de-france`   |
+| 3   | Île-de-France                                   | none       | 146, made  | `FR-ile-de-france`   |
 | 4   | Bourgogne-Franche-Comté and Centre-Val de Loire | 27         | 100 to 120 | `FR-centre`          |
 | 5   | Auvergne-Rhône-Alpes                            | 87         | 100 to 115 | `FR-rhone-alpes`     |
 | 6   | Provence-Alpes-Côte d'Azur, Occitanie, Corse    | 91         | 110 to 130 | `FR-south`           |

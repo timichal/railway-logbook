@@ -6,7 +6,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on France are in `data/egtre
 | --- | ----------------------------------------------- | -------------------- | ------ | ------------------ |
 | 1   | Grand Est                                       | `FR-grand-est`       | 118    | Done, all approved |
 | 2   | Hauts-de-France                                 | `FR-hauts-de-france` | 112    | Done, all approved |
-| 3   | Île-de-France                                   | `FR-ile-de-france`   |        |                    |
+| 3   | Île-de-France                                   | `FR-ile-de-france`   | 146    | Done, all approved |
 | 4   | Bourgogne-Franche-Comté and Centre-Val de Loire | `FR-centre`          |        |                    |
 | 5   | Auvergne-Rhône-Alpes                            | `FR-rhone-alpes`     |        |                    |
 | 6   | Provence-Alpes-Côte d'Azur, Occitanie, Corse    | `FR-south`           |        |                    |
@@ -24,23 +24,25 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on France are in `data/egtre
 | SNCF              | TGV, Intercités, TER of all regions, the foreign trains SNCF sells, and replacement buses | 30 June 2027    | https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip, from https://transport.data.gouv.fr/datasets/horaires-sncf (ODbL, to be credited) |
 | Eurostar          | its own trains                                                                            | 31 March 2027   | https://integration-storage.dm.eurostar.com/gtfs-prod/gtfs_static_commercial_v2.zip                                                                                      |
 | Trenitalia France | Paris - Lyon - Milano, Paris - Marseille                                                  | 1 July 2027     | https://thello.axelor.com/public/gtfs/gtfs.zip                                                                                                                           |
-| Transilien        | lines H, K and P and RER D only                                                           | 30 January 2027 | https://eu.ftp.opendatasoft.com/sncf/gtfs/transilien-gtfs.zip                                                                                                            |
+| Transilien        | all its lines: RER A to E, H, J, K, L, N, P, R, U and V. No tram-trains                   | 30 January 2027 | https://eu.ftp.opendatasoft.com/sncf/gtfs/transilien-gtfs.zip                                                                                                            |
 
-Made with these three commands, run with the zips in the folder of the command, and Transilien's unzipped into `transilien/`:
+Made with these four commands, run with the zips in the folder of the command, and Transilien's unzipped into `transilien/`:
 
 ```
 node --max-old-space-size=8000 ai-routes/tools/mergeFeeds.mjs ai-routes/data/gtfs/fr --rail=FR:Line::546D29B5-FB72-4019-AF68-E23251A25790:,FR:Line::7DEDA169-CB7D-44BD-B486-B1049617B446:,FR:Line::c1be0e08-29ef-4c9a-9362-ffc94292f082: sncf.zip eurostar.zip trenitalia.zip
 node ai-routes/tools/frenchFeed.mjs ai-routes/data/gtfs/fr
-node --max-old-space-size=8000 ai-routes/tools/appendFeed.mjs ai-routes/data/gtfs/fr 4 transilien --routes=IDFM:C01737,IDFM:C01738,IDFM:C01730,IDFM:C01728
+node --max-old-space-size=8000 ai-routes/tools/appendFeed.mjs ai-routes/data/gtfs/fr 4 transilien --routes=IDFM:C01731,IDFM:C01742,IDFM:C01741,IDFM:C01743,IDFM:C01730,IDFM:C01736,IDFM:C01737,IDFM:C01738,IDFM:C01739,IDFM:C01727,IDFM:C01740,IDFM:C01728,IDFM:C01729,IDFM:C02711
+node --max-old-space-size=8000 ai-routes/tools/shortTrips.mjs ai-routes/data/gtfs/fr
 ```
 
 - **The three routes named** are tram-trains, which the feed lists as trams: Sarreguemines - Saarbrücken, Mulhouse - Thann and Nantes - Châteaubriant.
 - **`frenchFeed.mjs`** tells the buses from the trains. SNCF lists replacement buses as trips of the train's own line, and the script gives them routes of their own.
-- **Transilien:** only the lines that leave Île-de-France towards the north are in, as the feed is big and covers one month. The other lines come with Île-de-France: watch the size of `stop_times.txt` then, now 77 MB, as GitHub takes files up to 100 MB. Line J, Pontoise - Gisors, was counted straight from the feed (14 trains a day, 9 on Saturdays, 8 on Sundays).
+- **Transilien:** the feed covers one month, here 4 to 30 January 2027. `shortTrips.mjs` gives the trips short ids, which brings `stop_times.txt` down to 56 MB, as GitHub takes files up to 100 MB. On the weekend of 23 and 24 January works stop the trains of RER D and line R, so those were counted on 16 and 17 January. Line J, Pontoise - Gisors, was counted straight from the feed (14 trains a day, 9 on Saturdays, 8 on Sundays).
+- **The tram-trains** T4, T11, T12, T13 and T14 are in no feed here. How often they run is from Wikipedia.
 - **Counted for** Wednesday 20 January, 14 April and 16 June, Saturday 23 and Sunday 24 January 2027.
 - **The summer of 2027** isn't published. July and the trains after 30 June have to be looked up again.
 - **Trains without a stop give no way.** Where a TGV can take two ways, the times and EGTRE decide, and the AI note says so.
-- **For later parts,** found but not in it: the rest of Transilien, Renfe's trains to France (https://ssl.renfe.com/gtransit/Fichero_AV_INT/Renfe_AVE_Int.zip, with spaces after its values), BreizhGo's TER, and an old feed of the Chemins de fer de la Corse.
+- **For later parts,** found but not in it: Renfe's trains to France (https://ssl.renfe.com/gtransit/Fichero_AV_INT/Renfe_AVE_Int.zip, with spaces after its values), BreizhGo's TER, and an old feed of the Chemins de fer de la Corse.
 - **Sites that refuse automated reading:** ter.sncf.com, sncf-connect.com and helloasso.com. Don't work round it. Wikipedia's list of tourist railways (https://fr.wikipedia.org/wiki/Liste_des_chemins_de_fer_touristiques_de_France) is a good start for those.
 
 ## Closures of 2027
@@ -77,6 +79,38 @@ Read from the timetable data, where a line has buses or nothing on these days. N
 | Troyes - Culmont-Chalindrey - Vesoul                                    | the expresses are missing from 26 June 2027                                                    |
 | Nancy - Pont-Saint-Vincent                                              | from 28 June 2027, perhaps works for the reopening to Vittel                                   |
 | Wissembourg - Schweighofen                                              | from 28 June 2027                                                                              |
+
+### Île-de-France
+
+Announced for the year by the operators, as the press lists them: [Le Bonbon](https://www.lebonbon.fr/paris/news/metro-ratp-chantiers-2027-8-lignes-touchees-janvier/) (28 November 2026) and [Sortiraparis](https://www.sortiraparis.com/en/news/in-paris/articles/222435-metro-rer-and-tram-summer-2027-works-in-paris-and-the-ile-de-france-region) (read on 1 January 2027). Where they don't say whether the whole day is meant, the row says so.
+
+| Line                                                               | Without trains                                                                                        |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| RER A, Vincennes - Joinville                                       | 31 July to 22 August 2027                                                                             |
+| RER B, Antony - Le Guichet                                         | since the fire at Massy-Palaiseau on 19 December 2026, with buses. No date for the reopening is known |
+| RER B, Gare du Nord - La Plaine                                    | about 24 July to 15 August 2027                                                                       |
+| RER B, Massy - Saint-Rémy                                          | 17 July to 15 August 2027                                                                             |
+| RER B, Aulnay - Mitry                                              | 13 to 14 and 27 to 28 February, 6 to 7 March 2027                                                     |
+| RER B, Aulnay - Charles de Gaulle                                  | 20 to 21 February, 13 to 14 March 2027                                                                |
+| RER C, Austerlitz - Versailles, Saint-Quentin, Avenue Henri-Martin | 15 July to 21 August 2027                                                                             |
+| RER C, Dourdan                                                     | 27 to 29 March, 6 to 9 and 15 to 16 May 2027                                                          |
+| RER C, Étampes                                                     | 8 to 9 and 15 to 16 May 2027                                                                          |
+| RER C, Choisy - Brétigny                                           | 27 to 29 March 2027                                                                                   |
+| RER D, Stade de France - Creil                                     | 23 to 24 and 30 to 31 January, 15 to 17, 22 to 23 and 29 to 30 May 2027                               |
+| RER E, Nogent - Tournan                                            | 31 July to 15 August 2027, and several weekends                                                       |
+| RER E, Noisy-le-Sec - Nogent                                       | 15 February to 4 June 2027, time of day not given                                                     |
+| H, Persan and Luzarches - Épinay                                   | 15 February to 22 May 2027, likely in the evenings                                                    |
+| H, Valmondois - Pontoise                                           | 10 to 18 July 2027                                                                                    |
+| K                                                                  | 24 July to 15 August 2027                                                                             |
+| N, Clamart - Trappes                                               | 11 January to 20 March 2027, not said for which trains                                                |
+| P, Meaux - La Ferté-Milon                                          | 26 July to 22 or 29 August 2027                                                                       |
+| P, Provins and Coulommiers                                         | 31 July to 15 August 2027, unsure                                                                     |
+| R, from Gare de Lyon                                               | 26 to 29 March, 30 April to 3 May, 7 to 10 May and 22 November to 11 December 2027                    |
+| R, Melun - Montereau by Héricy                                     | 14 to 29 August 2027                                                                                  |
+| U                                                                  | weekends from 13 February to 7 March 2027                                                             |
+| Trains of Paris Austerlitz                                         | 20 to 21 March 2027, when they run to Paris-Bercy, by Villeneuve-Saint-Georges                        |
+
+At Asnières-sur-Seine the trains of line J don't stop from 23 November 2026 to 6 March 2027.
 
 ## Grand Est
 
@@ -126,7 +160,6 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 30, 
 
 | End                    | Point            | The line that ends there                          | For                     |
 | ---------------------- | ---------------- | ------------------------------------------------- | ----------------------- |
-| Longueville            | 3.25025,48.51360 | from Chaumont [junction]                          | Île-de-France           |
 | Culmont - Chalindrey   | 5.44312,47.81000 | from Chaumont [junction] and Torcenay [junction]  | Bourgogne-Franche-Comté |
 | Lure                   | 6.49256,47.68303 | from Torcenay [junction] and Épinal-Saint-Laurent | Bourgogne-Franche-Comté |
 | Petit-Croix [junction] | 6.97350,47.61189 | from Mulhouse-Ville                               | Bourgogne-Franche-Comté |
@@ -183,18 +216,11 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 24, 
 
 ### Open ends
 
-| End                   | Point            | The line that ends there           | For           |
-| --------------------- | ---------------- | ---------------------------------- | ------------- |
-| Vémars [junction]     | 2.59170,49.07014 | from Croisilles [junction]         | Île-de-France |
-| Messy [east junction] | 2.73080,48.96816 | from Champagne-Ardenne TGV         | Île-de-France |
-| Gonesse [junction]    | 2.43778,49.00718 | from Creil                         | Île-de-France |
-| Aulnay-sous-Bois      | 2.49520,48.93218 | from Laon                          | Île-de-France |
-| Trilport [junction]   | 2.96754,48.96828 | from Épernay and La Ferté-Milon    | Île-de-France |
-| Persan - Beaumont     | 2.27821,49.14787 | from Creil and Beauvais [junction] | Île-de-France |
-| Pontoise              | 2.09518,49.04668 | from Gisors                        | Île-de-France |
-| Gisors                | 1.78477,49.28525 | from Pontoise                      | Normandie     |
-| Rouen Rive-Droite     | 1.09421,49.44923 | from Abancourt                     | Normandie     |
-| Ashford International | 0.87517,51.14333 | from Calais - Fréthun [junction]   | Great Britain |
+| End                   | Point            | The line that ends there         | For           |
+| --------------------- | ---------------- | -------------------------------- | ------------- |
+| Gisors                | 1.78477,49.28525 | from Pontoise                    | Normandie     |
+| Rouen Rive-Droite     | 1.09421,49.44923 | from Abancourt                   | Normandie     |
+| Ashford International | 0.87517,51.14333 | from Calais - Fréthun [junction] | Great Britain |
 
 Le Tréport, La Ferté-Milon and the museum lines are ends of lines.
 
@@ -202,7 +228,79 @@ Le Tréport, La Ferté-Milon and the museum lines are ends of lines.
 
 - **Fives [junction] - Mont-de-Terre [junction]:** whether the TGVs to Tourcoing that pass Lille without a stop go this way. It is the shortest without a reversal. No source says, and the admin does not know either (1 January 2027).
 - **The GoVolta train:** its way between Lille – Porte de Douai and Arras, by Lens or by the curve at Avion, which the admin does not know either, and whether it runs daily. The timetable has it daily from 25 January 2027, the press four days a week until April.
-- **With Île-de-France:** Aulnay-sous-Bois - Laon, which the line to the airport (CDG Express) may split near Mitry when it opens in 2027.
+- **28 March 2027:** Aulnay-sous-Bois - Laon, which the line to the airport (CDG Express) may split near Mitry when it opens.
 - **April 2027:** the calendars of the museum railways.
 - **Spring and summer 2027:** the reopening of Laon - Hirson, and the summer trains to the coast.
 - **At Lille-Flandres, Lille – Porte de Douai and Hautmont** two routes come in on one track, 0.4 to 1.4 km.
+
+## Île-de-France
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 23 to 27) and the web were gone through. Of the 146 routes 143 are regular, 2 are heritage and 1 is special. The métro and the trams have no routes. The part goes past its border to the first proper split: Oissel, Serquigny, Surdon, Chartres, Courtalain, Voves, Les Aubrais, Nevers, Laroche - Migennes and Pasilly.
+
+### The rules for Paris
+
+- **RER and suburban trains** are ordinary trains here, like an S-Bahn, and share routes with others where they share the way.
+- **Lines side by side** on tracks of their own into a terminus split where they part, at a station or a [junction]. Fast and slow tracks of one line are one route.
+- **Stations on two levels** have all their ends at the point where the tracks cross: Porte Maillot, La Défense, Saint-Michel Notre-Dame, Val de Fontenay, Épinay - Villetaneuse, Pierrefitte - Stains, Épinay-sur-Seine and Le Bourget.
+- **Gare du Nord** has its surface platforms and the tunnel of RER B and D, whose ends lie apart. Magenta belongs to RER E and has no split.
+- **Tram-trains** have routes only where they have left the tram tracks: T4 to Aulnay-sous-Bois, T11, T12 from Massy-Palaiseau to Petit Vaux, T13 and T14. **T2 and the other trams** on former railways have none.
+
+### Where lines are split
+
+- **High-speed lines round Paris:** **Gonesse [junction]**, **Vémars [junction]**, the triangle of **Messy** ([west], [south] and [east junction]), that of **Coubert** ([west], [north] and [south junction]), **Valenton [junction]**, **Créteil [junction]**, **Pasilly [junction]** and **Courtalain [junction]**.
+- **Courtalain [junction] - Massy-TGV and Voves - Brétigny-sur-Orge** run 19 m apart for 17 km and keep a route each, as a high-speed line here is a railway of its own (decided on 1 January 2027).
+- **Gonesse [junction]:** where the tracks to Creil and Vémars lie 1 m apart. Gonesse [junction] - Creil, of Hauts-de-France, was moved there too (1 January 2027).
+- **Gare de Lyon and Paris-Bercy:** their ways meet at **Charenton [junction]** and run together to **Créteil [junction]**.
+- **Champagne-sur-Seine:** on the line from Melun to Montereau by Héricy, only so that its path is found. In one piece it would take the shorter way by Moret (decided on 1 January 2027, as at Mulhouse-Nord).
+- **Gare Saint-Lazare:** Asnières-sur-Seine, Bécon-les-Bruyères, La Garenne-Colombes, Argenteuil, Houilles Carrières-sur-Seine, Saint-Cloud and Conflans-Sainte-Honorine, and **Maisons-Laffitte [junction]**, **Nanterre [junction]** and **Neuville [junction]**.
+- **West:** Conflans-Fin-d'Oise, Éragny - Neuville, Pontoise, Mantes-la-Jolie, Épône - Mézières, **Plaisir - Grignon [junction]**, Saint-Cyr and **Saint-Cyr [junction]** for T13, Versailles-Chantiers, Viroflay Rive Gauche, Chaville Rive Droite and Saint-Nom-la-Bretèche.
+- **North:** Saint-Denis, Pierrefitte - Stains, Épinay - Villetaneuse, Épinay-sur-Seine, Ermont - Eaubonne, Valmondois, Montsoult - Maffliers and Persan - Beaumont.
+- **East:** Rosa Parks, Noisy-le-Sec, Bondy, Vaires - Torcy, Esbly, Fontenay-sous-Bois, Val de Fontenay and Gretz-Armainvilliers.
+- **South:** Massy-Palaiseau, Massy-TGV, Bourg-la-Reine, **Les Baconnets [junction]**, Les Saules, Choisy-le-Roi, Juvisy, **Épinay-sur-Orge [junction]**, Petit Vaux, Brétigny-sur-Orge, **Viry-Châtillon [junction]**, Corbeil-Essonnes, Villeneuve-Saint-Georges, Melun, Moret - Veneux-les-Sablons and Montereau.
+- **Two routes between Viry-Châtillon [junction] and Corbeil-Essonnes:** one by Ris-Orangis, one by Évry - Courcouronnes.
+- **Not split:** where only the number of trains changes, as at Tournan, Meaux, Étampes, Rambouillet and Montargis.
+
+### Types decided
+
+- **Heritage & tourist:** Les Vallons - Les Tilliers (Chemin de fer des Chanteraines, a park railway kept as a route, decided on 1 January 2027) and Le Port au sable - La Plaine des Soixante (Tacot des Lacs).
+- **Special, for diversions:** Neuville [junction] - Éragny - Neuville, on the nights of 18 to 21 and 25 to 28 January 2027.
+- **Regular, but without trains now:** the two routes of RER B round Massy-Palaiseau, see the closures above.
+
+### No routes for
+
+- **The Grande Ceinture** and its curves, freight lines: Achères - Argenteuil - Épinay, Bobigny - Noisy-le-Sec, Sucy - Bondy and Juvisy - Les Saules. High-speed trains were diverted by Juvisy - Les Saules in May and June 2025, and the European Sleeper by Pierrefitte and Bobigny in July and August 2026.
+- **Lieusaint - Crisenoy,** the former start of the high-speed line to Lyon, which no train is known to use.
+- **Montereau - Flamboin,** closed to passengers in 1939. AJECTA announces a steam train from Longueville to Montereau for 24 April 2027, the first in years, so it stays a note. Its excursions beyond Provins ended when that line was closed in October 2023.
+- **Curves that diverted trains may use,** on days that nobody gives: Achères (Ambassadeurs, RER A at weekends in November 2025), Nanterre (Bezons and La Folie), Évangile and Liesse.
+- **Second tracks and curves beside a route:** the three pairs of tracks from Gare de Lyon to Villeneuve-Saint-Georges, the flyovers at Juvisy and Vigneux-sur-Seine, the curves at Poissy, Épône and Mantes-la-Jolie, and the yard of Matelots at Versailles. Some trains use them, and EGTRE asks for reports.
+- **Trains in parks and museums:** Disneyland, the Jardin d'Acclimatation, Port-aux-Cerises, the Lumigny Safari Réserve, and the museum at Butry-sur-Oise, which has moved to Crèvecœur-le-Grand.
+- **Rail bikes:** the Juine and the Grand Morin.
+- **Other freight lines, yards, depots and works** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End                   | Point            | The line that ends there          | For                                             |
+| --------------------- | ---------------- | --------------------------------- | ----------------------------------------------- |
+| Pasilly [junction]    | 4.07129,47.69599 | from Coubert [south junction]     | Bourgogne-Franche-Comté and Centre-Val de Loire |
+| Laroche - Migennes    | 3.51301,47.96087 | from Montereau                    | Bourgogne-Franche-Comté and Centre-Val de Loire |
+| Nevers                | 3.15050,46.98726 | from Moret - Veneux-les-Sablons   | Bourgogne-Franche-Comté and Centre-Val de Loire |
+| Les Aubrais           | 1.90614,47.92665 | from Brétigny-sur-Orge            | Bourgogne-Franche-Comté and Centre-Val de Loire |
+| Voves                 | 1.62211,48.27511 | from Brétigny-sur-Orge            | Bourgogne-Franche-Comté and Centre-Val de Loire |
+| Courtalain [junction] | 1.11123,48.08436 | from Massy-TGV                    | Bourgogne-Franche-Comté and Centre-Val de Loire |
+| Chartres              | 1.48081,48.44847 | from Saint-Cyr                    | Bourgogne-Franche-Comté and Centre-Val de Loire |
+| Surdon                | 0.13350,48.66543 | from Plaisir - Grignon [junction] | Normandie                                       |
+| Serquigny             | 0.71899,49.10743 | from Mantes-la-Jolie              | Normandie                                       |
+| Oissel                | 1.10210,49.34305 | from Mantes-la-Jolie              | Normandie                                       |
+
+Malesherbes, Provins, Coulommiers, Crécy-la-Chapelle, Luzarches and the other ends of the suburban lines are ends of lines.
+
+### To look at again
+
+- **Every month until it reopens:** RER B between Antony and Le Guichet.
+- **28 February 2027:** RER E to Mantes-la-Jolie. The new link between Nanterre La Folie and the line to Houilles needs a route.
+- **28 March 2027:** the CDG Express from Gare de l'Est to the airport, with a new line from Mitry. It may split Aulnay-sous-Bois - Laon.
+- **April 2027:** the calendars of the two heritage railways, and whether AJECTA plans its steam train again for 2028.
+- **End of 2028:** T13 to Achères-Ville.
+- **Long-distance trains between Créteil and Villeneuve-Saint-Georges** pass the yard on its other side, up to 0.6 km from the route, which goes by Créteil Pompadour.
+- **At Saint-Nom-la-Bretèche** the end of the line from Saint-Cloud is 0.5 m off the ends of T13, whose track bends there.
+- **At Mantes-la-Jolie** the routes to Conflans-Fin-d'Oise and Épône - Mézières cross east of the station. They stay so, as each starts where the line from the west that it continues ends.

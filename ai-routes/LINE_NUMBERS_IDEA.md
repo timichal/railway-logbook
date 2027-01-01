@@ -32,9 +32,30 @@ A rough count of the trips in each timetable, replacement buses included where t
 | Hungary                                                        | 56 %                     | Kinds of train ("Sz", "IC")                     |
 | Estonia                                                        | To be checked            | Its codes (R12, E33) may be patterns of stops   |
 | Slovakia, Romania, Slovenia                                    | None                     | Train numbers only                              |
+| France                                                         | To be checked            | All of Transilien's have one, the rest is a mix |
 | Croatia, Latvia, Bulgaria, Serbia, Bosnia, Greece and the rest | None                     | Nothing, or the operator                        |
 
 So it would cover some countries well and others not at all, which the app has to show without looking broken.
+
+## Paris, a good first case
+
+The admin's thought of 1 January 2027: with its RER lines, Paris would suit this well. The line is what people there know a railway by, and the Transilien feed has a letter on every trip: RER A to E, and H, J, K, L, N, P, R, U and V. Each has a colour of its own, which the labels could take.
+
+Tried on a few routes, trains on Wednesday 20 January 2027 in both directions together:
+
+| Route                                      | Lines found                                               |
+| ------------------------------------------ | --------------------------------------------------------- |
+| Asnières-sur-Seine - Paris Saint-Lazare    | L 135, J 76                                               |
+| Montsoult - Maffliers - Luzarches          | H 53                                                      |
+| Juvisy - Choisy-le-Roi                     | C 151, and 7 trains under SNCF's codes                    |
+| Saint-Denis - Pierrefitte - Stains         | D 299, and some 50 trains under SNCF's codes              |
+| Châtelet - Les Halles - Gare de Lyon       | E 6, which is wrong: RER A and D run here                 |
+| Châtelet - Les Halles - Paris Gare du Nord | E 6 and regional trains, also wrong: RER B and D run here |
+
+So it works in most places, but not at Châtelet, where the trains probably have the wrong way in `tt_shape` (not looked into). That has to be solved first. Two more gaps:
+
+- **The tram-trains** T4, T11, T12, T13 and T14 are in no feed, so their labels would come from elsewhere. Their notes name the line already.
+- **The rest of France** has a mix in the same field: codes such as K4, C13 and P25, longer ones such as 421A, and pairs of stations for long-distance trains. Which of them passengers know has to be checked by region.
 
 ## What to look out for
 
