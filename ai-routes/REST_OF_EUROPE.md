@@ -2,7 +2,7 @@
 
 Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, proposed by the AI on 29 December 2026. The order of the countries is the admin's: first those that were mapped in the old database, then the others by how much of them was, the United Kingdom and Ireland last.
 
-**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy (`ITALY.md`) are made. France (`FRANCE.md`) is begun: Grand Est, Hauts-de-France, Île-de-France, Bourgogne-Franche-Comté with Centre-Val de Loire, Auvergne-Rhône-Alpes, and Provence-Alpes-Côte d'Azur, Occitanie and Corse are made, and next is Nouvelle-Aquitaine.
+**40 parts, one session each**, in the order below. Norway (`NORWAY.md`), Finland (`FINLAND.md`), Luxembourg (`LUXEMBOURG.md`), Belgium (`BELGIUM.md`), the Netherlands (`NETHERLANDS.md`), Switzerland (`SWITZERLAND.md`) and Italy (`ITALY.md`) are made. France (`FRANCE.md`) is begun: Grand Est, Hauts-de-France, Île-de-France, Bourgogne-Franche-Comté with Centre-Val de Loire, Auvergne-Rhône-Alpes, Provence-Alpes-Côte d'Azur, Occitanie and Corse, and Nouvelle-Aquitaine are made, and next is Normandie, Bretagne and Pays de la Loire, its last part.
 
 | Country        | Parts | Old routes | Expected routes |
 | -------------- | ----- | ---------- | --------------- |
@@ -73,9 +73,9 @@ Read with `README.md` and `BRIEF.md`. The plan for every country after Sweden, p
 | 2   | Hauts-de-France                                 | 42         | 112, made | `FR-hauts-de-france` |
 | 3   | Île-de-France                                   | none       | 146, made | `FR-ile-de-france`   |
 | 4   | Bourgogne-Franche-Comté and Centre-Val de Loire | 27         | 127, made | `FR-centre`          |
-| 5   | Auvergne-Rhône-Alpes                            | 87         | 124, made | `FR-rhone-alpes`     |
+| 5   | Auvergne-Rhône-Alpes                            | 87         | 123, made | `FR-rhone-alpes`     |
 | 6   | Provence-Alpes-Côte d'Azur, Occitanie, Corse    | 91         | 98, made  | `FR-south`           |
-| 7   | Nouvelle-Aquitaine                              | 2          | 75 to 95  | `FR-aquitaine`       |
+| 7   | Nouvelle-Aquitaine                              | 2          | 88, made  | `FR-aquitaine`       |
 | 8   | Normandie, Bretagne, Pays de la Loire           | none       | 90 to 110 | `FR-west`            |
 
 ### Spain

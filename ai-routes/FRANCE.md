@@ -8,9 +8,9 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on France are in `data/egtre
 | 2   | Hauts-de-France                                 | `FR-hauts-de-france` | 112    | Done, all approved |
 | 3   | Île-de-France                                   | `FR-ile-de-france`   | 146    | Done, all approved |
 | 4   | Bourgogne-Franche-Comté and Centre-Val de Loire | `FR-centre`          | 126    | Done, all approved |
-| 5   | Auvergne-Rhône-Alpes                            | `FR-rhone-alpes`     | 124    | Done, all approved |
+| 5   | Auvergne-Rhône-Alpes                            | `FR-rhone-alpes`     | 123    | Done, all approved |
 | 6   | Provence-Alpes-Côte d'Azur, Occitanie, Corse    | `FR-south`           | 98     | Done, all approved |
-| 7   | Nouvelle-Aquitaine                              | `FR-aquitaine`       |        |                    |
+| 7   | Nouvelle-Aquitaine                              | `FR-aquitaine`       | 88     | Done, all approved |
 | 8   | Normandie, Bretagne, Pays de la Loire           | `FR-west`            |        |                    |
 
 31 more were made with the neighbours, from Germany, Luxembourg, Belgium, Switzerland and Italy to the first station in France.
@@ -120,6 +120,19 @@ Read from the timetable data, where a line has buses or nothing on these days. N
 | Nîmes-Courbessac - Remoulins - Villeneuve-lès-Avignon                   | works until August 2027                                                                        |
 | La Garriga - Barcelona                                                  | the trains from Latour-de-Carol, until early 2027, with buses                                  |
 | Saint-André-les-Alpes - Digne-les-Bains                                 | since February 2019, with buses. To reopen in spring 2027                                      |
+| Limoges - Montmorillon                                                  | 3 August 2026 to 25 June 2027, with buses                                                      |
+| Poitiers - Angoulême                                                    | 28 March, 7 to 8 and 15 to 16 May 2027                                                         |
+| Angoulême - Bordeaux                                                    | 7 to 8 and 15 May 2027                                                                         |
+| Cenon - Libourne                                                        | 7 to 8 and 29 May 2027                                                                         |
+| Bordeaux - Langon, the local trains, and Agen - Toulouse, the expresses | 27 to 28 March, 5 to 8, 16 and 22 May 2027                                                     |
+| Bordeaux - Le Verdon                                                    | 7 to 8 May 2027                                                                                |
+| Biganos - Arcachon                                                      | 27 March 2027                                                                                  |
+| Poitiers - Niort - Saintes                                              | 7 to 8, 15 to 16, 22 and 29 May, 5 June 2027                                                   |
+| Limoges - Brive-la-Gaillarde, the local trains                          | 7 and 16 May 2027                                                                              |
+| Limoges - La Souterraine                                                | 28 March, 7 and 16 May 2027, in part                                                           |
+| Siorac-en-Périgord - Monsempron-Libos                                   | 23 to 25 March, 31 March to 1 April, 6 to 8 and 13 to 15 April 2027                            |
+| Périgueux - Les Eyzies                                                  | weekdays from 22 March to 30 April 2027, and half of the trains Périgueux - Niversac           |
+| Saumur - Thouars - Pouzauges                                            | 19 to 21 and 26 to 28 January 2027                                                             |
 
 ### Île-de-France
 
@@ -368,15 +381,12 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 27, 
 
 ### Open ends
 
-| End                      | Point             | The line that ends there                                        | For                |
-| ------------------------ | ----------------- | --------------------------------------------------------------- | ------------------ |
-| Saint-Sulpice-Laurière   | 1.47611,46.04683  | from Vierzon-Forges                                             | Nouvelle-Aquitaine |
-| Poitiers [junction]      | 0.35004,46.61001  | from La Celle-Saint-Avant [south junction]                      | Nouvelle-Aquitaine |
-| Jaunay-Clan [junction]   | 0.35528,46.66834  | from La Celle-Saint-Avant [north junction], the high-speed line | Nouvelle-Aquitaine |
-| Saumur                   | -0.07170,47.26883 | from La Riche [junction]                                        | Pays de la Loire   |
-| Le Mans                  | 0.19217,47.99529  | from La Membrolle-sur-Choisille                                 | Pays de la Loire   |
-| Connerré [west junction] | 0.44254,48.05110  | from Chartres [junction]                                        | Pays de la Loire   |
-| Connerré [east junction] | 0.47247,48.05168  | from Courtalain [junction], the high-speed line                 | Pays de la Loire   |
+| End                      | Point             | The line that ends there                        | For              |
+| ------------------------ | ----------------- | ----------------------------------------------- | ---------------- |
+| Saumur                   | -0.07170,47.26883 | from La Riche [junction]                        | Pays de la Loire |
+| Le Mans                  | 0.19217,47.99529  | from La Membrolle-sur-Choisille                 | Pays de la Loire |
+| Connerré [west junction] | 0.44254,48.05110  | from Chartres [junction]                        | Pays de la Loire |
+| Connerré [east junction] | 0.47247,48.05168  | from Courtalain [junction], the high-speed line | Pays de la Loire |
 
 Avallon, Chinon, Loches, Valençay and the museum lines are ends of lines.
 
@@ -391,7 +401,7 @@ Avallon, Chinon, Loches, Valençay and the museum lines are ends of lines.
 
 ## Auvergne-Rhône-Alpes
 
-EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 28, 32 and 33) and the web were gone through. Of the 124 routes 109 are regular, 11 are heritage and 4 are special. None is inactive. The part goes past its border to the first proper split: Busseau-sur-Creuse, Saint-Denis-près-Martel, Figeac, Le Monastier, Pont-Saint-Esprit, Sorgues - Châteauneuf-du-Pape, Les Angles and Aspres-sur-Buëch [junction].
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 28, 32 and 33) and the web were gone through. Of the 123 routes 108 are regular, 11 are heritage and 4 are special. None is inactive. The part goes past its border to the first proper split: Saint-Denis-près-Martel, Figeac, Le Monastier, Pont-Saint-Esprit, Sorgues - Châteauneuf-du-Pape, Les Angles and Aspres-sur-Buëch [junction].
 
 ### Where lines are split
 
@@ -430,11 +440,7 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 28, 
 
 ### Open ends
 
-| End                | Point            | The line that ends there | For                |
-| ------------------ | ---------------- | ------------------------ | ------------------ |
-| Busseau-sur-Creuse | 2.02313,46.12302 | from Montluçon-Ville     | Nouvelle-Aquitaine |
-
-Évian-les-Bains, Bourg-Saint-Maurice, Oyonnax, Thiers, Boën, Volvic, Sain-Bel, Brignais, Lyon-Saint-Paul and the tourist lines are ends of lines.
+None: the line west of Montluçon-Ville is now one route to Saint-Sulpice-Laurière, counted in Nouvelle-Aquitaine. Évian-les-Bains, Bourg-Saint-Maurice, Oyonnax, Thiers, Boën, Volvic, Sain-Bel, Brignais, Lyon-Saint-Paul and the tourist lines are ends of lines.
 
 ### To look at again
 
@@ -489,15 +495,11 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 25, 
 
 ### Open ends
 
-| End                | Point             | The line that ends there           | For                |
-| ------------------ | ----------------- | ---------------------------------- | ------------------ |
-| Brive-la-Gaillarde | 1.52852,45.15247  | from Saint-Denis-près-Martel       | Nouvelle-Aquitaine |
-| Brive-la-Gaillarde | 1.52823,45.15215  | from Montauban-Ville-Bourbon       | Nouvelle-Aquitaine |
-| Agen               | 0.62098,44.20834  | from Montauban-Ville-Bourbon       | Nouvelle-Aquitaine |
-| Pau                | -0.36974,43.29151 | from Montréjeau - Gourdan-Polignan | Nouvelle-Aquitaine |
-| Figueres Vilafant  | 2.94271,42.26471  | from Perpignan [junction]          | Spain              |
-| Portbou            | 3.15815,42.42483  | from Cerbère                       | Spain              |
-| Puigcerdà          | 1.92459,42.42940  | from Latour-de-Carol - Enveitg     | Spain              |
+| End               | Point            | The line that ends there       | For   |
+| ----------------- | ---------------- | ------------------------------ | ----- |
+| Figueres Vilafant | 2.94271,42.26471 | from Perpignan [junction]      | Spain |
+| Portbou           | 3.15815,42.42483 | from Cerbère                   | Spain |
+| Puigcerdà         | 1.92459,42.42940 | from Latour-de-Carol - Enveitg | Spain |
 
 ### To look at again
 
@@ -510,4 +512,69 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 25, 
 - **Two routes share the way into a station,** as the platform tracks begin after it: Rodez (0.25 km), Avignon-Centre (0.2 km) and Breil-sur-Roya (0.1 km).
 - **At Tarascon and La Bastide** the ends are up to 1.5 m from straight across, as the tracks aren't parallel.
 - **Les Angles [west junction]:** no switch serves all three routes. The high-speed line from Nîmes goes on to the north at one point, and the curve to Avignon TGV begins 5 m beside it.
-- **For Nouvelle-Aquitaine:** the tourist trains Nérac - Mézin and Artouste.
+
+## Nouvelle-Aquitaine
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 27, 28 and 29) and the web were gone through. Of the 88 routes 80 are regular and 8 are heritage. None is special or inactive. Irun - Hendaye and Irun Ficoba - Hendaia are in `ES.json`. The part goes past its border to the first proper split: Saumur, La Roche-sur-Yon, Irun and Irun Ficoba.
+
+### Where lines are split
+
+- **High-speed line Tours - Bordeaux:** **Jaunay-Clan [junction]**, **Fontaine-le-Comte [north junction]** and **[south junction]**, **Villognon [north junction]**, **La Couronne [junction]** and **La Gorp [junction]**, 0.7 km west of La Gorp, where it joins the line to Libourne. La Gorp is a local stop that the high-speed trains run past, so it is no split (the admin, 2 January 2027).
+- **Its links:** **Poitiers [junction]** in the north of Poitiers, **Fontaine-le-Comte [west junction]** for Niort and **[east junction]** for Poitiers, **Villognon [south junction]** for Angoulême from the north, and **La Couronne Charente** for Angoulême from the south.
+- **Poitiers, Angoulême and Bayonne** are no splits. The lines part outside them: **Saint-Benoît [junction]** (Niort, Angoulême, Limoges), **Angoulême [junction]** (Cognac) and **Bayonne [junction]** (Hendaye, Saint-Jean-Pied-de-Port, Puyoô).
+- **Bordeaux:** Bordeaux-Saint-Jean, Cenon, **La Grave-d'Ambarès** ([south] and [east junction], with a curve between them that the 5:55 from Cenon to Bergerac probably takes; the admin doesn't know either), Talence-Médoquine, Pessac, **Mérignac Arlac [junction]** and **Lamothe [junction]**, for Arcachon.
+- **La Rochelle:** the lines to Niort and Saintes part 1.5 km south of it, and each runs into the station on its own track (the admin's wish, 2 January 2027).
+- **Limoges:** Limoges-Bénédictins and **Le Palais-sur-Vienne [junction]** (Meymac).
+- **Tulle:** trains between Brive-la-Gaillarde and Ussel reverse there.
+- **At the stations:** Niort, Saintes, Beillant, Saujon, Coutras, Libourne, Périgueux, Niversac, Le Buisson, Siorac-en-Périgord, Nexon, Brive-la-Gaillarde, Meymac, Saint-Sulpice-Laurière, Morcenx, Dax, Puyoô, Pau, Agen and Thouars.
+- **Not split:** where only the number of trains changes, as at Châteauneuf-sur-Charente, Bergerac, Langon, Lesparre, Cambo-les-Bains and Montmorillon.
+
+### Types decided
+
+- **Heritage & tourist:** the Train des Mouettes (La Tremblade - Saujon), the P'tit Train de Saint-Trojan, Soulac Les Arros - Pointe de Grave, Marcenais - Guîtres, the Train de la Rhune, Marquèze - Sabres, Roumazières-Loubert - Confolens and the Petit train d'Artouste.
+- **Regular, in summer alone:** Pointe de Grave - Le Verdon, as SNCF's trains run on to the ferry. The tourist train from Soulac has a track of its own beside it.
+- **Irun - Hendaye** counts as daily from 22 January 2027, when Renfe's trains are to start. The Euskotren line from Irun Ficoba to Hendaia has a route of its own.
+
+### No routes for
+
+- **The Tramway du Cap-Ferret,** nearly 2 km of 60 cm gauge, which carries tourists from about April to September. OSM has it as a tram, so it is not on our map.
+- **Lines without passenger trains:** Thouars - Parthenay - Niort (since 1980), Saint-Yrieix la Perche - Objat (since February 2018), Saillat-sur-Vienne - Angoulême (since March 2018), Ussel - Laqueuille (since July 2014) and Montluçon - Eygurande-Merlines (since March 2008). Only the first is on our map in full.
+- **Busseau-sur-Creuse - Felletin,** closed for good on 31 August 2025: nobody pays for the 50 to 80 million euros of works it needs. The admin had its route deleted, and the two lines at Busseau-sur-Creuse joined (2 January 2027).
+- **The Train touristique de l'Albret,** Nérac - Mézin, closed for good (notice of 2 July 2024).
+- **Goods lines:** Laluque - Tartas, Poitiers - Chalandray, La Gorp - Ambès, Mignaloux-Nouaillé - Jardres, La Teste - Cazaux, Aiffres - Prahecq, Bersac - Bessines-sur-Gartempe, the ports of La Pallice, Bassens, Le Verdon and Bayonne, and the industry round Lacq.
+- **Curves without booked trains:** Bordeaux (Pessac - Agen), Beillant (Jonzac - Cognac) and the works link at Villognon. The link at Juillé is a second way for trains towards Paris, and has a note.
+- **Rail bikes:** Périgord vert, Chauvigny, Saintonge, Bussière-Galant and Bosmoreau-les-Mines.
+- **Steam and railcar excursions** run over lines with regular trains.
+- **Yards, works and other goods tracks** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End              | Point             | The line that ends there | For              |
+| ---------------- | ----------------- | ------------------------ | ---------------- |
+| La Roche-sur-Yon | -1.43588,46.67215 | from La Rochelle         | Pays de la Loire |
+| La Roche-sur-Yon | -1.43582,46.67216 | from Thouars             | Pays de la Loire |
+| Saumur           | -0.07163,47.26889 | from Thouars             | Pays de la Loire |
+| Irun             | -1.80077,43.33937 | from Hendaye             | Spain            |
+| Irun Ficoba      | -1.78621,43.34953 | from Hendaia             | Spain            |
+
+Royan, Arcachon, Pointe de Grave, Sarlat, Mont-de-Marsan, Bedous, Saint-Jean-Pied-de-Port, Ussel, Objat, Saint-Yrieix la Perche, Saillat-sur-Vienne, La Rochelle - Porte Dauphine and the tourist lines are ends of lines.
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **After 22 January 2027:** whether Renfe's trains to Hendaye have started, and on which track. TGVs to Irun were announced for January as well, without a confirmation.
+- **Spring 2027:** the calendars of the tourist railways. The trains from Marcenais may turn at the Moulin de Charlot, before Guîtres.
+- **July 2027:** the trains of the summer, and those of weekends between Thouars and La Roche-sur-Yon.
+- **December 2027:** more trains between Châtellerault and Poitiers.
+- **Threatened lines,** for the state of their track: Guéret - Montluçon, Agen - Périgueux and Thouars - Chantonnay.
+- **Pau - Canfranc:** the public inquiry for the reopening beyond Bedous runs from 1 February to 11 March 2027.
+- **Brive-la-Gaillarde:** the six lines are joined in pairs on three tracks, so that none cross (the admin's wish, 2 January 2027): Limoges with Tulle, Objat with Saint-Denis-près-Martel, and Niversac with Montauban-Ville-Bourbon. The main line Limoges - Toulouse therefore changes tracks there. With it on one track, four of the lines would end apart. The lines to Saint-Denis-près-Martel and Montauban-Ville-Bourbon share 109 m east of the station.
+- **Limoges - Brive-la-Gaillarde and Objat - Brive-la-Gaillarde** run side by side for 3.2 km, each on its own track.
+- **Hendaye:** the Spanish trains end on a track of their own gauge, 16 m from the French ones.
+- **Saintes:** the lines from Royan and Niort have a track each, though trains run through between them. On one track, either would cross the main line La Rochelle - Bordeaux.
+- **Beillant:** the ends are up to 0.7 m from straight across, as the tracks aren't parallel. Three other points along them gave no less.
+- **Limoges-Bénédictins:** the lines to Nexon and Brive-la-Gaillarde part 1.5 km south of it, and each runs into the station on its own track. The main line Paris - Toulouse runs through on one (the admin's wish, 2 January 2027).
+- **Saint-Benoît [junction]:** no switch serves all four routes. The line to Limoges starts 4 m beside the point of the others.
+- **Ends on sidings:** at Limoges-Bénédictins (from Poitiers), Pau (from Bedous) and Saint-Sulpice-Laurière (to Montluçon-Ville). The free main tracks there lie beyond another line, or give a path that turns back.
+- **The crossings at Fontaine-le-Comte, La Couronne, La Grave-d'Ambarès, north of Poitiers and at Saumur** are on two levels.
