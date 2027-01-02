@@ -22,6 +22,7 @@ const { showOsmErrors } = await import("./osm.mts");
 const { draw, offSwitch, showBest, showMeetings, showSwitches, showTracks, wideJunctions } =
   await import("./tracks.mts");
 const { showCurves } = await import("./curves.mts");
+const { brokenHighSpeed, sidingEnds, strayCurveNotes } = await import("./checks.mts");
 type P = [number, number];
 const [cmd, ...a] = process.argv.slice(2);
 const q = async (s: string, p: unknown[] = []) => (await pool.query(s, p)).rows as any[];
@@ -1014,6 +1015,19 @@ else if (cmd === "leads") {
       select id,a,id2,b,round(st_length(s))::int shared_m,(select round(st_x(w)::numeric,4)||','||round(st_y(w)::numeric,4) from st_transform(st_pointonsurface(s),4326) w) at from z group by id,a,id2,b,s having min(side)*max(side)<0 order by a`,
     ),
   );
+  const all = a.includes("--all");
+  console.log(
+    "Ends at a station on a siding, with a free main or branch track beside it: move it there, unless the platform is at the siding:",
+  );
+  table(await sidingEnds(q, all));
+  console.log(
+    "High-speed routes that go straight on from each other and end apart: give both one point, and end the link beside them:",
+  );
+  table(await brokenHighSpeed(q, all));
+  console.log(
+    "Notes on a curve whose line ends over 300 m from every route: see whether it is on the curve at all:",
+  );
+  table(await strayCurveNotes(q, all));
 } else if (cmd === "curves") await showCurves(pool, a[0], a[1]);
 else if (cmd === "tracks") await showTracks(pool, a[0], Number(a[1] ?? 60));
 else if (cmd === "switches") await showSwitches(pool, pt(a[0]), Number(a[1] ?? 400));

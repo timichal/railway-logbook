@@ -249,10 +249,7 @@ EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (
 
 ### Open ends
 
-| End              | Point            | The line that ends there                 | For    |
-| ---------------- | ---------------- | ---------------------------------------- | ------ |
-| Menton - Garavan | 7.51724,43.78527 | from Ventimiglia                         | France |
-| Breil-sur-Roya   | 7.51630,43.94406 | from Vievola and Ventimiglia, on to Nice | France |
+None. The ends at Menton - Garavan and Breil-sur-Roya were joined with the south of France.
 
 ### To look at again
 

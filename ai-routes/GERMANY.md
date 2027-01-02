@@ -435,7 +435,7 @@ None. They were joined by Bayern, north.
 ### Where lines are split
 
 - **Neuenmarkt-Wirsberg:** a triangle of the station, Neuenmarkt-Wirsberg [east junction] towards Münchberg and [south junction] towards Bayreuth.
-- **Coburg:** Niederfüllbach [junction] and Dörfles-Esbach [junction] are where the links to Coburg leave the fast line. At Niederfüllbach [junction] the switch lies on one track, and the fast line ends straight across.
+- **Coburg:** Niederfüllbach [junction] and Dörfles-Esbach [junction] are where the links to Coburg leave the fast line. At Niederfüllbach [junction] all three routes meet on the switch (moved on 2 January 2027).
 - **Bamberg [junction]** is where the line to Schweinfurt divides for Bamberg and Hallstadt.
 - **Gemünden (Main) and Burgsinn:** the lines from Aschaffenburg, Flieden, Würzburg and the fast line are tied together by links. Their ends are Nantenbach [junction], Rohrbach [junction], Gemünden (Main) [junction], Burgsinn [south junction] and Burgsinn [east junction]. The fast line has no platforms at Burgsinn and isn't split at the station.
 - **Gemünden (Main) - Waigolshausen and - Würzburg Hbf** run side by side for 3 km, each on its own tracks, and part north of Wernfeld without a split.

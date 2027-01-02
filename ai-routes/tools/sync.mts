@@ -123,13 +123,14 @@ const NOTE_POINT = `CASE WHEN ST_GeometryType(g) = 'ST_LineString'
  * Brings the notes on the admin map (`admin_notes`, type UsageAI) in line with the track
  * notes in `explained`, which they are made from. A place takes several of those to cover
  * its track (each spur of a yard, for `todo`), all with the same text: the map gets one, on
- * the piece nearest the middle. Only what changed is written, so a note keeps its id and date.
+ * the piece nearest the middle, a line of 2 km or more before a yard at its end (Elne - Le
+ * Boulou). Only what changed is written, so a note keeps its id and date.
  */
 export async function mirrorTrackNotes(db: Pool | PoolClient): Promise<void> {
   const same = "n.text = w.text AND ST_DWithin(n.coordinate, w.coordinate, 1e-6)";
   await db.query(`
     WITH pieces AS (
-      SELECT country, note, source, ${NOTE_POINT} AS p FROM explained
+      SELECT country, note, source, ${NOTE_POINT} AS p, ST_Length(g) >= 2000 AS is_line FROM explained
     ), places AS (
       SELECT country, note, string_agg(DISTINCT source, E'\\n') AS source,
              ST_Centroid(ST_Collect(p)) AS middle
@@ -141,7 +142,7 @@ export async function mirrorTrackNotes(db: Pool | PoolClient): Promise<void> {
       FROM places, LATERAL (
         SELECT p FROM pieces
         WHERE pieces.country = places.country AND pieces.note = places.note
-        ORDER BY ST_Distance(p, middle), ST_X(p), ST_Y(p) LIMIT 1
+        ORDER BY is_line DESC, ST_Distance(p, middle), ST_X(p), ST_Y(p) LIMIT 1
       ) nearest
     ), gone AS (
       DELETE FROM admin_notes n WHERE note_type = 'UsageAI'

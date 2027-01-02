@@ -8,8 +8,8 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on France are in `data/egtre
 | 2   | Hauts-de-France                                 | `FR-hauts-de-france` | 112    | Done, all approved |
 | 3   | Île-de-France                                   | `FR-ile-de-france`   | 146    | Done, all approved |
 | 4   | Bourgogne-Franche-Comté and Centre-Val de Loire | `FR-centre`          | 126    | Done, all approved |
-| 5   | Auvergne-Rhône-Alpes                            | `FR-rhone-alpes`     | 125    | Done, all approved |
-| 6   | Provence-Alpes-Côte d'Azur, Occitanie, Corse    | `FR-south`           |        |                    |
+| 5   | Auvergne-Rhône-Alpes                            | `FR-rhone-alpes`     | 124    | Done, all approved |
+| 6   | Provence-Alpes-Côte d'Azur, Occitanie, Corse    | `FR-south`           | 98     | Done, all approved |
 | 7   | Nouvelle-Aquitaine                              | `FR-aquitaine`       |        |                    |
 | 8   | Normandie, Bretagne, Pays de la Loire           | `FR-west`            |        |                    |
 
@@ -17,22 +17,28 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on France are in `data/egtre
 
 ## The timetable
 
-`data/gtfs/fr` is made out of four feeds, the first three downloaded on 31 December 2026 and Transilien's on 1 January 2027:
+`data/gtfs/fr` is made out of seven feeds, the first three downloaded on 31 December 2026, the others on 1 and 2 January 2027:
 
-| Feed              | What it has                                                                               | Until           | Where from                                                                                                                                                               |
-| ----------------- | ----------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SNCF              | TGV, Intercités, TER of all regions, the foreign trains SNCF sells, and replacement buses | 30 June 2027    | https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip, from https://transport.data.gouv.fr/datasets/horaires-sncf (ODbL, to be credited) |
-| Eurostar          | its own trains                                                                            | 31 March 2027   | https://integration-storage.dm.eurostar.com/gtfs-prod/gtfs_static_commercial_v2.zip                                                                                      |
-| Trenitalia France | Paris - Lyon - Milano, Paris - Marseille                                                  | 1 July 2027     | https://thello.axelor.com/public/gtfs/gtfs.zip                                                                                                                           |
-| Transilien        | all its lines: RER A to E, H, J, K, L, N, P, R, U and V. No tram-trains                   | 30 January 2027 | https://eu.ftp.opendatasoft.com/sncf/gtfs/transilien-gtfs.zip                                                                                                            |
+| Feed                       | What it has                                                                               | Until                                   | Where from                                                                                                                                                               |
+| -------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SNCF                       | TGV, Intercités, TER of all regions, the foreign trains SNCF sells, and replacement buses | 30 June 2027                            | https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip, from https://transport.data.gouv.fr/datasets/horaires-sncf (ODbL, to be credited) |
+| Eurostar                   | its own trains                                                                            | 31 March 2027                           | https://integration-storage.dm.eurostar.com/gtfs-prod/gtfs_static_commercial_v2.zip                                                                                      |
+| Trenitalia France          | Paris - Lyon - Milano, Paris - Marseille                                                  | 1 July 2027                             | https://thello.axelor.com/public/gtfs/gtfs.zip                                                                                                                           |
+| Transilien                 | all its lines: RER A to E, H, J, K, L, N, P, R, U and V. No tram-trains                   | 30 January 2027                         | https://eu.ftp.opendatasoft.com/sncf/gtfs/transilien-gtfs.zip                                                                                                            |
+| Transdev Rail Sud          | Marseille - Nice, its own trains                                                          | 17 July 2027                            | https://www.data.gouv.fr/fr/datasets/r/30782be6-90aa-40bb-940a-cb881a95ad26                                                                                              |
+| Renfe                      | AVE Marseille and Lyon - Barcelona - Madrid                                               | 24 January 2027                         | https://ssl.renfe.com/gtransit/Fichero_AV_INT/Renfe_AVE_Int.zip                                                                                                          |
+| Chemins de fer de la Corse | all its lines, one week of March 2026                                                     | 21 March 2027, by the dates given to it | https://static.data.gouv.fr/resources/gtfs-transport-horaires-chemins-de-fer-corse-1/20260303-151209/chemin-de-fer-de-la-corse.zip                                       |
 
-Made with these four commands, run with the zips in the folder of the command, and Transilien's unzipped into `transilien/`:
+Made with these commands, run with the zips in the folder of the command, and the last four feeds unzipped into `transilien/`, `transdev/`, `renfe/` and `corse/`:
 
 ```
 node --max-old-space-size=8000 ai-routes/tools/mergeFeeds.mjs ai-routes/data/gtfs/fr --rail=FR:Line::546D29B5-FB72-4019-AF68-E23251A25790:,FR:Line::7DEDA169-CB7D-44BD-B486-B1049617B446:,FR:Line::c1be0e08-29ef-4c9a-9362-ffc94292f082: sncf.zip eurostar.zip trenitalia.zip
 node ai-routes/tools/frenchFeed.mjs ai-routes/data/gtfs/fr
 node --max-old-space-size=8000 ai-routes/tools/appendFeed.mjs ai-routes/data/gtfs/fr 4 transilien --routes=IDFM:C01731,IDFM:C01742,IDFM:C01741,IDFM:C01743,IDFM:C01730,IDFM:C01736,IDFM:C01737,IDFM:C01738,IDFM:C01739,IDFM:C01727,IDFM:C01740,IDFM:C01728,IDFM:C01729,IDFM:C02711
 node --max-old-space-size=8000 ai-routes/tools/shortTrips.mjs ai-routes/data/gtfs/fr
+node --max-old-space-size=8000 ai-routes/tools/appendFeed.mjs ai-routes/data/gtfs/fr 5 transdev
+node --max-old-space-size=8000 ai-routes/tools/appendFeed.mjs ai-routes/data/gtfs/fr 6 renfe
+node --max-old-space-size=8000 ai-routes/tools/appendFeed.mjs ai-routes/data/gtfs/fr 7 corse
 ```
 
 - **The three routes named** are tram-trains, which the feed lists as trams: Sarreguemines - Saarbrücken, Mulhouse - Thann and Nantes - Châteaubriant.
@@ -42,8 +48,10 @@ node --max-old-space-size=8000 ai-routes/tools/shortTrips.mjs ai-routes/data/gtf
 - **Counted for** Wednesday 20 January, 14 April and 16 June, Saturday 23 and Sunday 24 January 2027.
 - **The summer of 2027** isn't published. July and the trains after 30 June have to be looked up again.
 - **Trains without a stop give no way.** Where a TGV can take two ways, the times and EGTRE decide, and the AI note says so.
-- **For later parts,** found but not in it: Renfe's trains to France (https://ssl.renfe.com/gtransit/Fichero_AV_INT/Renfe_AVE_Int.zip, with spaces after its values), BreizhGo's TER, and an old feed of the Chemins de fer de la Corse.
-- **Sites that refuse automated reading:** ter.sncf.com, sncf-connect.com and helloasso.com. Don't work round it. Wikipedia's list of tourist railways (https://fr.wikipedia.org/wiki/Liste_des_chemins_de_fer_touristiques_de_France) is a good start for those.
+- **Three feeds were changed by hand before they were added:** Transdev's route type 100 to 2, the spaces that Renfe puts after its values taken out, and the dates in `calendar.txt` of the Corsican feed, 3 to 9 March 2026, set to 4 January to 21 March 2027, the winter timetable.
+- **The Chemins de fer de Provence** have no feed. The trains over the border at Latour-de-Carol and Portbou were counted from Renfe's feed of the Cercanías (https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip), which isn't in it.
+- **For later parts,** found but not in it: BreizhGo's TER.
+- **Sites that refuse automated reading:** ter.sncf.com, sncf-connect.com, helloasso.com, cpzou.fr and rcf.fr. Don't work round it. Wikipedia's list of tourist railways (https://fr.wikipedia.org/wiki/Liste_des_chemins_de_fer_touristiques_de_France) is a good start for those.
 
 ## Closures of 2027
 
@@ -101,6 +109,17 @@ Read from the timetable data, where a line has buses or nothing on these days. N
 | Saint-Pierre-d'Albigny - Modane                                         | 15 to 16 May 2027, with buses                                                                  |
 | Lyon - Saint-Exupéry - Valence, the high-speed line                     | 15 to 16 May 2027                                                                              |
 | Albertville - Bourg-Saint-Maurice                                       | 21 to 22 and 30 May 2027, with buses                                                           |
+| Pont-Saint-Esprit - Avignon                                             | weekdays until 20 June 2027, with buses                                                        |
+| Nîmes - Alès                                                            | 23 March to 24 April 2027                                                                      |
+| Alès - La Bastide - Saint-Laurent-les-Bains                             | 1 March to 24 April 2027                                                                       |
+| Le Monastier - Mende - La Bastide                                       | 1 March to 24 April 2027                                                                       |
+| Latour-de-Carol - Villefranche, the Yellow Train                        | 1 to 25 March 2027                                                                             |
+| Toulouse - Auch                                                         | 8 to 19 February 2027, half of the trains                                                      |
+| Nice - Sospel - Breil-sur-Roya                                          | 23 to 24 January 2027                                                                          |
+| Veynes-Dévoluy - Gap                                                    | 31 May to 24 June 2027, part of the trains                                                     |
+| Nîmes-Courbessac - Remoulins - Villeneuve-lès-Avignon                   | works until August 2027                                                                        |
+| La Garriga - Barcelona                                                  | the trains from Latour-de-Carol, until early 2027, with buses                                  |
+| Saint-André-les-Alpes - Digne-les-Bains                                 | since February 2019, with buses. To reopen in spring 2027                                      |
 
 ### Île-de-France
 
@@ -372,12 +391,12 @@ Avallon, Chinon, Loches, Valençay and the museum lines are ends of lines.
 
 ## Auvergne-Rhône-Alpes
 
-EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 28, 32 and 33) and the web were gone through. Of the 125 routes 110 are regular, 11 are heritage and 4 are special. None is inactive. The part goes past its border to the first proper split: Busseau-sur-Creuse, Saint-Denis-près-Martel, Figeac, Le Monastier, Pont-Saint-Esprit, Sorgues - Châteauneuf-du-Pape, Les Angles and Veynes-Dévoluy.
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 28, 32 and 33) and the web were gone through. Of the 124 routes 109 are regular, 11 are heritage and 4 are special. None is inactive. The part goes past its border to the first proper split: Busseau-sur-Creuse, Saint-Denis-près-Martel, Figeac, Le Monastier, Pont-Saint-Esprit, Sorgues - Châteauneuf-du-Pape, Les Angles and Aspres-sur-Buëch [junction].
 
 ### Where lines are split
 
 - **Lyon:** Lyon Part-Dieu and Lyon Perrache, and round them **Lyon Saint-Clair [junction]** (the lines to Ambérieu, Sathonay and Vaise), **Lyon-Guillotière** ([north] and [south junction], the corners of the triangle with Lyon Part-Dieu and Lyon Perrache), **Saint-Fons [junction]** (where the lines to Marseille and Grenoble part; split from Lyon-Guillotière on 2 January 2027, as the admin asked), **Chasse-sur-Rhône [junction]**, Collonges Fontaines, Givors Canal, Sathonay-Rillieux, Tassin, Écully la Demi-Lune, L'Arbresle and Lozanne. Lyon Part-Dieu splits the line through it as the main station of a large node.
-- **High-speed lines:** **Montanay [junction]**, **Grenay** ([north], [south] and [west junction], the links to Lyon and to Saint-Quentin-Fallavier), **Valence TGV** ([north], [west] and [east junction]) and **Les Angles [north junction]**.
+- **High-speed lines:** **Montanay [junction]**, **Grenay** ([north], [south] and [west junction], the links to Lyon and to Saint-Quentin-Fallavier), **Valence TGV** ([north], [west] and [east junction]) and **Les Angles [north junction]**, whose point was moved 230 m north with the south, onto the switch that all three lines share, and Les Angles [north junction] - Valence TGV was approved again.
 - **Valence TGV** lies on two levels. Trains between Valence-Ville and Grenoble, and those that leave the high-speed line for Grenoble, have a route each from it to **[east junction]**.
 - **Ambérieu-en-Bugey** ([north] and [east junction]): the curve between them takes the TGVs from Mâcon to Chambéry and Annecy, 7 to 8 a day each way.
 - **Culoz** ([north] and [south junction]), a triangle as well. All its lines start from one point in the station, the one to Bellegarde by the inner curve (the admin's wish, 2 January 2027).
@@ -385,7 +404,7 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 28, 
 - **Geneva and the Haute-Savoie:** **Bellegarde [junction]**, **Longeray [junction]**, **Annemasse [junction]**, La Roche-sur-Foron, and Annecy, where trains reverse.
 - **Saint-Germain-des-Fossés** ([south] and [east junction]), for the trains between Clermont-Ferrand and Lyon that leave out the station.
 - **Massif Central:** Riom, Clermont-Ferrand, Arvant, Neussargues, **Lacapelle-Viescamp [junction]**, Saint-Georges d'Aurac, Le Puy-en-Velay, and **Bouthéon [junction]** north of Saint-Étienne.
-- **South of Grenoble:** **Échirolles [junction]**, Aspres-sur-Buëch and **Aspres-sur-Buëch [junction]**, where the line from Marseille will join.
+- **South of Grenoble:** **Échirolles [junction]**, Aspres-sur-Buëch and **Aspres-sur-Buëch [junction]**, where the line from Marseille joins. Its point was moved 70 m with the south, onto the switch that all three lines share, and Aspres-sur-Buëch - Aspres-sur-Buëch [junction] was approved again. Nothing branches off at Veynes-Dévoluy, so the route from the junction runs on to Briançon (the admin's answer, 2 January 2027) and counts with the south.
 - **Right bank of the Rhône:** **La Voulte-sur-Rhône [junction]**.
 - **The Tramway du Mont-Blanc** splits at Bellevue, where its trains turn in winter.
 
@@ -411,18 +430,9 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 28, 
 
 ### Open ends
 
-| End                                  | Point            | The line that ends there                             | For                |
-| ------------------------------------ | ---------------- | ---------------------------------------------------- | ------------------ |
-| Veynes-Dévoluy                       | 5.81590,44.53192 | from Aspres-sur-Buëch [junction]                     | Provence           |
-| Aspres-sur-Buëch [junction]          | 5.77444,44.50921 | from Aspres-sur-Buëch and Veynes-Dévoluy             | Provence           |
-| Sorgues - Châteauneuf-du-Pape        | 4.87575,44.00539 | from Livron                                          | Provence           |
-| Les Angles [north junction]          | 4.73995,43.96256 | from Valence TGV, the high-speed line                | Provence           |
-| Pont-Saint-Esprit                    | 4.64311,44.25351 | from La Voulte-sur-Rhône [junction], diversions only | Occitanie          |
-| La Bastide - Saint-Laurent-les-Bains | 3.90412,44.59350 | from Saint-Georges d'Aurac                           | Occitanie          |
-| Le Monastier                         | 3.25206,44.50900 | from Neussargues                                     | Occitanie          |
-| Figeac                               | 2.03758,44.60324 | from Lacapelle-Viescamp [junction]                   | Occitanie          |
-| Saint-Denis-près-Martel              | 1.66638,44.94590 | from Lacapelle-Viescamp [junction]                   | Occitanie          |
-| Busseau-sur-Creuse                   | 2.02313,46.12302 | from Montluçon-Ville                                 | Nouvelle-Aquitaine |
+| End                | Point            | The line that ends there | For                |
+| ------------------ | ---------------- | ------------------------ | ------------------ |
+| Busseau-sur-Creuse | 2.02313,46.12302 | from Montluçon-Ville     | Nouvelle-Aquitaine |
 
 Évian-les-Bains, Bourg-Saint-Maurice, Oyonnax, Thiers, Boën, Volvic, Sain-Bel, Brignais, Lyon-Saint-Paul and the tourist lines are ends of lines.
 
@@ -439,3 +449,65 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 28, 
 - **In the earlier parts** two routes share track from their junction on, as four meet there over two switches: Messy [east junction] (1.2 km), Prény (0.7 km), Longvic and La Madeleine (30 to 40 m).
 - **At Givors Canal** the lines from Saint-Étienne and La Voulte-sur-Rhône cross three times, once of it on a bridge. Another track for the first would part it from the line to Chasse-sur-Rhône.
 - **At La Roche-sur-Foron and Culoz** two routes come in on one track, 0.2 and 0.1 km.
+
+## Provence-Alpes-Côte d'Azur, Occitanie, Corse
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 25, 28, 29, 32 and 33) and the web were gone through. Of the 98 routes 91 are regular, one of them inactive, 6 are heritage and 1 is special. Portbou - Cerbère is in `ES.json`. The part goes past its border to the first proper split: Brive-la-Gaillarde, Agen, Pau, Figueres Vilafant, Portbou and Puigcerdà.
+
+### Where lines are split
+
+- **Avignon:** Avignon-Centre, Avignon TGV, Sorgues - Châteauneuf-du-Pape, **Villeneuve-lès-Avignon [junction]** and **Les Angles** ([north], [west] and [east junction], the triangle of the high-speed lines).
+- **Tarascon** ([north] and [south junction]): the trains between Avignon and Arles don't call there and have a route of their own. The station lies between the two lines, so the routes from it end on the platforms of their own line.
+- **Nîmes:** Saint-Césaire, Nîmes Centre (the line to Alès, which parts 2 km further on; the admin, 2 January 2027), **Nîmes-Courbessac [junction]** (the line by Remoulins), Nîmes Pont du Gard and **Manduel** ([west] and [north junction], the curve from the high-speed line to Nîmes Centre).
+- **Montpellier:** **Villeneuve-lès-Maguelone [junction]**, where the high-speed line begins.
+- **Marseille:** L'Estaque, **Marseille-Saint-Louis [junction]**, **Marseille-Saint-Barthélemy [junction]**, Marseille-Blancarde and Marseille Saint-Charles. The curve past Saint-Charles to Blancarde has a route for the TGVs to Toulon that don't call there, 2 to 5 a day each way, and the night train to Nice.
+- **Miramas** and **Port-de-Bouc:** two lines lead from Miramas to L'Estaque, and the one by the coast is the longer. It is split at Port-de-Bouc, or the approval would find the other. L'Estaque - Marseille Saint-Charles by the harbour is split at Arenc-Euroméditerranée for the same reason.
+- **North of Aix-en-Provence:** **Meyrargues [junction]**, for Pertuis.
+- **Côte d'Azur:** La Pauline, **Cannes-la-Bocca [junction]**, Nice-Ville and Breil-sur-Roya. Monaco is no split.
+- **Toulouse:** Toulouse-Matabiau, **Toulouse-Empalot [junction]**, Portet Saint-Simon and Saint-Sulpice.
+- **Perpignan:** **Perpignan [junction]**, where the lines to Spain and Villefranche part, and Rivesaltes, where the Train Rouge starts.
+- **Massif Central:** Béziers, Le Monastier, La Bastide, Sainte-Cécile-d'Andorge (the Train de l'Andorge), Tessonières, Rodez, Capdenac, Figeac, Saint-Denis-près-Martel, and Castres, where trains reverse.
+- **Latour-de-Carol** has three gauges, and an end for each.
+- **Corsica** splits at Ponte Leccia.
+
+### Types decided
+
+- **Heritage & tourist:** the Train à Vapeur des Cévennes, the Train Rouge, the railway of the Tarn, the Train de l'Andorge en Cévennes, the Larzac-Express and the Truffadou at Martel.
+- **Regular, though tourists fill them:** the Yellow Train, the Train des Pignes and Corsica's railways, which run all year to places people live in.
+- **The Tarn railway and the Train de l'Andorge** are of 50 and 40 cm gauge, but run from one place to another.
+- **Special:** the line by Remoulins. The train of Saturdays and Sundays between Pont-Saint-Esprit and Nîmes ran this way in September 2022, and EGTRE says that it can't be relied on to. Nothing newer was found on 2 January 2027.
+- **Inactive:** Digne-les-Bains - Saint-André-les-Alpes.
+
+### No routes for
+
+- **Lines without passenger trains:** Rodez - Sévérac, Alès - Bessèges, Limoux - Quillan, Cavaillon - Pertuis, Rognac - Aix-en-Provence, Arles - Fontvieille and Narbonne - Bize.
+- **The Train touristique du Centre-Var** at Brignoles.
+- **Goods lines and yards** of Fos, Lavéra and La Mède, Miramas, Gardanne, Manduel and elsewhere, by place.
+- **Curves without booked trains,** the one at Narbonne among them: the summer train Barcelona - Toulouse that was to use it is postponed without a date.
+- **Rail bikes:** Sainte-Baume, Saint-Thibéry, Larzac, Axat - Saint-Martin-Lys and Nogaro.
+- **Short rides:** Méjanes, Monclar-de-Quercy, the caves of Lacave, the mines of Gréasque and Escaro, and the railway of the Plateau de Bure, which is not public.
+
+### Open ends
+
+| End                | Point             | The line that ends there           | For                |
+| ------------------ | ----------------- | ---------------------------------- | ------------------ |
+| Brive-la-Gaillarde | 1.52852,45.15247  | from Saint-Denis-près-Martel       | Nouvelle-Aquitaine |
+| Brive-la-Gaillarde | 1.52823,45.15215  | from Montauban-Ville-Bourbon       | Nouvelle-Aquitaine |
+| Agen               | 0.62098,44.20834  | from Montauban-Ville-Bourbon       | Nouvelle-Aquitaine |
+| Pau                | -0.36974,43.29151 | from Montréjeau - Gourdan-Polignan | Nouvelle-Aquitaine |
+| Figueres Vilafant  | 2.94271,42.26471  | from Perpignan [junction]          | Spain              |
+| Portbou            | 3.15815,42.42483  | from Cerbère                       | Spain              |
+| Puigcerdà          | 1.92459,42.42940  | from Latour-de-Carol - Enveitg     | Spain              |
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **August 2027:** the station of Le Teil is to open for passenger trains, and the trains of the right bank of the Rhône to go on to it from Pont-Saint-Esprit. La Voulte-sur-Rhône [junction] - Pont-Saint-Esprit, special for now, then changes in part.
+- **Chemins de fer de Provence:** how many trains run near Nice, as the operator's site can't be read.
+- **Martel:** the last 0.6 km to Saint-Denis-près-Martel is `disused` in OSM (https://www.openstreetmap.org/way/1178165461). If trains use it, it is to be corrected there.
+- **Avignon-Centre - Miramas** is 1.2 km longer than the shortest way, and the approval finds it as it is.
+- **Two routes share the way into a station,** as the platform tracks begin after it: Rodez (0.25 km), Avignon-Centre (0.2 km) and Breil-sur-Roya (0.1 km).
+- **At Tarascon and La Bastide** the ends are up to 1.5 m from straight across, as the tracks aren't parallel.
+- **Les Angles [west junction]:** no switch serves all three routes. The high-speed line from Nîmes goes on to the north at one point, and the curve to Avignon TGV begins 5 m beside it.
+- **For Nouvelle-Aquitaine:** the tourist trains Nérac - Mézin and Artouste.
