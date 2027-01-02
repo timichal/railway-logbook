@@ -251,7 +251,6 @@ EGTRE, the timetable, museum, narrow-gauge and tourist track in OSM, the atlas (
 
 | End              | Point            | The line that ends there                 | For    |
 | ---------------- | ---------------- | ---------------------------------------- | ------ |
-| Modane           | 6.65907,45.19329 | from Bardonecchia                        | France |
 | Menton - Garavan | 7.51724,43.78527 | from Ventimiglia                         | France |
 | Breil-sur-Roya   | 7.51630,43.94406 | from Vievola and Ventimiglia, on to Nice | France |
 

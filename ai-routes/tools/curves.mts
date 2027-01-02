@@ -27,6 +27,7 @@ type Piece = {
   noted: boolean;
 };
 const ON_ROUTE = 12; // metres
+const OWN_TRACK = 6; // metres: a double line's second track is nearer than this
 const BESIDE = 30; // metres: as far as a line's other tracks run from its route in a station
 const SEARCH = 2500; // metres from a curve along other track to the routes it leads to
 const APPROACH = 500; // metres out along the routes from where a curve joins them
@@ -73,6 +74,7 @@ function* rideFrom(
   limit: number,
   piecesAt: (k: string) => Iterable<Piece>,
   stop: (k: string) => boolean,
+  crossings?: Map<string, P[]>,
 ): Generator<Position> {
   const waiting: Position[] = [...starts];
   const done = new Set<string>();
@@ -93,7 +95,12 @@ function* rideFrom(
         const sign = forwards ? 1 : -1;
         const off = forwards ? e.startsTo : e.endsTo;
         const on = forwards ? e.endsTo : e.startsTo;
-        if (sign * (off[0] * here.to[0] + off[1] * here.to[1]) < SAME_WAY) continue;
+        const straight = sign * (off[0] * here.to[0] + off[1] * here.to[1]);
+        if (straight < SAME_WAY) continue;
+        // Over a crossing a train goes straight on
+        const ways = crossings?.get(here.at);
+        if (ways?.some((way) => way[0] * here.to[0] + way[1] * here.to[1] > straight + 1e-9))
+          continue;
         const metres = here.metres + e.length;
         if (metres <= limit)
           waiting.push({ at: forwards ? e.b : e.a, to: [sign * on[0], sign * on[1]], metres });
@@ -174,6 +181,18 @@ export async function showCurves(pool: Pool, where: string | undefined, ignored?
       (await rows("select st_asgeojson(g4,7)::json j from cu_part")).map((r) => r.j.coordinates),
     );
     const switches = [...new Set(pieces.flatMap((e) => [e.a, e.b]))];
+    /** The points where two tracks cross, with the ways the track leaves them. */
+    const crossings = new Map<string, P[]>();
+    for (const e of pieces)
+      for (const [k, way] of [
+        [e.a, e.startsTo],
+        [e.b, e.endsTo.map((v) => -v) as P],
+      ] as [string, P][])
+        crossings.set(k, [...(crossings.get(k) ?? []), way]);
+    for (const [k, ways] of crossings) {
+      const ahead = ways.filter((w) => w[0] * ways[0][0] + w[1] * ways[0][1] > 0).length;
+      if (ways.length !== 4 || ahead !== 2) crossings.delete(k);
+    }
     /** The routes at a switch. */
     const routesAt = new Map<string, string[]>();
     for (const r of await atPoints(
@@ -182,6 +201,12 @@ export async function showCurves(pool: Pool, where: string | undefined, ignored?
     ))
       routesAt.set(switches[r.i - 1], r.n);
     const onRoute = (k: string) => routesAt.has(k);
+    /** From one route straight to another: a curve, however close to them it lies (Tassin). */
+    const between = (e: Piece) =>
+      e.metres > OWN_TRACK &&
+      onRoute(e.a) &&
+      onRoute(e.b) &&
+      !routesAt.get(e.a)?.some((n) => routesAt.get(e.b)?.includes(n));
     for (const r of await atPoints(
       pieces.map((e) => e.middle),
       `select q.i::int,coalesce((select r.g<->q.g from cu_route r order by r.g<->q.g limit 1),9999) metres,
@@ -198,7 +223,7 @@ export async function showCurves(pool: Pool, where: string | undefined, ignored?
     // middle and have drifted off it where a curve joins
     const joined = new Map<string, Set<Piece>>();
     for (const e of pieces)
-      if (!(onRoute(e.a) && onRoute(e.b) && e.metres < ON_ROUTE))
+      if (!(onRoute(e.a) && onRoute(e.b) && e.metres < ON_ROUTE) || between(e))
         for (const k of [e.a, e.b]) {
           const at = joined.get(k) ?? new Set();
           joined.set(k, at.add(e));
@@ -215,7 +240,9 @@ export async function showCurves(pool: Pool, where: string | undefined, ignored?
       ends.push(other);
     }
     const through = new Set([...joined.values()].flatMap((at) => [...at]));
-    const bare = [...through].filter((e) => !e.noted && e.beside <= 2 && e.metres > 20);
+    const bare = [...through].filter(
+      (e) => !e.noted && ((e.beside <= 2 && e.metres > ON_ROUTE) || between(e)),
+    );
 
     // Pieces that meet make one curve
     const parent = new Map<string, string>();
@@ -230,6 +257,20 @@ export async function showCurves(pool: Pool, where: string | undefined, ignored?
     const curves = new Map<string, Piece[]>();
     for (const e of bare) curves.set(root(e.a), [...(curves.get(root(e.a)) ?? []), e]);
 
+    /** The routes that go on from one another at a station or junction, as "a|b". */
+    const goOn = new Set(
+      (
+        await rows(
+          `with e as materialized (
+             select r.from_station||' - '||r.to_station n,v.name,st_transform(v.p,3035) p,
+               degrees(st_azimuth(st_transform(v.p,3035),st_transform(st_lineinterpolatepoint(v.g,least(1,300/greatest(1,st_length(v.g::geography)))),3035))) az
+             from (select distinct on (x.track_id) x.* from cu_area a join railway_routes x on st_intersects(x.geometry,a.g)) r,
+             lateral (values (r.from_station,r.starting_coordinate::geometry,r.geometry),(r.to_station,r.ending_coordinate::geometry,st_reverse(r.geometry))) v(name,p,g))
+           select a.n a,b.n b from e a join e b on a.name=b.name and a.n<>b.n and st_dwithin(a.p,b.p,300)
+           where abs((a.az-b.az+540)::numeric%360-180)>120`,
+        )
+      ).map((r) => `${r.a}|${r.b}`),
+    );
     const alongRoutes = new Map<string, Piece[]>();
     for (const e of pieces)
       if (e.metres < BESIDE)
@@ -272,6 +313,7 @@ export async function showCurves(pool: Pool, where: string | undefined, ignored?
         metres * 1.3 + 200 + 2 * APPROACH,
         (k) => others(k, curve),
         () => false,
+        crossings,
       ))
         if (
           goals.get(p.at)?.some((goal) => p.to[0] * goal.to[0] + p.to[1] * goal.to[1] > SAME_WAY)
@@ -293,6 +335,9 @@ export async function showCurves(pool: Pool, where: string | undefined, ignored?
         for (const y of after) {
           const [from, to] = [routesAt.get(x.at) ?? [], routesAt.get(y.at) ?? []];
           if (from.some((n) => to.includes(n))) continue;
+          // One route goes on as the other, and this is another track beside them
+          if (e.metres < BESIDE && from.some((n) => to.some((o) => goOn.has(`${n}|${o}`))))
+            continue;
           if (!routesLead(x, y, x.metres + e.length + y.metres, curve)) return [from[0], to[0]];
         }
       return null;

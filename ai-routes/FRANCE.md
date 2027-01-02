@@ -8,7 +8,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on France are in `data/egtre
 | 2   | Hauts-de-France                                 | `FR-hauts-de-france` | 112    | Done, all approved |
 | 3   | Île-de-France                                   | `FR-ile-de-france`   | 146    | Done, all approved |
 | 4   | Bourgogne-Franche-Comté and Centre-Val de Loire | `FR-centre`          | 126    | Done, all approved |
-| 5   | Auvergne-Rhône-Alpes                            | `FR-rhone-alpes`     |        |                    |
+| 5   | Auvergne-Rhône-Alpes                            | `FR-rhone-alpes`     | 125    | Done, all approved |
 | 6   | Provence-Alpes-Côte d'Azur, Occitanie, Corse    | `FR-south`           |        |                    |
 | 7   | Nouvelle-Aquitaine                              | `FR-aquitaine`       |        |                    |
 | 8   | Normandie, Bretagne, Pays de la Loire           | `FR-west`            |        |                    |
@@ -90,6 +90,17 @@ Read from the timetable data, where a line has buses or nothing on these days. N
 | Nogent-le-Rotrou - Le Mans                                              | 3 and 24 April 2027                                                                            |
 | Besançon-Viotte - Mouchard                                              | 15 and 22 May 2027                                                                             |
 | Mâcon - Bourg-en-Bresse                                                 | in the school holidays and around holidays, the local trains                                   |
+| Firminy - Le Puy-en-Velay, Firminy - Saint-Étienne                      | 8 February to 5 May and 7 to 9 May 2027, with buses                                            |
+| Grenoble - Clelles-Mens - Veynes                                        | 1 to 24 June 2027, with buses                                                                  |
+| Langogne - La Bastide - Saint-Laurent-les-Bains                         | 1 March to 24 April 2027, with buses                                                           |
+| Aurillac - Saint-Denis-près-Martel - Brive                              | until 24 January 2027, with buses from 5 January                                               |
+| Vichy, the lines to Clermont-Ferrand and Saint-Germain-des-Fossés       | 6 to 7 and 20 to 21 March 2027                                                                 |
+| Lyon Perrache - Oullins - Givors                                        | Sundays from 14 February to 4 April 2027, and fewer trains from 9 February to 6 May            |
+| Tassin - Lozanne                                                        | 13 to 27 February and 10 to 24 April 2027                                                      |
+| Saint-Gervais-les-Bains - Le Fayet - Chamonix                           | 6 to 29 April 2027, with buses                                                                 |
+| Saint-Pierre-d'Albigny - Modane                                         | 15 to 16 May 2027, with buses                                                                  |
+| Lyon - Saint-Exupéry - Valence, the high-speed line                     | 15 to 16 May 2027                                                                              |
+| Albertville - Bourg-Saint-Maurice                                       | 21 to 22 and 30 May 2027, with buses                                                           |
 
 ### Île-de-France
 
@@ -338,31 +349,93 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 27, 
 
 ### Open ends
 
-| End                        | Point                                 | The line that ends there                                        | For                  |
-| -------------------------- | ------------------------------------- | --------------------------------------------------------------- | -------------------- |
-| Bourg-en-Bresse            | 5.21459,46.20003 and 5.21442,46.20001 | from Saint-Amour [junction] and Pont-de-Veyle                   | Auvergne-Rhône-Alpes |
-| Saint-Claude               | 5.86026,46.39007                      | from Andelot, the end of the line                               | Auvergne-Rhône-Alpes |
-| Montanay [junction]        | 4.87723,45.89295                      | from Grièges [junction], the high-speed line                    | Auvergne-Rhône-Alpes |
-| Saint-Germain-au-Mont-d'Or | 4.80451,45.88835                      | from Crêches-sur-Saône [junction]                               | Auvergne-Rhône-Alpes |
-| Lozanne                    | 4.68225,45.85401                      | from Paray-le-Monial                                            | Auvergne-Rhône-Alpes |
-| Moulins-sur-Allier         | 3.33944,46.56159                      | from Saincaize and Paray-le-Monial                              | Auvergne-Rhône-Alpes |
-| Montluçon-Ville            | 2.59596,46.33785                      | from Marmagne [south junction]                                  | Auvergne-Rhône-Alpes |
-| Saint-Sulpice-Laurière     | 1.47611,46.04683                      | from Vierzon-Forges                                             | Nouvelle-Aquitaine   |
-| Poitiers [junction]        | 0.35004,46.61001                      | from La Celle-Saint-Avant [south junction]                      | Nouvelle-Aquitaine   |
-| Jaunay-Clan [junction]     | 0.35528,46.66834                      | from La Celle-Saint-Avant [north junction], the high-speed line | Nouvelle-Aquitaine   |
-| Saumur                     | -0.07170,47.26883                     | from La Riche [junction]                                        | Pays de la Loire     |
-| Le Mans                    | 0.19217,47.99529                      | from La Membrolle-sur-Choisille                                 | Pays de la Loire     |
-| Connerré [west junction]   | 0.44254,48.05110                      | from Chartres [junction]                                        | Pays de la Loire     |
-| Connerré [east junction]   | 0.47247,48.05168                      | from Courtalain [junction], the high-speed line                 | Pays de la Loire     |
+| End                      | Point             | The line that ends there                                        | For                |
+| ------------------------ | ----------------- | --------------------------------------------------------------- | ------------------ |
+| Saint-Sulpice-Laurière   | 1.47611,46.04683  | from Vierzon-Forges                                             | Nouvelle-Aquitaine |
+| Poitiers [junction]      | 0.35004,46.61001  | from La Celle-Saint-Avant [south junction]                      | Nouvelle-Aquitaine |
+| Jaunay-Clan [junction]   | 0.35528,46.66834  | from La Celle-Saint-Avant [north junction], the high-speed line | Nouvelle-Aquitaine |
+| Saumur                   | -0.07170,47.26883 | from La Riche [junction]                                        | Pays de la Loire   |
+| Le Mans                  | 0.19217,47.99529  | from La Membrolle-sur-Choisille                                 | Pays de la Loire   |
+| Connerré [west junction] | 0.44254,48.05110  | from Chartres [junction]                                        | Pays de la Loire   |
+| Connerré [east junction] | 0.47247,48.05168  | from Courtalain [junction], the high-speed line                 | Pays de la Loire   |
 
 Avallon, Chinon, Loches, Valençay and the museum lines are ends of lines.
 
 ### To look at again
 
-- **Moulins-sur-Allier:** the two ends lie on neighbouring tracks. Put one of them on the point where the line to Clermont-Ferrand starts.
 - **Vinzelles [junction] - Varennes-lès-Mâcon [junction]:** whether any booked train takes this link. The times of one or two trains a day speak for it, two undated or older sources against it, and the admin does not know either (1 January 2027).
 - **The train to Lyon Perrache in April 2027:** its way is taken from its times.
 - **March 2027:** whether the trains to Chinon are back.
 - **Spring 2027:** the calendars of the museum railways, most of which are out for 2026 alone, and the works between Clamecy and Corbigny.
 - **At Dijon-Ville and Montchanin** two routes come in on one track, 0.5 and 0.1 km.
 - **OSM writes** Giévres and Joué-les-Tours, SNCF Gièvres and Joué-lès-Tours. The routes follow OSM.
+
+## Auvergne-Rhône-Alpes
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 28, 32 and 33) and the web were gone through. Of the 125 routes 110 are regular, 11 are heritage and 4 are special. None is inactive. The part goes past its border to the first proper split: Busseau-sur-Creuse, Saint-Denis-près-Martel, Figeac, Le Monastier, Pont-Saint-Esprit, Sorgues - Châteauneuf-du-Pape, Les Angles and Veynes-Dévoluy.
+
+### Where lines are split
+
+- **Lyon:** Lyon Part-Dieu and Lyon Perrache, and round them **Lyon Saint-Clair [junction]** (the lines to Ambérieu, Sathonay and Vaise), **Lyon-Guillotière** ([north] and [south junction], the corners of the triangle with Lyon Part-Dieu and Lyon Perrache), **Saint-Fons [junction]** (where the lines to Marseille and Grenoble part; split from Lyon-Guillotière on 2 January 2027, as the admin asked), **Chasse-sur-Rhône [junction]**, Collonges Fontaines, Givors Canal, Sathonay-Rillieux, Tassin, Écully la Demi-Lune, L'Arbresle and Lozanne. Lyon Part-Dieu splits the line through it as the main station of a large node.
+- **High-speed lines:** **Montanay [junction]**, **Grenay** ([north], [south] and [west junction], the links to Lyon and to Saint-Quentin-Fallavier), **Valence TGV** ([north], [west] and [east junction]) and **Les Angles [north junction]**.
+- **Valence TGV** lies on two levels. Trains between Valence-Ville and Grenoble, and those that leave the high-speed line for Grenoble, have a route each from it to **[east junction]**.
+- **Ambérieu-en-Bugey** ([north] and [east junction]): the curve between them takes the TGVs from Mâcon to Chambéry and Annecy, 7 to 8 a day each way.
+- **Culoz** ([north] and [south junction]), a triangle as well. All its lines start from one point in the station, the one to Bellegarde by the inner curve (the admin's wish, 2 January 2027).
+- **Montmélian** ([west], [south] and [east junction]) and **Saint-Pierre-d'Albigny [junction]**.
+- **Geneva and the Haute-Savoie:** **Bellegarde [junction]**, **Longeray [junction]**, **Annemasse [junction]**, La Roche-sur-Foron, and Annecy, where trains reverse.
+- **Saint-Germain-des-Fossés** ([south] and [east junction]), for the trains between Clermont-Ferrand and Lyon that leave out the station.
+- **Massif Central:** Riom, Clermont-Ferrand, Arvant, Neussargues, **Lacapelle-Viescamp [junction]**, Saint-Georges d'Aurac, Le Puy-en-Velay, and **Bouthéon [junction]** north of Saint-Étienne.
+- **South of Grenoble:** **Échirolles [junction]**, Aspres-sur-Buëch and **Aspres-sur-Buëch [junction]**, where the line from Marseille will join.
+- **Right bank of the Rhône:** **La Voulte-sur-Rhône [junction]**.
+- **The Tramway du Mont-Blanc** splits at Bellevue, where its trains turn in winter.
+
+### Types decided
+
+- **Heritage & tourist:** the Velay-Express, the Gentiane Express, the Petit Train de La Mure, the Panoramique des Dômes, the Tramway du Mont-Blanc (two routes), the Montenvers, the Chemin de fer du Haut-Rhône, the Train de l'Ardèche, Ambert - Estivareilles and the railway at Anse.
+- **Ambert - Estivareilles** is one route, though two railways share it: Agrivap from Ambert and the Haut-Forez from Estivareilles. They meet at La Chaise-Dieu.
+- **Anse** is a miniature railway of 38 cm gauge, but has two stations and 2.1 km of line.
+- **Special, for diversions:** the right bank of the Rhône, in three routes, on 27 to 29 March and 7 and 9 May 2027.
+- **Special, once a year:** the second way from Valence TGV to [east junction], off the high-speed line.
+
+### No routes for
+
+- **Lines without passenger trains:** Boën - Thiers (since June 2016), Volvic - Laqueuille - Le Mont-Dore (since 2015), Gannat - Saint-Germain-des-Fossés (diversions in 2025 and 2026, none in the timetable of 2027), Vichy - Puy-Guillaume, Albertville - Ugine, Évian-les-Bains - Saint-Gingolph and Brignais - Givors.
+- **Goods lines:** Ambérieu - Bugey, Saint-Pourçain-sur-Sioule, Pont-de-Dore - Courpière.
+- **Curves and links without booked trains:** Saint-Fons, Givors, Chasse-sur-Rhône, Saint-Rambert-d'Albon - Peyraud, Livron, La Voulte-sur-Rhône and Eurre.
+- **The Rhônexpress** to the airport, a light rail line, and the trams, metros and funiculars.
+- **The Chemin de fer de la Brévenne** (Sainte-Foy-l'Argentière), of whose trains nothing was found, and the lower part of the line to La Mure, without trains since 2010.
+- **Rail bikes:** Sioule, Cézallier, Mauriac, Salers, Pradelles, Les Fades, Velay and Ambert.
+- **The Petit Train de la Tête d'Or** in Lyon, a circle of 0.7 km, and the circuit at La Rosière.
+- **Steam excursions** of the Train à vapeur d'Auvergne run over lines with regular trains.
+- **Yards, works and other goods tracks** have notes by place, and were not searched for by name.
+
+### Open ends
+
+| End                                  | Point            | The line that ends there                             | For                |
+| ------------------------------------ | ---------------- | ---------------------------------------------------- | ------------------ |
+| Veynes-Dévoluy                       | 5.81590,44.53192 | from Aspres-sur-Buëch [junction]                     | Provence           |
+| Aspres-sur-Buëch [junction]          | 5.77444,44.50921 | from Aspres-sur-Buëch and Veynes-Dévoluy             | Provence           |
+| Sorgues - Châteauneuf-du-Pape        | 4.87575,44.00539 | from Livron                                          | Provence           |
+| Les Angles [north junction]          | 4.73995,43.96256 | from Valence TGV, the high-speed line                | Provence           |
+| Pont-Saint-Esprit                    | 4.64311,44.25351 | from La Voulte-sur-Rhône [junction], diversions only | Occitanie          |
+| La Bastide - Saint-Laurent-les-Bains | 3.90412,44.59350 | from Saint-Georges d'Aurac                           | Occitanie          |
+| Le Monastier                         | 3.25206,44.50900 | from Neussargues                                     | Occitanie          |
+| Figeac                               | 2.03758,44.60324 | from Lacapelle-Viescamp [junction]                   | Occitanie          |
+| Saint-Denis-près-Martel              | 1.66638,44.94590 | from Lacapelle-Viescamp [junction]                   | Occitanie          |
+| Busseau-sur-Creuse                   | 2.02313,46.12302 | from Montluçon-Ville                                 | Nouvelle-Aquitaine |
+
+Évian-les-Bains, Bourg-Saint-Maurice, Oyonnax, Thiers, Boën, Volvic, Sain-Bel, Brignais, Lyon-Saint-Paul and the tourist lines are ends of lines.
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **Spring 2027:** the calendars of the tourist railways. Most of those of 2027 are not out, or can't be read by a script.
+- **July 2027:** the next edition of the timetable, for more diversions on the right bank of the Rhône and over Gannat - Saint-Germain-des-Fossés.
+- **Passenger trains Le Teil - Nîmes and Avignon** were announced for the second half of 2026, but are not in the timetable. The region's project to reopen the line between Le Teil and Romans comes after them.
+- **Grenoble - Gap** is to be renovated in 2028 and 2029.
+- **A TGV Nantes - Saint-Gervais** runs on 20 and 27 February and 6 March 2027 between Lyon Part-Dieu and Cluses without a stop, so its way isn't known.
+- **Junctions whose ends don't share one point,** as no switch serves all their routes: Lyon Saint-Clair [junction] (12 m) and Annemasse [junction] (5 m).
+- **In the earlier parts** two routes share track from their junction on, as four meet there over two switches: Messy [east junction] (1.2 km), Prény (0.7 km), Longvic and La Madeleine (30 to 40 m).
+- **At Givors Canal** the lines from Saint-Étienne and La Voulte-sur-Rhône cross three times, once of it on a bridge. Another track for the first would part it from the line to Chasse-sur-Rhône.
+- **At La Roche-sur-Foron and Culoz** two routes come in on one track, 0.2 and 0.1 km.

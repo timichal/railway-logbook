@@ -271,16 +271,13 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 67 a
 
 ### Open ends
 
-| End                 | Point            | The line that ends there    | For    |
-| ------------------- | ---------------- | --------------------------- | ------ |
-| Pougny-Chancy       | 5.96125,46.14469 | from La Plaine              | France |
-| Annemasse           | 6.23685,46.19980 | from Chêne-Bourg            | France |
-| Vallorcine          | 6.93276,46.03243 | from Le Châtelard-Frontière | France |
-| Iselle di Trasquera | 8.20701,46.20691 | from Brig                   | Italy  |
-| Re                  | 8.53910,46.12736 | from Camedo                 | Italy  |
-| Pino-Tronzano       | 8.73688,46.09867 | from Ranzo-S. Abbondio      | Italy  |
-| Cantello-Gaggiolo   | 8.90740,45.83782 | from Stabio                 | Italy  |
-| Como San Giovanni   | 9.07250,45.80897 | from Chiasso                | Italy  |
+| End                 | Point            | The line that ends there | For   |
+| ------------------- | ---------------- | ------------------------ | ----- |
+| Iselle di Trasquera | 8.20701,46.20691 | from Brig                | Italy |
+| Re                  | 8.53910,46.12736 | from Camedo              | Italy |
+| Pino-Tronzano       | 8.73688,46.09867 | from Ranzo-S. Abbondio   | Italy |
+| Cantello-Gaggiolo   | 8.90740,45.83782 | from Stabio              | Italy |
+| Como San Giovanni   | 9.07250,45.80897 | from Chiasso             | Italy |
 
 ### To look at again
 
