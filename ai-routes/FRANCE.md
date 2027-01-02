@@ -11,7 +11,7 @@ Read with `README.md` and `BRIEF.md`. EGTRE's pages on France are in `data/egtre
 | 5   | Auvergne-Rhône-Alpes                            | `FR-rhone-alpes`     | 123    | Done, all approved |
 | 6   | Provence-Alpes-Côte d'Azur, Occitanie, Corse    | `FR-south`           | 98     | Done, all approved |
 | 7   | Nouvelle-Aquitaine                              | `FR-aquitaine`       | 88     | Done, all approved |
-| 8   | Normandie, Bretagne, Pays de la Loire           | `FR-west`            |        |                    |
+| 8   | Normandie, Bretagne, Pays de la Loire           | `FR-west`            | 88     | Done, all approved |
 
 31 more were made with the neighbours, from Germany, Luxembourg, Belgium, Switzerland and Italy to the first station in France.
 
@@ -133,6 +133,15 @@ Read from the timetable data, where a line has buses or nothing on these days. N
 | Siorac-en-Périgord - Monsempron-Libos                                   | 23 to 25 March, 31 March to 1 April, 6 to 8 and 13 to 15 April 2027                            |
 | Périgueux - Les Eyzies                                                  | weekdays from 22 March to 30 April 2027, and half of the trains Périgueux - Niversac           |
 | Saumur - Thouars - Pouzauges                                            | 19 to 21 and 26 to 28 January 2027                                                             |
+| Saint-Gilles-Croix-de-Vie and Pornic - Nantes                           | 27 February 2027                                                                               |
+| Cherbourg - Bayeux                                                      | Saturdays 6, 13 and 20 March 2027                                                              |
+| Fécamp - Bréauté - Beuzeville                                           | 27 to 28 March 2027                                                                            |
+| Le Havre - Rouen                                                        | 27 to 29 March 2027                                                                            |
+| Plouaret - Trégor - Lannion                                             | 27 to 28 March, 6 to 9 May 2027                                                                |
+| Morlaix - Brest                                                         | 28 March, 6 to 9 May 2027                                                                      |
+| Guingamp - Paimpol                                                      | 6 to 9 May 2027                                                                                |
+| Guingamp - Carhaix                                                      | 19 to 30 April, 6 to 9 May 2027. Works for about a year from March or April 2027, with buses   |
+| Dol-de-Bretagne - Rennes, the local trains                              | weekdays from 1 February to 5 March 2027, in part                                              |
 
 ### Île-de-France
 
@@ -262,11 +271,9 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 24, 
 
 | End                   | Point            | The line that ends there         | For           |
 | --------------------- | ---------------- | -------------------------------- | ------------- |
-| Gisors                | 1.78477,49.28525 | from Pontoise                    | Normandie     |
-| Rouen Rive-Droite     | 1.09421,49.44923 | from Abancourt                   | Normandie     |
 | Ashford International | 0.87517,51.14333 | from Calais - Fréthun [junction] | Great Britain |
 
-Le Tréport, La Ferté-Milon and the museum lines are ends of lines.
+Gisors, Le Tréport, La Ferté-Milon and the museum lines are ends of lines.
 
 ### To look at again
 
@@ -323,12 +330,6 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 23 t
 
 ### Open ends
 
-| End       | Point            | The line that ends there          | For       |
-| --------- | ---------------- | --------------------------------- | --------- |
-| Surdon    | 0.13350,48.66543 | from Plaisir - Grignon [junction] | Normandie |
-| Serquigny | 0.71899,49.10743 | from Mantes-la-Jolie              | Normandie |
-| Oissel    | 1.10210,49.34305 | from Mantes-la-Jolie              | Normandie |
-
 Malesherbes, Provins, Coulommiers, Crécy-la-Chapelle, Luzarches and the other ends of the suburban lines are ends of lines.
 
 ### To look at again
@@ -380,13 +381,6 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 27, 
 - **Yards, works and other goods tracks** have notes by place, and were not searched for by name.
 
 ### Open ends
-
-| End                      | Point             | The line that ends there                        | For              |
-| ------------------------ | ----------------- | ----------------------------------------------- | ---------------- |
-| Saumur                   | -0.07170,47.26883 | from La Riche [junction]                        | Pays de la Loire |
-| Le Mans                  | 0.19217,47.99529  | from La Membrolle-sur-Choisille                 | Pays de la Loire |
-| Connerré [west junction] | 0.44254,48.05110  | from Chartres [junction]                        | Pays de la Loire |
-| Connerré [east junction] | 0.47247,48.05168  | from Courtalain [junction], the high-speed line | Pays de la Loire |
 
 Avallon, Chinon, Loches, Valençay and the museum lines are ends of lines.
 
@@ -551,9 +545,6 @@ EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 27, 
 
 | End              | Point             | The line that ends there | For              |
 | ---------------- | ----------------- | ------------------------ | ---------------- |
-| La Roche-sur-Yon | -1.43588,46.67215 | from La Rochelle         | Pays de la Loire |
-| La Roche-sur-Yon | -1.43582,46.67216 | from Thouars             | Pays de la Loire |
-| Saumur           | -0.07163,47.26889 | from Thouars             | Pays de la Loire |
 | Irun             | -1.80077,43.33937 | from Hendaye             | Spain            |
 | Irun Ficoba      | -1.78621,43.34953 | from Hendaia             | Spain            |
 
@@ -578,3 +569,63 @@ Royan, Arcachon, Pointe de Grave, Sarlat, Mont-de-Marsan, Bedous, Saint-Jean-Pie
 - **Saint-Benoît [junction]:** no switch serves all four routes. The line to Limoges starts 4 m beside the point of the others.
 - **Ends on sidings:** at Limoges-Bénédictins (from Poitiers), Pau (from Bedous) and Saint-Sulpice-Laurière (to Montluçon-Ville). The free main tracks there lie beyond another line, or give a path that turns back.
 - **The crossings at Fontaine-le-Comte, La Couronne, La Grave-d'Ambarès, north of Poitiers and at Saumur** are on two levels.
+
+## Normandie, Bretagne, Pays de la Loire
+
+EGTRE, the timetable, museum and narrow-gauge track in OSM, the atlas (maps 25, 26, 27 and 28) and the web were gone through. Of the 88 routes 80 are regular and 8 are heritage. Two of the heritage routes are inactive. None is special. With this part France is complete.
+
+### Where lines are split
+
+- **High-speed line Le Mans - Rennes:** **Connerré [east junction]**, **La Milesse [west junction]**, **Auvers-le-Hamon [east junction]** and **[west junction]**, **Bonchamp-lès-Laval [junction]**, **Loiron [junction]** and **Cesson-Sévigné [junction]**.
+- **Its links:** **Connerré [west junction]** and **La Milesse [south junction]** for Le Mans, **Auvers-le-Hamon [south junction]** and **Sablé-sur-Sarthe [junction]** for Angers, **Laval [junction]** and **Saint-Berthevin [junction]** for Laval.
+- **Rouen:** **Rouen [junction]**, east of the tunnels, where the lines to Oissel and Abancourt part. Rouen Rive-Droite is no split, so the approved route from Abancourt now ends at the junction.
+- **Folligny:** Folligny itself, for the lines to Argentan and Dol-de-Bretagne, and **Folligny [junction]** for Granville and Coutances.
+- **Redon:** Redon, and **Saint-Nicolas-de-Redon [north]** and **[south junction]**, the triangle between Rennes, Nantes and Redon.
+- **Rennes:** Rennes and **Rennes [junction]**, where the lines to Saint-Malo and Lamballe part.
+- **Nantes** is a split for five lines. **Angers** and **Laval** are none, as their lines part outside them: **Angers [junction]** (Saumur, Sablé-sur-Sarthe) and the junctions named above.
+- **Le Mans:** Le Mans and **Le Mans [junction]**, where the lines to Alençon and Laval part.
+- **Guingamp [junction]**, 1.3 km west of Guingamp, for Paimpol and Carhaix, and **Brech [junction]**, north of Auray, for Pontivy.
+- **At the stations:** Bréauté - Beuzeville, Malaunay - Le Houlme, Oissel, Serquigny, Lisieux, Mézidon - Canon, Lison, Argentan, Surdon, Dol-de-Bretagne, Lamballe, Plouaret - Trégor, Landerneau, Auray, Savenay, La Possonnière, Cholet, Saumur, Clisson, Sainte-Pazanne and La Roche-sur-Yon.
+- **Not split:** Quimper, as one train a day runs through it from Brest to Nantes, so Landerneau - Brech [junction] is one route. Nor where only the number of trains changes, as at Caen, Le Croisic's line at Saint-Nazaire, or Morlaix.
+
+### Types decided
+
+- **Heritage & tourist:** Cocherel - Breuilpont, Connerré - Beillé - Tuffé Plan d'eau, Les Herbiers - Mortagne-sur-Sèvre, Gouarec - Bon Repos, Brech [junction] - Pontivy (the Napoléon Express) and Étretat - Les Loges, and two that are inactive:
+  - Carteret - Portbail, whose trains stopped after the season of 2026, without a date for their return. The last day, 31 October, is unsure.
+  - Bonnétable - Tuffé Plan d'eau, where the trains of the line from Connerré - Beillé no longer go because of the state of the track. They ended at Prévelles by June 2025, and have ended at Tuffé since 14 August 2025, when the prefecture suspended the line for nine days. The railway wants to go back to Bonnétable, without a date.
+- **Regular, in summer alone:** Quiberon - Auray, and Dives - Cabourg - Trouville - Deauville, which has trains at weekends in spring and autumn as well.
+
+### No routes for
+
+- **Guingamp - Paimpol's steam trains** (La Vapeur du Trieux) run on a line with regular trains. They stopped in August 2026.
+- **Lines without passenger trains:** Le Havre - Rolleville (since 1 September 2024, to become a tram line), Morlaix - Roscoff (since June 2018), Motteville - Saint-Valery-en-Caux, Motteville - Montérolier - Buchy, Gisors - Serqueux, and the direct curve at Folligny (since December 2018). Diverted trains between Paris, Rouen and Le Havre may use Motteville - Montérolier - Buchy and Gisors - Serqueux, without known dates.
+- **Goods lines:** Sablé-sur-Sarthe - Château-Gontier, Pont-de-l'Arche - Charleval - Étrépagny, Bréauté - Beuzeville - Port-Jérôme, Dieppe - Penly, Pontivy - Saint-Gérand - Loudéac, Nantes - Cheviré, Rosporden - Concarneau, and the ports of Le Havre, Rouen, Montoir-de-Bretagne, Saint-Nazaire, Brest, Lorient and Cherbourg.
+- **Curves without booked trains:** Le Mans (three), Nantes (two), Mézidon - Canon, Rouen, Serquigny, and the goods links at La Milesse and Connerré.
+- **Railways too short for a route:** Semur-en-Vallon, the Petit Anjou at Saint-Jean-de-Linières and the museum railway at Langueux.
+- **Rail bikes:** Médréac, Condé-sur-Vire, Pont-Érambourg, Commequiers, Bagnoles-de-l'Orne and Saint-Loup-du-Gast. The atlas still shows a tourist train from Pont-Érambourg to Cerisy-Belle-Étoile, and nothing newer names one.
+- **Steam excursions,** such as those of the Pacific Vapeur Club at Sotteville, run over lines with regular trains.
+- **Yards, works and other goods tracks** have notes by place, and were not searched for by name.
+
+### Open ends
+
+None: the lines from the other parts are all joined. Le Havre, Fécamp, Dieppe, Trouville - Deauville, Dives - Cabourg, Cherbourg, Granville, Saint-Malo, Paimpol, Carhaix, Lannion, Brest, Quiberon, Le Croisic, Châteaubriant, Pornic, Saint-Gilles-Croix-de-Vie, Les Sables d'Olonne and the museum lines are ends of lines.
+
+### To look at again
+
+`lab rechecks` has the dates of the routes. Beside them:
+
+- **March 2027:** the new timetable of Normandie, from the 1st, and the dates of the works between Guingamp and Carhaix.
+- **January 2028:** the trial of direct trains between Caen and Rouen over the curve at Serquigny.
+- **2030:** Cholet - Les Herbiers, which is hoped for by then.
+- **Châteaubriant:** the trains from Rennes and the tram-train from Nantes have a terminal station each, 16 m apart. The track between them has a note.
+- **Serquigny and Argentan:** the ends are 0.8 and 0.5 m from straight across, as the tracks aren't parallel. Both lie on the points that `lab tracks` gives.
+- **Lines that share track into a station,** where `lab best` found nothing better:
+  - Oissel (1.2 km, to Serquigny and Mantes-la-Jolie): the second main track is free, and a platform track leads to it. But from there the path goes back to the shared track unless a point on the way holds it, and the approval has only the ends. The other free track is a siding.
+  - Cholet (0.5 km): the only free track is a siding.
+  - Redon (0.7 km): on the free main track, the line to Nantes would cross the one to Rennes. The line to Rennes would end 4 m beside the point of the other two at Saint-Nicolas-de-Redon [north junction].
+  - Landerneau (0.4 km): every other pair shares as much or more.
+  - Surdon (26 m): with the line to Dreux on the free track, it would no longer share a point with the line from Argentan, whose trains run on. With the line to Le Mans there, the two would cross.
+- **Dol-de-Bretagne:** the four lines are joined in pairs on two tracks, so that none cross (the admin, 2 January 2027): Saint-Malo with Lamballe, and Folligny with Rennes. The main line Saint-Malo - Rennes therefore changes tracks there. In return the lines to Dol-de-Bretagne and Rennes touch at one switch 0.4 km east of Lamballe.
+- **Connerré - Beillé and Guingamp [junction]:** the main line runs past both without a split, as the line that ends there has a track of its own beside it.
+- **The crossings at Connerré and La Milesse** are on two levels. At Guingamp [junction] the line to Paimpol leaves to the north and so crosses the main line.
+- **Longer without the other routes:** the approval finds Auvers-le-Hamon [west junction] - [east junction], Cesson-Sévigné [junction] - Saint-Berthevin [junction] and Loiron [junction] - Bonchamp-lès-Laval [junction] with a slightly different path, and accepts all three.
